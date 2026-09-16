@@ -5,7 +5,7 @@
         "id": "1534927270127599716",
         "name": "𒆜𝗦𝗼𝗽𝗼𝗿𝘁𝗲-🛠️",
         "type": 0,
-        "position": 5,
+        "position": 6,
         "parentId": "1534934264871911435"
       },
       {
@@ -33,7 +33,7 @@
         "id": "1534657597573955815",
         "name": "𒆜𝐑𝐞𝐩𝒐𝐫𝒕𝒆𝐬-🚨",
         "type": 0,
-        "position": 3,
+        "position": 4,
         "parentId": "1534934264871911435"
       },
       {
@@ -68,7 +68,7 @@
         "id": "1534632282671812709",
         "name": "⧼𝘗𝘜𝘉𝘓𝘐𝘊𝘐𝘋𝘈𝘋⧽",
         "type": 0,
-        "position": 0,
+        "position": 2,
         "parentId": null
       },
       {
@@ -96,7 +96,7 @@
         "id": "1535299220590821476",
         "name": "Ceviche💜",
         "type": 2,
-        "position": 5,
+        "position": 4,
         "parentId": null
       },
       {
@@ -110,7 +110,7 @@
         "id": "1535325597293875263",
         "name": "🔊・𝓟𝓪𝓷𝓮𝓵-𝓭𝓮-𝓢𝓸𝓷𝓲𝓭𝓸𝓼",
         "type": 0,
-        "position": 5,
+        "position": 6,
         "parentId": null
       },
       {
@@ -194,15 +194,8 @@
         "id": "1537240851271389234",
         "name": "💎𝖍𝖎𝖌𝖍-𝖈𝖑𝖆𝖘𝖘-𝖈𝖍𝖆𝖙",
         "type": 0,
-        "position": 5,
-        "parentId": "1534933493187084428"
-      },
-      {
-        "id": "1536698048430735471",
-        "name": "𝓓𝓾𝓵𝓬𝓮-𝓭𝓮-𝓵𝓮𝓬𝓱𝓮-🍭",
-        "type": 2,
         "position": 6,
-        "parentId": null
+        "parentId": "1534933493187084428"
       },
       {
         "id": "1534995356230877245",
@@ -215,7 +208,7 @@
         "id": "1534660353001001021",
         "name": "𒆜ᴀᴘᴇʟᴀᴄɪᴏɴᴇs-⚖️",
         "type": 0,
-        "position": 2,
+        "position": 3,
         "parentId": "1534934264871911435"
       },
       {
@@ -243,14 +236,14 @@
         "id": "1534659164326985932",
         "name": "cmd",
         "type": 0,
-        "position": 3,
+        "position": 4,
         "parentId": null
       },
       {
         "id": "1536436319314780342",
         "name": "★fanta★",
         "type": 2,
-        "position": 4,
+        "position": 3,
         "parentId": null
       },
       {
@@ -299,7 +292,7 @@
         "id": "1536411822914015262",
         "name": "ꮭꮛꭷꮆꮥᴳᴼᴰ",
         "type": 2,
-        "position": 3,
+        "position": 2,
         "parentId": null
       },
       {
@@ -308,13 +301,6 @@
         "type": 0,
         "position": 5,
         "parentId": "1534934011523366922"
-      },
-      {
-        "id": "1535298151374782544",
-        "name": "🐐🔥",
-        "type": 2,
-        "position": 2,
-        "parentId": null
       },
       {
         "id": "1534633319856078898",
@@ -341,7 +327,7 @@
         "id": "1537024558370918400",
         "name": "rules",
         "type": 0,
-        "position": 1,
+        "position": 0,
         "parentId": null
       },
       {
@@ -350,13 +336,6 @@
         "type": 0,
         "position": 0,
         "parentId": "1534933114025935048"
-      },
-      {
-        "id": "1536076715837624441",
-        "name": "ticket-0002",
-        "type": 0,
-        "position": 6,
-        "parentId": null
       },
       {
         "id": "1534934011523366922",
@@ -383,7 +362,7 @@
         "id": "1536178741187837973",
         "name": "security-log",
         "type": 0,
-        "position": 4,
+        "position": 5,
         "parentId": null
       },
       {
@@ -422,6 +401,13 @@
         "parentId": "1534629321019228391"
       },
       {
+        "id": "1537458413766705232",
+        "name": "👑𝙽𝙾𝚃𝙸𝙲𝙸𝙰𝚂-𝙳𝙴𝚂𝚃𝙰𝙲𝙰𝙳𝙰",
+        "type": 15,
+        "position": 5,
+        "parentId": "1534933493187084428"
+      },
+      {
         "id": "1537182355700191313",
         "name": "aero-logs",
         "type": 0,
@@ -436,13 +422,6 @@
         "parentId": "1534940621213798562"
       },
       {
-        "id": "1536408205477806200",
-        "name": "ticket-0003",
-        "type": 0,
-        "position": 7,
-        "parentId": null
-      },
-      {
         "id": "1534995668903530727",
         "name": "12-𝕍𝕠𝕚𝕔𝕖 ִֶָ🪽་༘",
         "type": 2,
@@ -453,14 +432,14 @@
         "id": "1534788452460007475",
         "name": "𒆜𝐑𝐄𝐆𝐋𝐀𝐒-📜",
         "type": 0,
-        "position": 3,
-        "parentId": "1534933114025935048"
+        "position": 1,
+        "parentId": null
       },
       {
         "id": "1537024558370918403",
         "name": "moderator-only",
         "type": 0,
-        "position": 2,
+        "position": 3,
         "parentId": null
       },
       {
@@ -474,8 +453,8 @@
         "id": "1534655169722056776",
         "name": "☆sᴜᴘᴘᴏʀᴛ",
         "type": 0,
-        "position": 0,
-        "parentId": "1534655082308829275"
+        "position": 7,
+        "parentId": "1534934264871911435"
       },
       {
         "id": "1535677220402634872",
@@ -509,14 +488,14 @@
         "id": "1534658474359918692",
         "name": "𒆜𝐀𝐥𝒊𝐚𝐧𝒛𝐚𝐬-🤝",
         "type": 0,
-        "position": 1,
+        "position": 2,
         "parentId": "1534934264871911435"
       },
       {
         "id": "1534656861226405940",
         "name": "𒆜ᴄᴏᴍᴘʀᴀs-🛒",
         "type": 0,
-        "position": 4,
+        "position": 5,
         "parentId": "1534934264871911435"
       },
       {
@@ -682,6 +661,33 @@
         "name": "Enlace de investasi",
         "type": 11,
         "parentId": "1537024558370918400"
+      },
+      {
+        "id": "1537461529954484285",
+        "name": "✨ AFTERGLOW | SALSEO Y CHISMES",
+        "type": 11,
+        "parentId": "1537458413766705232"
+      },
+      {
+        "id": "1537476809464086538",
+        "name": "ticket🧐",
+        "type": 0,
+        "position": 1,
+        "parentId": "1534934264871911435"
+      },
+      {
+        "id": "1537480815309758565",
+        "name": "support-assork",
+        "type": 0,
+        "position": 0,
+        "parentId": "1534655082308829275"
+      },
+      {
+        "id": "1537511505543692379",
+        "name": "Liz",
+        "type": 2,
+        "position": 5,
+        "parentId": null
       }
     ],
     "roles": [
@@ -690,7 +696,7 @@
         "name": "💚 𝑺𝒖𝒑𝒑𝒐𝒓𝒕 𝑴𝒂𝒊𝒏",
         "color": 0,
         "permissions": "0",
-        "position": 165,
+        "position": 167,
         "hoist": false,
         "mentionable": false
       },
@@ -699,7 +705,7 @@
         "name": "💎 𝑹𝒐𝒚𝒂𝒍𝒕𝒚",
         "color": 0,
         "permissions": "0",
-        "position": 148,
+        "position": 150,
         "hoist": false,
         "mentionable": false
       },
@@ -708,7 +714,7 @@
         "name": "🔒 『𝑴𝒊 𝑼́𝒏𝒊𝒄𝒐』",
         "color": 0,
         "permissions": "0",
-        "position": 96,
+        "position": 98,
         "hoist": false,
         "mentionable": false
       },
@@ -717,7 +723,7 @@
         "name": "❤️ 𝑭𝒊𝒆𝒍",
         "color": 0,
         "permissions": "0",
-        "position": 101,
+        "position": 103,
         "hoist": false,
         "mentionable": false
       },
@@ -726,7 +732,7 @@
         "name": "『🔥 𝑻𝒐𝒑 500』",
         "color": 0,
         "permissions": "0",
-        "position": 152,
+        "position": 154,
         "hoist": false,
         "mentionable": false
       },
@@ -735,7 +741,7 @@
         "name": "🇸🇻",
         "color": 0,
         "permissions": "0",
-        "position": 52,
+        "position": 54,
         "hoist": false,
         "mentionable": false
       },
@@ -744,7 +750,7 @@
         "name": "🦸 𝑴𝒂𝒓𝒗𝒆𝒍 𝑹𝒊𝒗𝒂𝒍𝒔",
         "color": 0,
         "permissions": "0",
-        "position": 172,
+        "position": 174,
         "hoist": true,
         "mentionable": true
       },
@@ -753,7 +759,7 @@
         "name": "♀️ 𝑴𝒖𝒋𝒆𝒓",
         "color": 11342935,
         "permissions": "0",
-        "position": 119,
+        "position": 121,
         "hoist": true,
         "mentionable": false
       },
@@ -762,7 +768,7 @@
         "name": "📢 𝑵𝒆𝒘𝒔",
         "color": 0,
         "permissions": "0",
-        "position": 6,
+        "position": 8,
         "hoist": false,
         "mentionable": false
       },
@@ -771,7 +777,7 @@
         "name": "🇰🇵",
         "color": 0,
         "permissions": "0",
-        "position": 39,
+        "position": 41,
         "hoist": false,
         "mentionable": false
       },
@@ -780,7 +786,7 @@
         "name": "『💀 𝑲𝒊𝒍𝒍𝒆𝒓』",
         "color": 0,
         "permissions": "0",
-        "position": 176,
+        "position": 178,
         "hoist": false,
         "mentionable": false
       },
@@ -789,7 +795,7 @@
         "name": "💫 𝑨𝒍𝒊𝒂𝒅𝒐",
         "color": 0,
         "permissions": "0",
-        "position": 131,
+        "position": 133,
         "hoist": false,
         "mentionable": false
       },
@@ -798,7 +804,7 @@
         "name": "『🏆 𝑾𝒊𝒏𝒏𝒆𝒓』",
         "color": 0,
         "permissions": "0",
-        "position": 175,
+        "position": 177,
         "hoist": false,
         "mentionable": false
       },
@@ -807,7 +813,7 @@
         "name": "💀 𝑪𝒂𝒓𝒓𝒚",
         "color": 0,
         "permissions": "0",
-        "position": 163,
+        "position": 165,
         "hoist": false,
         "mentionable": false
       },
@@ -816,7 +822,7 @@
         "name": "✨ 𝑩𝒆𝒍𝒍𝒆𝒛𝒂",
         "color": 0,
         "permissions": "0",
-        "position": 122,
+        "position": 124,
         "hoist": false,
         "mentionable": false
       },
@@ -825,7 +831,7 @@
         "name": "🕊️ 𝑨𝒄𝒐𝒎𝒑𝒂𝒏̃𝒂𝒏𝒕𝒆",
         "color": 0,
         "permissions": "0",
-        "position": 136,
+        "position": 138,
         "hoist": false,
         "mentionable": false
       },
@@ -834,7 +840,7 @@
         "name": "🔥 𝑻𝒓𝒂𝒗𝒊𝒆𝒔𝒐",
         "color": 0,
         "permissions": "3072",
-        "position": 106,
+        "position": 108,
         "hoist": false,
         "mentionable": false
       },
@@ -843,7 +849,7 @@
         "name": "🧠 𝑴𝒆𝒏𝒕𝒐𝒓",
         "color": 0,
         "permissions": "0",
-        "position": 130,
+        "position": 132,
         "hoist": false,
         "mentionable": false
       },
@@ -852,7 +858,7 @@
         "name": "🌟 𝑴𝒆𝒎𝒃𝒆𝒓",
         "color": 16638834,
         "permissions": "137439216657",
-        "position": 201,
+        "position": 203,
         "hoist": true,
         "mentionable": false
       },
@@ -861,7 +867,7 @@
         "name": "💫 𝑬𝒍𝒊𝒕𝒆 𝑹𝒐𝒚𝒂𝒍",
         "color": 0,
         "permissions": "0",
-        "position": 143,
+        "position": 145,
         "hoist": false,
         "mentionable": false
       },
@@ -870,7 +876,7 @@
         "name": "🇭🇳",
         "color": 0,
         "permissions": "0",
-        "position": 50,
+        "position": 52,
         "hoist": false,
         "mentionable": false
       },
@@ -879,7 +885,7 @@
         "name": "🤖 𝑩𝒐𝒕",
         "color": 9633789,
         "permissions": "0",
-        "position": 194,
+        "position": 196,
         "hoist": false,
         "mentionable": false
       },
@@ -888,7 +894,7 @@
         "name": "🧟 𝑴𝒊𝒏𝒆𝒄𝒓𝒂𝒇𝒕 𝑯𝒐𝒓𝒓𝒐𝒓",
         "color": 0,
         "permissions": "0",
-        "position": 181,
+        "position": 183,
         "hoist": false,
         "mentionable": false
       },
@@ -897,7 +903,7 @@
         "name": "nuevo rol",
         "color": 0,
         "permissions": "0",
-        "position": 1,
+        "position": 3,
         "hoist": false,
         "mentionable": false
       },
@@ -906,7 +912,7 @@
         "name": "🇻🇪",
         "color": 0,
         "permissions": "0",
-        "position": 43,
+        "position": 45,
         "hoist": false,
         "mentionable": false
       },
@@ -915,7 +921,7 @@
         "name": "👑 𝑸𝒖𝒆𝒆𝒏",
         "color": 0,
         "permissions": "2863540629540432",
-        "position": 142,
+        "position": 144,
         "hoist": true,
         "mentionable": false
       },
@@ -924,7 +930,7 @@
         "name": "🔞 +18",
         "color": 0,
         "permissions": "0",
-        "position": 73,
+        "position": 75,
         "hoist": false,
         "mentionable": false
       },
@@ -933,7 +939,7 @@
         "name": "🌹 𝑨𝒏𝒈𝒆𝒍",
         "color": 0,
         "permissions": "0",
-        "position": 121,
+        "position": 123,
         "hoist": false,
         "mentionable": false
       },
@@ -942,7 +948,7 @@
         "name": "💎 𝑺𝒂𝒃𝒊𝒐",
         "color": 0,
         "permissions": "0",
-        "position": 134,
+        "position": 136,
         "hoist": false,
         "mentionable": false
       },
@@ -951,7 +957,7 @@
         "name": "🇨🇱",
         "color": 15844367,
         "permissions": "0",
-        "position": 58,
+        "position": 60,
         "hoist": false,
         "mentionable": false
       },
@@ -960,7 +966,7 @@
         "name": "🔐 𝑭𝒊𝒆𝒍 𝒅𝒆 𝑪𝒐𝒓𝒂𝒛𝒐́𝒏",
         "color": 0,
         "permissions": "0",
-        "position": 99,
+        "position": 101,
         "hoist": false,
         "mentionable": false
       },
@@ -969,7 +975,7 @@
         "name": "☾ 𝑵𝒊𝒈𝒉𝒕 ☽",
         "color": 17663,
         "permissions": "0",
-        "position": 184,
+        "position": 186,
         "hoist": false,
         "mentionable": false
       },
@@ -978,7 +984,7 @@
         "name": "🇬🇹",
         "color": 0,
         "permissions": "0",
-        "position": 51,
+        "position": 53,
         "hoist": false,
         "mentionable": false
       },
@@ -987,7 +993,7 @@
         "name": "💕 𝑪𝒖𝒕𝒊𝒆",
         "color": 0,
         "permissions": "0",
-        "position": 123,
+        "position": 125,
         "hoist": false,
         "mentionable": false
       },
@@ -996,7 +1002,7 @@
         "name": "🌿 𝑨𝒚𝒖𝒅𝒂𝒏𝒕𝒆",
         "color": 0,
         "permissions": "0",
-        "position": 137,
+        "position": 139,
         "hoist": false,
         "mentionable": false
       },
@@ -1005,7 +1011,7 @@
         "name": "nuevo rol",
         "color": 0,
         "permissions": "0",
-        "position": 24,
+        "position": 26,
         "hoist": false,
         "mentionable": false
       },
@@ -1014,7 +1020,7 @@
         "name": "🌙 𝑵𝒊𝒈𝒉𝒕",
         "color": 6095103,
         "permissions": "1040",
-        "position": 197,
+        "position": 199,
         "hoist": true,
         "mentionable": false
       },
@@ -1023,7 +1029,7 @@
         "name": "🌹 𝑯𝒆𝒓𝒎𝒐𝒔𝒐",
         "color": 0,
         "permissions": "0",
-        "position": 127,
+        "position": 129,
         "hoist": false,
         "mentionable": false
       },
@@ -1032,7 +1038,7 @@
         "name": "🇫🇷",
         "color": 0,
         "permissions": "0",
-        "position": 30,
+        "position": 32,
         "hoist": false,
         "mentionable": false
       },
@@ -1041,7 +1047,7 @@
         "name": "🔫 𝑭𝒐𝒓𝒕𝒏𝒊𝒕𝒆",
         "color": 5036449,
         "permissions": "1040",
-        "position": 188,
+        "position": 190,
         "hoist": true,
         "mentionable": true
       },
@@ -1050,7 +1056,7 @@
         "name": "♕",
         "color": 11027200,
         "permissions": "1157762151501008",
-        "position": 205,
+        "position": 208,
         "hoist": false,
         "mentionable": false
       },
@@ -1059,7 +1065,7 @@
         "name": "⛔ -18",
         "color": 0,
         "permissions": "0",
-        "position": 74,
+        "position": 76,
         "hoist": false,
         "mentionable": false
       },
@@ -1068,7 +1074,7 @@
         "name": "⚔️ 𝑹𝒂𝒏𝒌𝒆𝒅 𝑷𝒍𝒂𝒚𝒆𝒓",
         "color": 0,
         "permissions": "0",
-        "position": 171,
+        "position": 173,
         "hoist": false,
         "mentionable": false
       },
@@ -1077,7 +1083,7 @@
         "name": "🇮🇩",
         "color": 0,
         "permissions": "0",
-        "position": 38,
+        "position": 40,
         "hoist": false,
         "mentionable": false
       },
@@ -1086,7 +1092,7 @@
         "name": "🇹🇭",
         "color": 0,
         "permissions": "0",
-        "position": 36,
+        "position": 38,
         "hoist": false,
         "mentionable": false
       },
@@ -1095,7 +1101,7 @@
         "name": "🎀 𝓗𝓮𝓵𝓵𝓸 𝓚𝓲𝓽𝓽𝔂",
         "color": 15277667,
         "permissions": "1711916271980113",
-        "position": 70,
+        "position": 72,
         "hoist": false,
         "mentionable": false
       },
@@ -1104,7 +1110,7 @@
         "name": "『⚡ 𝑺𝒘𝒆𝒂𝒕』",
         "color": 0,
         "permissions": "0",
-        "position": 173,
+        "position": 175,
         "hoist": false,
         "mentionable": false
       },
@@ -1113,7 +1119,7 @@
         "name": "🏰 𝑲𝒊𝒏𝒈𝒅𝒐𝒎",
         "color": 0,
         "permissions": "0",
-        "position": 147,
+        "position": 149,
         "hoist": false,
         "mentionable": false
       },
@@ -1122,7 +1128,7 @@
         "name": "💍 『𝑪𝒐𝒎𝒑𝒓𝒐𝒎𝒊𝒔𝒐』",
         "color": 0,
         "permissions": "0",
-        "position": 95,
+        "position": 97,
         "hoist": false,
         "mentionable": false
       },
@@ -1131,7 +1137,7 @@
         "name": "🪖 𝑨𝒓𝒎𝒂",
         "color": 0,
         "permissions": "0",
-        "position": 178,
+        "position": 180,
         "hoist": false,
         "mentionable": false
       },
@@ -1140,7 +1146,7 @@
         "name": "🇨🇦",
         "color": 0,
         "permissions": "0",
-        "position": 32,
+        "position": 34,
         "hoist": false,
         "mentionable": false
       },
@@ -1149,7 +1155,7 @@
         "name": "🇨🇺",
         "color": 15277667,
         "permissions": "0",
-        "position": 55,
+        "position": 57,
         "hoist": false,
         "mentionable": false
       },
@@ -1158,7 +1164,7 @@
         "name": "『💀 𝑪𝒍𝒖𝒕𝒄𝒉 𝑷𝒍𝒂𝒚𝒆𝒓』",
         "color": 0,
         "permissions": "0",
-        "position": 154,
+        "position": 156,
         "hoist": false,
         "mentionable": false
       },
@@ -1167,7 +1173,7 @@
         "name": "🛡️ 𝑮𝒖𝒂𝒓𝒅𝒊𝒂𝒏",
         "color": 0,
         "permissions": "0",
-        "position": 156,
+        "position": 158,
         "hoist": false,
         "mentionable": false
       },
@@ -1176,7 +1182,7 @@
         "name": "✦ 𝙀𝙇 𝙎𝙃𝙊𝙒 ✦",
         "color": 0,
         "permissions": "0",
-        "position": 77,
+        "position": 79,
         "hoist": false,
         "mentionable": false
       },
@@ -1185,7 +1191,7 @@
         "name": "🎯 𝑨𝒊𝒎 𝑴𝒂𝒔𝒕𝒆𝒓",
         "color": 0,
         "permissions": "0",
-        "position": 168,
+        "position": 170,
         "hoist": false,
         "mentionable": false
       },
@@ -1194,7 +1200,7 @@
         "name": "♂️ 𝑯𝒐𝒎𝒃𝒓𝒆",
         "color": 2123412,
         "permissions": "0",
-        "position": 120,
+        "position": 122,
         "hoist": true,
         "mentionable": false
       },
@@ -1203,7 +1209,7 @@
         "name": "👑 𝑴𝑽𝑷",
         "color": 0,
         "permissions": "0",
-        "position": 164,
+        "position": 166,
         "hoist": false,
         "mentionable": false
       },
@@ -1212,7 +1218,7 @@
         "name": "💫 𝑷𝒓𝒆𝒇𝒊𝒆𝒓𝒐 𝑵𝒐 𝑫𝒆𝒄𝒊𝒓",
         "color": 0,
         "permissions": "0",
-        "position": 117,
+        "position": 119,
         "hoist": false,
         "mentionable": false
       },
@@ -1221,7 +1227,7 @@
         "name": "🇨🇷",
         "color": 3066993,
         "permissions": "0",
-        "position": 56,
+        "position": 58,
         "hoist": false,
         "mentionable": false
       },
@@ -1230,7 +1236,7 @@
         "name": "🇮🇹",
         "color": 0,
         "permissions": "0",
-        "position": 29,
+        "position": 31,
         "hoist": false,
         "mentionable": false
       },
@@ -1239,7 +1245,7 @@
         "name": "🇳🇮",
         "color": 0,
         "permissions": "0",
-        "position": 48,
+        "position": 50,
         "hoist": false,
         "mentionable": false
       },
@@ -1248,7 +1254,7 @@
         "name": "🇵🇷",
         "color": 0,
         "permissions": "0",
-        "position": 45,
+        "position": 47,
         "hoist": false,
         "mentionable": false
       },
@@ -1257,7 +1263,7 @@
         "name": "✨ 𝑹𝒐𝒚𝒂𝒍 𝑴𝒂𝒋𝒆𝒔𝒕𝒚",
         "color": 0,
         "permissions": "0",
-        "position": 145,
+        "position": 147,
         "hoist": false,
         "mentionable": false
       },
@@ -1266,7 +1272,7 @@
         "name": "🇸🇬",
         "color": 0,
         "permissions": "0",
-        "position": 34,
+        "position": 36,
         "hoist": false,
         "mentionable": false
       },
@@ -1275,7 +1281,7 @@
         "name": "『🔥 𝑷𝒓𝒐』",
         "color": 0,
         "permissions": "0",
-        "position": 174,
+        "position": 176,
         "hoist": false,
         "mentionable": false
       },
@@ -1284,7 +1290,7 @@
         "name": "🇯🇵",
         "color": 0,
         "permissions": "0",
-        "position": 41,
+        "position": 43,
         "hoist": false,
         "mentionable": false
       },
@@ -1293,7 +1299,7 @@
         "name": "Miembro",
         "color": 3447003,
         "permissions": "1024",
-        "position": 10,
+        "position": 12,
         "hoist": false,
         "mentionable": false
       },
@@ -1302,7 +1308,7 @@
         "name": "☆ 𝑺𝒕𝒂𝒓 ☆",
         "color": 16771964,
         "permissions": "0",
-        "position": 193,
+        "position": 195,
         "hoist": false,
         "mentionable": false
       },
@@ -1311,7 +1317,7 @@
         "name": "🫶 𝑻𝒐𝒅𝒐𝒔 𝑺𝒐𝒏 𝑩𝒊𝒆𝒏𝒗𝒆𝒏𝒊𝒅𝒐𝒔",
         "color": 0,
         "permissions": "0",
-        "position": 116,
+        "position": 118,
         "hoist": false,
         "mentionable": false
       },
@@ -1320,7 +1326,7 @@
         "name": "🇲🇾",
         "color": 0,
         "permissions": "0",
-        "position": 35,
+        "position": 37,
         "hoist": false,
         "mentionable": false
       },
@@ -1329,7 +1335,7 @@
         "name": "🇸🇰",
         "color": 15277667,
         "permissions": "0",
-        "position": 21,
+        "position": 23,
         "hoist": false,
         "mentionable": false
       },
@@ -1338,7 +1344,7 @@
         "name": "👸 𝑹𝒆𝒊𝒏𝒂 𝒅𝒆 𝑩𝒆𝒍𝒍𝒆𝒛𝒂",
         "color": 0,
         "permissions": "0",
-        "position": 125,
+        "position": 127,
         "hoist": false,
         "mentionable": false
       },
@@ -1347,7 +1353,7 @@
         "name": "👑 𝑹𝒆𝒚 𝒅𝒆 𝑩𝒆𝒍𝒍𝒆𝒛𝒂",
         "color": 0,
         "permissions": "0",
-        "position": 126,
+        "position": 128,
         "hoist": false,
         "mentionable": false
       },
@@ -1356,7 +1362,7 @@
         "name": "💍 𝑪𝒂𝒔𝒂𝒅𝒐",
         "color": 0,
         "permissions": "0",
-        "position": 89,
+        "position": 91,
         "hoist": false,
         "mentionable": false
       },
@@ -1365,7 +1371,7 @@
         "name": "🇵🇪",
         "color": 11207941,
         "permissions": "0",
-        "position": 46,
+        "position": 48,
         "hoist": false,
         "mentionable": false
       },
@@ -1374,7 +1380,7 @@
         "name": "『🏆 𝑹𝒂𝒏𝒌𝒆𝒅』",
         "color": 0,
         "permissions": "0",
-        "position": 151,
+        "position": 153,
         "hoist": false,
         "mentionable": false
       },
@@ -1383,7 +1389,7 @@
         "name": "⚜ 𝑹𝒐𝒚𝒂𝒍 ⚜",
         "color": 38399,
         "permissions": "0",
-        "position": 191,
+        "position": 193,
         "hoist": false,
         "mentionable": false
       },
@@ -1392,7 +1398,7 @@
         "name": "🇺🇾",
         "color": 0,
         "permissions": "0",
-        "position": 44,
+        "position": 46,
         "hoist": false,
         "mentionable": false
       },
@@ -1401,7 +1407,7 @@
         "name": "nuevo rol",
         "color": 0,
         "permissions": "0",
-        "position": 25,
+        "position": 27,
         "hoist": false,
         "mentionable": false
       },
@@ -1410,7 +1416,7 @@
         "name": "🇺🇸",
         "color": 0,
         "permissions": "0",
-        "position": 33,
+        "position": 35,
         "hoist": false,
         "mentionable": false
       },
@@ -1419,7 +1425,7 @@
         "name": "💍 𝑪𝒂𝒔𝒂𝒅𝒂",
         "color": 15223190,
         "permissions": "0",
-        "position": 90,
+        "position": 92,
         "hoist": false,
         "mentionable": false
       },
@@ -1428,7 +1434,7 @@
         "name": "✨ 𝑰𝒏𝒄𝒐𝒏𝒅𝒊𝒄𝒊𝒐𝒏𝒂𝒍",
         "color": 0,
         "permissions": "0",
-        "position": 97,
+        "position": 99,
         "hoist": false,
         "mentionable": false
       },
@@ -1437,7 +1443,7 @@
         "name": "🇰🇷",
         "color": 0,
         "permissions": "0",
-        "position": 40,
+        "position": 42,
         "hoist": false,
         "mentionable": false
       },
@@ -1446,7 +1452,7 @@
         "name": "🇵🇭",
         "color": 0,
         "permissions": "0",
-        "position": 37,
+        "position": 39,
         "hoist": false,
         "mentionable": false
       },
@@ -1455,7 +1461,7 @@
         "name": "🕯️ 𝑪𝒂𝒍𝒎𝒂",
         "color": 0,
         "permissions": "0",
-        "position": 132,
+        "position": 134,
         "hoist": false,
         "mentionable": false
       },
@@ -1464,7 +1470,7 @@
         "name": "🌑 𝑨𝒏𝒕𝒊𝒉𝒆́𝒓𝒐𝒆",
         "color": 0,
         "permissions": "0",
-        "position": 105,
+        "position": 107,
         "hoist": false,
         "mentionable": false
       },
@@ -1473,7 +1479,7 @@
         "name": "🌈 𝑶𝒕𝒓𝒐",
         "color": 0,
         "permissions": "0",
-        "position": 118,
+        "position": 120,
         "hoist": false,
         "mentionable": false
       },
@@ -1482,7 +1488,7 @@
         "name": "🧠 𝑷𝒔𝒊𝒄𝒐́𝒍𝒐𝒈𝒐",
         "color": 0,
         "permissions": "0",
-        "position": 135,
+        "position": 137,
         "hoist": false,
         "mentionable": false
       },
@@ -1491,7 +1497,7 @@
         "name": "🎨 𝑪𝒓𝒆𝒂𝒕𝒐𝒓",
         "color": 0,
         "permissions": "0",
-        "position": 4,
+        "position": 6,
         "hoist": false,
         "mentionable": false
       },
@@ -1500,7 +1506,7 @@
         "name": "🇨🇴",
         "color": 15844367,
         "permissions": "0",
-        "position": 57,
+        "position": 59,
         "hoist": false,
         "mentionable": false
       },
@@ -1509,7 +1515,7 @@
         "name": "nuevo rol",
         "color": 0,
         "permissions": "0",
-        "position": 22,
+        "position": 24,
         "hoist": false,
         "mentionable": false
       },
@@ -1518,7 +1524,7 @@
         "name": "⚡ 𝑯𝒆𝒓𝒐 𝑴𝒂𝒊𝒏",
         "color": 0,
         "permissions": "0",
-        "position": 158,
+        "position": 160,
         "hoist": false,
         "mentionable": false
       },
@@ -1527,7 +1533,7 @@
         "name": "🔥 𝑷𝒐𝒅𝒆𝒓𝒐𝒔𝒐",
         "color": 0,
         "permissions": "0",
-        "position": 114,
+        "position": 116,
         "hoist": false,
         "mentionable": false
       },
@@ -1536,7 +1542,7 @@
         "name": "🕷️ 𝑺𝒑𝒊𝒅𝒆𝒓-𝑴𝒂𝒏 𝑴𝒂𝒊𝒏",
         "color": 0,
         "permissions": "0",
-        "position": 161,
+        "position": 163,
         "hoist": false,
         "mentionable": false
       },
@@ -1545,7 +1551,7 @@
         "name": "🦹 𝑽𝒊𝒍𝒍𝒂𝒊𝒏",
         "color": 0,
         "permissions": "0",
-        "position": 159,
+        "position": 161,
         "hoist": false,
         "mentionable": false
       },
@@ -1554,7 +1560,7 @@
         "name": "💜 𝑹𝒐𝒚𝒂𝒍 𝑭𝒂𝒎𝒊𝒍𝒚",
         "color": 0,
         "permissions": "0",
-        "position": 141,
+        "position": 143,
         "hoist": false,
         "mentionable": false
       },
@@ -1563,7 +1569,7 @@
         "name": "🔒 𝑪𝒐𝒎𝒑𝒓𝒐𝒎𝒆𝒕𝒊𝒅𝒐",
         "color": 0,
         "permissions": "0",
-        "position": 92,
+        "position": 94,
         "hoist": false,
         "mentionable": false
       },
@@ -1572,7 +1578,7 @@
         "name": "🛡️ 𝑻𝒂𝒏𝒌 𝑴𝒂𝒊𝒏",
         "color": 0,
         "permissions": "0",
-        "position": 167,
+        "position": 169,
         "hoist": false,
         "mentionable": false
       },
@@ -1581,12 +1587,12 @@
         "name": "♛ 𝑲𝒊𝒏𝒈 ♛",
         "color": 16756224,
         "permissions": "0",
-        "position": 192,
+        "position": 194,
         "hoist": false,
         "mentionable": false
       }
     ],
-    "updated": 1786625832436
+    "updated": 1786643235682
   },
   "buttons": {
     "antinuke_whitelist_1254101590843854910": {

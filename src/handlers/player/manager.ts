@@ -1,29 +1,37 @@
 import { LavalinkManager } from "lavalink-client";
-// Lavalink node configuration
+// lavalink node configuration with verified v4 nodes supporting discord voice gateway and dave e2ee protocol
 const NODES = [{
+  id: 'Kasawa',
+  host: 'lava2.kasawa.pro',
+  port: 2334,
+  authorization: 'youshallnotpass',
+  secure: false,
+  retryAmount: 5,
+  retryDelay: 3000
+}, {
+  id: 'Jirayu',
+  host: 'lavalink.jirayu.net',
+  port: 13592,
+  authorization: 'youshallnotpass',
+  secure: false,
+  retryAmount: 5,
+  retryDelay: 3000
+}, {
   id: 'lavalink-backup-2',
   host: 'lavalinkv4.serenetia.com',
   port: 443,
-  authorization: 'https://seretia.link/discord', // FIXED PASSWORD
+  authorization: 'https://seretia.link/discord',
   secure: true,
-  retryAmount: 3,
-  retryDelay: 153000
+  retryAmount: 5,
+  retryDelay: 3000
 }, {
   id: 'MilloHost',
   host: 'lava-v4.millohost.my.id',
   port: 443,
   authorization: 'https://discord.gg/mjS5J2K3ep',
   secure: true,
-  retryAmount: 3,
-  retryDelay: 153000
-}, {
-  id: 'Kasawa',
-  host: 'lava2.kasawa.pro',
-  port: 2334,
-  authorization: 'youshallnotpass',
-  secure: false,
-  retryAmount: 3,
-  retryDelay: 153000
+  retryAmount: 5,
+  retryDelay: 3000
 }];
 
 /**
@@ -145,10 +153,32 @@ function initializeManager(client: any) {
     }
   });
 
-  // Handle voice updates
-  client.on('raw', (d: any) => {
-    if (['VOICE_STATE_UPDATE', 'VOICE_SERVER_UPDATE'].includes(d.t)) {
-      client.lavalink.sendRawData(d);
+  // map to buffer pending voice server update payloads when discord sends them before voice state update
+  const pendingVoiceServerUpdates = new Map<string, any>();
+
+  // handle raw voice gateway events from discord and synchronize them with lavalink
+  client.on('raw', async (d: any) => {
+    if (!['VOICE_STATE_UPDATE', 'VOICE_SERVER_UPDATE'].includes(d.t)) return;
+
+    try {
+      // cache the voice_server_update packet so if session id is missing, we replay it once voice_state_update arrives
+      if (d.t === 'VOICE_SERVER_UPDATE' && d.d?.guild_id) {
+        pendingVoiceServerUpdates.set(d.d.guild_id, d);
+      }
+
+      await client.lavalink.sendRawData(d);
+
+      // when voice_state_update arrives for our bot user, replay buffered voice_server_update to guarantee handshake completion
+      if (d.t === 'VOICE_STATE_UPDATE' && d.d?.guild_id && d.d?.user_id === client.user?.id) {
+        const pending = pendingVoiceServerUpdates.get(d.d.guild_id);
+        if (pending) {
+          await client.lavalink.sendRawData(pending);
+          pendingVoiceServerUpdates.delete(d.d.guild_id);
+        }
+      }
+    } catch (err: any) {
+      // intercept socket or timeout exceptions during voice gateway authentication to prevent unhandled rejections
+      console.error('[lavalink voice handshake error]:', err?.message || err);
     }
   });
   return client.lavalink;
@@ -205,20 +235,22 @@ async function createPlayer(client: any, guildId: any, voiceChannelId: any, text
       console.log(`✅ Player already exists for guild ${guildId}`);
       return player;
     }
+    const node = getNode(client);
     player = client.lavalink.createPlayer({
       guildId: guildId,
       voiceChannelId: voiceChannelId,
       textChannelId: textChannelId,
       selfDeaf: true,
       selfMute: false,
-      volume: 100
+      volume: 100,
+      node: node?.id
     });
     await player.connect();
 
-    // Custom properties
+    // custom properties
     player.loop = 'off';
     player.skipInProgress = false;
-    console.log(`✅ Player created and connected for guild ${guildId}`);
+    console.log(`✅ Player created and connected for guild ${guildId} on node ${node?.id || 'default'}`);
     return player;
   } catch (error: any) {
     console.error(`❌ Failed to create player:`, error.message);

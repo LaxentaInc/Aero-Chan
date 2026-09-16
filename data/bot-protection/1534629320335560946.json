@@ -1,0 +1,40 @@
+{
+  "buttons": {
+    "restore_perms_292953664492929025": {
+      "type": "restore_perms",
+      "targetId": "292953664492929025",
+      "memberId": "292953664492929025",
+      "strippedPermissions": {
+        "success": true,
+        "strippedRoles": [
+          {
+            "name": "UnbelievaBoat",
+            "id": "1537486473039974524",
+            "permissions": [
+              "Administrator"
+            ],
+            "managed": true,
+            "stripped": true
+          }
+        ],
+        "strippedPermissions": [],
+        "errorMessage": null,
+        "roleCount": 1
+      },
+      "guildId": "1534629320335560946",
+      "relatedMessages": [
+        {
+          "channelId": "1537216614166954136",
+          "messageId": "1537486484633034773"
+        },
+        {
+          "channelId": "1537216627890987160",
+          "messageId": "1537486488629940366"
+        }
+      ],
+      "expiresAt": 1786722143938,
+      "createdAt": 1786635743938,
+      "module": "bot-protection"
+    }
+  }
+}

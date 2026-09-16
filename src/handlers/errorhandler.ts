@@ -1,4 +1,4 @@
-import Discord from "discord.js";
+import * as Discord from "discord.js";
 import { red, yellow } from "colorette";
 import { logger } from "../utils/logger";
 // Using colorette for colorful logs

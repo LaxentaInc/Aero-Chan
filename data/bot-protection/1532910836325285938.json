@@ -1,0 +1,48 @@
+{
+  "buttons": {
+    "restore_perms_720351927581278219": {
+      "type": "restore_perms",
+      "targetId": "720351927581278219",
+      "memberId": "720351927581278219",
+      "strippedPermissions": {
+        "success": false,
+        "strippedRoles": [],
+        "strippedPermissions": [],
+        "errorMessage": "Failed to strip integration role: Missing Permissions",
+        "roleCount": 0
+      },
+      "guildId": "1532910836325285938",
+      "relatedMessages": [
+        {
+          "channelId": "1537491020210774086",
+          "messageId": "1537491026200105130"
+        }
+      ],
+      "expiresAt": 1786723226190,
+      "createdAt": 1786636826190,
+      "module": "bot-protection"
+    },
+    "restore_perms_1284745173347209309": {
+      "type": "restore_perms",
+      "targetId": "1284745173347209309",
+      "memberId": "1284745173347209309",
+      "strippedPermissions": {
+        "success": false,
+        "strippedRoles": [],
+        "strippedPermissions": [],
+        "errorMessage": "Failed to strip integration role: Missing Permissions",
+        "roleCount": 0
+      },
+      "guildId": "1532910836325285938",
+      "relatedMessages": [
+        {
+          "channelId": "1537491020210774086",
+          "messageId": "1537491149877543034"
+        }
+      ],
+      "expiresAt": 1786723256198,
+      "createdAt": 1786636856198,
+      "module": "bot-protection"
+    }
+  }
+}

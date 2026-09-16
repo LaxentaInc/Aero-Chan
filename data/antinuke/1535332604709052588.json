@@ -365,7 +365,7 @@
         "name": "Chicken Boxer",
         "color": 15061529,
         "permissions": "8",
-        "position": 13,
+        "position": 14,
         "hoist": true,
         "mentionable": false
       },
@@ -374,7 +374,7 @@
         "name": "Big Dawg",
         "color": 7419530,
         "permissions": "3097342806859792",
-        "position": 11,
+        "position": 12,
         "hoist": true,
         "mentionable": true
       },
@@ -383,7 +383,7 @@
         "name": "Unc",
         "color": 10221614,
         "permissions": "0",
-        "position": 8,
+        "position": 9,
         "hoist": false,
         "mentionable": false
       },
@@ -392,7 +392,7 @@
         "name": "Birth Creature",
         "color": 15105570,
         "permissions": "0",
-        "position": 12,
+        "position": 13,
         "hoist": false,
         "mentionable": false
       },
@@ -401,7 +401,7 @@
         "name": "Milf",
         "color": 15158332,
         "permissions": "0",
-        "position": 7,
+        "position": 8,
         "hoist": false,
         "mentionable": false
       },
@@ -410,7 +410,7 @@
         "name": "Edater",
         "color": 2912669,
         "permissions": "0",
-        "position": 6,
+        "position": 7,
         "hoist": false,
         "mentionable": false
       },
@@ -419,7 +419,7 @@
         "name": "Faggot",
         "color": 15277667,
         "permissions": "0",
-        "position": 9,
+        "position": 10,
         "hoist": false,
         "mentionable": false
       },
@@ -428,7 +428,7 @@
         "name": "Woke",
         "color": 16770827,
         "permissions": "0",
-        "position": 5,
+        "position": 6,
         "hoist": false,
         "mentionable": false
       },
@@ -437,7 +437,7 @@
         "name": "Hot Tgirl",
         "color": 16563967,
         "permissions": "0",
-        "position": 10,
+        "position": 11,
         "hoist": false,
         "mentionable": false
       },
@@ -446,7 +446,7 @@
         "name": "Xx_NBAfan6767_xX",
         "color": 2548904,
         "permissions": "0",
-        "position": 28,
+        "position": 29,
         "hoist": true,
         "mentionable": false
       },
@@ -455,7 +455,7 @@
         "name": "Bagel Connoisseur",
         "color": 615997,
         "permissions": "0",
-        "position": 27,
+        "position": 28,
         "hoist": true,
         "mentionable": true
       },
@@ -464,7 +464,7 @@
         "name": "Red",
         "color": 16746640,
         "permissions": "0",
-        "position": 20,
+        "position": 21,
         "hoist": false,
         "mentionable": false
       },
@@ -473,7 +473,7 @@
         "name": "Purple",
         "color": 11176191,
         "permissions": "0",
-        "position": 19,
+        "position": 20,
         "hoist": false,
         "mentionable": false
       },
@@ -482,7 +482,7 @@
         "name": "Green",
         "color": 8978320,
         "permissions": "0",
-        "position": 18,
+        "position": 19,
         "hoist": false,
         "mentionable": false
       },
@@ -491,7 +491,7 @@
         "name": "Pink",
         "color": 16681215,
         "permissions": "0",
-        "position": 17,
+        "position": 18,
         "hoist": false,
         "mentionable": false
       },
@@ -500,7 +500,7 @@
         "name": "Orange",
         "color": 16754568,
         "permissions": "0",
-        "position": 16,
+        "position": 17,
         "hoist": false,
         "mentionable": false
       },
@@ -509,7 +509,7 @@
         "name": "Yellow",
         "color": 16121736,
         "permissions": "0",
-        "position": 15,
+        "position": 16,
         "hoist": false,
         "mentionable": false
       },
@@ -518,7 +518,7 @@
         "name": "Blue",
         "color": 8973055,
         "permissions": "0",
-        "position": 14,
+        "position": 15,
         "hoist": false,
         "mentionable": false
       },
@@ -527,7 +527,7 @@
         "name": "Bot",
         "color": 5533306,
         "permissions": "0",
-        "position": 1,
+        "position": 2,
         "hoist": true,
         "mentionable": false
       },
@@ -536,7 +536,7 @@
         "name": "Ms Em",
         "color": 16258237,
         "permissions": "0",
-        "position": 26,
+        "position": 27,
         "hoist": true,
         "mentionable": true
       },
@@ -545,7 +545,7 @@
         "name": "Car Lame",
         "color": 15406100,
         "permissions": "0",
-        "position": 25,
+        "position": 26,
         "hoist": true,
         "mentionable": true
       },
@@ -554,7 +554,7 @@
         "name": "Dr. Jekyll/ Mr. Hyde",
         "color": 14047767,
         "permissions": "0",
-        "position": 24,
+        "position": 25,
         "hoist": true,
         "mentionable": true
       },
@@ -563,7 +563,7 @@
         "name": "Dani Chungus",
         "color": 2021604,
         "permissions": "0",
-        "position": 21,
+        "position": 22,
         "hoist": true,
         "mentionable": true
       },
@@ -572,7 +572,7 @@
         "name": "Hawlucha Lover",
         "color": 11509705,
         "permissions": "0",
-        "position": 23,
+        "position": 24,
         "hoist": true,
         "mentionable": true
       },
@@ -581,11 +581,20 @@
         "name": "Krill o' the Wisp",
         "color": 10027263,
         "permissions": "0",
-        "position": 22,
+        "position": 23,
         "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1537506496198213702",
+        "name": "Brosefffff role",
+        "color": 10005187,
+        "permissions": "1720707884502593",
+        "position": 1,
+        "hoist": false,
         "mentionable": false
       }
     ],
-    "updated": 1786625832155
+    "updated": 1786642123718
   }
 }

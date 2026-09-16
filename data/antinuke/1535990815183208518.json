@@ -93,6 +93,13 @@
         "parentId": "1535990816873521192"
       },
       {
+        "id": "1537446168370479285",
+        "name": "Aero",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
         "id": "1535998280910114856",
         "name": "Mari’s diary",
         "type": 11,
@@ -115,13 +122,6 @@
         "name": "~ 𝖙𝖍𝖊 𝖘𝖔𝖓𝖌𝖇𝖎𝖗𝖉 𝖈𝖆𝖌𝖊 🕊️  ~",
         "type": 11,
         "parentId": "1535998034708664340"
-      },
-      {
-        "id": "1537446168370479285",
-        "name": "Aero",
-        "type": 4,
-        "position": 3,
-        "parentId": null
       }
     ],
     "roles": [
@@ -135,6 +135,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1786626140369
+    "updated": 1786642123818
   }
 }
