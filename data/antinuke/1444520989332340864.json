@@ -1,36 +1,7 @@
 {
   "backup": {
-    "channels": [
-      {
-        "id": "1444520989995307152",
-        "name": "Canais de Texto",
-        "type": 4,
-        "position": 0,
-        "parentId": null
-      },
-      {
-        "id": "1444520989995307153",
-        "name": "Canais de Voz",
-        "type": 4,
-        "position": 1,
-        "parentId": null
-      },
-      {
-        "id": "1444520989995307155",
-        "name": "Geral",
-        "type": 2,
-        "position": 0,
-        "parentId": null
-      },
-      {
-        "id": "1572099543774789692",
-        "name": "chat",
-        "type": 0,
-        "position": 0,
-        "parentId": "1444520989995307152"
-      }
-    ],
+    "channels": [],
     "roles": [],
-    "updated": 1796964267322
+    "updated": 1796964844396
   }
 }

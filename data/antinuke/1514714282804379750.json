@@ -1,53 +1,7 @@
 {
   "backup": {
-    "channels": [
-      {
-        "id": "1514714283425005608",
-        "name": "Canales de texto",
-        "type": 4,
-        "position": 0,
-        "parentId": null
-      },
-      {
-        "id": "1514714283425005609",
-        "name": "Canales de voz",
-        "type": 4,
-        "position": 1,
-        "parentId": null
-      },
-      {
-        "id": "1514714283425005611",
-        "name": "afk",
-        "type": 2,
-        "position": 0,
-        "parentId": "1514714283425005609"
-      },
-      {
-        "id": "1524068048296874036",
-        "name": "chat",
-        "type": 0,
-        "position": 0,
-        "parentId": "1514714283425005608"
-      },
-      {
-        "id": "1542803563619553310",
-        "name": "comunicados",
-        "type": 0,
-        "position": 0,
-        "parentId": null
-      }
-    ],
-    "roles": [
-      {
-        "id": "1514720790279360693",
-        "name": "femboy",
-        "color": 0,
-        "permissions": "8863983569731583",
-        "position": 5,
-        "hoist": false,
-        "mentionable": false
-      }
-    ],
-    "updated": 1796964267707
+    "channels": [],
+    "roles": [],
+    "updated": 1796964844836
   }
 }
