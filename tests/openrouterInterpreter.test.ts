@@ -31,6 +31,7 @@ import type {
 } from '../src/types/client';
 import {
   buildCommandCatalog,
+  type CommandCatalogEntry,
   formatCommandCatalogPrompt,
 } from '../src/utils/commandIndex';
 import {
@@ -985,7 +986,6 @@ void describe('Milestone 5: OpenRouter LLM Interpreter & AI Agent', () => {
         description: 'Bulk delete messages',
         options: [],
         requiredPermissions: [],
-        category: 'moderation',
       },
       {
         id: 'slash:channel:create',
@@ -995,13 +995,12 @@ void describe('Milestone 5: OpenRouter LLM Interpreter & AI Agent', () => {
         aliases: [],
         description: 'Create a new channel',
         options: [
-          { name: 'name', type: 'string', required: true },
-          { name: 'type', type: 'string', required: false },
-          { name: 'category', type: 'string', required: false },
-          { name: 'create_category', type: 'boolean', required: false },
+          { name: 'name', type: ApplicationCommandOptionType.String, required: true },
+          { name: 'type', type: ApplicationCommandOptionType.String, required: false },
+          { name: 'category', type: ApplicationCommandOptionType.String, required: false },
+          { name: 'create_category', type: ApplicationCommandOptionType.Boolean, required: false },
         ],
         requiredPermissions: [],
-        category: 'moderation',
       },
       {
         id: 'slash:channel:delete',
@@ -1011,11 +1010,10 @@ void describe('Milestone 5: OpenRouter LLM Interpreter & AI Agent', () => {
         aliases: [],
         description: 'Delete a channel',
         options: [
-          { name: 'query', type: 'string', required: false },
-          { name: 'channel', type: 'channel', required: false },
+          { name: 'query', type: ApplicationCommandOptionType.String, required: false },
+          { name: 'channel', type: ApplicationCommandOptionType.Channel, required: false },
         ],
         requiredPermissions: [],
-        category: 'moderation',
       },
     ];
 
