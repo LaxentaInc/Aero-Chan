@@ -1,0 +1,190 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1531513882487558214",
+        "name": "𝜗ৎ · ᴀᴄᴄᴜᴇɪʟ",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1531516253393653882",
+        "name": "rules",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1531516253393653885",
+        "name": "moderator-only",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1531526066697408532",
+        "name": "❀・bienvenue",
+        "type": 0,
+        "position": 0,
+        "parentId": "1531513882487558214"
+      },
+      {
+        "id": "1531527212786778253",
+        "name": "❀・départs",
+        "type": 0,
+        "position": 1,
+        "parentId": "1531513882487558214"
+      },
+      {
+        "id": "1531527777696612592",
+        "name": "❀・annonces",
+        "type": 0,
+        "position": 2,
+        "parentId": "1531513882487558214"
+      },
+      {
+        "id": "1531528349946740827",
+        "name": "𝜗ৎ · ᴅɪsᴄᴜssɪᴏɴ",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1531528469224095864",
+        "name": "𝜗ৎ · ᴄᴏᴍᴍᴜɴᴀᴜᴛᴇ́",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1531528579022848000",
+        "name": "𝜗ৎ · ʙᴏᴛs",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1531528632709939322",
+        "name": "𝜗ৎ · ᴠᴏᴄᴀᴜx",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1531528758589390918",
+        "name": "❀・général",
+        "type": 0,
+        "position": 0,
+        "parentId": "1531528349946740827"
+      },
+      {
+        "id": "1531528857201414264",
+        "name": "❀・médias",
+        "type": 0,
+        "position": 1,
+        "parentId": "1531528349946740827"
+      },
+      {
+        "id": "1531529005264539778",
+        "name": "❀・spam",
+        "type": 0,
+        "position": 2,
+        "parentId": "1531528349946740827"
+      },
+      {
+        "id": "1531529190392860752",
+        "name": "❀・suggestions",
+        "type": 0,
+        "position": 0,
+        "parentId": "1531528469224095864"
+      },
+      {
+        "id": "1531529257686270012",
+        "name": "❀・questions",
+        "type": 0,
+        "position": 1,
+        "parentId": "1531528469224095864"
+      },
+      {
+        "id": "1531530319658750073",
+        "name": "❀・level",
+        "type": 0,
+        "position": 0,
+        "parentId": "1531528579022848000"
+      },
+      {
+        "id": "1531530434079490128",
+        "name": "❀・mudae",
+        "type": 0,
+        "position": 1,
+        "parentId": "1531528579022848000"
+      },
+      {
+        "id": "1531530540153569310",
+        "name": "❀・koya",
+        "type": 0,
+        "position": 2,
+        "parentId": "1531528579022848000"
+      },
+      {
+        "id": "1531530858572284005",
+        "name": "❀・voc 𝟣",
+        "type": 2,
+        "position": 0,
+        "parentId": "1531528632709939322"
+      },
+      {
+        "id": "1531531323569868931",
+        "name": "❀・𝗏𝗈𝖼 𝟤",
+        "type": 2,
+        "position": 1,
+        "parentId": "1531528632709939322"
+      },
+      {
+        "id": "1543429154584924230",
+        "name": "Aero",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1543429157697093794",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1543429154584924230"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1531523362202058774",
+        "name": "ꨄ︎ · 𝐹𝑜𝑛𝑑𝑎𝑡𝑟𝑖𝑐𝑒",
+        "color": 6583646,
+        "permissions": "8",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1531523786975744040",
+        "name": "ꨄ︎ · 𝐵𝑟𝑎𝑠 𝑑𝑟𝑜𝑖𝑡",
+        "color": 15641823,
+        "permissions": "8864261803077447",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1531524585370161333",
+        "name": "ꨄ︎ · 𝑀𝑒𝑚𝑏𝑟𝑒",
+        "color": 10454206,
+        "permissions": "1140165744905281",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1789588774354
+  }
+}

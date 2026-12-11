@@ -1,0 +1,158 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1512336159382962348",
+        "name": "Kênh Chat",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1512336159382962349",
+        "name": "music",
+        "type": 0,
+        "position": 0,
+        "parentId": "1512336159382962351"
+      },
+      {
+        "id": "1512336159382962351",
+        "name": "Kênh Thoại",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1512336159382962352",
+        "name": "Chs game",
+        "type": 2,
+        "position": 0,
+        "parentId": "1512336159382962351"
+      },
+      {
+        "id": "1544609857011851304",
+        "name": "weo-cum",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1544621885009039372",
+        "name": "chill",
+        "type": 2,
+        "position": 1,
+        "parentId": "1512336159382962351"
+      },
+      {
+        "id": "1544622578377957396",
+        "name": "chat-sech",
+        "type": 0,
+        "position": 0,
+        "parentId": "1512336159382962348"
+      },
+      {
+        "id": "1544638812104294410",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1544638814096588893",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1544638812104294410"
+      },
+      {
+        "id": "1544638815535104071",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1544638812104294410"
+      },
+      {
+        "id": "1544851801147449524",
+        "name": "co-bac",
+        "type": 0,
+        "position": 1,
+        "parentId": "1512336159382962348"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1544592120663511050",
+        "name": "vai trò mới",
+        "color": 0,
+        "permissions": "0",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1544617734241787917",
+        "name": "Red",
+        "color": 16746640,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1544617735605063700",
+        "name": "Purple",
+        "color": 11176191,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1544617736322424872",
+        "name": "Green",
+        "color": 8978320,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1544617736800444487",
+        "name": "Pink",
+        "color": 16681215,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1544617737907867668",
+        "name": "Orange",
+        "color": 16754568,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1544617738654195823",
+        "name": "Yellow",
+        "color": 16121736,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1544617739409424414",
+        "name": "Blue",
+        "color": 8973055,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1789588774386
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1550578569090957422",
+        "name": "pokemon",
+        "type": 0,
+        "position": 20,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "1550645520593063966",
+        "name": "areo-chan-mudae",
+        "type": 0,
+        "position": 18,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "927725032103370812",
+        "name": "foods-n-drinks",
+        "type": 0,
+        "position": 2,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "1550651425154007151",
+        "name": "fishing",
+        "type": 0,
+        "position": 19,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "1550650224505262110",
+        "name": "self-promotions",
+        "type": 0,
+        "position": 21,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "927730847254212699",
+        "name": "rules",
+        "type": 0,
+        "position": 0,
+        "parentId": "927730418227236924"
+      },
+      {
+        "id": "927714844751302677",
+        "name": "photos",
+        "type": 0,
+        "position": 11,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "781557359025586239",
+        "name": "music",
+        "type": 0,
+        "position": 6,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "927727787685589082",
+        "name": "pets",
+        "type": 0,
+        "position": 13,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "1554532290753994902",
+        "name": "karuta-bot",
+        "type": 0,
+        "position": 16,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "1554518379975544973",
+        "name": "mazoku-bot",
+        "type": 0,
+        "position": 15,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "1554516482916884583",
+        "name": "Aero",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1550649791602491412",
+        "name": "hobbies",
+        "type": 0,
+        "position": 1,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "1353454307181068368",
+        "name": "self-roles",
+        "type": 0,
+        "position": 1,
+        "parentId": "927730418227236924"
+      },
+      {
+        "id": "781557359025586240",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "927724738183311370",
+        "name": "k-pop-n-other-music",
+        "type": 0,
+        "position": 7,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "781557359025586241",
+        "name": "Lounge",
+        "type": 2,
+        "position": 0,
+        "parentId": "781557359025586240"
+      },
+      {
+        "id": "927719401334120539",
+        "name": "photography",
+        "type": 0,
+        "position": 12,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "1550649414891085886",
+        "name": "media",
+        "type": 0,
+        "position": 4,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "781557359025586236",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "927714941975281736",
+        "name": "arts-n-crafts",
+        "type": 0,
+        "position": 8,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "927719281720979506",
+        "name": "fashion",
+        "type": 0,
+        "position": 14,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "1550569711517958235",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1554516482916884583"
+      },
+      {
+        "id": "927721540827627591",
+        "name": "ranks",
+        "type": 0,
+        "position": 22,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "927730418227236924",
+        "name": "rules",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "781557359025586242",
+        "name": "Stream Room",
+        "type": 2,
+        "position": 1,
+        "parentId": "781557359025586240"
+      },
+      {
+        "id": "927714261948592209",
+        "name": "music",
+        "type": 2,
+        "position": 2,
+        "parentId": "781557359025586240"
+      },
+      {
+        "id": "927724698442301520",
+        "name": "anime",
+        "type": 0,
+        "position": 9,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "781557359025586238",
+        "name": "games",
+        "type": 0,
+        "position": 3,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "1353454798502105139",
+        "name": "introductions",
+        "type": 0,
+        "position": 3,
+        "parentId": "927730418227236924"
+      },
+      {
+        "id": "927714912267026492",
+        "name": "memes",
+        "type": 0,
+        "position": 5,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "781557359025586237",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "1550567876174544947",
+        "name": "mudae",
+        "type": 0,
+        "position": 17,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "1550654108464320512",
+        "name": "voice chat",
+        "type": 2,
+        "position": 3,
+        "parentId": "781557359025586240"
+      },
+      {
+        "id": "928050572089753700",
+        "name": "admin",
+        "type": 0,
+        "position": 2,
+        "parentId": "927730418227236924"
+      },
+      {
+        "id": "927725649915945021",
+        "name": "movie-n-k-dramas",
+        "type": 0,
+        "position": 10,
+        "parentId": "781557359025586236"
+      },
+      {
+        "id": "1550569709022486528",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1554516482916884583"
+      }
+    ],
+    "roles": [
+      {
+        "id": "927741640599302185",
+        "name": "❤️‍🔥Gold Role❤️‍🔥",
+        "color": 5767255,
+        "permissions": "1002979184193",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "928009285588381716",
+        "name": "⭐️Admin⭐️",
+        "color": 7013310,
+        "permissions": "10986513235711",
+        "position": 16,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "928010486237257748",
+        "name": "👑VIP👑",
+        "color": 3866977,
+        "permissions": "10986496458495",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "928025590156627988",
+        "name": "❣️helpers❣️",
+        "color": 2123412,
+        "permissions": "10986496458495",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "928025974191321108",
+        "name": "✨Important people✨️",
+        "color": 15105570,
+        "permissions": "10986496458495",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "928048338744524913",
+        "name": "🧡Members🧡",
+        "color": 3066993,
+        "permissions": "9869268078177",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "928050621645459547",
+        "name": "💜sister💜",
+        "color": 7471972,
+        "permissions": "10986496458487",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "966676736685248542",
+        "name": "✨Mod✨",
+        "color": 1752220,
+        "permissions": "10986513235711",
+        "position": 10,
+        "hoist": true,
+        "mentionable": true
+      }
+    ],
+    "updated": 1796964267679
+  }
+}

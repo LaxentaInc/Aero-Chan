@@ -1,0 +1,485 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1573102700621602816",
+        "name": "Gaming-2",
+        "type": 2,
+        "position": 3,
+        "parentId": "1269803887964065916"
+      },
+      {
+        "id": "1269985007393575023",
+        "name": "Shop",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1543247746666856459",
+        "name": "Watch-party",
+        "type": 2,
+        "position": 2,
+        "parentId": "1269803887964065916"
+      },
+      {
+        "id": "1269807486261788732",
+        "name": "rant",
+        "type": 0,
+        "position": 2,
+        "parentId": "1269803887964065915"
+      },
+      {
+        "id": "1269806256839856139",
+        "name": "references",
+        "type": 0,
+        "position": 2,
+        "parentId": "1269804985160437851"
+      },
+      {
+        "id": "1570513454236700753",
+        "name": "art-general",
+        "type": 0,
+        "position": 5,
+        "parentId": "1269804985160437851"
+      },
+      {
+        "id": "1269805040953065606",
+        "name": "Music",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1269803887964065917",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1269803887964065915"
+      },
+      {
+        "id": "1269805913519296532",
+        "name": "art-critiques",
+        "type": 0,
+        "position": 1,
+        "parentId": "1269804985160437851"
+      },
+      {
+        "id": "1543248421475844167",
+        "name": "Events!",
+        "type": 13,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1270730191794212875",
+        "name": "media-recommendations-discussion",
+        "type": 15,
+        "position": 7,
+        "parentId": "1269803887964065915"
+      },
+      {
+        "id": "1269807235924627579",
+        "name": "📢‼announcements‼📢",
+        "type": 5,
+        "position": 0,
+        "parentId": "1269810196918698064"
+      },
+      {
+        "id": "1477515268124053656",
+        "name": "roles",
+        "type": 0,
+        "position": 2,
+        "parentId": "1269810196918698064"
+      },
+      {
+        "id": "1269807686954778675",
+        "name": "media-recommendations",
+        "type": 0,
+        "position": 6,
+        "parentId": "1269803887964065915"
+      },
+      {
+        "id": "1269805185593774131",
+        "name": "IRL",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1477512383290282034",
+        "name": "nsfw-artists",
+        "type": 0,
+        "position": 1,
+        "parentId": "1477512148593676419"
+      },
+      {
+        "id": "1269825464407687239",
+        "name": "bot-commands",
+        "type": 0,
+        "position": 5,
+        "parentId": "1269803887964065915"
+      },
+      {
+        "id": "1269803887964065915",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1568848363150123090",
+        "name": "literary-questions",
+        "type": 0,
+        "position": 1,
+        "parentId": "1568848138347745372"
+      },
+      {
+        "id": "1269986625107132437",
+        "name": "birthdays",
+        "type": 0,
+        "position": 3,
+        "parentId": "1269810196918698064"
+      },
+      {
+        "id": "1543248684030894191",
+        "name": "Casino",
+        "type": 4,
+        "position": 8,
+        "parentId": null
+      },
+      {
+        "id": "1269804985160437851",
+        "name": "Art",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1269806734285864972",
+        "name": "selfies",
+        "type": 0,
+        "position": 0,
+        "parentId": "1269805185593774131"
+      },
+      {
+        "id": "1269820775607832666",
+        "name": "monthly-art-challenge",
+        "type": 0,
+        "position": 4,
+        "parentId": "1269804985160437851"
+      },
+      {
+        "id": "1568848138347745372",
+        "name": "Ask KLN",
+        "type": 4,
+        "position": 9,
+        "parentId": null
+      },
+      {
+        "id": "1477510251149393980",
+        "name": "group-gallery",
+        "type": 0,
+        "position": 3,
+        "parentId": "1269803887964065915"
+      },
+      {
+        "id": "1269807554788069451",
+        "name": "special-interest-rant",
+        "type": 0,
+        "position": 4,
+        "parentId": "1269803887964065915"
+      },
+      {
+        "id": "1269806508062019635",
+        "name": "inspo",
+        "type": 0,
+        "position": 2,
+        "parentId": "1269805040953065606"
+      },
+      {
+        "id": "1269806434321694823",
+        "name": "music-critiques",
+        "type": 0,
+        "position": 1,
+        "parentId": "1269805040953065606"
+      },
+      {
+        "id": "1269807774368268428",
+        "name": "fun-facts",
+        "type": 0,
+        "position": 8,
+        "parentId": "1269803887964065915"
+      },
+      {
+        "id": "1477512310128902288",
+        "name": "nsfw-art",
+        "type": 0,
+        "position": 0,
+        "parentId": "1477512148593676419"
+      },
+      {
+        "id": "1543248775848529980",
+        "name": "casino",
+        "type": 0,
+        "position": 0,
+        "parentId": "1543248684030894191"
+      },
+      {
+        "id": "1269806880335728650",
+        "name": "news",
+        "type": 5,
+        "position": 2,
+        "parentId": "1269805185593774131"
+      },
+      {
+        "id": "1477512630519332884",
+        "name": "nsfw-talk",
+        "type": 0,
+        "position": 2,
+        "parentId": "1477512148593676419"
+      },
+      {
+        "id": "1269821171436752948",
+        "name": "monthly-challenge-discussion",
+        "type": 15,
+        "position": 3,
+        "parentId": "1269804985160437851"
+      },
+      {
+        "id": "1269805834972430408",
+        "name": "finished-art",
+        "type": 0,
+        "position": 0,
+        "parentId": "1269804985160437851"
+      },
+      {
+        "id": "1269803887964065916",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1269807419375226973",
+        "name": "vent",
+        "type": 0,
+        "position": 1,
+        "parentId": "1269803887964065915"
+      },
+      {
+        "id": "1543247656988704909",
+        "name": "Gaming",
+        "type": 2,
+        "position": 1,
+        "parentId": "1269803887964065916"
+      },
+      {
+        "id": "1269806808550084640",
+        "name": "plans",
+        "type": 0,
+        "position": 1,
+        "parentId": "1269805185593774131"
+      },
+      {
+        "id": "1477512148593676419",
+        "name": "NSFW",
+        "type": 4,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1568848184141422742",
+        "name": "food-requests",
+        "type": 0,
+        "position": 0,
+        "parentId": "1568848138347745372"
+      },
+      {
+        "id": "1269806329145331795",
+        "name": "finished-music",
+        "type": 0,
+        "position": 0,
+        "parentId": "1269805040953065606"
+      },
+      {
+        "id": "1269803888412983419",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1269803887964065916"
+      },
+      {
+        "id": "1269810196918698064",
+        "name": "Setup!",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1568848455282073680",
+        "name": "advice",
+        "type": 0,
+        "position": 2,
+        "parentId": "1568848138347745372"
+      },
+      {
+        "id": "1269813754489471073",
+        "name": "moderator-only",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1269813754489471070",
+        "name": "rules",
+        "type": 0,
+        "position": 1,
+        "parentId": "1269810196918698064"
+      },
+      {
+        "id": "1269983623587823661",
+        "name": "sweet-shop",
+        "type": 0,
+        "position": 0,
+        "parentId": "1269985007393575023"
+      },
+      {
+        "id": "1559918866669506571",
+        "name": "stream-announcements",
+        "type": 5,
+        "position": 0,
+        "parentId": "1269803887964065916"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1269804515465494599",
+        "name": "Artist",
+        "color": 0,
+        "permissions": "1720707884502593",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1269804644457250920",
+        "name": "Musician",
+        "color": 0,
+        "permissions": "0",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1269804730083971123",
+        "name": "She",
+        "color": 0,
+        "permissions": "0",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1269804784815440055",
+        "name": "He",
+        "color": 0,
+        "permissions": "0",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1269804829656485990",
+        "name": "They",
+        "color": 0,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1269809998893023272",
+        "name": "Comfortable with showing irl face",
+        "color": 0,
+        "permissions": "1720707884502593",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1269829042484416522",
+        "name": "Pink nametag<3",
+        "color": 16711854,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1269829123283488769",
+        "name": "Orange nametag<3",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1269829205726724218",
+        "name": "Red nametag<3",
+        "color": 10038562,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1269829272781062175",
+        "name": "Yellow nametag<3",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1269829345275416670",
+        "name": "Green nametag<3",
+        "color": 2067276,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1269829418763685968",
+        "name": "Blue nametag<3",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1269829499537854484",
+        "name": "Purple nametag<3",
+        "color": 7419530,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1477508735432659146",
+        "name": "📸",
+        "color": 0,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796964267989
+  }
+}

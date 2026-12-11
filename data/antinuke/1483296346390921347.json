@@ -40,14 +40,21 @@
         "id": "1515894751176687706",
         "name": "inyro",
         "type": 0,
-        "position": 2,
+        "position": 3,
         "parentId": "1483296347489566890"
       },
       {
         "id": "1516324490064298024",
         "name": "mhf",
         "type": 0,
-        "position": 3,
+        "position": 2,
+        "parentId": "1483296347489566890"
+      },
+      {
+        "id": "1573164622901547088",
+        "name": "w",
+        "type": 0,
+        "position": 4,
         "parentId": "1483296347489566890"
       }
     ],
@@ -62,6 +69,6 @@
         "mentionable": true
       }
     ],
-    "updated": 1786642124120
+    "updated": 1796964268180
   }
 }

@@ -37,6 +37,20 @@
         "parentId": null
       },
       {
+        "id": "1538009175630549033",
+        "name": "🔊🌀│evento",
+        "type": 13,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1537666153101525072",
+        "name": "Aero",
+        "type": 4,
+        "position": 9,
+        "parentId": null
+      },
+      {
         "id": "1530061809015460014",
         "name": "🇧🇷│brasil",
         "type": 0,
@@ -47,7 +61,7 @@
         "id": "1530057998951518410",
         "name": "🔥│level",
         "type": 0,
-        "position": 4,
+        "position": 6,
         "parentId": null
       },
       {
@@ -68,7 +82,7 @@
         "id": "1532575637359820890",
         "name": "🔗│link-mmv-roblox🌪",
         "type": 0,
-        "position": 10,
+        "position": 12,
         "parentId": null
       },
       {
@@ -83,7 +97,7 @@
         "name": "aero-logs",
         "type": 0,
         "position": 0,
-        "parentId": "1531508379946586122"
+        "parentId": "1537666153101525072"
       },
       {
         "id": "1527049477330964613",
@@ -110,7 +124,7 @@
         "id": "1529313356836503603",
         "name": "🎮🕹│gᥲmᥱs_ᥱ᥎ᥱᥒ𝗍",
         "type": 0,
-        "position": 3,
+        "position": 4,
         "parentId": null
       },
       {
@@ -119,6 +133,13 @@
         "type": 2,
         "position": 1,
         "parentId": "1531509285450809364"
+      },
+      {
+        "id": "1537666147955113994",
+        "name": "📣📢│anuncios",
+        "type": 5,
+        "position": 3,
+        "parentId": null
       },
       {
         "id": "1530072896490307706",
@@ -194,14 +215,14 @@
         "id": "1532575391489855558",
         "name": "💤│afk",
         "type": 0,
-        "position": 9,
+        "position": 11,
         "parentId": null
       },
       {
         "id": "1530220396354207844",
         "name": "⚔️│videogames",
         "type": 0,
-        "position": 5,
+        "position": 7,
         "parentId": null
       },
       {
@@ -215,7 +236,7 @@
         "id": "1531508373508456610",
         "name": "🎥│canaleveryone",
         "type": 0,
-        "position": 8,
+        "position": 10,
         "parentId": null
       },
       {
@@ -278,7 +299,7 @@
         "id": "1530660580510404738",
         "name": "🎵│musica",
         "type": 0,
-        "position": 7,
+        "position": 9,
         "parentId": null
       },
       {
@@ -294,6 +315,13 @@
         "type": 0,
         "position": 0,
         "parentId": "1527046352939516197"
+      },
+      {
+        "id": "1539480081506893874",
+        "name": "alianzas",
+        "type": 5,
+        "position": 5,
+        "parentId": null
       },
       {
         "id": "1530645733437345923",
@@ -348,7 +376,7 @@
         "id": "1530225942016950372",
         "name": "✅verificación",
         "type": 0,
-        "position": 6,
+        "position": 8,
         "parentId": null
       },
       {
@@ -357,18 +385,6 @@
         "type": 0,
         "position": 3,
         "parentId": "1530072764306821220"
-      },
-      {
-        "id": "1529312211380474037",
-        "name": "📹 Youtube 📹",
-        "type": 11,
-        "parentId": "1529202415839088781"
-      },
-      {
-        "id": "1530221552149332078",
-        "name": "🎥Creator video",
-        "type": 11,
-        "parentId": "1529202415839088781"
       }
     ],
     "roles": [
@@ -377,7 +393,7 @@
         "name": "Owner 👑",
         "color": 15844367,
         "permissions": "0",
-        "position": 12,
+        "position": 17,
         "hoist": false,
         "mentionable": false
       },
@@ -386,7 +402,7 @@
         "name": "Administrador",
         "color": 39935,
         "permissions": "8",
-        "position": 11,
+        "position": 16,
         "hoist": false,
         "mentionable": false
       },
@@ -395,11 +411,56 @@
         "name": "𝙌𝙪𝙚𝙨𝙩𝙞𝙤𝙣❓",
         "color": 16711680,
         "permissions": "6755399441055808",
-        "position": 5,
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539629259243659295",
+        "name": "Male",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539629527729438812",
+        "name": "Female",
+        "color": 11342935,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539629956030799893",
+        "name": "15 años",
+        "color": 2067276,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539630058795442186",
+        "name": "14 años",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539630140563136542",
+        "name": "18+ años",
+        "color": 0,
+        "permissions": "0",
+        "position": 1,
         "hoist": false,
         "mentionable": false
       }
     ],
-    "updated": 1786642123945
+    "updated": 1790021449704
   }
 }

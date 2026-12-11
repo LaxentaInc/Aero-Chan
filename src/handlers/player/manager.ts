@@ -2,18 +2,18 @@ import { LavalinkManager } from "lavalink-client";
 // lavalink node configuration with verified v4 nodes supporting discord voice gateway and dave e2ee protocol
 const NODES = [{
   id: 'Kasawa',
-  host: 'lava2.kasawa.pro',
-  port: 2334,
-  authorization: 'youshallnotpass',
-  secure: false,
+  host: 'lavalink-v4.triniumhost.com',
+  port: 443,
+  authorization: 'free',
+  secure: true,
   retryAmount: 5,
   retryDelay: 3000
 }, {
   id: 'Jirayu',
-  host: 'lavalink.jirayu.net',
-  port: 13592,
+  host: 'freelavalinkvinster.in',
+  port: 443,
   authorization: 'youshallnotpass',
-  secure: false,
+  secure: true,
   retryAmount: 5,
   retryDelay: 3000
 }, {

@@ -52,7 +52,7 @@
       },
       {
         "id": "1286644192667504644",
-        "name": "Private Area",
+        "name": "___hidden___",
         "type": 2,
         "position": 2,
         "parentId": "1192904211948638209"
@@ -108,7 +108,7 @@
       },
       {
         "id": "1427542698914484314",
-        "name": "ticket-logs",
+        "name": "___hidden___",
         "type": 0,
         "position": 0,
         "parentId": null
@@ -152,6 +152,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1786642123745
+    "updated": 1796964267414
   }
 }

@@ -1,0 +1,1093 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1540962489225977876",
+        "name": "╳﹒tickets﹒☕﹒",
+        "type": 5,
+        "position": 2,
+        "parentId": "1540960010601893959"
+      },
+      {
+        "id": "1544728096299688088",
+        "name": "﹒jail﹒🧋﹒",
+        "type": 0,
+        "position": 0,
+        "parentId": "1548707338721034351"
+      },
+      {
+        "id": "1548712439342825503",
+        "name": "logs",
+        "type": 4,
+        "position": 10,
+        "parentId": null
+      },
+      {
+        "id": "1549004350972629032",
+        "name": "╰﹒🗯️﹒chat",
+        "type": 0,
+        "position": 2,
+        "parentId": "1542491961884151818"
+      },
+      {
+        "id": "1549452677048569856",
+        "name": "🪽﹒intro﹒",
+        "type": 0,
+        "position": 2,
+        "parentId": "1540960010601893960"
+      },
+      {
+        "id": "1542574598220939306",
+        "name": "𐦍﹒boost﹒🛁﹒°",
+        "type": 5,
+        "position": 1,
+        "parentId": "1542481995337302157"
+      },
+      {
+        "id": "1546947601369407599",
+        "name": "ticket-0002",
+        "type": 0,
+        "position": 1,
+        "parentId": "1546567165665345578"
+      },
+      {
+        "id": "1540963572656377886",
+        "name": "◟🥛 . own .  !",
+        "type": 2,
+        "position": 4,
+        "parentId": "1540962165945536622"
+      },
+      {
+        "id": "1540960010601893960",
+        "name": ".           003",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1547965753721094246",
+        "name": "🌿𓂃﹒j2w﹒ꪆ୧ ₊",
+        "type": 2,
+        "position": 0,
+        "parentId": "1547307295107719318"
+      },
+      {
+        "id": "1540962062312673380",
+        "name": "໒﹒bump﹕⛄",
+        "type": 0,
+        "position": 2,
+        "parentId": "1540960864939675721"
+      },
+      {
+        "id": "1548712465133731910",
+        "name": "╰﹒🌴﹒log﹒7",
+        "type": 0,
+        "position": 7,
+        "parentId": "1548712439342825503"
+      },
+      {
+        "id": "1547922884591231026",
+        "name": "╰﹒☁️﹒न﹒",
+        "type": 0,
+        "position": 3,
+        "parentId": "1542491961884151818"
+      },
+      {
+        "id": "1543934931049259029",
+        "name": "🐇﹒boyz﹒🜲",
+        "type": 0,
+        "position": 0,
+        "parentId": "1543934593454055434"
+      },
+      {
+        "id": "1540963528884621332",
+        "name": "🌸𓂃﹒gaming﹒ᶻz",
+        "type": 2,
+        "position": 3,
+        "parentId": "1540962165945536622"
+      },
+      {
+        "id": "1549125496279662612",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 12,
+        "parentId": "1548712439342825503"
+      },
+      {
+        "id": "1545125808165625957",
+        "name": "🦴．⌣︰roles",
+        "type": 5,
+        "position": 2,
+        "parentId": "1542481995337302157"
+      },
+      {
+        "id": "1540960864939675721",
+        "name": ".           004",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1540962269847093270",
+        "name": "🍰┆﹒Gossipᵛᶜ²﹕𓍯𓂃",
+        "type": 2,
+        "position": 1,
+        "parentId": "1540962165945536622"
+      },
+      {
+        "id": "1548712470552518798",
+        "name": "╰﹒🍔﹒log﹒8",
+        "type": 0,
+        "position": 8,
+        "parentId": "1548712439342825503"
+      },
+      {
+        "id": "1548712450252079255",
+        "name": "╰﹒🍉﹒log﹒6",
+        "type": 0,
+        "position": 6,
+        "parentId": "1548712439342825503"
+      },
+      {
+        "id": "1542482858096988220",
+        "name": ".           005",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1543934593454055434",
+        "name": ".           008",
+        "type": 4,
+        "position": 9,
+        "parentId": null
+      },
+      {
+        "id": "1547970653356040233",
+        "name": "🌿𓂃﹒int﹒ꪆ୧-₊",
+        "type": 0,
+        "position": 0,
+        "parentId": "1547307295107719318"
+      },
+      {
+        "id": "1547305915278172233",
+        "name": "ticket-0003",
+        "type": 0,
+        "position": 2,
+        "parentId": "1546567165665345578"
+      },
+      {
+        "id": "1542494844625363015",
+        "name": "🌷﹒counting﹒♡",
+        "type": 0,
+        "position": 0,
+        "parentId": "1542482858096988220"
+      },
+      {
+        "id": "1548176540699729960",
+        "name": "╰╮suggestions",
+        "type": 5,
+        "position": 3,
+        "parentId": "1540960010601893959"
+      },
+      {
+        "id": "1540962113789624411",
+        "name": "🎀﹒media﹒zz",
+        "type": 0,
+        "position": 1,
+        "parentId": "1540960010601893960"
+      },
+      {
+        "id": "1540982606672437308",
+        "name": "╰﹒🐇﹒log﹒1",
+        "type": 0,
+        "position": 0,
+        "parentId": "1548712439342825503"
+      },
+      {
+        "id": "1549120250321043528",
+        "name": "Aero",
+        "type": 4,
+        "position": 13,
+        "parentId": null
+      },
+      {
+        "id": "1540961284470603776",
+        "name": "🌥️﹒giveaway𓂃𑣲",
+        "type": 5,
+        "position": 0,
+        "parentId": "1542481995337302157"
+      },
+      {
+        "id": "1542500280350806096",
+        "name": "╰﹒🪽﹒annc",
+        "type": 5,
+        "position": 0,
+        "parentId": "1542491961884151818"
+      },
+      {
+        "id": "1546567165665345578",
+        "name": "Tickets",
+        "type": 4,
+        "position": 12,
+        "parentId": null
+      },
+      {
+        "id": "1547304647008718868",
+        "name": "⤷﹒prtnr-req🌷",
+        "type": 0,
+        "position": 4,
+        "parentId": "1542482858096988220"
+      },
+      {
+        "id": "1548707342328143882",
+        "name": "logs",
+        "type": 0,
+        "position": 1,
+        "parentId": "1548707338721034351"
+      },
+      {
+        "id": "1540960010601893959",
+        "name": ".           001",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1544031475572277318",
+        "name": "╰﹒🍥﹒log﹒2",
+        "type": 0,
+        "position": 1,
+        "parentId": "1548712439342825503"
+      },
+      {
+        "id": "1549125477418016828",
+        "name": "╰﹒🥞﹒log﹒11",
+        "type": 0,
+        "position": 11,
+        "parentId": "1548712439342825503"
+      },
+      {
+        "id": "1540962165945536622",
+        "name": ".           006",
+        "type": 4,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1543095397046685837",
+        "name": "・ɢɢノʟᴜᴋᴀ-ᴄʜɪᴘᴘɪ",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1542495073520844860",
+        "name": "🦴﹕pokemon﹒°",
+        "type": 0,
+        "position": 2,
+        "parentId": "1542482858096988220"
+      },
+      {
+        "id": "1543935342028263455",
+        "name": "🧸﹒girl﹒🜲",
+        "type": 0,
+        "position": 2,
+        "parentId": "1543934593454055434"
+      },
+      {
+        "id": "1542481995337302157",
+        "name": ".           002",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1544636979793371256",
+        "name": "🥪﹒quota﹒",
+        "type": 0,
+        "position": 3,
+        "parentId": "1540960864939675721"
+      },
+      {
+        "id": "1547961710294470776",
+        "name": "﹒leaderboard﹒🍕",
+        "type": 5,
+        "position": 3,
+        "parentId": "1542481995337302157"
+      },
+      {
+        "id": "1542498931949309983",
+        "name": "╰﹒🥂﹒log﹒5",
+        "type": 0,
+        "position": 4,
+        "parentId": "1548712439342825503"
+      },
+      {
+        "id": "1540962389791477760",
+        "name": "🌵𓂃﹒music﹒⋌",
+        "type": 2,
+        "position": 2,
+        "parentId": "1540962165945536622"
+      },
+      {
+        "id": "1541102457138978957",
+        "name": "⤷﹒partnership🥂",
+        "type": 0,
+        "position": 3,
+        "parentId": "1542482858096988220"
+      },
+      {
+        "id": "1547307295107719318",
+        "name": ".           007",
+        "type": 4,
+        "position": 8,
+        "parentId": null
+      },
+      {
+        "id": "1548712445403725985",
+        "name": "╰﹒🌸﹒log﹒5",
+        "type": 0,
+        "position": 5,
+        "parentId": "1548712439342825503"
+      },
+      {
+        "id": "1540961186936397895",
+        "name": "☁️﹒rules﹒❀",
+        "type": 5,
+        "position": 1,
+        "parentId": "1540960010601893959"
+      },
+      {
+        "id": "1542494949596205167",
+        "name": "🧋﹒truth-and-dare﹒ꪆ୧！",
+        "type": 0,
+        "position": 1,
+        "parentId": "1542482858096988220"
+      },
+      {
+        "id": "1542498932607819829",
+        "name": "╰﹒🪴﹒log﹒4",
+        "type": 0,
+        "position": 3,
+        "parentId": "1548712439342825503"
+      },
+      {
+        "id": "1548712475430486016",
+        "name": "╰﹒🌿﹒log﹒9",
+        "type": 0,
+        "position": 9,
+        "parentId": "1548712439342825503"
+      },
+      {
+        "id": "1549005032404422688",
+        "name": "☁️﹒chat﹒♰",
+        "type": 0,
+        "position": 0,
+        "parentId": "1540960010601893960"
+      },
+      {
+        "id": "1542491961884151818",
+        "name": ".           000",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1544176709170102292",
+        "name": "・ɢɢノʟᴜᴋᴀ-ᴄʜɪᴘᴘɪ",
+        "type": 0,
+        "position": 0,
+        "parentId": "1543095397046685837"
+      },
+      {
+        "id": "1546474807711768606",
+        "name": "🦴┆﹒gossipᵛᶜ¹﹕𓍯𓂃",
+        "type": 2,
+        "position": 0,
+        "parentId": "1540962165945536622"
+      },
+      {
+        "id": "1542500141183799357",
+        "name": "╰﹒📕﹒law",
+        "type": 0,
+        "position": 1,
+        "parentId": "1542491961884151818"
+      },
+      {
+        "id": "1540961146054639646",
+        "name": "🌷﹒annc﹒",
+        "type": 5,
+        "position": 0,
+        "parentId": "1540960010601893959"
+      },
+      {
+        "id": "1546567168202768455",
+        "name": "ticket-v4xur",
+        "type": 0,
+        "position": 0,
+        "parentId": "1546567165665345578"
+      },
+      {
+        "id": "1543935246959902760",
+        "name": "🍥﹒couple﹒🜲",
+        "type": 0,
+        "position": 1,
+        "parentId": "1543934593454055434"
+      },
+      {
+        "id": "1544031488067248138",
+        "name": "╰﹒🌷﹒log﹒3",
+        "type": 0,
+        "position": 2,
+        "parentId": "1548712439342825503"
+      },
+      {
+        "id": "1548707338721034351",
+        "name": "greed-mod",
+        "type": 4,
+        "position": 11,
+        "parentId": null
+      },
+      {
+        "id": "1540962020034088990",
+        "name": "⤷﹒owo﹒💲",
+        "type": 0,
+        "position": 1,
+        "parentId": "1540960864939675721"
+      },
+      {
+        "id": "1540961993253716029",
+        "name": "botzz﹒⌨️",
+        "type": 0,
+        "position": 0,
+        "parentId": "1540960864939675721"
+      },
+      {
+        "id": "1548712489754165328",
+        "name": "╰﹒🪽﹒log﹒10",
+        "type": 0,
+        "position": 10,
+        "parentId": "1548712439342825503"
+      },
+      {
+        "id": "1547563959698329651",
+        "name": "Louda owner",
+        "type": 11,
+        "parentId": "1544176709170102292"
+      },
+      {
+        "id": "1547564113608056862",
+        "name": "Bkl owner",
+        "type": 11,
+        "parentId": "1544176709170102292"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1542476889594138644",
+        "name": "╰╮﹕Sze﹕₊˚✧",
+        "color": 0,
+        "permissions": "0",
+        "position": 82,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542922972023627997",
+        "name": "⊹﹒𐕣 Yellow ꨄ︎𓂃 .ᐟ",
+        "color": 16771474,
+        "permissions": "0",
+        "position": 83,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542478855976259695",
+        "name": "sagittarius﹔✶",
+        "color": 14515581,
+        "permissions": "0",
+        "position": 63,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1548164231122260039",
+        "name": "chat revive  ❞",
+        "color": 0,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540964691386433627",
+        "name": "∂σρє",
+        "color": 328707,
+        "permissions": "8",
+        "position": 99,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1544283954654216202",
+        "name": "Quarantine",
+        "color": 11765828,
+        "permissions": "0",
+        "position": 97,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542480879031681105",
+        "name": "new role",
+        "color": 0,
+        "permissions": "0",
+        "position": 39,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1548163911453384754",
+        "name": "dm closed ꜝꜝ",
+        "color": 328451,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542477023207882772",
+        "name": "ᴋᴀɴᴜ ꨄ︎",
+        "color": 16760464,
+        "permissions": "1032",
+        "position": 86,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1540965254778060890",
+        "name": "Z",
+        "color": 10038562,
+        "permissions": "8",
+        "position": 51,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542479830484779078",
+        "name": "﹔leo・♪",
+        "color": 16766678,
+        "permissions": "0",
+        "position": 59,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1545062705927421982",
+        "name": "Unverified",
+        "color": 0,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542923164701564998",
+        "name": "₊˚‧ ﹕Pink ₊ ˚. !",
+        "color": 16284335,
+        "permissions": "0",
+        "position": 85,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1548162207244755054",
+        "name": "◉、ask",
+        "color": 197379,
+        "permissions": "0",
+        "position": 29,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542479713082015865",
+        "name": "．✶．cancer",
+        "color": 15116199,
+        "permissions": "0",
+        "position": 58,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543478060345724958",
+        "name": "!! Taken ᨳଓ",
+        "color": 0,
+        "permissions": "0",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543478150464278539",
+        "name": "!! Broken ᨳଓ",
+        "color": 0,
+        "permissions": "0",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540967278877610066",
+        "name": "Emperor ᨳଓ",
+        "color": 0,
+        "permissions": "0",
+        "position": 49,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542477324891463750",
+        "name": "ᨳ booster",
+        "color": 15316919,
+        "permissions": "0",
+        "position": 72,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542477591112323172",
+        "name": "⪩・pisces",
+        "color": 15116199,
+        "permissions": "0",
+        "position": 66,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1540987948940398664",
+        "name": "'म'",
+        "color": 0,
+        "permissions": "6875763150343422",
+        "position": 87,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542478855241998376",
+        "name": "．aquarius﹕★",
+        "color": 16766678,
+        "permissions": "0",
+        "position": 65,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1548164072569053344",
+        "name": "annce ❞",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542475643403632702",
+        "name": "♪ ﹕cat",
+        "color": 16766678,
+        "permissions": "1024",
+        "position": 69,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543477085056536606",
+        "name": "!! Free Fire ᨳଓ",
+        "color": 0,
+        "permissions": "0",
+        "position": 25,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542479366842224710",
+        "name": "aries．♪",
+        "color": 15116199,
+        "permissions": "0",
+        "position": 55,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543476993050284222",
+        "name": "!! Brawlhalla ᨳଓ",
+        "color": 0,
+        "permissions": "0",
+        "position": 27,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1548164187212222564",
+        "name": "partnrs ❞",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542476766738915391",
+        "name": "！pm．",
+        "color": 15514041,
+        "permissions": "0",
+        "position": 75,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1544027108895096862",
+        "name": "ʟᴜᴋᴀ-ᴄʜɪᴘᴘɪ",
+        "color": 16762273,
+        "permissions": "0",
+        "position": 52,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542479554566955018",
+        "name": "gemini﹕★",
+        "color": 13524060,
+        "permissions": "0",
+        "position": 57,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542479482609213541",
+        "name": "⪩⪨﹔taurus",
+        "color": 14515581,
+        "permissions": "0",
+        "position": 56,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542478156076683336",
+        "name": "↷ ﹒rizz ⑅⠀",
+        "color": 12386274,
+        "permissions": "0",
+        "position": 67,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542475412230115338",
+        "name": "╮certified pookie",
+        "color": 14382710,
+        "permissions": "1024",
+        "position": 71,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543640873017810944",
+        "name": "lv up",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540967339577839636",
+        "name": "Empress ᨳଓ",
+        "color": 0,
+        "permissions": "0",
+        "position": 48,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540962683866578954",
+        "name": "membr  ᨳଓ",
+        "color": 16306127,
+        "permissions": "0",
+        "position": 54,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1548707339467628576",
+        "name": "jailed",
+        "color": 0,
+        "permissions": "111022861307457",
+        "position": 92,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540967138662031471",
+        "name": "！co-ownr．",
+        "color": 14515581,
+        "permissions": "1024",
+        "position": 79,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1548707345876389978",
+        "name": "imute",
+        "color": 0,
+        "permissions": "111022861307457",
+        "position": 91,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542478744889991208",
+        "name": "★．scorpio．",
+        "color": 15116199,
+        "permissions": "0",
+        "position": 62,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542921516507856988",
+        "name": "new role",
+        "color": 0,
+        "permissions": "0",
+        "position": 35,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542477477979623526",
+        "name": "! hlper",
+        "color": 6291428,
+        "permissions": "0",
+        "position": 73,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542480051407290379",
+        "name": "ʬ．virgo",
+        "color": 15116199,
+        "permissions": "0",
+        "position": 60,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543477036390289418",
+        "name": "!! Minecraft ᨳଓ",
+        "color": 0,
+        "permissions": "0",
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543476949501087784",
+        "name": "!! Valorant ᨳଓ",
+        "color": 0,
+        "permissions": "0",
+        "position": 28,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542478630008000574",
+        "name": "capricorn．ʬʬ",
+        "color": 13524060,
+        "permissions": "0",
+        "position": 64,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542478051072278578",
+        "name": "! staff",
+        "color": 16740978,
+        "permissions": "0",
+        "position": 74,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543476589864558652",
+        "name": "◎、she/her",
+        "color": 788231,
+        "permissions": "0",
+        "position": 32,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542475948278947961",
+        "name": "！upldr .",
+        "color": 16766678,
+        "permissions": "0",
+        "position": 76,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1548163869707472967",
+        "name": "dm open ꜝꜝ",
+        "color": 525316,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542475823477563402",
+        "name": "・wings",
+        "color": 15316919,
+        "permissions": "1024",
+        "position": 70,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1548707347885596735",
+        "name": "rmute",
+        "color": 0,
+        "permissions": "111022861307457",
+        "position": 90,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543478110329245786",
+        "name": "!! Finding ᨳଓ",
+        "color": 0,
+        "permissions": "0",
+        "position": 22,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1548002024820445204",
+        "name": "/ʟᴜᴋᴀ-ᴄʜɪᴘᴘɪ.ᴼᴳˢ",
+        "color": 16764879,
+        "permissions": "8",
+        "position": 98,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1540967039471190154",
+        "name": "！adm．",
+        "color": 15116199,
+        "permissions": "1024",
+        "position": 78,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1541100592708063295",
+        "name": "Xieron Impenetrable Power",
+        "color": 3092790,
+        "permissions": "8",
+        "position": 50,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1548163816896995470",
+        "name": "ask2dm ꜝꜝ",
+        "color": 131072,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540966950136451072",
+        "name": "！ownr．",
+        "color": 16711688,
+        "permissions": "9897685550270",
+        "position": 81,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1548164128294838394",
+        "name": "gws ❞",
+        "color": 525573,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543476846446780437",
+        "name": "◉、he/him",
+        "color": 525573,
+        "permissions": "0",
+        "position": 30,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542923036729151488",
+        "name": "˚.🦴 ┆Green ・₊˚♡",
+        "color": 10092494,
+        "permissions": "0",
+        "position": 84,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540967495903748136",
+        "name": "⪩⪨．bots",
+        "color": 16770019,
+        "permissions": "0",
+        "position": 53,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542478493378678875",
+        "name": "libra・⪨．",
+        "color": 13524060,
+        "permissions": "0",
+        "position": 61,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543478020705222656",
+        "name": "!! Single ᨳଓ",
+        "color": 0,
+        "permissions": "0",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1548162122871996426",
+        "name": "◎、they/them",
+        "color": 787717,
+        "permissions": "0",
+        "position": 31,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542478388483334306",
+        "name": "pancake ⪨．",
+        "color": 16766678,
+        "permissions": "0",
+        "position": 68,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1789588774177
+  }
+}

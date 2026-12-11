@@ -38,7 +38,7 @@
       },
       {
         "id": "1467837516936908979",
-        "name": "mods-only",
+        "name": "___hidden___",
         "type": 0,
         "position": 0,
         "parentId": "1468168794336657543"
@@ -73,7 +73,7 @@
       },
       {
         "id": "1467850590632546368",
-        "name": "aero-logs",
+        "name": "___hidden___",
         "type": 0,
         "position": 0,
         "parentId": "1467852318664953981"
@@ -94,7 +94,7 @@
       },
       {
         "id": "1467852416635371651",
-        "name": "modlog",
+        "name": "___hidden___",
         "type": 0,
         "position": 1,
         "parentId": "1468168794336657543"
@@ -620,6 +620,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1786642123754
+    "updated": 1796964267434
   }
 }

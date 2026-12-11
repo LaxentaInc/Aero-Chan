@@ -1,0 +1,67 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1484173449004843202",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1484173449004843203",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1484173449004843204",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1484173449004843202"
+      },
+      {
+        "id": "1484173449004843205",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1484173449004843203"
+      },
+      {
+        "id": "1515410669514653696",
+        "name": "counting",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1515445868805755031",
+        "name": "roles",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1515446532290384055",
+        "name": "roles",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      }
+    ],
+    "roles": [
+      {
+        "id": "1515446054030676040",
+        "name": "Gay",
+        "color": 14569136,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1790021449436
+  }
+}

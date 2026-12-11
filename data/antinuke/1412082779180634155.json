@@ -2,20 +2,6 @@
   "backup": {
     "channels": [
       {
-        "id": "1465037094207623270",
-        "name": "⇢-˗ˏˋ-dicussion-࿐ྂ",
-        "type": 0,
-        "position": 1,
-        "parentId": "1465036591033614591"
-      },
-      {
-        "id": "1465227885861273744",
-        "name": "˖᯽-݁˖·cafèˏ-࿐ྂ",
-        "type": 0,
-        "position": 3,
-        "parentId": "1465036591033614591"
-      },
-      {
         "id": "1444647363632169021",
         "name": "✦゛pollsㆍ⌗",
         "type": 0,
@@ -33,7 +19,14 @@
         "id": "1434660480294584411",
         "name": "🐾゛petsㆍ⌗",
         "type": 0,
-        "position": 8,
+        "position": 10,
+        "parentId": "1433710238350970971"
+      },
+      {
+        "id": "1567784028046884884",
+        "name": "╭˖𐙚🪭┊ㆍfake-capital-city",
+        "type": 0,
+        "position": 0,
         "parentId": "1433710238350970971"
       },
       {
@@ -51,38 +44,31 @@
         "parentId": "1455571375791149078"
       },
       {
-        "id": "1480263301907747018",
-        "name": "╰►golfballs-classroom-a1⸙͎۪۫-⊰",
-        "type": 0,
-        "position": 0,
-        "parentId": "1480262814697390080"
-      },
-      {
         "id": "1422260387251752960",
         "name": "┊ㆍconfessions",
         "type": 0,
-        "position": 2,
+        "position": 3,
         "parentId": "1433710238350970971"
       },
       {
         "id": "1513025251112517832",
         "name": "ִֶָ𓂃🏞ㆍlandscapesㆍノ゛",
         "type": 0,
-        "position": 9,
+        "position": 11,
         "parentId": "1433710238350970971"
       },
       {
         "id": "1503114549514211378",
         "name": "saltˊs︲funfact",
         "type": 0,
-        "position": 8,
+        "position": 9,
         "parentId": "1480261154772095216"
       },
       {
         "id": "1450007512568041535",
-        "name": "〃╰⌞〃◠updates◠‿𓈒ֵ۫𓏼ིྀ🪭",
+        "name": "╰⌞𐔌՞updates՞𐦯‿𓈒ֵ۫𐔌՞🪭՞𐦯",
         "type": 0,
-        "position": 3,
+        "position": 7,
         "parentId": "1426562458188910602"
       },
       {
@@ -103,14 +89,14 @@
         "id": "1535578699116580894",
         "name": "ticket-0011",
         "type": 0,
-        "position": 8,
+        "position": 5,
         "parentId": "1453085393791615039"
       },
       {
         "id": "1500384093949526066",
         "name": "‧˚꒰  ʟᴀᴡs ᴀɴᴅ ᴏʀᴅᴇʀs  ⋮ ⌗  ┆  017",
         "type": 4,
-        "position": 19,
+        "position": 21,
         "parentId": null
       },
       {
@@ -142,6 +128,13 @@
         "parentId": "1444060859709132870"
       },
       {
+        "id": "1568186733986582578",
+        "name": "investigation-forum",
+        "type": 15,
+        "position": 4,
+        "parentId": "1500384093949526066"
+      },
+      {
         "id": "1479473647642214545",
         "name": "pencils room",
         "type": 2,
@@ -168,6 +161,13 @@
         "type": 0,
         "position": 0,
         "parentId": "1479252783139000442"
+      },
+      {
+        "id": "1562825448134680616",
+        "name": "‧˚꒰  verified only  ⋮ ⌗  ┆  067",
+        "type": 4,
+        "position": 14,
+        "parentId": null
       },
       {
         "id": "1477938863123988571",
@@ -201,7 +201,7 @@
         "id": "1455571375791149078",
         "name": "‧˚꒰  Home  ⋮ ⌗  ┆  015",
         "type": 4,
-        "position": 17,
+        "position": 19,
         "parentId": null
       },
       {
@@ -212,6 +212,13 @@
         "parentId": null
       },
       {
+        "id": "1563121043202113556",
+        "name": "verified-only-movie-requests",
+        "type": 0,
+        "position": 2,
+        "parentId": "1562825448134680616"
+      },
+      {
         "id": "1422584807631618049",
         "name": "exploration",
         "type": 0,
@@ -219,10 +226,17 @@
         "parentId": "1479254367512039588"
       },
       {
+        "id": "1568186685081133137",
+        "name": "investigation-office",
+        "type": 0,
+        "position": 15,
+        "parentId": "1500384093949526066"
+      },
+      {
         "id": "1480261154772095216",
         "name": "‧˚꒰  small  town  ⋮ ⌗  ┆  005",
         "type": 4,
-        "position": 7,
+        "position": 8,
         "parentId": null
       },
       {
@@ -243,29 +257,57 @@
         "id": "1479254367512039588",
         "name": "‧˚꒰  server's  territory  ⋮ ⌗  ┆  014",
         "type": 4,
-        "position": 16,
+        "position": 18,
         "parentId": null
       },
       {
+        "id": "1539539246031962142",
+        "name": "゛⋆︵_007n7-restaurant-seating_゛",
+        "type": 0,
+        "position": 17,
+        "parentId": "1480261154772095216"
+      },
+      {
         "id": "1479959298108035273",
-        "name": "‧˚꒰  zheobuu's cabin ⋮ ⌗ ┆",
+        "name": "zheobu's cabin┆art stream",
         "type": 2,
-        "position": 4,
+        "position": 5,
         "parentId": "1455571375791149078"
       },
       {
         "id": "1454396663052374207",
-        "name": "╭˖𐙚🪭┊ㆍcapital︲city",
+        "name": "╭˖𐙚🪭┊capital-city",
         "type": 0,
-        "position": 0,
+        "position": 1,
         "parentId": "1433710238350970971"
       },
       {
         "id": "1529146468202446938",
         "name": "Vegas room",
         "type": 2,
-        "position": 5,
+        "position": 6,
         "parentId": "1455571375791149078"
+      },
+      {
+        "id": "1546163244505497630",
+        "name": "lettucek's-prison-cell",
+        "type": 2,
+        "position": 2,
+        "parentId": "1500384093949526066"
+      },
+      {
+        "id": "1553385192956100679",
+        "name": "﹒ᴗ͈ˬᴗ͈﹕zheos",
+        "type": 0,
+        "position": 16,
+        "parentId": null
+      },
+      {
+        "id": "1567814011813109890",
+        "name": "╭˖𐙚🏠┊ㆍcapital-city",
+        "type": 0,
+        "position": 1,
+        "parentId": "1557792674486952067"
       },
       {
         "id": "1500384311050899466",
@@ -273,6 +315,13 @@
         "type": 0,
         "position": 3,
         "parentId": "1500384093949526066"
+      },
+      {
+        "id": "1568863687849148477",
+        "name": "┊ㆍspawn",
+        "type": 0,
+        "position": 3,
+        "parentId": "1557792674486952067"
       },
       {
         "id": "1412085786601328801",
@@ -285,7 +334,7 @@
         "id": "1479774024472203294",
         "name": "Azel's bedroom",
         "type": 2,
-        "position": 3,
+        "position": 4,
         "parentId": "1455571375791149078"
       },
       {
@@ -301,13 +350,6 @@
         "type": 2,
         "position": 16,
         "parentId": "1455571375791149078"
-      },
-      {
-        "id": "1499405016627150910",
-        "name": "ㆍlensㆍpublicㆍtransportㆍnewsㆍ",
-        "type": 0,
-        "position": 9,
-        "parentId": "1480261154772095216"
       },
       {
         "id": "1422584913600712744",
@@ -339,24 +381,31 @@
       },
       {
         "id": "1479842099439472722",
-        "name": "Gambling room",
+        "name": "gambling room",
         "type": 2,
-        "position": 10,
+        "position": 11,
         "parentId": "1455571375791149078"
       },
       {
         "id": "1500484988506870024",
         "name": "fate-voting",
         "type": 0,
-        "position": 9,
+        "position": 10,
         "parentId": "1500384093949526066"
       },
       {
         "id": "1493205312730169465",
-        "name": "┊🥽ㆍaotd",
+        "name": "┊🗞️ㆍaotd",
         "type": 0,
         "position": 4,
         "parentId": "1439699380398592162"
+      },
+      {
+        "id": "1562824904686964857",
+        "name": "verified-only-movie-section",
+        "type": 0,
+        "position": 0,
+        "parentId": "1562825448134680616"
       },
       {
         "id": "1458419310656491610",
@@ -366,17 +415,17 @@
         "parentId": "1479254367512039588"
       },
       {
-        "id": "1526751736419713045",
-        "name": "ticket-0007",
-        "type": 0,
-        "position": 5,
-        "parentId": "1453085393791615039"
-      },
-      {
         "id": "1462007363757408458",
         "name": "Sleeping...",
         "type": 2,
-        "position": 14,
+        "position": 15,
+        "parentId": "1455571375791149078"
+      },
+      {
+        "id": "1560704657746034819",
+        "name": "mystery's mansion",
+        "type": 2,
+        "position": 34,
         "parentId": "1455571375791149078"
       },
       {
@@ -409,9 +458,9 @@
       },
       {
         "id": "1450037157870702614",
-        "name": "╰►⸝⸝silly⸙͎۪۫-⊰🪭",
+        "name": "╰►⸝⸝silly⸙͎۪۫-⊰𐔌՞🪭՞𐦯",
         "type": 0,
-        "position": 4,
+        "position": 3,
         "parentId": "1426562458188910602"
       },
       {
@@ -436,6 +485,13 @@
         "parentId": "1433708390877495409"
       },
       {
+        "id": "1546053923284979762",
+        "name": "asscheeksㆍfunfacts",
+        "type": 0,
+        "position": 18,
+        "parentId": "1480261154772095216"
+      },
+      {
         "id": "1465037073953325289",
         "name": "·̩͙།-͝-︶-͝-︶-͝-⏝-͝-︶-͝-︶-͝-︶-⏝-͝-︶-͝-͝།-·̩͙",
         "type": 0,
@@ -451,7 +507,7 @@
       },
       {
         "id": "1441765089286815816",
-        "name": "Fan's bedroom (sleepinhhh)",
+        "name": "Fan's bedroom (singing lol)",
         "type": 2,
         "position": 0,
         "parentId": "1455571375791149078"
@@ -467,28 +523,35 @@
         "id": "1426561448448102612",
         "name": "‧˚꒰  ace's  grief  ⋮ ⌗  ┆  013",
         "type": 4,
-        "position": 15,
+        "position": 17,
         "parentId": null
       },
       {
         "id": "1479437233122578453",
         "name": "┊✦゛phoenix︲drop",
         "type": 0,
-        "position": 1,
+        "position": 2,
         "parentId": "1433710238350970971"
       },
       {
         "id": "1478420622693371975",
-        "name": "wifie's paragon",
+        "name": "sushi's room",
         "type": 2,
-        "position": 2,
+        "position": 3,
         "parentId": "1455571375791149078"
+      },
+      {
+        "id": "1543215973132148736",
+        "name": "interrogation-room",
+        "type": 0,
+        "position": 13,
+        "parentId": "1500384093949526066"
       },
       {
         "id": "1480262814697390080",
         "name": "‧˚꒰  school  ⋮ ⌗  ┆  007",
         "type": 4,
-        "position": 9,
+        "position": 10,
         "parentId": null
       },
       {
@@ -502,7 +565,7 @@
         "id": "1480262714701119549",
         "name": "gaberials︲forums",
         "type": 15,
-        "position": 3,
+        "position": 4,
         "parentId": "1480261154772095216"
       },
       {
@@ -516,7 +579,7 @@
         "id": "1500428838092669060",
         "name": "federal-courtroom-2",
         "type": 0,
-        "position": 7,
+        "position": 8,
         "parentId": "1500384093949526066"
       },
       {
@@ -535,37 +598,37 @@
       },
       {
         "id": "1486737834923528222",
-        "name": "Averys bedroom. /«[.NO ENTERING.]»\\",
+        "name": "valentino's valetine space",
         "type": 2,
-        "position": 8,
+        "position": 9,
         "parentId": "1455571375791149078"
       },
       {
         "id": "1426561717034287206",
         "name": "‧˚꒰  letters  ⋮ ⌗  ┆  010",
         "type": 4,
-        "position": 12,
+        "position": 13,
         "parentId": null
-      },
-      {
-        "id": "1527135841208766545",
-        "name": "ticket-0008",
-        "type": 0,
-        "position": 6,
-        "parentId": "1453085393791615039"
       },
       {
         "id": "1479361874083450900",
         "name": "Pride area",
         "type": 2,
-        "position": 12,
+        "position": 13,
         "parentId": "1455571375791149078"
       },
       {
         "id": "1451895287160242318",
         "name": "⸝⸝゛mediaㆍ︵",
         "type": 0,
-        "position": 10,
+        "position": 12,
+        "parentId": "1433710238350970971"
+      },
+      {
+        "id": "1557726622809850068",
+        "name": "┊mentalㆍwellbeingㆍ👥",
+        "type": 0,
+        "position": 6,
         "parentId": "1433710238350970971"
       },
       {
@@ -576,17 +639,10 @@
         "parentId": "1426561717034287206"
       },
       {
-        "id": "1465259078895931412",
-        "name": "𓏲-๋࣭-࣪-˖-˗ˏˋshellz-room˖᯽-݁˖",
-        "type": 0,
-        "position": 6,
-        "parentId": "1465036591033614591"
-      },
-      {
         "id": "1477928579408072845",
         "name": "Wifie's room",
         "type": 2,
-        "position": 13,
+        "position": 14,
         "parentId": "1455571375791149078"
       },
       {
@@ -642,14 +698,14 @@
         "id": "1500428878206992485",
         "name": "supreme-courtroom",
         "type": 0,
-        "position": 8,
+        "position": 9,
         "parentId": "1500384093949526066"
       },
       {
         "id": "1480263769371181087",
         "name": "╰►adachi-reis-classroom-a2‿𓈒ֵ۫𓏼ིྀ",
         "type": 0,
-        "position": 1,
+        "position": 0,
         "parentId": "1480262814697390080"
       },
       {
@@ -663,7 +719,7 @@
         "id": "1491163815465717902",
         "name": "zipˊsㆍgarden",
         "type": 0,
-        "position": 6,
+        "position": 7,
         "parentId": "1480261154772095216"
       },
       {
@@ -733,7 +789,7 @@
         "id": "1444796443851362455",
         "name": "‧˚꒰  fandoms  ⋮ ⌗  ┆  012",
         "type": 4,
-        "position": 14,
+        "position": 16,
         "parentId": null
       },
       {
@@ -742,6 +798,13 @@
         "type": 0,
         "position": 12,
         "parentId": "1426566274183467128"
+      },
+      {
+        "id": "1541488858514985120",
+        "name": "sushi's sleeping room",
+        "type": 2,
+        "position": 2,
+        "parentId": "1455571375791149078"
       },
       {
         "id": "1500380729417273344",
@@ -754,7 +817,7 @@
         "id": "1426552897138855937",
         "name": "┊✦゛discussions",
         "type": 0,
-        "position": 3,
+        "position": 4,
         "parentId": "1433710238350970971"
       },
       {
@@ -765,10 +828,17 @@
         "parentId": "1479252783139000442"
       },
       {
+        "id": "1539243733566890074",
+        "name": "embeds-dont-chat",
+        "type": 0,
+        "position": 15,
+        "parentId": null
+      },
+      {
         "id": "1500428727295938650",
         "name": "federal-courtroom-1",
         "type": 0,
-        "position": 6,
+        "position": 7,
         "parentId": "1500384093949526066"
       },
       {
@@ -789,7 +859,7 @@
         "id": "1479383716295086161",
         "name": "✦゛takesㆍ⌗",
         "type": 0,
-        "position": 7,
+        "position": 9,
         "parentId": "1433710238350970971"
       },
       {
@@ -814,24 +884,10 @@
         "parentId": "1455571375791149078"
       },
       {
-        "id": "1465259705319559332",
-        "name": "⇢-˗ˏˋ˖tsukasa-tenmas-room˖᯽-݁˖·",
-        "type": 0,
-        "position": 7,
-        "parentId": "1465036591033614591"
-      },
-      {
-        "id": "1465258696371212372",
-        "name": "⇢-˗ˏˋgolfballs-room-࿐ྂ",
-        "type": 0,
-        "position": 5,
-        "parentId": "1465036591033614591"
-      },
-      {
         "id": "1444060859709132870",
         "name": "‧˚꒰  object shows  ⋮ ⌗  ┆  016",
         "type": 4,
-        "position": 18,
+        "position": 20,
         "parentId": null
       },
       {
@@ -863,13 +919,6 @@
         "parentId": "1479254367512039588"
       },
       {
-        "id": "1536623972194451487",
-        "name": "closed-0012",
-        "type": 0,
-        "position": 9,
-        "parentId": "1453085393791615039"
-      },
-      {
         "id": "1426566414533398649",
         "name": "┆🌆·vent-art",
         "type": 0,
@@ -880,15 +929,8 @@
         "id": "1502194280532279417",
         "name": "YuriR1sh's empire",
         "type": 2,
-        "position": 7,
+        "position": 8,
         "parentId": "1455571375791149078"
-      },
-      {
-        "id": "1465038865688694803",
-        "name": "⇢-˗ˏˋ-center-࿐ྂ",
-        "type": 0,
-        "position": 2,
-        "parentId": "1465036591033614591"
       },
       {
         "id": "1497966673960108162",
@@ -901,21 +943,21 @@
         "id": "1426566274183467128",
         "name": "‧˚꒰  Art  Gallery  ⋮ ⌗  ┆  006",
         "type": 4,
-        "position": 8,
+        "position": 9,
         "parentId": null
       },
       {
-        "id": "1467119989923512351",
-        "name": "⇢-˗ˏˋ˖unusualrealitys-room᯽-݁˖·",
+        "id": "1562825689600761856",
+        "name": "verified-only-general",
         "type": 0,
-        "position": 9,
-        "parentId": "1465036591033614591"
+        "position": 1,
+        "parentId": "1562825448134680616"
       },
       {
         "id": "1426562827795038310",
         "name": "‧˚꒰  farlands  ⋮ ⌗  ┆  011",
         "type": 4,
-        "position": 13,
+        "position": 15,
         "parentId": null
       },
       {
@@ -943,7 +985,7 @@
         "id": "1500384507675545690",
         "name": "courtroom-2",
         "type": 0,
-        "position": 4,
+        "position": 5,
         "parentId": "1500384093949526066"
       },
       {
@@ -961,6 +1003,13 @@
         "parentId": "1426561448448102612"
       },
       {
+        "id": "1558866350934462494",
+        "name": "﹒ᴗ͈ˬᴗ͈﹕zheos-2",
+        "type": 0,
+        "position": 17,
+        "parentId": null
+      },
+      {
         "id": "1511593908415758417",
         "name": "🌀ㆍsong︲ofㆍthe︲day",
         "type": 0,
@@ -968,18 +1017,18 @@
         "parentId": "1480261154772095216"
       },
       {
+        "id": "1557793157448597614",
+        "name": "twmplate",
+        "type": 0,
+        "position": 0,
+        "parentId": "1557792674486952067"
+      },
+      {
         "id": "1475888301985759283",
         "name": "⋆✮❀˙⋆✮wifies˙s-notes-and-room⋆˚",
         "type": 0,
         "position": 4,
         "parentId": null
-      },
-      {
-        "id": "1531648022860140597",
-        "name": "ticket-0010",
-        "type": 0,
-        "position": 7,
-        "parentId": "1453085393791615039"
       },
       {
         "id": "1498668555397370027",
@@ -1017,10 +1066,17 @@
         "parentId": "1479254367512039588"
       },
       {
+        "id": "1568855316723138681",
+        "name": "┊✦゛merchant︲city",
+        "type": 0,
+        "position": 2,
+        "parentId": "1557792674486952067"
+      },
+      {
         "id": "1465260548143845532",
         "name": "⇢-aris-news-and-facts-board࿐ྂ",
         "type": 0,
-        "position": 10,
+        "position": 1,
         "parentId": "1465036591033614591"
       },
       {
@@ -1032,14 +1088,14 @@
       },
       {
         "id": "1425832188447952966",
-        "name": "┊ㆍnegativeㆍvent🫂",
+        "name": "┊ㆍnegativeㆍchannel🫂",
         "type": 0,
-        "position": 4,
+        "position": 5,
         "parentId": "1433710238350970971"
       },
       {
         "id": "1426572941742575787",
-        "name": "╰╮⸝𓏲annoucements‿𓈒ֵ۫𓏼ིྀ🪭",
+        "name": "➤ꫂ𐔌՞annoucements՞𐦯-𐔌՞🪭՞𐦯",
         "type": 0,
         "position": 0,
         "parentId": "1426562458188910602"
@@ -1097,7 +1153,7 @@
         "id": "1479774324662472814",
         "name": "Center household",
         "type": 2,
-        "position": 9,
+        "position": 10,
         "parentId": "1455571375791149078"
       },
       {
@@ -1118,28 +1174,28 @@
         "id": "1479085086447108146",
         "name": "┊✦゛positiveㆍvent",
         "type": 0,
-        "position": 5,
+        "position": 7,
         "parentId": "1433710238350970971"
       },
       {
+        "id": "1567205869500895342",
+        "name": "matcha-and-sunny’s︲forums-news",
+        "type": 15,
+        "position": 3,
+        "parentId": "1480261154772095216"
+      },
+      {
         "id": "1447097912331993272",
-        "name": "╰►⸝⸝minor-annouces⸙͎۪۫-⊰🪭",
+        "name": "╰►𐔌՞minor-annouces⋆՞𐦯",
         "type": 0,
         "position": 1,
         "parentId": "1426562458188910602"
       },
       {
-        "id": "1465039006214394027",
-        "name": "꒷︶꒷꒥꒷‧₊˚꒷︶꒷꒥꒷‧₊˚꒷︶꒷꒥꒷‧₊˚꒷︶꒷꒥",
-        "type": 0,
-        "position": 4,
-        "parentId": "1465036591033614591"
-      },
-      {
         "id": "1455571454195400864",
         "name": "living-room",
         "type": 2,
-        "position": 11,
+        "position": 12,
         "parentId": "1455571375791149078"
       },
       {
@@ -1237,7 +1293,7 @@
         "id": "1510923873116491836",
         "name": "family-court",
         "type": 0,
-        "position": 10,
+        "position": 11,
         "parentId": "1500384093949526066"
       },
       {
@@ -1293,7 +1349,7 @@
         "id": "1439699380398592162",
         "name": "‧˚꒰  Arcade  ⋮ ⌗  ┆  008",
         "type": 4,
-        "position": 10,
+        "position": 11,
         "parentId": null
       },
       {
@@ -1307,14 +1363,14 @@
         "id": "1500385000737214484",
         "name": "jail",
         "type": 0,
-        "position": 5,
+        "position": 6,
         "parentId": "1500384093949526066"
       },
       {
         "id": "1433708390877495409",
         "name": "‧˚꒰  crowd  talk  ⋮ ⌗  ┆  009",
         "type": 4,
-        "position": 11,
+        "position": 12,
         "parentId": null
       },
       {
@@ -1339,67 +1395,11 @@
         "parentId": null
       },
       {
-        "id": "1467820203038740480",
-        "name": "⇢-˗ˏˋ˖painty-room᯽-݁˖·",
+        "id": "1563316754850254908",
+        "name": "゛⋆-candyland︵゛",
         "type": 0,
-        "position": 11,
-        "parentId": "1465036591033614591"
-      },
-      {
-        "id": "1473690726079529041",
-        "name": "⋆˙⋆spoke˙s-investigation-room⋆˚",
-        "type": 0,
-        "position": 6,
-        "parentId": null
-      },
-      {
-        "id": "1412723393979224094",
-        "name": "┆💠·rp-inanimate-insanity-lobby",
-        "type": 0,
-        "position": 1,
-        "parentId": "1444060859709132870"
-      },
-      {
-        "id": "1412094909489348608",
-        "name": "┆🗣️·debate·object·shows·or·fandoms",
-        "type": 15,
-        "position": 5,
-        "parentId": "1444796443851362455"
-      },
-      {
-        "id": "1502645541555933335",
-        "name": "☆┆⏤͟͟͞͞-staffmod-shenanigans┆✻▸🪭",
-        "type": 0,
-        "position": 6,
-        "parentId": "1426562458188910602"
-      },
-      {
-        "id": "1526684295962431690",
-        "name": "Aero",
-        "type": 4,
         "position": 20,
-        "parentId": null
-      },
-      {
-        "id": "1439091498669838367",
-        "name": "‧˚꒰  Server's Board  ⋮ ⌗ ┆ 002",
-        "type": 4,
-        "position": 4,
-        "parentId": null
-      },
-      {
-        "id": "1496006621292138636",
-        "name": "🧷ㆍcosmics︲lifeㆍadvice︲tips",
-        "type": 0,
-        "position": 1,
         "parentId": "1480261154772095216"
-      },
-      {
-        "id": "1535653178161369208",
-        "name": "police-department",
-        "type": 0,
-        "position": 11,
-        "parentId": "1500384093949526066"
       }
     ],
     "roles": [
@@ -1408,7 +1408,7 @@
         "name": "୨୧₊⁺﹒13  below  ₊ ᡣ𐭩",
         "color": 16569042,
         "permissions": "0",
-        "position": 62,
+        "position": 80,
         "hoist": false,
         "mentionable": false
       },
@@ -1417,7 +1417,7 @@
         "name": "ʚ 💸 ﹕",
         "color": 3134105,
         "permissions": "0",
-        "position": 9,
+        "position": 28,
         "hoist": false,
         "mentionable": false
       },
@@ -1426,7 +1426,7 @@
         "name": "ʚ 🌌 ﹕",
         "color": 7803759,
         "permissions": "0",
-        "position": 17,
+        "position": 36,
         "hoist": false,
         "mentionable": false
       },
@@ -1435,7 +1435,7 @@
         "name": "🩷﹒⌗﹒Female ⸝⸝",
         "color": 16762865,
         "permissions": "0",
-        "position": 66,
+        "position": 84,
         "hoist": false,
         "mentionable": false
       },
@@ -1444,16 +1444,16 @@
         "name": "ʚ 💜 ﹕",
         "color": 8599757,
         "permissions": "0",
-        "position": 6,
+        "position": 25,
         "hoist": false,
         "mentionable": false
       },
       {
         "id": "1453227679640715406",
-        "name": "﹒⌗﹒co - owner  ⸝⸝  🪽",
+        "name": "𓎐゛﹒co-ownerᣟ ๑𓏼",
         "color": 10597887,
         "permissions": "1721826618638327",
-        "position": 90,
+        "position": 109,
         "hoist": true,
         "mentionable": false
       },
@@ -1462,7 +1462,7 @@
         "name": "ʚ 🥝 ﹕",
         "color": 10595396,
         "permissions": "0",
-        "position": 11,
+        "position": 30,
         "hoist": false,
         "mentionable": false
       },
@@ -1471,7 +1471,7 @@
         "name": "彡꒰   pink   ꒱ 🍥",
         "color": 16697574,
         "permissions": "0",
-        "position": 69,
+        "position": 87,
         "hoist": false,
         "mentionable": false
       },
@@ -1480,7 +1480,7 @@
         "name": "彡꒰   purple   ꒱ 🍇",
         "color": 12217341,
         "permissions": "0",
-        "position": 70,
+        "position": 88,
         "hoist": false,
         "mentionable": false
       },
@@ -1489,7 +1489,7 @@
         "name": "彡꒰   cyan   ꒱ 💎",
         "color": 9163263,
         "permissions": "0",
-        "position": 71,
+        "position": 89,
         "hoist": false,
         "mentionable": false
       },
@@ -1498,7 +1498,7 @@
         "name": "ʚ 🦚 ﹕",
         "color": 629608,
         "permissions": "0",
-        "position": 21,
+        "position": 40,
         "hoist": false,
         "mentionable": false
       },
@@ -1507,7 +1507,7 @@
         "name": ".✦ ݁˖ ︴They ﾉ Them    𐦯",
         "color": 9331372,
         "permissions": "0",
-        "position": 56,
+        "position": 74,
         "hoist": false,
         "mentionable": false
       },
@@ -1516,7 +1516,7 @@
         "name": "ʚ 💙 ﹕",
         "color": 2386891,
         "permissions": "0",
-        "position": 8,
+        "position": 27,
         "hoist": false,
         "mentionable": false
       },
@@ -1525,7 +1525,7 @@
         "name": "‧˚꒰  lazzlingss ୭ ˚. ᵎᵎ",
         "color": 0,
         "permissions": "0",
-        "position": 86,
+        "position": 104,
         "hoist": true,
         "mentionable": false
       },
@@ -1534,7 +1534,7 @@
         "name": "୨୧₊⁺﹒13  above  ₊ ᡣ𐭩",
         "color": 16760767,
         "permissions": "0",
-        "position": 61,
+        "position": 79,
         "hoist": false,
         "mentionable": false
       },
@@ -1543,7 +1543,7 @@
         "name": "ʚ 🧼 ﹕",
         "color": 11874740,
         "permissions": "0",
-        "position": 5,
+        "position": 24,
         "hoist": false,
         "mentionable": false
       },
@@ -1552,16 +1552,25 @@
         "name": "ʚ 🫐 ﹕",
         "color": 2366340,
         "permissions": "0",
-        "position": 19,
+        "position": 38,
         "hoist": false,
         "mentionable": false
       },
       {
         "id": "1532635501469634580",
-        "name": "ʚ 🥕 ﹕",
+        "name": "ʚ 🥕 ﹕orange",
         "color": 16231289,
         "permissions": "0",
-        "position": 2,
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1538505005106073600",
+        "name": "ʚ 🪻 ﹕",
+        "color": 12022015,
+        "permissions": "0",
+        "position": 14,
         "hoist": false,
         "mentionable": false
       },
@@ -1570,7 +1579,7 @@
         "name": "彡꒰   orange   ꒱ 📙",
         "color": 16755294,
         "permissions": "0",
-        "position": 76,
+        "position": 94,
         "hoist": false,
         "mentionable": false
       },
@@ -1579,7 +1588,7 @@
         "name": "彡꒰   blue   ꒱ 🫐",
         "color": 5858559,
         "permissions": "0",
-        "position": 72,
+        "position": 90,
         "hoist": false,
         "mentionable": false
       },
@@ -1588,7 +1597,7 @@
         "name": "୨୧₊˗ˏˋ ꒰ VERIFIED AGE (15+!! ) ꒱ ˎˊ˗  ₊ ᡣ",
         "color": 16777215,
         "permissions": "1720707884502593",
-        "position": 28,
+        "position": 47,
         "hoist": false,
         "mentionable": false
       },
@@ -1597,7 +1606,7 @@
         "name": "ʚ 🍧 ﹕",
         "color": 14436996,
         "permissions": "0",
-        "position": 4,
+        "position": 23,
         "hoist": false,
         "mentionable": false
       },
@@ -1606,7 +1615,7 @@
         "name": "˗ˏˋ ꒰ daily checkup ꒱ ˎˊ˗",
         "color": 3447003,
         "permissions": "1720707884502593",
-        "position": 54,
+        "position": 72,
         "hoist": false,
         "mentionable": false
       },
@@ -1615,7 +1624,7 @@
         "name": "```Evilfies [OWNER.]```",
         "color": 0,
         "permissions": "1721835208572927",
-        "position": 91,
+        "position": 110,
         "hoist": false,
         "mentionable": true
       },
@@ -1624,7 +1633,7 @@
         "name": "★☽✩✧୧˚ 𝑭𝑨𝑵 / 𝑶𝑾𝑵𝑬𝑹 ˚୨✧✩☾★",
         "color": 14365748,
         "permissions": "4360658820005887",
-        "position": 92,
+        "position": 111,
         "hoist": true,
         "mentionable": true
       },
@@ -1633,7 +1642,43 @@
         "name": ".✦ ݁˖ ︴He ﾉ Him    𐦯",
         "color": 3447003,
         "permissions": "0",
-        "position": 57,
+        "position": 75,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557791951367962734",
+        "name": "#MYSTERYwrotee",
+        "color": 15844367,
+        "permissions": "1720707884502593",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551192358022815885",
+        "name": "Femboy",
+        "color": 16122111,
+        "permissions": "0",
+        "position": 7,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1555997156786053170",
+        "name": "Judge",
+        "color": 11027200,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1555997483732041799",
+        "name": "Defense",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 4,
         "hoist": false,
         "mentionable": false
       },
@@ -1642,7 +1687,7 @@
         "name": "💖﹒⌗﹒others ⸝⸝",
         "color": 16775345,
         "permissions": "0",
-        "position": 63,
+        "position": 81,
         "hoist": false,
         "mentionable": false
       },
@@ -1651,7 +1696,16 @@
         "name": "彡꒰   yellow   ꒱ 🌼",
         "color": 16771453,
         "permissions": "0",
-        "position": 75,
+        "position": 93,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1538504036247150662",
+        "name": "ʚ 🍏 ﹕",
+        "color": 13162065,
+        "permissions": "0",
+        "position": 19,
         "hoist": false,
         "mentionable": false
       },
@@ -1659,8 +1713,8 @@
         "id": "1493017567105646662",
         "name": ".𐔌 Moderator  𐦯 +",
         "color": 0,
-        "permissions": "6225407187087319",
-        "position": 89,
+        "permissions": "8582779175956439",
+        "position": 107,
         "hoist": true,
         "mentionable": false
       },
@@ -1669,7 +1723,7 @@
         "name": "Xanadu",
         "color": 6063187,
         "permissions": "1720707884502593",
-        "position": 78,
+        "position": 96,
         "hoist": false,
         "mentionable": false
       },
@@ -1678,7 +1732,7 @@
         "name": "୨୧₊⁺﹒not  telling   ₊ ᡣ𐭩",
         "color": 16769266,
         "permissions": "0",
-        "position": 59,
+        "position": 77,
         "hoist": false,
         "mentionable": false
       },
@@ -1687,7 +1741,7 @@
         "name": "彡꒰   gray   ꒱ 🍙",
         "color": 10066329,
         "permissions": "0",
-        "position": 67,
+        "position": 85,
         "hoist": false,
         "mentionable": false
       },
@@ -1696,16 +1750,25 @@
         "name": "FLAMEFRAGS",
         "color": 1787006,
         "permissions": "1720707884502593",
-        "position": 74,
+        "position": 92,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1555997433585213490",
+        "name": "Prosecuting",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 5,
         "hoist": false,
         "mentionable": false
       },
       {
         "id": "1532635913929359430",
-        "name": "ʚ 🍋 ﹕",
+        "name": "ʚ 🍋 ﹕yellow",
         "color": 16765045,
         "permissions": "0",
-        "position": 12,
+        "position": 31,
         "hoist": false,
         "mentionable": false
       },
@@ -1714,7 +1777,7 @@
         "name": "ʚ 💗 ﹕",
         "color": 11279702,
         "permissions": "0",
-        "position": 16,
+        "position": 35,
         "hoist": false,
         "mentionable": false
       },
@@ -1723,7 +1786,7 @@
         "name": "ʚ 🍌 ﹕",
         "color": 16768168,
         "permissions": "0",
-        "position": 1,
+        "position": 20,
         "hoist": false,
         "mentionable": false
       },
@@ -1732,7 +1795,7 @@
         "name": "ʚ 🥬 ﹕",
         "color": 5088050,
         "permissions": "0",
-        "position": 10,
+        "position": 29,
         "hoist": false,
         "mentionable": false
       },
@@ -1741,7 +1804,7 @@
         "name": "Avery — [ SERVER OWNER. ]",
         "color": 2966145,
         "permissions": "1721835208572927",
-        "position": 93,
+        "position": 112,
         "hoist": true,
         "mentionable": false
       },
@@ -1750,7 +1813,16 @@
         "name": "ʚ 🌃 ﹕",
         "color": 4141528,
         "permissions": "0",
-        "position": 7,
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1538504562124652564",
+        "name": "ʚ ☄️ ﹕",
+        "color": 7713012,
+        "permissions": "0",
+        "position": 16,
         "hoist": false,
         "mentionable": false
       },
@@ -1759,7 +1831,7 @@
         "name": "⇢ ˗ˏˋ CANDIDATE ! ࿐ྂ",
         "color": 3066993,
         "permissions": "0",
-        "position": 52,
+        "position": 70,
         "hoist": false,
         "mentionable": false
       },
@@ -1768,8 +1840,17 @@
         "name": "𐔌 Trial - Mod 𐦯",
         "color": 10070709,
         "permissions": "1721807559716807",
-        "position": 88,
+        "position": 106,
         "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1538505450373255209",
+        "name": "ʚ 💌 ﹕",
+        "color": 16752068,
+        "permissions": "0",
+        "position": 12,
+        "hoist": false,
         "mentionable": false
       },
       {
@@ -1777,7 +1858,7 @@
         "name": "୧ °  EVENT PING  ‿   ⸝⸝",
         "color": 13107093,
         "permissions": "0",
-        "position": 33,
+        "position": 51,
         "hoist": false,
         "mentionable": false
       },
@@ -1786,7 +1867,7 @@
         "name": "ʚ 🌰 ﹕",
         "color": 6828843,
         "permissions": "0",
-        "position": 15,
+        "position": 34,
         "hoist": false,
         "mentionable": false
       },
@@ -1795,16 +1876,16 @@
         "name": "🌺 CANDYLAND ! 💫",
         "color": 16506349,
         "permissions": "1720707884502593",
-        "position": 53,
+        "position": 71,
         "hoist": false,
         "mentionable": false
       },
       {
         "id": "1532635000183328788",
-        "name": "ʚ 🥐 ﹕",
+        "name": "ʚ 🥐 ﹕orange",
         "color": 9582893,
         "permissions": "0",
-        "position": 25,
+        "position": 44,
         "hoist": false,
         "mentionable": false
       },
@@ -1813,25 +1894,52 @@
         "name": "💙﹒⌗﹒male ⸝⸝",
         "color": 10935551,
         "permissions": "0",
-        "position": 64,
+        "position": 82,
         "hoist": false,
         "mentionable": false
+      },
+      {
+        "id": "1538505631370322001",
+        "name": "ʚ 🪷 ﹕",
+        "color": 15896705,
+        "permissions": "0",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542115182082531348",
+        "name": "![ KING C00LK1D!!! ]!",
+        "color": 12927297,
+        "permissions": "1721835208572927",
+        "position": 9,
+        "hoist": true,
+        "mentionable": true
       },
       {
         "id": "1532637900175577231",
         "name": "ʚ 💧 ﹕",
         "color": 1327752,
         "permissions": "0",
-        "position": 20,
+        "position": 39,
         "hoist": false,
         "mentionable": false
       },
       {
         "id": "1532636587740102656",
-        "name": "ʚ 🥮 ﹕",
+        "name": "ʚ 🥮 ﹕yellow",
         "color": 9988903,
         "permissions": "0",
-        "position": 24,
+        "position": 43,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1567810315410866176",
+        "name": "Pineapple",
+        "color": 16775335,
+        "permissions": "0",
+        "position": 1,
         "hoist": false,
         "mentionable": false
       },
@@ -1840,16 +1948,25 @@
         "name": "stupid botss",
         "color": 0,
         "permissions": "8864262742605823",
-        "position": 85,
+        "position": 103,
         "hoist": true,
         "mentionable": false
       },
       {
+        "id": "1538504199426408608",
+        "name": "ʚ 🍃 ﹕",
+        "color": 7921752,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
         "id": "1439097747482476595",
-        "name": "彡꒰   red   ꒱ 🔖",
+        "name": "彡꒰   red   ꒱ ☎",
         "color": 16726843,
         "permissions": "0",
-        "position": 77,
+        "position": 95,
         "hoist": false,
         "mentionable": false
       },
@@ -1858,16 +1975,16 @@
         "name": "彡꒰   green   ꒱ 🍀",
         "color": 12058501,
         "permissions": "0",
-        "position": 73,
+        "position": 91,
         "hoist": false,
         "mentionable": false
       },
       {
         "id": "1532633745927049216",
-        "name": "ʚ 🍫 ﹕",
+        "name": "ʚ 🍫 ﹕red",
         "color": 7679022,
         "permissions": "0",
-        "position": 26,
+        "position": 45,
         "hoist": false,
         "mentionable": false
       },
@@ -1876,7 +1993,7 @@
         "name": "➤ Charlie domplur . ˚〃  ᩙᩙ      ◠",
         "color": 16770911,
         "permissions": "1720707884502593",
-        "position": 79,
+        "position": 97,
         "hoist": false,
         "mentionable": false
       },
@@ -1885,16 +2002,25 @@
         "name": "彡꒰   brown   ꒱ 🍪",
         "color": 11230524,
         "permissions": "0",
-        "position": 68,
+        "position": 86,
         "hoist": false,
         "mentionable": false
       },
       {
+        "id": "1544269534951772281",
+        "name": "🪽  ゛the TRUE owner /jㆍ# ︵",
+        "color": 0,
+        "permissions": "0",
+        "position": 108,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
         "id": "1532634685845536788",
-        "name": "ʚ 🍒 ﹕",
+        "name": "ʚ 🍒 ﹕red",
         "color": 16156038,
         "permissions": "0",
-        "position": 3,
+        "position": 22,
         "hoist": false,
         "mentionable": false
       },
@@ -1903,7 +2029,7 @@
         "name": "୨୧₊˗ˏˋ ꒰ VERIFIED AGE (13+!!! ) ꒱ ˎˊ˗  ₊ ᡣ",
         "color": 16777215,
         "permissions": "1720707884502593",
-        "position": 30,
+        "position": 49,
         "hoist": false,
         "mentionable": false
       },
@@ -1912,16 +2038,16 @@
         "name": ".✦ ݁˖ ︴It ﾉ Its    𐦯",
         "color": 8701111,
         "permissions": "0",
-        "position": 55,
+        "position": 73,
         "hoist": false,
         "mentionable": false
       },
       {
         "id": "1532634228125339768",
-        "name": "ʚ 🍓 ﹕",
+        "name": "ʚ 🍓 ﹕red",
         "color": 11679296,
         "permissions": "0",
-        "position": 14,
+        "position": 33,
         "hoist": false,
         "mentionable": false
       },
@@ -1930,7 +2056,7 @@
         "name": "ʚ 🌲 ﹕",
         "color": 3170081,
         "permissions": "0",
-        "position": 22,
+        "position": 41,
         "hoist": false,
         "mentionable": false
       },
@@ -1939,7 +2065,7 @@
         "name": "CHANCE GAMBLER COOLIO!!!",
         "color": 0,
         "permissions": "1720707884502593",
-        "position": 80,
+        "position": 98,
         "hoist": false,
         "mentionable": false
       },
@@ -1948,7 +2074,16 @@
         "name": ".✦ ݁˖ ︴She ﾉ Her    𐦯",
         "color": 13463948,
         "permissions": "0",
-        "position": 58,
+        "position": 76,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1538504811761242152",
+        "name": "ʚ 🔮 ﹕",
+        "color": 7365628,
+        "permissions": "0",
+        "position": 15,
         "hoist": false,
         "mentionable": false
       },
@@ -1957,16 +2092,34 @@
         "name": "ʚ 🎍 ﹕",
         "color": 6250274,
         "permissions": "0",
-        "position": 23,
+        "position": 42,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1538505259389947955",
+        "name": "ʚ 🌺 ﹕",
+        "color": 16022772,
+        "permissions": "0",
+        "position": 13,
         "hoist": false,
         "mentionable": false
       },
       {
         "id": "1526872447347851294",
-        "name": "୨୧₊˗ˏˋ ꒰ VERIFIED AGE (12-13!! ) ꒱ ˎˊ˗  ₊ ᡣ",
+        "name": "୨୧₊˗ˏˋ ꒰ VERIFIED AGE (12-)(near: 13-14!! ) ꒱ ˎˊ˗  ₊ ᡣ",
         "color": 16514559,
         "permissions": "1720707884502593",
-        "position": 29,
+        "position": 48,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1538504384307011656",
+        "name": "ʚ 🌎 ﹕",
+        "color": 7536589,
+        "permissions": "0",
+        "position": 17,
         "hoist": false,
         "mentionable": false
       },
@@ -1975,34 +2128,7 @@
         "name": "୨୧₊⁺﹒18  +  ₊ ᡣ𐭩",
         "color": 16762327,
         "permissions": "0",
-        "position": 60,
-        "hoist": false,
-        "mentionable": false
-      },
-      {
-        "id": "1439097272443998331",
-        "name": "💜﹒⌗﹒non-binary ⸝⸝",
-        "color": 13669375,
-        "permissions": "0",
-        "position": 65,
-        "hoist": false,
-        "mentionable": false
-      },
-      {
-        "id": "1532635240470810625",
-        "name": "ʚ 🍊 ﹕",
-        "color": 13329213,
-        "permissions": "0",
-        "position": 13,
-        "hoist": false,
-        "mentionable": false
-      },
-      {
-        "id": "1532638496433635358",
-        "name": "ʚ 🍇 ﹕",
-        "color": 4395380,
-        "permissions": "0",
-        "position": 18,
+        "position": 78,
         "hoist": false,
         "mentionable": false
       },
@@ -2011,11 +2137,38 @@
         "name": ".✦ ˙⤷ ROLEPLAYER ᡣ𐭩 ˎˊ⟡ᯓ⋆˚꩜｡",
         "color": 10354549,
         "permissions": "1720707884502593",
-        "position": 51,
+        "position": 69,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1439097272443998331",
+        "name": "💜﹒⌗﹒non-binary ⸝⸝",
+        "color": 13669375,
+        "permissions": "0",
+        "position": 83,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1532635240470810625",
+        "name": "ʚ 🍊 ﹕orange",
+        "color": 13329213,
+        "permissions": "0",
+        "position": 32,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1532638496433635358",
+        "name": "ʚ 🍇 ﹕",
+        "color": 4395380,
+        "permissions": "0",
+        "position": 37,
         "hoist": false,
         "mentionable": false
       }
     ],
-    "updated": 1786642124057
+    "updated": 1796964268030
   }
 }

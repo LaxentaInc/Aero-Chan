@@ -1,0 +1,199 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1325957799267532864",
+        "name": "Chat🕯",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1325957799267532865",
+        "name": "Voice Chat ☎",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1325957799267532866",
+        "name": "general🗝",
+        "type": 0,
+        "position": 0,
+        "parentId": "1325957799267532864"
+      },
+      {
+        "id": "1325957799267532867",
+        "name": "Publico 📞",
+        "type": 2,
+        "position": 1,
+        "parentId": "1325957799267532865"
+      },
+      {
+        "id": "1325958767162032248",
+        "name": "multimedia⏱",
+        "type": 0,
+        "position": 1,
+        "parentId": "1325957799267532864"
+      },
+      {
+        "id": "1325959618282786816",
+        "name": "comandos👾",
+        "type": 0,
+        "position": 2,
+        "parentId": "1325957799267532864"
+      },
+      {
+        "id": "1325963930069372988",
+        "name": "storytimes🛫",
+        "type": 0,
+        "position": 3,
+        "parentId": "1325957799267532864"
+      },
+      {
+        "id": "1325965641769025652",
+        "name": "Extra 💌",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1325967503586885753",
+        "name": "dibujos🎨",
+        "type": 0,
+        "position": 0,
+        "parentId": "1325965641769025652"
+      },
+      {
+        "id": "1325967645845225593",
+        "name": "memes😆",
+        "type": 0,
+        "position": 1,
+        "parentId": "1325965641769025652"
+      },
+      {
+        "id": "1325967727608991754",
+        "name": "edits🎞",
+        "type": 0,
+        "position": 2,
+        "parentId": "1325965641769025652"
+      },
+      {
+        "id": "1325967856571256855",
+        "name": "juegos🗃",
+        "type": 0,
+        "position": 3,
+        "parentId": "1325965641769025652"
+      },
+      {
+        "id": "1325971342281150556",
+        "name": "•◌•◌•◌•◌•◌•◌•◌•★•◌•◌•◌•◌•◌•◌•◌•",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1325971439592935507",
+        "name": "bienvenida🗑",
+        "type": 0,
+        "position": 0,
+        "parentId": "1325971342281150556"
+      },
+      {
+        "id": "1325971543871717407",
+        "name": "despedida🏯",
+        "type": 0,
+        "position": 1,
+        "parentId": "1325971342281150556"
+      },
+      {
+        "id": "1326946486520647761",
+        "name": "Chilling☕",
+        "type": 2,
+        "position": 0,
+        "parentId": "1325957799267532865"
+      },
+      {
+        "id": "1385784438742581369",
+        "name": "roles-🦇",
+        "type": 0,
+        "position": 4,
+        "parentId": "1325965641769025652"
+      },
+      {
+        "id": "1541907587174498375",
+        "name": "☙intro-★",
+        "type": 15,
+        "position": 0,
+        "parentId": "1541907717327687762"
+      },
+      {
+        "id": "1541907717327687762",
+        "name": "«────── « ⋅ʚ♡ɞ⋅ » ──────»",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1546268848842604565",
+        "name": "lol",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1546268851782557817",
+        "name": "Aero",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1546268854504792146",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1546268851782557817"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1326947785391472687",
+        "name": "🍵",
+        "color": 0,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1385786601631649803",
+        "name": "Memero 😆",
+        "color": 0,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1385786733244841994",
+        "name": "Artista 🎨",
+        "color": 0,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1385786823099547740",
+        "name": "Artista 🎨",
+        "color": 12745742,
+        "permissions": "0",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1790021449523
+  }
+}

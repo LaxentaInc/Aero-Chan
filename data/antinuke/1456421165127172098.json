@@ -23,13 +23,6 @@
         "parentId": "1456421166335004864"
       },
       {
-        "id": "1456421166335004867",
-        "name": "𝐌𝐮𝐬𝐢𝐜",
-        "type": 0,
-        "position": 2,
-        "parentId": "1456421166335004864"
-      },
-      {
         "id": "1456421166335004868",
         "name": "Voice Channels",
         "type": 4,
@@ -54,28 +47,21 @@
         "id": "1456422227187597385",
         "name": "𝐌𝐞𝐦𝐞𝐬",
         "type": 0,
-        "position": 3,
-        "parentId": "1456421166335004864"
-      },
-      {
-        "id": "1456422473666134235",
-        "name": "𝐀𝐝𝐯𝐢𝐜𝐞",
-        "type": 0,
-        "position": 4,
+        "position": 2,
         "parentId": "1456421166335004864"
       },
       {
         "id": "1456423058280808651",
         "name": "𝐈𝐧𝐭𝐫𝐨𝐬",
         "type": 0,
-        "position": 5,
+        "position": 3,
         "parentId": "1456421166335004864"
       },
       {
         "id": "1456424815928807570",
         "name": "𝐑𝐮𝐥𝐞𝐬",
         "type": 0,
-        "position": 6,
+        "position": 4,
         "parentId": "1456421166335004864"
       },
       {
@@ -89,14 +75,14 @@
         "id": "1456428231057215611",
         "name": "𝐋𝐞𝐭-𝐦𝐞-𝐤𝐧𝐨𝐰-𝐰𝐡𝐚𝐭-𝐢-𝐬𝐡𝐨𝐮𝐥𝐝-𝐚𝐝𝐝",
         "type": 0,
-        "position": 7,
+        "position": 5,
         "parentId": "1456421166335004864"
       },
       {
         "id": "1456428319892574270",
         "name": "𝐑𝐚𝐧𝐝𝐨𝐦",
         "type": 0,
-        "position": 8,
+        "position": 6,
         "parentId": "1456421166335004864"
       },
       {
@@ -119,6 +105,27 @@
         "type": 5,
         "position": 1,
         "parentId": null
+      },
+      {
+        "id": "1544841775779156122",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1544841778111451176",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1544841775779156122"
+      },
+      {
+        "id": "1544841779491115068",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1544841775779156122"
       }
     ],
     "roles": [
@@ -127,7 +134,7 @@
         "name": "Pronouns",
         "color": 1146986,
         "permissions": "0",
-        "position": 6,
+        "position": 7,
         "hoist": false,
         "mentionable": false
       },
@@ -136,7 +143,7 @@
         "name": "Blue",
         "color": 655615,
         "permissions": "0",
-        "position": 5,
+        "position": 6,
         "hoist": false,
         "mentionable": false
       },
@@ -145,7 +152,7 @@
         "name": "new role",
         "color": 1752220,
         "permissions": "0",
-        "position": 4,
+        "position": 5,
         "hoist": false,
         "mentionable": false
       },
@@ -154,7 +161,7 @@
         "name": "new role",
         "color": 3066993,
         "permissions": "0",
-        "position": 3,
+        "position": 4,
         "hoist": false,
         "mentionable": false
       },
@@ -163,11 +170,11 @@
         "name": "new role",
         "color": 3447003,
         "permissions": "0",
-        "position": 2,
+        "position": 3,
         "hoist": false,
         "mentionable": false
       }
     ],
-    "updated": 1786642123800
+    "updated": 1796964267490
   }
 }

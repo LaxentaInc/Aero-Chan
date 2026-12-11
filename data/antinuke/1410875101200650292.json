@@ -1,0 +1,141 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1410875101859287082",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1410875101859287083",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1410875101859287084",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1410875101859287082"
+      },
+      {
+        "id": "1410875101859287085",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1410875101859287083"
+      },
+      {
+        "id": "1417665833798205602",
+        "name": "keep-track",
+        "type": 0,
+        "position": 2,
+        "parentId": "1410875101859287082"
+      },
+      {
+        "id": "1449585970176458842",
+        "name": "birthdays",
+        "type": 0,
+        "position": 3,
+        "parentId": "1410875101859287082"
+      },
+      {
+        "id": "1469087566144864461",
+        "name": "post-to-tradeing",
+        "type": 0,
+        "position": 4,
+        "parentId": "1410875101859287082"
+      },
+      {
+        "id": "1471054275684732971",
+        "name": "anamation-audios",
+        "type": 0,
+        "position": 5,
+        "parentId": "1410875101859287082"
+      },
+      {
+        "id": "1473079857012281354",
+        "name": "commands",
+        "type": 0,
+        "position": 6,
+        "parentId": "1410875101859287082"
+      },
+      {
+        "id": "1501792271421669396",
+        "name": "art-shit",
+        "type": 0,
+        "position": 7,
+        "parentId": "1410875101859287082"
+      },
+      {
+        "id": "1544548153414524950",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1544548155817861121",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1544548153414524950"
+      },
+      {
+        "id": "1558968487702044693",
+        "name": "aniimo",
+        "type": 0,
+        "position": 8,
+        "parentId": "1410875101859287082"
+      },
+      {
+        "id": "1566539460869365892",
+        "name": "image-save",
+        "type": 0,
+        "position": 9,
+        "parentId": "1410875101859287082"
+      },
+      {
+        "id": "1567649218120655030",
+        "name": "mlp",
+        "type": 0,
+        "position": 10,
+        "parentId": "1410875101859287082"
+      },
+      {
+        "id": "1569897137830105129",
+        "name": "trot-of",
+        "type": 0,
+        "position": 11,
+        "parentId": "1410875101859287082"
+      },
+      {
+        "id": "1572131536726265866",
+        "name": "just-projects",
+        "type": 0,
+        "position": 12,
+        "parentId": "1410875101859287082"
+      },
+      {
+        "id": "1572355240752185514",
+        "name": "trait-bases",
+        "type": 0,
+        "position": 1,
+        "parentId": "1410875101859287082"
+      },
+      {
+        "id": "1579783049510658130",
+        "name": "gae",
+        "type": 0,
+        "position": 13,
+        "parentId": "1410875101859287082"
+      }
+    ],
+    "roles": [],
+    "updated": 1796964267470
+  }
+}

@@ -189,12 +189,6 @@
         "type": 0,
         "position": 2,
         "parentId": "1474248588921012284"
-      },
-      {
-        "id": "1533699521291227147",
-        "name": "Confession Replies (#474)",
-        "type": 11,
-        "parentId": "1474231628346691835"
       }
     ],
     "roles": [
@@ -289,6 +283,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1786642124010
+    "updated": 1796964267920
   }
 }

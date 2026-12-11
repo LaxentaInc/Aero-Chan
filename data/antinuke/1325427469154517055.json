@@ -101,7 +101,7 @@
       },
       {
         "id": "1348246085264740382",
-        "name": "modmail-log",
+        "name": "___hidden___",
         "type": 0,
         "position": 0,
         "parentId": "1348246083142287404"
@@ -255,7 +255,7 @@
       },
       {
         "id": "1348246083142287404",
-        "name": "ModMail",
+        "name": "___hidden___",
         "type": 4,
         "position": 6,
         "parentId": null
@@ -432,6 +432,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1786642123917
+    "updated": 1796964267751
   }
 }

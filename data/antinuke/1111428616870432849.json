@@ -1,0 +1,55 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1111428617310847036",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1111428617310847037",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1111428617310847038",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1111428617310847036"
+      },
+      {
+        "id": "1111428617310847039",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1111428617310847037"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1277341043880366171",
+        "name": "Squad captain",
+        "color": 10038562,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1277342636482498621",
+        "name": "Battalion commander",
+        "color": 15844367,
+        "permissions": "2108859006582783",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796964267145
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1479838556963999894",
+        "name": "Canali testuali",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1479838556963999895",
+        "name": "Canali vocali",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1479838556963999898",
+        "name": "Generale",
+        "type": 2,
+        "position": 0,
+        "parentId": "1479838556963999895"
+      },
+      {
+        "id": "1479841170350932148",
+        "name": "generale",
+        "type": 0,
+        "position": 0,
+        "parentId": "1479838556963999894"
+      }
+    ],
+    "roles": [],
+    "updated": 1796964267540
+  }
+}

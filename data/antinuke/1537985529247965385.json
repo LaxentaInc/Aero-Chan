@@ -1,0 +1,189 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1537985530376093727",
+        "name": "Canales de texto",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1537985530376093728",
+        "name": "Canales de voz",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1537985530376093729",
+        "name": "bienvenidas",
+        "type": 0,
+        "position": 0,
+        "parentId": "1537990400042864710"
+      },
+      {
+        "id": "1537985530376093730",
+        "name": "Las potracas🫶",
+        "type": 2,
+        "position": 0,
+        "parentId": "1537985530376093728"
+      },
+      {
+        "id": "1537986805281062952",
+        "name": "las-perdidas💋general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1537985530376093727"
+      },
+      {
+        "id": "1537987092787757098",
+        "name": "clips",
+        "type": 0,
+        "position": 2,
+        "parentId": "1537985530376093727"
+      },
+      {
+        "id": "1537987172102311947",
+        "name": "fotos🤠",
+        "type": 0,
+        "position": 3,
+        "parentId": "1537985530376093727"
+      },
+      {
+        "id": "1537987253513756723",
+        "name": "teamers",
+        "type": 0,
+        "position": 4,
+        "parentId": "1537985530376093727"
+      },
+      {
+        "id": "1537987928179998781",
+        "name": "bots",
+        "type": 0,
+        "position": 0,
+        "parentId": "1537988000036683877"
+      },
+      {
+        "id": "1537988000036683877",
+        "name": "Bots",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1537990400042864710",
+        "name": "Bienvenidas",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1541178774987739136",
+        "name": "miau",
+        "type": 2,
+        "position": 1,
+        "parentId": "1537985530376093728"
+      },
+      {
+        "id": "1541910456942198784",
+        "name": "mascota-reveal",
+        "type": 0,
+        "position": 6,
+        "parentId": "1537985530376093727"
+      },
+      {
+        "id": "1544066193483370506",
+        "name": "encuesta🧐",
+        "type": 0,
+        "position": 5,
+        "parentId": "1537985530376093727"
+      },
+      {
+        "id": "1545264168943358052",
+        "name": "cumpleaños🥳",
+        "type": 0,
+        "position": 1,
+        "parentId": "1537985530376093727"
+      },
+      {
+        "id": "1545895902328262777",
+        "name": "Aero",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1545895905243177101",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1545895902328262777"
+      },
+      {
+        "id": "1545895908263206912",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1545895902328262777"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1537987654702866442",
+        "name": "Mm2",
+        "color": 15277667,
+        "permissions": "4060395815231305",
+        "position": 11,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1537987802774376518",
+        "name": "Mm2",
+        "color": 15158332,
+        "permissions": "4060395546795857",
+        "position": 10,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1537989269187068037",
+        "name": "BOTS",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 9,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1540913019184349237",
+        "name": "Lider",
+        "color": 0,
+        "permissions": "8864258447638527",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1545487422484389939",
+        "name": "nekotina",
+        "color": 15277667,
+        "permissions": "1425527562830856",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1545893897715191908",
+        "name": "Cumpleañeroooo<3",
+        "color": 15844367,
+        "permissions": "8",
+        "position": 2,
+        "hoist": true,
+        "mentionable": true
+      }
+    ],
+    "updated": 1790021449653
+  }
+}

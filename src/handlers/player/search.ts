@@ -6,25 +6,19 @@ import { SOURCE_INFO } from "./embeds";
  * lavalink-client uses track.info.* but we want track.title directly
  */
 function normalizeTrack(track: any, requester: any) {
-  return {
-    // Keep original encoded data for playback (CRITICAL)
-    encoded: track.encoded,
-    // Flatten info properties to root level
-    title: track.info?.title || track.title || 'Unknown',
-    author: track.info?.author || track.author || 'Unknown',
-    duration: track.info?.length || track.info?.duration || track.duration || 0,
-    uri: track.info?.uri || track.uri,
-    artworkUrl: track.info?.artworkUrl || track.thumbnail || null,
-    sourceName: track.info?.sourceName || track.sourceName || 'unknown',
-    isrc: track.info?.isrc || null,
-    isSeekable: track.info?.isSeekable ?? true,
-    isStream: track.info?.isStream ?? false,
-    // Preserve original info object for player
-    info: track.info,
-    // Add requester and source info
-    requester: requester,
-    sourceInfo: SOURCE_INFO[track.info?.sourceName || track.sourceName] || SOURCE_INFO.http
-  };
+  // attach convenience properties directly to track instance so prototype and resolve method remain intact
+  track.title = track.info?.title || track.title || 'Unknown';
+  track.author = track.info?.author || track.author || 'Unknown';
+  track.duration = track.info?.length || track.info?.duration || track.duration || 0;
+  track.uri = track.info?.uri || track.uri;
+  track.artworkUrl = track.info?.artworkUrl || track.thumbnail || null;
+  track.sourceName = track.info?.sourceName || track.sourceName || 'unknown';
+  track.isrc = track.info?.isrc || null;
+  track.isSeekable = track.info?.isSeekable ?? true;
+  track.isStream = track.info?.isStream ?? false;
+  track.requester = requester;
+  track.sourceInfo = SOURCE_INFO[track.info?.sourceName || track.sourceName] || SOURCE_INFO.http;
+  return track;
 }
 
 /**

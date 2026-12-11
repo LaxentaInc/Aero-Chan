@@ -1,0 +1,327 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1511362744534962267",
+        "name": "Kênh Chat",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1511362744534962269",
+        "name": "general-chat💨",
+        "type": 0,
+        "position": 0,
+        "parentId": "1511362744534962267"
+      },
+      {
+        "id": "1511362744534962270",
+        "name": "📞 𝗸𝗲̂𝗻𝗵 𝘁𝗵𝗼𝗮̣𝗶 🎙",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1511362744534962271",
+        "name": "𝙠𝙖𝙧𝙖𝙤𝙠𝙚🎙",
+        "type": 2,
+        "position": 0,
+        "parentId": "1511362744534962270"
+      },
+      {
+        "id": "1511362744534962272",
+        "name": "𝙠𝙖𝙧𝙖𝙤𝙠𝙚 𝟮🎙",
+        "type": 2,
+        "position": 1,
+        "parentId": "1511362744534962270"
+      },
+      {
+        "id": "1511365463698051154",
+        "name": "bot-yapping",
+        "type": 0,
+        "position": 1,
+        "parentId": "1511362744534962267"
+      },
+      {
+        "id": "1511366155099443260",
+        "name": "📃luật-group",
+        "type": 0,
+        "position": 2,
+        "parentId": "1511362744534962267"
+      },
+      {
+        "id": "1511366768394895480",
+        "name": "TAO YÊU ĐỨC TRÍ VÃI LỨT",
+        "type": 2,
+        "position": 2,
+        "parentId": "1511362744534962270"
+      },
+      {
+        "id": "1511594242718306354",
+        "name": "meme🤡",
+        "type": 0,
+        "position": 3,
+        "parentId": "1511362744534962267"
+      },
+      {
+        "id": "1511770477931139123",
+        "name": "𝙜𝙖𝙢𝙞𝙣𝙜 𝟮 và Liên Quân",
+        "type": 2,
+        "position": 3,
+        "parentId": "1511362744534962270"
+      },
+      {
+        "id": "1526523090467557447",
+        "name": "ai-communitymanager",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1526984442894356540",
+        "name": "nối-từ-🇻🇳",
+        "type": 0,
+        "position": 0,
+        "parentId": "1526984749032407090"
+      },
+      {
+        "id": "1526984749032407090",
+        "name": "giải trí/ board game",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1526985488534339745",
+        "name": "nối-từ-🇺🇸",
+        "type": 0,
+        "position": 1,
+        "parentId": "1526984749032407090"
+      },
+      {
+        "id": "1534868410784288871",
+        "name": "𝙛𝙘 𝙤𝙣𝙡𝙞𝙣𝙚🎮",
+        "type": 2,
+        "position": 4,
+        "parentId": "1511362744534962270"
+      },
+      {
+        "id": "1540970537210093678",
+        "name": "𝙢𝙪𝙨𝙞𝙘 𝙘𝙝𝙞𝙡𝙡💿and HSR",
+        "type": 2,
+        "position": 5,
+        "parentId": "1511362744534962270"
+      },
+      {
+        "id": "1546522392237576384",
+        "name": "Thấu kính là một khối trong suốt , đồng chất ( thuỷ tinh , nhựa ) được giới hạn bằng 2 mặt cong",
+        "type": 2,
+        "position": 6,
+        "parentId": "1511362744534962270"
+      },
+      {
+        "id": "1550888585228460163",
+        "name": "Aero",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1550888589502713896",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 0,
+        "parentId": "1550888585228460163"
+      },
+      {
+        "id": "1550889433555800095",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 1,
+        "parentId": "1550888585228460163"
+      },
+      {
+        "id": "1550893644289019924",
+        "name": "flavibot-updates",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      }
+    ],
+    "roles": [
+      {
+        "id": "1511368149977661645",
+        "name": "CHỦ TRẠI CAI NGHIỆN",
+        "color": 16711680,
+        "permissions": "4360663115759615",
+        "position": 37,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546862194136846436",
+        "name": "NHẬT AND TUẤN",
+        "color": 11342935,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1525163159470735521",
+        "name": "lọ vương đại đế",
+        "color": 6323595,
+        "permissions": "4343058044813303",
+        "position": 33,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540970266056982608",
+        "name": "music chill",
+        "color": 7419530,
+        "permissions": "0",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1528552043667656904",
+        "name": "Quest Champion",
+        "color": 16628123,
+        "permissions": "0",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1512817059581530162",
+        "name": "Bé cá Saba cute",
+        "color": 16773688,
+        "permissions": "0",
+        "position": 35,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1511538890379497654",
+        "name": "Simp Furina",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 36,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1526526282345742436",
+        "name": "@all",
+        "color": 10038562,
+        "permissions": "0",
+        "position": 29,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1527145448664727562",
+        "name": "Lunari",
+        "color": 0,
+        "permissions": "0",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1527143590046994512",
+        "name": "dyno",
+        "color": 0,
+        "permissions": "268435472",
+        "position": 25,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1534215833801195620",
+        "name": "king of limbus",
+        "color": 1752220,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1511363242705027192",
+        "name": "OWNER",
+        "color": 0,
+        "permissions": "4360663115759607",
+        "position": 38,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1537872320582914200",
+        "name": "CHỦ LỌ CAI NGHIỆN",
+        "color": 11027200,
+        "permissions": "8864262743130111",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1526859671699198012",
+        "name": "Phạm Tội Nguy Hiểm",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 27,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1526522524312146032",
+        "name": "Contributor",
+        "color": 8202495,
+        "permissions": "0",
+        "position": 30,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1526853258956636230",
+        "name": "Phạm Tội Nguy Hiểm",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 28,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1526979536489549945",
+        "name": "Owner 2",
+        "color": 15844367,
+        "permissions": "4360663115759607",
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1534215777593462915",
+        "name": "limbus larp",
+        "color": 1752220,
+        "permissions": "0",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1548287760215974019",
+        "name": "tội phạm",
+        "color": 5533306,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1790021449483
+  }
+}

@@ -1,0 +1,443 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1210762636254257172",
+        "name": "﹒🦩 tuais ﹒",
+        "type": 2,
+        "position": 3,
+        "parentId": "1160063727031300131"
+      },
+      {
+        "id": "1210512624396271666",
+        "name": "﹐🍪﹒Rogue company﹒⟡",
+        "type": 2,
+        "position": 5,
+        "parentId": "1210509696012648448"
+      },
+      {
+        "id": "1210478090988298251",
+        "name": "🎠﹒Roblox﹒♡⸝⸝",
+        "type": 2,
+        "position": 2,
+        "parentId": "1210509696012648448"
+      },
+      {
+        "id": "1210506155890180188",
+        "name": "⪩﹐﹒muted 💌",
+        "type": 2,
+        "position": 2,
+        "parentId": "1160063727031300131"
+      },
+      {
+        "id": "1210850039472062494",
+        "name": "🍓﹒ cinema ﹒୨୧",
+        "type": 2,
+        "position": 4,
+        "parentId": "1160063727031300131"
+      },
+      {
+        "id": "1210505642251649075",
+        "name": "೨ Socialize .🕊",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1210510398713757848",
+        "name": "🥛﹐media！❀",
+        "type": 0,
+        "position": 3,
+        "parentId": "1210505642251649075"
+      },
+      {
+        "id": "1210511004866322502",
+        "name": "ᵔᴗᵔ﹑qotd﹒ִ🍶",
+        "type": 0,
+        "position": 1,
+        "parentId": "1210505642251649075"
+      },
+      {
+        "id": "1210506021014077460",
+        "name": "ᶻz ﹒ sleep ﹑ 🐇",
+        "type": 2,
+        "position": 5,
+        "parentId": "1160063727031300131"
+      },
+      {
+        "id": "1555384187790426152",
+        "name": "☕gossip",
+        "type": 2,
+        "position": 3,
+        "parentId": "1220609626827915264"
+      },
+      {
+        "id": "1210509696012648448",
+        "name": "೨ JEUX .🕊",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1222439386088738816",
+        "name": "🌷﹕leavebook",
+        "type": 0,
+        "position": 5,
+        "parentId": "1160063727031300128"
+      },
+      {
+        "id": "1160064956792848425",
+        "name": "✦﹒musique﹗🎧",
+        "type": 0,
+        "position": 4,
+        "parentId": "1160063727031300128"
+      },
+      {
+        "id": "1219402127580074074",
+        "name": "🍰﹒ étudier",
+        "type": 2,
+        "position": 0,
+        "parentId": "1160063727031300131"
+      },
+      {
+        "id": "1505014423113306222",
+        "name": "🍽️﹒0vercooked",
+        "type": 2,
+        "position": 7,
+        "parentId": "1210509696012648448"
+      },
+      {
+        "id": "1219536576514752552",
+        "name": "➜﹕🧁﹒guestbook",
+        "type": 0,
+        "position": 0,
+        "parentId": "1160063727031300128"
+      },
+      {
+        "id": "1210476972279332914",
+        "name": "≧﹒🧼﹒Valorant",
+        "type": 2,
+        "position": 1,
+        "parentId": "1210509696012648448"
+      },
+      {
+        "id": "1220609308564393984",
+        "name": "🎀﹒no-mic♡꒱ ⟢",
+        "type": 2,
+        "position": 1,
+        "parentId": "1160063727031300131"
+      },
+      {
+        "id": "1210391073948565554",
+        "name": "♪﹒playlist﹒⏆﹒🌺",
+        "type": 0,
+        "position": 3,
+        "parentId": "1160063727031300128"
+      },
+      {
+        "id": "1509600067496050859",
+        "name": "🔮. Variété de jeux",
+        "type": 2,
+        "position": 3,
+        "parentId": "1210509696012648448"
+      },
+      {
+        "id": "1222448172371284060",
+        "name": "🌸﹒✦﹒free﹒∬",
+        "type": 0,
+        "position": 2,
+        "parentId": "1160063727031300128"
+      },
+      {
+        "id": "1220619395240431739",
+        "name": "♡﹒🦑﹒Overwatch",
+        "type": 2,
+        "position": 0,
+        "parentId": "1210509696012648448"
+      },
+      {
+        "id": "1160063727031300129",
+        "name": "🦢﹒✧﹑𝖼𝗈𝗋𝗋𝖾𝗌𝗉𝗈𝗇𝖽𝖺𝗇𝖼𝖾",
+        "type": 0,
+        "position": 0,
+        "parentId": "1210505642251649075"
+      },
+      {
+        "id": "1210480242343280740",
+        "name": "₊˚ෆ﹐Minecraft﹒👜",
+        "type": 2,
+        "position": 4,
+        "parentId": "1210509696012648448"
+      },
+      {
+        "id": "1160063727031300128",
+        "name": "﹒───﹒★﹒───﹒",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1211063667416768542",
+        "name": "psychologue sann ﹒🧸",
+        "type": 2,
+        "position": 1,
+        "parentId": "1220609626827915264"
+      },
+      {
+        "id": "1220589635139272705",
+        "name": "⟢﹒🩰﹒rules﹒⇆﹒✿",
+        "type": 0,
+        "position": 1,
+        "parentId": "1160063727031300128"
+      },
+      {
+        "id": "1210478530010288188",
+        "name": "✦﹒Among us﹒🐚",
+        "type": 2,
+        "position": 6,
+        "parentId": "1210509696012648448"
+      },
+      {
+        "id": "1160063727031300131",
+        "name": "೨ Office .🕊",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1160063730734858310",
+        "name": "j’aime ma belle amie nicole ﹒🍼",
+        "type": 2,
+        "position": 2,
+        "parentId": "1220609626827915264"
+      },
+      {
+        "id": "1220604546342981652",
+        "name": "⟣﹒⛸﹐bots-spam",
+        "type": 0,
+        "position": 2,
+        "parentId": "1210505642251649075"
+      },
+      {
+        "id": "1580754459217105099",
+        "name": "✧ 🐑 palworld",
+        "type": 2,
+        "position": 8,
+        "parentId": "1210509696012648448"
+      },
+      {
+        "id": "1220609626827915264",
+        "name": "೨ Thérapie .🕊",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1210840612828352572",
+        "name": "꒰ঌ﹕karaoke！👛",
+        "type": 2,
+        "position": 6,
+        "parentId": "1160063727031300131"
+      },
+      {
+        "id": "1211066422940405790",
+        "name": "🍨﹒ sad",
+        "type": 2,
+        "position": 0,
+        "parentId": "1220609626827915264"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1176401947348181012",
+        "name": "⌒ ✧  chocoramito   𐔌᭥ᩙ༉ㅤ     𓂂   ׁ",
+        "color": 13415878,
+        "permissions": "0",
+        "position": 22,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1176402679170338836",
+        "name": "‹3 　 owner　﹒　♡",
+        "color": 14996669,
+        "permissions": "0",
+        "position": 31,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1176404976944283649",
+        "name": "┈ 　 ⁺ 　 young neko ꜝ",
+        "color": 13092777,
+        "permissions": "0",
+        "position": 23,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1182980719232946269",
+        "name": "⌒ ✧  twinkle   𐔌᭥ᩙ༉ㅤ     𓂂   ׁ",
+        "color": 13290153,
+        "permissions": "0",
+        "position": 26,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1183284345570594879",
+        "name": "ᶻz 　 amis　 ❀　﹒",
+        "color": 15459514,
+        "permissions": "0",
+        "position": 24,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1210475229403553803",
+        "name": "ᶻ 𝗓 𐰁 administrateurs",
+        "color": 11122631,
+        "permissions": "420009146318847",
+        "position": 29,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1210477695385731083",
+        "name": "⭓　﹒　king 　 ˟ 　 [୨୧]",
+        "color": 13743812,
+        "permissions": "0",
+        "position": 30,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1210481388357427252",
+        "name": "✧　﹒　ꜝ[big] 　 boi 　 ♰",
+        "color": 13092777,
+        "permissions": "0",
+        "position": 27,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1210771838628663296",
+        "name": "୧੭﹐chiriguilloㅤ╮",
+        "color": 13092777,
+        "permissions": "0",
+        "position": 25,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1211074257195372675",
+        "name": "⸝⸝﹒Hottie fruttie ✦⏖",
+        "color": 13092777,
+        "permissions": "0",
+        "position": 28,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1211075680910180383",
+        "name": "﹔propriétaire◝ ᶻ 𝗓 𐰁",
+        "color": 13678289,
+        "permissions": "0",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1211104357416968284",
+        "name": "໒꒰ྀི ๑ ´ costa rica ˘   ू ꒱ྀིა.",
+        "color": 12267311,
+        "permissions": "0",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1211104691690283090",
+        "name": "໒꒰ྀི ๑ ´ el salvador˘   ू ꒱ྀིა.",
+        "color": 2766021,
+        "permissions": "0",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1211105016065163325",
+        "name": "໒꒰ྀི ๑ ´ guatemala ˘   ू ꒱ྀིა.",
+        "color": 10472418,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1211105349373923408",
+        "name": "໒꒰ྀི ๑ ´ ˘mexico  ू ꒱ྀིა.",
+        "color": 2116377,
+        "permissions": "0",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1211105810386526230",
+        "name": "໒꒰ྀི ๑ ´ ˘panamá   ू ꒱ྀིა.",
+        "color": 16579322,
+        "permissions": "0",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1211106142709612636",
+        "name": "໒꒰ྀི ๑ ´ ˘Estados Unidos  ू ꒱ྀིა.",
+        "color": 14649277,
+        "permissions": "0",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1211106493923852288",
+        "name": "໒꒰ྀི ๑ ´ ˘colombia   ू ꒱ྀིა.",
+        "color": 14863216,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1214113640848953384",
+        "name": "໒꒰ྀི ๑ ´ ecuador ˘   ू ꒱ྀིა.",
+        "color": 11630969,
+        "permissions": "0",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1214113794008031282",
+        "name": "໒꒰ྀི ๑ ´ perú ˘   ू ꒱ྀིა.",
+        "color": 8302950,
+        "permissions": "0",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1219402564915826858",
+        "name": "♡",
+        "color": 14536912,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796964268108
+  }
+}

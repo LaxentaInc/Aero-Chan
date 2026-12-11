@@ -751,12 +751,6 @@
         "parentId": "1522714468013047838"
       },
       {
-        "id": "1529609161417953280",
-        "name": "Quarto",
-        "type": 11,
-        "parentId": "1522454307788820555"
-      },
-      {
         "id": "1532479609889755257",
         "name": "Dicas para popularização do server.",
         "type": 11,
@@ -1035,6 +1029,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1786642124046
+    "updated": 1796964267998
   }
 }

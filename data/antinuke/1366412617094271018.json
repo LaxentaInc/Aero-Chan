@@ -1,0 +1,80 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1366412617094271020",
+        "name": "ช่องข้อความ",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1366412617094271021",
+        "name": "ช่องสำหรับพูด",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1366412617094271022",
+        "name": "ทั่วไป",
+        "type": 0,
+        "position": 0,
+        "parentId": "1366412617094271020"
+      },
+      {
+        "id": "1366412617094271023",
+        "name": "ทั่วไป",
+        "type": 2,
+        "position": 0,
+        "parentId": "1366412617094271021"
+      },
+      {
+        "id": "1577900363040690246",
+        "name": "niko-vault",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1577900520935395349",
+        "name": "fez-cube",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1577905935802695760",
+        "name": "mudae-log",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1577907000463990814",
+        "name": "kakera-share",
+        "type": 0,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1577908858829938700",
+        "name": "Blast",
+        "type": 11,
+        "parentId": "1577900520935395349"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1577906998865960970",
+        "name": "KS",
+        "color": 0,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796964267417
+  }
+}

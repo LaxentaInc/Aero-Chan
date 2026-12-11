@@ -169,7 +169,7 @@ function setupPlayerEvents(client: any) {
     console.log(`   Guild: ${player.guildId}`);
     console.log(`   Queue length: ${player.queue.tracks.length}`);
   }).on('queueEnd', async (player: any, track: any, payload: any) => {
-    console.log(`\n📭 QUEUE END for guild: ${player.guildId}`);
+    console.log(`\n📭 QUEUE END for guild: ${player.guildId} | Reason: ${payload?.reason || 'finished'}`);
     try {
       const channel = client.channels.cache.get(player.textChannelId) as any;
       if (channel?.permissionsFor(client.user)?.has('SendMessages')) {
@@ -182,7 +182,8 @@ function setupPlayerEvents(client: any) {
       cleanupCollector(player.guildId);
       setTimeout(() => {
         try {
-          if (player && player.queue.tracks.length === 0) {
+          // ensure the player is actually empty and not currently playing or holding an active track before destroying
+          if (player && !player.playing && !player.queue.current && player.queue.tracks.length === 0) {
             console.log(`   🔌 Auto-disconnecting after queue end`);
             player.destroy();
           }

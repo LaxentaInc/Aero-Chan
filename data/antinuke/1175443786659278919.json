@@ -44,6 +44,13 @@
         "parentId": "1175475438571765760"
       },
       {
+        "id": "1540042487874330675",
+        "name": "Aero",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
         "id": "1295383936561582192",
         "name": "▮ENG▮",
         "type": 4,
@@ -61,8 +68,8 @@
         "id": "1524090360932859995",
         "name": "aero-logs",
         "type": 0,
-        "position": 8,
-        "parentId": null
+        "position": 0,
+        "parentId": "1540042487874330675"
       },
       {
         "id": "1289570051212705853",
@@ -70,6 +77,13 @@
         "type": 2,
         "position": 1,
         "parentId": "1289569645766119456"
+      },
+      {
+        "id": "1552465121098338354",
+        "name": "▭-sharkposting",
+        "type": 0,
+        "position": 1,
+        "parentId": "1295383936561582192"
       },
       {
         "id": "1191159141226528768",
@@ -105,6 +119,13 @@
         "type": 4,
         "position": 4,
         "parentId": null
+      },
+      {
+        "id": "1550255212432859146",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1540042487874330675"
       },
       {
         "id": "1175522385185747034",
@@ -398,6 +419,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1786642123999
+    "updated": 1796964267896
   }
 }

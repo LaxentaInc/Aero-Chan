@@ -110,7 +110,7 @@
         "id": "1498825787556630649",
         "name": "jade-autistic-corner",
         "type": 0,
-        "position": 1,
+        "position": 0,
         "parentId": "1498826175722684446"
       },
       {
@@ -194,21 +194,14 @@
         "id": "1504273565132783636",
         "name": "johncest",
         "type": 0,
-        "position": 2,
-        "parentId": "1498826175722684446"
-      },
-      {
-        "id": "1498029970717671515",
-        "name": "boons-job-thang",
-        "type": 0,
-        "position": 0,
+        "position": 1,
         "parentId": "1498826175722684446"
       },
       {
         "id": "1499556476518138017",
         "name": "kaimon-corner",
         "type": 0,
-        "position": 3,
+        "position": 2,
         "parentId": "1498826175722684446"
       },
       {
@@ -287,7 +280,7 @@
       {
         "id": "1205646930131030057",
         "name": "big sloppy wet kiss",
-        "color": 6695337,
+        "color": 5320821,
         "permissions": "8864258447638527",
         "position": 11,
         "hoist": true,
@@ -348,6 +341,6 @@
         "mentionable": true
       }
     ],
-    "updated": 1786642123954
+    "updated": 1796964267799
   }
 }

@@ -1,0 +1,261 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1498305033933033615",
+        "name": "Kênh Chat",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1498305033933033616",
+        "name": "Kênh đàm thoại",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1498305033933033617",
+        "name": "chung",
+        "type": 0,
+        "position": 0,
+        "parentId": "1498305033933033615"
+      },
+      {
+        "id": "1498305033933033618",
+        "name": "Chung",
+        "type": 2,
+        "position": 0,
+        "parentId": "1498305033933033616"
+      },
+      {
+        "id": "1498308852926517289",
+        "name": "test",
+        "type": 0,
+        "position": 1,
+        "parentId": "1498305033933033615"
+      },
+      {
+        "id": "1498322905082232905",
+        "name": "chat",
+        "type": 0,
+        "position": 2,
+        "parentId": "1498305033933033615"
+      },
+      {
+        "id": "1517443101827006504",
+        "name": "【♊】︱cách-sử-dụng-gemini",
+        "type": 0,
+        "position": 3,
+        "parentId": "1498305033933033615"
+      },
+      {
+        "id": "1533385125486792845",
+        "name": "【🧑‍🌾】︱cách-sử-dụng-virtual-farm",
+        "type": 0,
+        "position": 4,
+        "parentId": "1498305033933033615"
+      },
+      {
+        "id": "1533388686283243742",
+        "name": "【🎣】︱cách-sử-dụng-virtual-fisher",
+        "type": 0,
+        "position": 5,
+        "parentId": "1498305033933033615"
+      },
+      {
+        "id": "1533805815192883250",
+        "name": "thiết-kế-role",
+        "type": 0,
+        "position": 6,
+        "parentId": "1498305033933033615"
+      },
+      {
+        "id": "1533836130636529796",
+        "name": "【🏷️】︱role",
+        "type": 0,
+        "position": 7,
+        "parentId": "1498305033933033615"
+      },
+      {
+        "id": "1533838299020398602",
+        "name": "log-sv",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1534156527118585906",
+        "name": "【❗】︱lưu-ý-sử-dụng-bot-giải-trí",
+        "type": 0,
+        "position": 8,
+        "parentId": "1498305033933033615"
+      },
+      {
+        "id": "1543481928924266547",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1543481931373740032",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1543481928924266547"
+      },
+      {
+        "id": "1543481933290414130",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1543481928924266547"
+      },
+      {
+        "id": "1543483217028448327",
+        "name": "bot",
+        "type": 0,
+        "position": 9,
+        "parentId": "1498305033933033615"
+      },
+      {
+        "id": "1553693168808103996",
+        "name": "tai-xii",
+        "type": 0,
+        "position": 10,
+        "parentId": "1498305033933033615"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1533845624842354869",
+        "name": "Boys",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533845698863431790",
+        "name": "bot",
+        "color": 10038562,
+        "permissions": "8864258447638527",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533846003575423018",
+        "name": "Girls",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533870049499152404",
+        "name": "xanh dương",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533870201026646176",
+        "name": "xanh lá",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533870267955155134",
+        "name": "tím",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533870576110796963",
+        "name": "Hồng",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533870625112719481",
+        "name": "vàng",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533870664224608276",
+        "name": "cam",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533870723058110524",
+        "name": "đỏ",
+        "color": 15158332,
+        "permissions": "0",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533870798442598612",
+        "name": "vai trò mới",
+        "color": 0,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533870880810340442",
+        "name": "vai trò mới",
+        "color": 0,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533871093209895112",
+        "name": "vai trò mới",
+        "color": 0,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533871293479391342",
+        "name": "vai trò mới",
+        "color": 0,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796964267727
+  }
+}

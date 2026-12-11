@@ -42,12 +42,6 @@
         "type": 2,
         "position": 1,
         "parentId": "1487436179295961101"
-      },
-      {
-        "id": "1527901955102605322",
-        "name": "Neko chatbot con Santi",
-        "type": 11,
-        "parentId": "1487436179295961100"
       }
     ],
     "roles": [
@@ -61,6 +55,6 @@
         "mentionable": true
       }
     ],
-    "updated": 1786642124136
+    "updated": 1790021449904
   }
 }

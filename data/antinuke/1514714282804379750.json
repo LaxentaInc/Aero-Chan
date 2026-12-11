@@ -28,6 +28,13 @@
         "type": 0,
         "position": 0,
         "parentId": "1514714283425005608"
+      },
+      {
+        "id": "1542803563619553310",
+        "name": "comunicados",
+        "type": 0,
+        "position": 0,
+        "parentId": null
       }
     ],
     "roles": [
@@ -41,6 +48,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1786642123906
+    "updated": 1796964267707
   }
 }

@@ -73,7 +73,7 @@
       },
       {
         "id": "1436412049356886026",
-        "name": "New2",
+        "name": "___hidden___",
         "type": 2,
         "position": 0,
         "parentId": "1332395845588357172"
@@ -104,6 +104,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1786642123880
+    "updated": 1796964267646
   }
 }

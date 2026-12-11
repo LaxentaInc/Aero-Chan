@@ -1,0 +1,95 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1539457788722552832",
+        "name": "📢│Información",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1539457788722552834",
+        "name": "📢anuncios",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539457788722552832"
+      },
+      {
+        "id": "1539457788722552836",
+        "name": "💮 ︳Canales de texto",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1539457788722552837",
+        "name": "general",
+        "type": 0,
+        "position": 1,
+        "parentId": "1539457788722552836"
+      },
+      {
+        "id": "1539457788722552840",
+        "name": "💮︱Canales de voz",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1539628120452112404",
+        "name": "📣normas",
+        "type": 0,
+        "position": 1,
+        "parentId": "1539457788722552832"
+      },
+      {
+        "id": "1539630404028600401",
+        "name": "Aero",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1539630406402449461",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539630404028600401"
+      },
+      {
+        "id": "1539630766697349240",
+        "name": "🔔general voz",
+        "type": 2,
+        "position": 0,
+        "parentId": "1539457788722552840"
+      },
+      {
+        "id": "1539630871508820009",
+        "name": "👾musica",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539457788722552840"
+      },
+      {
+        "id": "1539631185515388968",
+        "name": "💫skines",
+        "type": 15,
+        "position": 0,
+        "parentId": "1539457788722552836"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1539478932934500352",
+        "name": "Verificación",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1790021449831
+  }
+}

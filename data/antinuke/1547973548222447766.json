@@ -1,0 +1,46 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1547973549019500657",
+        "name": "Text channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1547973549019500658",
+        "name": "Voice channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1547973549019500659",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1547973549019500657"
+      },
+      {
+        "id": "1547973549019500660",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1547973549019500658"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1547974590221918318",
+        "name": "dearest sisters",
+        "color": 0,
+        "permissions": "1721826618638335",
+        "position": 4,
+        "hoist": true,
+        "mentionable": false
+      }
+    ],
+    "updated": 1790021449478
+  }
+}

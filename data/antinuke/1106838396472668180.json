@@ -17,7 +17,7 @@
       },
       {
         "id": "1438896354586787880",
-        "name": "★-•°•👥face-rev",
+        "name": "★-•°•👥face-or-irl-rev",
         "type": 0,
         "position": 13,
         "parentId": "1106838396472668181"
@@ -26,7 +26,7 @@
         "id": "1107637593727840359",
         "name": "˙-✩°˖🫐-⋆｡˚꩜roleplay",
         "type": 0,
-        "position": 7,
+        "position": 8,
         "parentId": "1106838396472668181"
       },
       {
@@ -66,7 +66,7 @@
       },
       {
         "id": "1480869668179935304",
-        "name": "roblox-chat",
+        "name": "꒰ა☕໒꒱‧₊˚roblox-chat",
         "type": 0,
         "position": 15,
         "parentId": "1106838396472668181"
@@ -82,8 +82,15 @@
         "id": "1163664804049862716",
         "name": "₊˚ʚ-🌸₊˚✧-ﾟroleplay-2",
         "type": 0,
-        "position": 8,
+        "position": 7,
         "parentId": "1106838396472668181"
+      },
+      {
+        "id": "1538837628999180358",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1538837626407362621"
       },
       {
         "id": "1107828675170275428",
@@ -94,7 +101,7 @@
       },
       {
         "id": "1484853695093932042",
-        "name": "mudae",
+        "name": "₊˚⟡˖𓋼🌸mudae",
         "type": 0,
         "position": 18,
         "parentId": "1106864873134108702"
@@ -115,7 +122,7 @@
       },
       {
         "id": "1108022634635087912",
-        "name": "🌊✮-⋆-🦈｡-⋆｡ballsdex",
+        "name": "✮-⋆-🦈｡-⋆｡ballsdex",
         "type": 0,
         "position": 1,
         "parentId": "1106864873134108702"
@@ -142,11 +149,25 @@
         "parentId": "1106838396472668182"
       },
       {
+        "id": "1541006113774895174",
+        "name": "☆⁀‧₊˚💡suggestions𓂃⋆˚",
+        "type": 0,
+        "position": 7,
+        "parentId": "1106863852555083866"
+      },
+      {
         "id": "1213270621031628870",
         "name": "˚†-༘🌌⋆｡˚codes",
         "type": 0,
         "position": 9,
         "parentId": "1106838396472668181"
+      },
+      {
+        "id": "1538837641674498089",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1538837626407362621"
       },
       {
         "id": "1106864225411944468",
@@ -192,7 +213,7 @@
       },
       {
         "id": "1106862673846616104",
-        "name": "୭-🧷-✧-˚-ᵎᵎ-🎀-greets",
+        "name": "୭-🧷-✧-˚-ᵎᵎ-🎀-welcome",
         "type": 0,
         "position": 0,
         "parentId": "1106862637016424448"
@@ -233,6 +254,13 @@
         "parentId": null
       },
       {
+        "id": "1569830604109783141",
+        "name": "⋆°˖✧🍫₊games",
+        "type": 0,
+        "position": 22,
+        "parentId": "1106864873134108702"
+      },
+      {
         "id": "1106860337124364361",
         "name": "୧ ‧ ₊˚ 🎐 ⋅vc",
         "type": 2,
@@ -268,18 +296,39 @@
         "parentId": null
       },
       {
+        "id": "1547056388394451015",
+        "name": "˚⊹𔓕🍙៹𐀔mimu",
+        "type": 0,
+        "position": 20,
+        "parentId": "1106864873134108702"
+      },
+      {
+        "id": "1547117663770116126",
+        "name": "◟✦🔮ꕁ🪁˚ෆ₊boost",
+        "type": 0,
+        "position": 2,
+        "parentId": "1106862637016424448"
+      },
+      {
         "id": "1514903764270583808",
-        "name": "server-ancestors",
+        "name": "𐙚‧₊°🦭✩₊°server-ancestors",
         "type": 0,
         "position": 16,
         "parentId": "1106838396472668181"
       },
       {
         "id": "1463800774646567035",
-        "name": "★gacha-character-showcase★",
+        "name": "⋆౨ৎ˚⟡˖🍁★gacha-character-showcase",
         "type": 0,
         "position": 14,
         "parentId": "1106838396472668181"
+      },
+      {
+        "id": "1539994445322256544",
+        "name": "₊˚ʚ-🌱-₊˚✧-ﾟgrow-a-tree-⋆˚-ᡣ𐭩-𖥔˚",
+        "type": 0,
+        "position": 19,
+        "parentId": "1106864873134108702"
       },
       {
         "id": "1106863469002764318",
@@ -304,9 +353,16 @@
       },
       {
         "id": "1480928969430929519",
-        "name": "wordle",
+        "name": "୧-🪷༉‧₊˚wordle",
         "type": 0,
         "position": 17,
+        "parentId": "1106864873134108702"
+      },
+      {
+        "id": "1560046459787939880",
+        "name": "⋆ଳ₊⊹🌀˖°lawliet",
+        "type": 0,
+        "position": 21,
         "parentId": "1106864873134108702"
       },
       {
@@ -324,6 +380,13 @@
         "parentId": "1106864873134108702"
       },
       {
+        "id": "1556994062639169606",
+        "name": "୭🥢✧˚ᵎᵎconfessions",
+        "type": 0,
+        "position": 17,
+        "parentId": "1106838396472668181"
+      },
+      {
         "id": "1107646440509034556",
         "name": "˙✧˖°📷-༘-⋆｡˚letters",
         "type": 0,
@@ -339,7 +402,7 @@
       },
       {
         "id": "1107652863083151370",
-        "name": "✧˖°🌷📎⋆-˚｡⋆୨୧˚aki",
+        "name": "✧˖°🌷⋆-˚｡⋆୨୧˚aki",
         "type": 0,
         "position": 0,
         "parentId": "1106864873134108702"
@@ -352,8 +415,15 @@
         "parentId": "1106864873134108702"
       },
       {
+        "id": "1538837626407362621",
+        "name": "Aero",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
         "id": "1106864189865197589",
-        "name": "𓍢ִ໋🌷͙֒-♡₊˚-🦢・₊✧emojis",
+        "name": "𓍢ִ໋🦢-♡₊˚-・₊✧emojis",
         "type": 0,
         "position": 2,
         "parentId": "1106863852555083866"
@@ -380,11 +450,48 @@
         "parentId": "1106863852555083866"
       },
       {
+        "id": "1547063605206196267",
+        "name": "⋆౨ৎ˚⟡🛸₊˚⊹♡-goodbye",
+        "type": 0,
+        "position": 1,
+        "parentId": "1106862637016424448"
+      },
+      {
         "id": "1371522430383951922",
         "name": "ᯓ🌟-teto-word-of-the-day",
         "type": 0,
         "position": 10,
         "parentId": "1106838396472668181"
+      },
+      {
+        "id": "1570986484792823869",
+        "name": "Confession Replies (#27)",
+        "type": 11,
+        "parentId": "1556994062639169606"
+      },
+      {
+        "id": "1571934724014743691",
+        "name": "Confession Replies (#28)",
+        "type": 11,
+        "parentId": "1556994062639169606"
+      },
+      {
+        "id": "1572507696584728578",
+        "name": "Confession Replies (#29)",
+        "type": 11,
+        "parentId": "1556994062639169606"
+      },
+      {
+        "id": "1573826678919270401",
+        "name": "Confession Replies (#30)",
+        "type": 11,
+        "parentId": "1556994062639169606"
+      },
+      {
+        "id": "1574428372640071744",
+        "name": "Confession Replies (#33)",
+        "type": 11,
+        "parentId": "1556994062639169606"
       }
     ],
     "roles": [
@@ -393,7 +500,7 @@
         "name": "₊˚⊹♡",
         "color": 9070675,
         "permissions": "0",
-        "position": 55,
+        "position": 67,
         "hoist": false,
         "mentionable": false
       },
@@ -402,7 +509,7 @@
         "name": "Pastor/Preacher",
         "color": 5537004,
         "permissions": "8797435200562",
-        "position": 11,
+        "position": 16,
         "hoist": false,
         "mentionable": false
       },
@@ -411,7 +518,7 @@
         "name": ".✦ ݁˖",
         "color": 16764842,
         "permissions": "0",
-        "position": 67,
+        "position": 79,
         "hoist": false,
         "mentionable": false
       },
@@ -420,7 +527,7 @@
         "name": "ᯓᡣ𐭩",
         "color": 6119530,
         "permissions": "0",
-        "position": 53,
+        "position": 65,
         "hoist": false,
         "mentionable": false
       },
@@ -429,7 +536,16 @@
         "name": "UY PILIPINS 🤯🤯🤯",
         "color": 16711833,
         "permissions": "0",
-        "position": 21,
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539569510800171109",
+        "name": "Aki Ping!",
+        "color": 16769423,
+        "permissions": "0",
+        "position": 33,
         "hoist": false,
         "mentionable": false
       },
@@ -438,7 +554,7 @@
         "name": "⊹₊⟡⋆",
         "color": 8797654,
         "permissions": "0",
-        "position": 58,
+        "position": 70,
         "hoist": false,
         "mentionable": false
       },
@@ -447,7 +563,16 @@
         "name": "⋆˚꩜｡",
         "color": 16754085,
         "permissions": "0",
-        "position": 69,
+        "position": 81,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539569751016349777",
+        "name": "Yggdrasil Ping!",
+        "color": 5745244,
+        "permissions": "0",
+        "position": 32,
         "hoist": false,
         "mentionable": false
       },
@@ -456,7 +581,7 @@
         "name": "yummi bots 😋",
         "color": 1,
         "permissions": "0",
-        "position": 47,
+        "position": 59,
         "hoist": true,
         "mentionable": false
       },
@@ -465,7 +590,7 @@
         "name": "dino nerd 🦖⋆.˚ ᡣ𐭩 .𖥔˚⋆˚꩜｡",
         "color": 3066993,
         "permissions": "0",
-        "position": 1,
+        "position": 6,
         "hoist": false,
         "mentionable": true
       },
@@ -474,7 +599,7 @@
         "name": "⊹ ࣪ ˖ ໒꒱",
         "color": 12255160,
         "permissions": "0",
-        "position": 63,
+        "position": 75,
         "hoist": false,
         "mentionable": false
       },
@@ -483,7 +608,16 @@
         "name": "AOD FAN FRFR!!",
         "color": 27053,
         "permissions": "0",
-        "position": 5,
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539570000531030026",
+        "name": "One Word Story Ping!",
+        "color": 3270332,
+        "permissions": "0",
+        "position": 30,
         "hoist": false,
         "mentionable": false
       },
@@ -492,7 +626,16 @@
         "name": ".☘︎ ݁˖",
         "color": 4474584,
         "permissions": "0",
-        "position": 60,
+        "position": 72,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1553953503678824519",
+        "name": "Suggestion Ping!",
+        "color": 16762448,
+        "permissions": "0",
+        "position": 4,
         "hoist": false,
         "mentionable": false
       },
@@ -501,7 +644,16 @@
         "name": "real chuds💔😭",
         "color": 39423,
         "permissions": "0",
-        "position": 8,
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539570489452929034",
+        "name": "YAGPDB.xyz Ping!",
+        "color": 16766112,
+        "permissions": "0",
+        "position": 29,
         "hoist": false,
         "mentionable": false
       },
@@ -510,7 +662,7 @@
         "name": "EPIC: THE MUSICAL FANS!!!🗣️🥞",
         "color": 14466934,
         "permissions": "0",
-        "position": 17,
+        "position": 22,
         "hoist": false,
         "mentionable": false
       },
@@ -519,7 +671,7 @@
         "name": "[/p] Selene's wife !!",
         "color": 16749529,
         "permissions": "0",
-        "position": 19,
+        "position": 24,
         "hoist": false,
         "mentionable": false
       },
@@ -528,7 +680,7 @@
         "name": "pjsk WORST game oat??😹🎹/j",
         "color": 7780843,
         "permissions": "0",
-        "position": 16,
+        "position": 21,
         "hoist": false,
         "mentionable": false
       },
@@ -537,7 +689,7 @@
         "name": "【ⓒⓐⓣ】",
         "color": 12022349,
         "permissions": "0",
-        "position": 10,
+        "position": 15,
         "hoist": false,
         "mentionable": false
       },
@@ -546,34 +698,43 @@
         "name": "kids of the humble gayass ash",
         "color": 12816623,
         "permissions": "0",
-        "position": 7,
+        "position": 12,
         "hoist": false,
         "mentionable": false
+      },
+      {
+        "id": "1540005928265580585",
+        "name": "nature kids ping! (Grow a Tree)",
+        "color": 4634996,
+        "permissions": "0",
+        "position": 28,
+        "hoist": false,
+        "mentionable": true
       },
       {
         "id": "1236532693911605338",
         "name": "Winnie the pooh’s son",
         "color": 0,
         "permissions": "0",
-        "position": 13,
+        "position": 18,
         "hoist": false,
         "mentionable": false
       },
       {
         "id": "1106855877551599647",
-        "name": "OMG ITS DA OWNER REEL!!!",
+        "name": "humble abode leeder (REL OWNER)",
         "color": 39423,
         "permissions": "32976758374391",
-        "position": 52,
+        "position": 64,
         "hoist": true,
         "mentionable": false
       },
       {
         "id": "1467306234532200479",
         "name": "Ochaco fan/simp frfr",
-        "color": 16763886,
+        "color": 16763382,
         "permissions": "0",
-        "position": 3,
+        "position": 8,
         "hoist": false,
         "mentionable": false
       },
@@ -582,7 +743,7 @@
         "name": "chuuya lover number 5158",
         "color": 14523756,
         "permissions": "0",
-        "position": 12,
+        "position": 17,
         "hoist": false,
         "mentionable": false
       },
@@ -591,7 +752,16 @@
         "name": "Polls ping!",
         "color": 8761493,
         "permissions": "0",
-        "position": 25,
+        "position": 37,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539569364947443722",
+        "name": "Truth or Dare Ping!",
+        "color": 2894998,
+        "permissions": "0",
+        "position": 34,
         "hoist": false,
         "mentionable": false
       },
@@ -600,7 +770,7 @@
         "name": "married platonically 💗",
         "color": 16769273,
         "permissions": "0",
-        "position": 20,
+        "position": 25,
         "hoist": false,
         "mentionable": false
       },
@@ -609,7 +779,7 @@
         "name": "♬⋆.˚",
         "color": 11719935,
         "permissions": "0",
-        "position": 61,
+        "position": 73,
         "hoist": false,
         "mentionable": false
       },
@@ -618,7 +788,16 @@
         "name": "caca demon 😨",
         "color": 10646886,
         "permissions": "0",
-        "position": 9,
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576467822039531663",
+        "name": "happi berthday birthday girl/boy !!",
+        "color": 6789375,
+        "permissions": "0",
+        "position": 1,
         "hoist": false,
         "mentionable": false
       },
@@ -627,7 +806,7 @@
         "name": "𓏲 ๋࣭  ࣪ ˖",
         "color": 13556449,
         "permissions": "0",
-        "position": 54,
+        "position": 66,
         "hoist": false,
         "mentionable": false
       },
@@ -636,7 +815,7 @@
         "name": "— ᨳଓ .",
         "color": 13258575,
         "permissions": "0",
-        "position": 68,
+        "position": 80,
         "hoist": false,
         "mentionable": false
       },
@@ -645,7 +824,7 @@
         "name": "𐙚⋆.˚",
         "color": 15288478,
         "permissions": "0",
-        "position": 56,
+        "position": 68,
         "hoist": false,
         "mentionable": false
       },
@@ -654,7 +833,7 @@
         "name": "dumass admin👿",
         "color": 7351268,
         "permissions": "8864262742605823",
-        "position": 51,
+        "position": 63,
         "hoist": false,
         "mentionable": false
       },
@@ -663,7 +842,7 @@
         "name": "₊˚⊹ ᰔ",
         "color": 3191892,
         "permissions": "0",
-        "position": 62,
+        "position": 74,
         "hoist": false,
         "mentionable": false
       },
@@ -672,7 +851,7 @@
         "name": "Roles ping!",
         "color": 12032120,
         "permissions": "0",
-        "position": 24,
+        "position": 36,
         "hoist": false,
         "mentionable": false
       },
@@ -681,16 +860,25 @@
         "name": "Smash or Pass ping!",
         "color": 15158332,
         "permissions": "0",
-        "position": 6,
+        "position": 11,
         "hoist": true,
         "mentionable": true
+      },
+      {
+        "id": "1539569862484172872",
+        "name": "Karuta Ping!",
+        "color": 14377760,
+        "permissions": "0",
+        "position": 31,
+        "hoist": false,
+        "mentionable": false
       },
       {
         "id": "1249576942563496067",
         "name": "the world's most biggest creepypasta fan",
         "color": 3473408,
         "permissions": "0",
-        "position": 14,
+        "position": 19,
         "hoist": false,
         "mentionable": true
       },
@@ -699,7 +887,7 @@
         "name": "i love draweng👀🖌️",
         "color": 11403263,
         "permissions": "0",
-        "position": 22,
+        "position": 27,
         "hoist": false,
         "mentionable": false
       },
@@ -708,7 +896,7 @@
         "name": "Broken🥀🥀",
         "color": 3408930,
         "permissions": "0",
-        "position": 15,
+        "position": 20,
         "hoist": false,
         "mentionable": false
       },
@@ -717,7 +905,7 @@
         "name": "Rules ping!",
         "color": 11956336,
         "permissions": "0",
-        "position": 23,
+        "position": 35,
         "hoist": false,
         "mentionable": false
       },
@@ -726,7 +914,7 @@
         "name": "᭝ ᨳଓ ՟",
         "color": 16761066,
         "permissions": "0",
-        "position": 57,
+        "position": 69,
         "hoist": false,
         "mentionable": false
       },
@@ -735,7 +923,7 @@
         "name": "AZURETIME NO.1 FANN!!!!!!",
         "color": 658471,
         "permissions": "0",
-        "position": 4,
+        "position": 9,
         "hoist": false,
         "mentionable": true
       },
@@ -744,7 +932,7 @@
         "name": "#1 Mafumom glazer",
         "color": 3447003,
         "permissions": "0",
-        "position": 2,
+        "position": 7,
         "hoist": false,
         "mentionable": false
       },
@@ -753,7 +941,7 @@
         "name": "𝜗𝜚⋆₊˚",
         "color": 13793081,
         "permissions": "0",
-        "position": 66,
+        "position": 78,
         "hoist": false,
         "mentionable": false
       },
@@ -762,7 +950,7 @@
         "name": "auramaxxing goats 🥶🥶",
         "color": 15299700,
         "permissions": "0",
-        "position": 49,
+        "position": 61,
         "hoist": true,
         "mentionable": false
       },
@@ -771,7 +959,7 @@
         "name": "[/p] Aut's wife !!",
         "color": 6262783,
         "permissions": "0",
-        "position": 18,
+        "position": 23,
         "hoist": false,
         "mentionable": false
       },
@@ -780,7 +968,7 @@
         "name": "𝄞⨾𓍢ִ໋",
         "color": 14393921,
         "permissions": "0",
-        "position": 64,
+        "position": 76,
         "hoist": false,
         "mentionable": false
       },
@@ -789,7 +977,7 @@
         "name": "˚˖𓍢ִ໋❀",
         "color": 16773292,
         "permissions": "0",
-        "position": 65,
+        "position": 77,
         "hoist": false,
         "mentionable": false
       },
@@ -798,7 +986,7 @@
         "name": "admin premium 🤫🔥",
         "color": 39423,
         "permissions": "2108850416648183",
-        "position": 50,
+        "position": 62,
         "hoist": true,
         "mentionable": false
       },
@@ -807,7 +995,7 @@
         "name": "⋆✴︎˚｡⋆",
         "color": 14795263,
         "permissions": "0",
-        "position": 59,
+        "position": 71,
         "hoist": false,
         "mentionable": false
       },
@@ -816,11 +1004,11 @@
         "name": "Announcement ping!",
         "color": 11640773,
         "permissions": "0",
-        "position": 26,
+        "position": 38,
         "hoist": false,
         "mentionable": false
       }
     ],
-    "updated": 1786642123858
+    "updated": 1796964267598
   }
 }

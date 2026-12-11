@@ -9,20 +9,6 @@
         "parentId": "1412324748427395116"
       },
       {
-        "id": "1412324748129472547",
-        "name": "<tickets>",
-        "type": 4,
-        "position": 2,
-        "parentId": null
-      },
-      {
-        "id": "1412324748255559802",
-        "name": "🔴live-chat",
-        "type": 0,
-        "position": 0,
-        "parentId": "1412324748255559801"
-      },
-      {
         "id": "1412324748255559800",
         "name": "🔷other-stuff",
         "type": 0,
@@ -40,7 +26,7 @@
         "id": "1412324748129472549",
         "name": "<important>",
         "type": 4,
-        "position": 3,
+        "position": 2,
         "parentId": null
       },
       {
@@ -54,7 +40,7 @@
         "id": "1469021256929247406",
         "name": "Aero",
         "type": 4,
-        "position": 8,
+        "position": 6,
         "parentId": null
       },
       {
@@ -93,13 +79,6 @@
         "parentId": "1412324748129472549"
       },
       {
-        "id": "1444276637641216102",
-        "name": "📃・announcement",
-        "type": 0,
-        "position": 0,
-        "parentId": "1412324747898912836"
-      },
-      {
         "id": "1412324748129472550",
         "name": "🔔youtube",
         "type": 0,
@@ -131,7 +110,7 @@
         "id": "1412324748255559795",
         "name": "<text>",
         "type": 4,
-        "position": 4,
+        "position": 3,
         "parentId": null
       },
       {
@@ -149,13 +128,6 @@
         "parentId": "1412324748255559804"
       },
       {
-        "id": "1412324748129472548",
-        "name": "🎫ticket",
-        "type": 0,
-        "position": 0,
-        "parentId": "1412324748129472547"
-      },
-      {
         "id": "1412324748255559799",
         "name": "😸owo",
         "type": 0,
@@ -166,14 +138,7 @@
         "id": "1412324748255559804",
         "name": "<voice>",
         "type": 4,
-        "position": 6,
-        "parentId": null
-      },
-      {
-        "id": "1412324748255559801",
-        "name": "<minecraft>",
-        "type": 4,
-        "position": 5,
+        "position": 4,
         "parentId": null
       },
       {
@@ -201,8 +166,22 @@
         "id": "1412324748427395116",
         "name": "<staff>",
         "type": 4,
-        "position": 7,
+        "position": 5,
         "parentId": null
+      },
+      {
+        "id": "1539887921442857050",
+        "name": "📃・announcement",
+        "type": 0,
+        "position": 0,
+        "parentId": "1412324747898912836"
+      },
+      {
+        "id": "1543219206458314794",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1469021256929247406"
       },
       {
         "id": "1412324748129472543",
@@ -632,6 +611,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1786642123931
+    "updated": 1796964267768
   }
 }

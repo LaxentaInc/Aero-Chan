@@ -117,7 +117,7 @@
         "id": "1508623605855027392",
         "name": "images-and-videos-old",
         "type": 0,
-        "position": 5,
+        "position": 6,
         "parentId": "1437978630818107414"
       },
       {
@@ -191,44 +191,27 @@
         "parentId": "1529754132838224012"
       },
       {
-        "id": "1506784160591642734",
-        "name": "Any suggestions to “better” this server?",
-        "type": 11,
-        "parentId": "1502528207860142100"
-      },
-      {
-        "id": "1508306966580039781",
-        "name": "PLEASE SEND IMAGES IN HERE FOR ME TO TURN INTO EMOJIS FOR THIS SERVER",
-        "type": 11,
-        "parentId": "1502528207860142100"
-      },
-      {
-        "id": "1509727767262920725",
-        "name": "How to bully Brynlee/annoy her",
-        "type": 11,
-        "parentId": "1502528207860142100"
-      },
-      {
-        "id": "1529741061352849440",
-        "name": "Bots/apps needed",
-        "type": 11,
-        "parentId": "1502528207860142100"
-      },
-      {
-        "id": "1530760989102837811",
-        "name": "A",
-        "type": 11,
-        "parentId": "1502528207860142100"
-      },
-      {
-        "id": "1530762823213514913",
-        "name": "Spam",
-        "type": 11,
-        "parentId": "1502528207860142100"
+        "id": "1548512173607620608",
+        "name": "debate-channel",
+        "type": 0,
+        "position": 5,
+        "parentId": "1437978630818107414"
       },
       {
         "id": "1532496656761618483",
         "name": "Hi",
+        "type": 11,
+        "parentId": "1502528207860142100"
+      },
+      {
+        "id": "1540817275987165244",
+        "name": "Chat we need to Revive this Server",
+        "type": 11,
+        "parentId": "1502528207860142100"
+      },
+      {
+        "id": "1549573065908682902",
+        "name": "I am a great server owner, trust.",
         "type": 11,
         "parentId": "1502528207860142100"
       }
@@ -289,6 +272,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1786642123982
+    "updated": 1790021449747
   }
 }

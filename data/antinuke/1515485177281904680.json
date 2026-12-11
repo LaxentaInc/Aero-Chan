@@ -1,0 +1,449 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1515898434190708776",
+        "name": "╔╠Juegos╣╗♣",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1515928964764405880",
+        "name": "💫𓊈╹◠『general』╹𓊉",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1515943203784622081",
+        "name": "┏ ︱Reglas♡Baneos︱┓",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1515943348303691889",
+        "name": "💥𓊈╹◠『rules』╹𓊉",
+        "type": 0,
+        "position": 0,
+        "parentId": "1515943203784622081"
+      },
+      {
+        "id": "1518323726175703140",
+        "name": "📢𓊈╹◠『welcome』╹𓊉",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1520279050462036018",
+        "name": "🚬│Cerveza",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1520280841845211158",
+        "name": "┏︱Canales cerrados✰︱┓",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1531402486730981457",
+        "name": "💣canal❦cerrado",
+        "type": 0,
+        "position": 0,
+        "parentId": "1520280841845211158"
+      },
+      {
+        "id": "1537585018954719282",
+        "name": "┏ ︱aero♡︱┓",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1537585021567897641",
+        "name": "🤖𓊈╹◠『aero』╹𓊉",
+        "type": 0,
+        "position": 0,
+        "parentId": "1537585018954719282"
+      },
+      {
+        "id": "1537585022503096462",
+        "name": "𝔸𝕖𝕣𝕠-𝔸𝕝𝕖𝕣𝕥𝕒𝕤",
+        "type": 0,
+        "position": 1,
+        "parentId": "1537585018954719282"
+      },
+      {
+        "id": "1541922084748394496",
+        "name": "🦇𓊈╹◠『anuncios』╹𓊉",
+        "type": 0,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1542177253306277929",
+        "name": "✨𓊈╹◠『baneo』╹𓊉",
+        "type": 0,
+        "position": 1,
+        "parentId": "1515943203784622081"
+      },
+      {
+        "id": "1542201169517220061",
+        "name": "💫𓊈╹◠『juegos』╹𓊉",
+        "type": 15,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1542333882102317217",
+        "name": "┏︱Hot︱┓",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1542333962570043475",
+        "name": "🪼𓊈╹◠『hotcomand』╹𓊉",
+        "type": 0,
+        "position": 0,
+        "parentId": "1542333882102317217"
+      },
+      {
+        "id": "1542334265969082368",
+        "name": "💥𓊈╹◠『nsfw』╹𓊉",
+        "type": 0,
+        "position": 1,
+        "parentId": "1542333882102317217"
+      },
+      {
+        "id": "1542201576897253556",
+        "name": "Creator♡content",
+        "type": 11,
+        "parentId": "1542201169517220061"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1541124474563334145",
+        "name": "Chocolate",
+        "color": 13789470,
+        "permissions": "0",
+        "position": 28,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1541087864203386990",
+        "name": "Unverified",
+        "color": 0,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1529971589301538967",
+        "name": "☄️ mítico",
+        "color": 7419530,
+        "permissions": "0",
+        "position": 46,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1521003756462800968",
+        "name": "Femboy",
+        "color": 15158332,
+        "permissions": "0",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1529971384766435458",
+        "name": "🍮legendario",
+        "color": 1146986,
+        "permissions": "0",
+        "position": 45,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1529970007294087330",
+        "name": "💠Activo",
+        "color": 16711680,
+        "permissions": "0",
+        "position": 40,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1541124476463226982",
+        "name": "Aqua",
+        "color": 65535,
+        "permissions": "0",
+        "position": 27,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1530802866007314665",
+        "name": "Verified",
+        "color": 0,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1522025674523807924",
+        "name": "Muted",
+        "color": 8487814,
+        "permissions": "2222085186637377",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1541124469521780857",
+        "name": "Magenta",
+        "color": 16711935,
+        "permissions": "0",
+        "position": 30,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1529971806289658086",
+        "name": "👑Ultra",
+        "color": 10038562,
+        "permissions": "0",
+        "position": 48,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1521004108809764894",
+        "name": "Heterosexual",
+        "color": 9807270,
+        "permissions": "0",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1537511681922437280",
+        "name": "ĤĄẞĤĪŘÃ",
+        "color": 7276067,
+        "permissions": "0",
+        "position": 34,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1521003606327824414",
+        "name": "Girl",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1541124465189199923",
+        "name": "Crimson",
+        "color": 16752762,
+        "permissions": "0",
+        "position": 32,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1518325994212294796",
+        "name": "Grado 4 🔥📍",
+        "color": 3447003,
+        "permissions": "4290277191184383",
+        "position": 38,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1521003475151098019",
+        "name": "Man",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 35,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542319374470357052",
+        "name": "Creador de contenido ❤️‍🔥",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 43,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1518318738921750639",
+        "name": "Grado 1 🍿",
+        "color": 11342935,
+        "permissions": "2284682039717501",
+        "position": 22,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1529970470462689331",
+        "name": "⚡ Pro",
+        "color": 39935,
+        "permissions": "0",
+        "position": 41,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1520166910270898376",
+        "name": "VERIFICADO✅",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 16,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1541089810628878456",
+        "name": "🥛 leche de jaspee🥛",
+        "color": 16645886,
+        "permissions": "1140062799908547",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1541124478807969862",
+        "name": "Spring green",
+        "color": 65407,
+        "permissions": "0",
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1519047555298885812",
+        "name": "Owner👑",
+        "color": 15844367,
+        "permissions": "8864262743130111",
+        "position": 49,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1529970886487048253",
+        "name": "💎 Elite",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 42,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1529969432737091605",
+        "name": "🌱 Novato",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 39,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1518317920478826760",
+        "name": "🎖️Grado Especial",
+        "color": 15158332,
+        "permissions": "1721807559716807",
+        "position": 33,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1541124480863305790",
+        "name": "Silver",
+        "color": 12632256,
+        "permissions": "0",
+        "position": 25,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1521004030300786798",
+        "name": "Gay",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1541124486223626272",
+        "name": "Blue",
+        "color": 255,
+        "permissions": "0",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1541124472172454069",
+        "name": "Yellow",
+        "color": 16776960,
+        "permissions": "0",
+        "position": 29,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1541124483086028803",
+        "name": "Red",
+        "color": 12451840,
+        "permissions": "0",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1518412050118869136",
+        "name": "BIXESUAL",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 37,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1521003955344248973",
+        "name": "Panxesual",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1541124467416371340",
+        "name": "Hot pink",
+        "color": 16738740,
+        "permissions": "0",
+        "position": 31,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1790021449734
+  }
+}

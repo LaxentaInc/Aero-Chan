@@ -45,10 +45,17 @@
       },
       {
         "id": "1454052113054437529",
-        "name": "🌌Members: 79",
+        "name": "🌌Members: 78",
         "type": 2,
         "position": 0,
         "parentId": null
+      },
+      {
+        "id": "1579894409275637870",
+        "name": "🍿movie-recommendation",
+        "type": 0,
+        "position": 6,
+        "parentId": "1449318475834195978"
       },
       {
         "id": "1449318942610034698",
@@ -91,6 +98,13 @@
         "type": 0,
         "position": 1,
         "parentId": "1459869426341118201"
+      },
+      {
+        "id": "1579894167537066115",
+        "name": "🎥Cinema",
+        "type": 2,
+        "position": 10,
+        "parentId": "1449318686510022760"
       },
       {
         "id": "1449323615580590182",
@@ -379,10 +393,16 @@
         "parentId": "1449323615580590182"
       },
       {
-        "id": "1519353388230246450",
-        "name": "Onyx Ranked Bedwars — region poll",
+        "id": "1463194688893747272",
+        "name": "📢 Staff Announcement: Moderator Appointment",
         "type": 11,
-        "parentId": "1449323615580590182"
+        "parentId": "1463194319736410112"
+      },
+      {
+        "id": "1575427224931143783",
+        "name": "📢Staff Announcement: Moderator Appointment",
+        "type": 11,
+        "parentId": "1463194319736410112"
       }
     ],
     "roles": [
@@ -445,7 +465,7 @@
         "name": "🔓 Cracked",
         "color": 9145227,
         "permissions": "0",
-        "position": 3,
+        "position": 4,
         "hoist": false,
         "mentionable": false
       },
@@ -472,11 +492,20 @@
         "name": "💎 Premium",
         "color": 2067276,
         "permissions": "0",
-        "position": 2,
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1580635977293238495",
+        "name": "🍿Cinema",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 1,
         "hoist": false,
         "mentionable": false
       }
     ],
-    "updated": 1786642124002
+    "updated": 1796964267902
   }
 }

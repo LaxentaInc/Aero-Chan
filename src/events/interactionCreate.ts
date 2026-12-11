@@ -205,6 +205,11 @@ async function replySafe(interaction: any, content: any) {
       });
     }
   } catch (error: any) {
+    // surface discord 10008 (deleted deferred/reply message) and 10062 (expired interaction) loudly with context
+    if (error?.code === 10008 || error?.code === 10062) {
+      logger.warn(`[WARN] Reply skipped for interaction ${interaction.id} (Discord code ${error.code}): ${error.message}`);
+      return;
+    }
     debugLog('error', `Reply failed: ${error.message}`);
   }
 }

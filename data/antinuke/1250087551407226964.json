@@ -30,18 +30,11 @@
         "parentId": "1250087551407226965"
       },
       {
-        "id": "1289877878028374016",
-        "name": "fun and chill",
-        "type": 4,
-        "position": 1,
-        "parentId": null
-      },
-      {
         "id": "1299723847599132695",
         "name": "bruh",
         "type": 0,
-        "position": 0,
-        "parentId": "1289877878028374016"
+        "position": 2,
+        "parentId": "1562480880797220926"
       },
       {
         "id": "1300506083307028591",
@@ -55,41 +48,48 @@
         "name": "haiya",
         "type": 0,
         "position": 1,
-        "parentId": "1289877878028374016"
+        "parentId": "1562480880797220926"
       },
       {
         "id": "1465358512572993755",
         "name": "aero-logs",
         "type": 0,
         "position": 0,
-        "parentId": "1491404079174385875"
+        "parentId": "1562480883393495071"
       },
       {
         "id": "1491404076557271140",
         "name": "face",
         "type": 0,
-        "position": 1,
-        "parentId": "1491404079174385875"
-      },
-      {
-        "id": "1491404079174385875",
-        "name": "Aero",
-        "type": 4,
-        "position": 2,
-        "parentId": null
+        "position": 0,
+        "parentId": "1562480880797220926"
       },
       {
         "id": "1491406724375249008",
         "name": "aero-alerts",
         "type": 0,
-        "position": 2,
-        "parentId": "1491404079174385875"
+        "position": 3,
+        "parentId": null
       },
       {
         "id": "1492881396010717244",
         "name": "victim-chamber",
         "type": 0,
         "position": 3,
+        "parentId": "1562480880797220926"
+      },
+      {
+        "id": "1562480880797220926",
+        "name": "idk",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1562480883393495071",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
         "parentId": null
       }
     ],
@@ -113,6 +113,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1786642123963
+    "updated": 1796964267809
   }
 }

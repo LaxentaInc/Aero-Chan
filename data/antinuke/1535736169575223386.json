@@ -49,6 +49,13 @@
         "type": 4,
         "position": 0,
         "parentId": null
+      },
+      {
+        "id": "1542126704229748736",
+        "name": "joins-n-leaves",
+        "type": 0,
+        "position": 3,
+        "parentId": null
       }
     ],
     "roles": [
@@ -57,7 +64,7 @@
         "name": "pink",
         "color": 16762566,
         "permissions": "0",
-        "position": 12,
+        "position": 13,
         "hoist": false,
         "mentionable": false
       },
@@ -66,7 +73,7 @@
         "name": "red",
         "color": 14303296,
         "permissions": "0",
-        "position": 11,
+        "position": 12,
         "hoist": false,
         "mentionable": false
       },
@@ -75,7 +82,7 @@
         "name": "orange",
         "color": 15105570,
         "permissions": "0",
-        "position": 10,
+        "position": 11,
         "hoist": false,
         "mentionable": false
       },
@@ -84,7 +91,7 @@
         "name": "yellow",
         "color": 15844367,
         "permissions": "0",
-        "position": 9,
+        "position": 10,
         "hoist": false,
         "mentionable": false
       },
@@ -93,7 +100,7 @@
         "name": "green",
         "color": 2067276,
         "permissions": "0",
-        "position": 8,
+        "position": 9,
         "hoist": false,
         "mentionable": false
       },
@@ -102,7 +109,7 @@
         "name": "teal",
         "color": 4496792,
         "permissions": "0",
-        "position": 7,
+        "position": 8,
         "hoist": false,
         "mentionable": false
       },
@@ -111,7 +118,7 @@
         "name": "navy",
         "color": 1125207,
         "permissions": "0",
-        "position": 6,
+        "position": 7,
         "hoist": false,
         "mentionable": false
       },
@@ -120,7 +127,7 @@
         "name": "purple",
         "color": 13412095,
         "permissions": "0",
-        "position": 5,
+        "position": 6,
         "hoist": false,
         "mentionable": false
       },
@@ -129,7 +136,7 @@
         "name": "black",
         "color": 1118481,
         "permissions": "0",
-        "position": 4,
+        "position": 5,
         "hoist": false,
         "mentionable": false
       },
@@ -138,7 +145,7 @@
         "name": "grey",
         "color": 10066329,
         "permissions": "0",
-        "position": 3,
+        "position": 4,
         "hoist": false,
         "mentionable": false
       },
@@ -147,11 +154,11 @@
         "name": "white",
         "color": 16777215,
         "permissions": "0",
-        "position": 2,
+        "position": 3,
         "hoist": false,
         "mentionable": false
       }
     ],
-    "updated": 1786642123949
+    "updated": 1790021449708
   }
 }

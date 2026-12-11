@@ -1,0 +1,50 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1472370805135507589",
+        "name": "Text channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1472370805135507590",
+        "name": "Voice channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1472370805135507591",
+        "name": "the-void",
+        "type": 0,
+        "position": 0,
+        "parentId": "1472370805135507590"
+      },
+      {
+        "id": "1472370805584171139",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1472370805135507590"
+      },
+      {
+        "id": "1543256981865762898",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1472370805135507589"
+      },
+      {
+        "id": "1544387206699941898",
+        "name": "cards",
+        "type": 0,
+        "position": 1,
+        "parentId": "1472370805135507589"
+      }
+    ],
+    "roles": [],
+    "updated": 1790021449633
+  }
+}

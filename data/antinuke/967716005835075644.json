@@ -280,6 +280,12 @@
         "type": 0,
         "position": 1,
         "parentId": "971549697930055680"
+      },
+      {
+        "id": "1570718472684445757",
+        "name": "lol niggas",
+        "type": 11,
+        "parentId": "1112092417093541979"
       }
     ],
     "roles": [
@@ -288,7 +294,7 @@
         "name": "Security",
         "color": 0,
         "permissions": "8",
-        "position": 82,
+        "position": 83,
         "hoist": false,
         "mentionable": false
       },
@@ -297,7 +303,7 @@
         "name": "〲⚒  Sr.Mod",
         "color": 15105570,
         "permissions": "4504708870319232",
-        "position": 77,
+        "position": 78,
         "hoist": true,
         "mentionable": false
       },
@@ -306,7 +312,7 @@
         "name": "the broiled ones",
         "color": 10038562,
         "permissions": "0",
-        "position": 69,
+        "position": 70,
         "hoist": true,
         "mentionable": true
       },
@@ -315,7 +321,7 @@
         "name": "〲⚒ Adminstrator",
         "color": 61180,
         "permissions": "8582783202425838",
-        "position": 78,
+        "position": 79,
         "hoist": true,
         "mentionable": true
       },
@@ -324,7 +330,7 @@
         "name": "---New Roles---",
         "color": 0,
         "permissions": "0",
-        "position": 4,
+        "position": 5,
         "hoist": false,
         "mentionable": false
       },
@@ -333,7 +339,7 @@
         "name": "---Staff-Admin-Roles---",
         "color": 985867,
         "permissions": "0",
-        "position": 10,
+        "position": 11,
         "hoist": false,
         "mentionable": false
       },
@@ -342,7 +348,7 @@
         "name": "Tickets Support",
         "color": 0,
         "permissions": "0",
-        "position": 5,
+        "position": 6,
         "hoist": false,
         "mentionable": false
       },
@@ -351,7 +357,7 @@
         "name": "sᴜs👾🌌",
         "color": 9807270,
         "permissions": "0",
-        "position": 55,
+        "position": 56,
         "hoist": false,
         "mentionable": false
       },
@@ -360,7 +366,7 @@
         "name": "🦋 Dᴇᴀʀ Fʀɪᴇɴᴅ〲",
         "color": 1988563,
         "permissions": "0",
-        "position": 71,
+        "position": 72,
         "hoist": true,
         "mentionable": false
       },
@@ -369,7 +375,7 @@
         "name": "Appeal Admin",
         "color": 0,
         "permissions": "0",
-        "position": 7,
+        "position": 8,
         "hoist": false,
         "mentionable": false
       },
@@ -378,7 +384,7 @@
         "name": "Our cool guy!!! future sponsor fr",
         "color": 37119,
         "permissions": "0",
-        "position": 52,
+        "position": 53,
         "hoist": true,
         "mentionable": true
       },
@@ -387,7 +393,7 @@
         "name": "〲⚒  Helper",
         "color": 3447003,
         "permissions": "1099515953216",
-        "position": 75,
+        "position": 76,
         "hoist": true,
         "mentionable": false
       },
@@ -396,7 +402,7 @@
         "name": "VIP",
         "color": 47871,
         "permissions": "0",
-        "position": 73,
+        "position": 74,
         "hoist": true,
         "mentionable": false
       },
@@ -405,7 +411,7 @@
         "name": "Male  👊",
         "color": 1752220,
         "permissions": "0",
-        "position": 58,
+        "position": 59,
         "hoist": false,
         "mentionable": false
       },
@@ -414,7 +420,7 @@
         "name": "Memer",
         "color": 15105570,
         "permissions": "0",
-        "position": 66,
+        "position": 67,
         "hoist": true,
         "mentionable": false
       },
@@ -423,7 +429,7 @@
         "name": "Member 🏝️",
         "color": 1376209,
         "permissions": "0",
-        "position": 68,
+        "position": 69,
         "hoist": true,
         "mentionable": false
       },
@@ -432,7 +438,7 @@
         "name": "| Active",
         "color": 6251356,
         "permissions": "0",
-        "position": 63,
+        "position": 64,
         "hoist": true,
         "mentionable": false
       },
@@ -441,7 +447,7 @@
         "name": "Tickets Admin",
         "color": 0,
         "permissions": "0",
-        "position": 8,
+        "position": 9,
         "hoist": false,
         "mentionable": false
       },
@@ -450,7 +456,7 @@
         "name": "Applications Admin",
         "color": 0,
         "permissions": "0",
-        "position": 9,
+        "position": 10,
         "hoist": false,
         "mentionable": false
       },
@@ -459,7 +465,7 @@
         "name": "ʙᴏᴛ ᯾",
         "color": 15158332,
         "permissions": "0",
-        "position": 48,
+        "position": 49,
         "hoist": true,
         "mentionable": true
       },
@@ -468,7 +474,7 @@
         "name": "〲⚒ Developer",
         "color": 31743,
         "permissions": "448891488320",
-        "position": 79,
+        "position": 80,
         "hoist": true,
         "mentionable": false
       },
@@ -477,7 +483,7 @@
         "name": "〲⚒  Trainee",
         "color": 1752220,
         "permissions": "0",
-        "position": 74,
+        "position": 75,
         "hoist": true,
         "mentionable": false
       },
@@ -486,7 +492,7 @@
         "name": "Giveaway Ping",
         "color": 2067276,
         "permissions": "0",
-        "position": 50,
+        "position": 51,
         "hoist": false,
         "mentionable": false
       },
@@ -495,7 +501,7 @@
         "name": "Testing Admin",
         "color": 0,
         "permissions": "0",
-        "position": 6,
+        "position": 7,
         "hoist": false,
         "mentionable": false
       },
@@ -504,7 +510,7 @@
         "name": "Active :3",
         "color": 10181046,
         "permissions": "1720707884371521",
-        "position": 56,
+        "position": 57,
         "hoist": true,
         "mentionable": false
       },
@@ -513,7 +519,7 @@
         "name": "Thє pvp Players",
         "color": 15844367,
         "permissions": "0",
-        "position": 64,
+        "position": 65,
         "hoist": true,
         "mentionable": false
       },
@@ -522,7 +528,7 @@
         "name": "Manager",
         "color": 10250739,
         "permissions": "8",
-        "position": 80,
+        "position": 81,
         "hoist": true,
         "mentionable": false
       },
@@ -531,7 +537,7 @@
         "name": "Freindly ‼️",
         "color": 10218384,
         "permissions": "0",
-        "position": 59,
+        "position": 60,
         "hoist": false,
         "mentionable": false
       },
@@ -540,7 +546,7 @@
         "name": "Announcement Ping",
         "color": 3066993,
         "permissions": "0",
-        "position": 51,
+        "position": 52,
         "hoist": false,
         "mentionable": false
       },
@@ -549,7 +555,7 @@
         "name": "Our Bots",
         "color": 10181046,
         "permissions": "0",
-        "position": 67,
+        "position": 68,
         "hoist": true,
         "mentionable": false
       },
@@ -558,7 +564,7 @@
         "name": "Music Bot",
         "color": 14688607,
         "permissions": "8",
-        "position": 46,
+        "position": 47,
         "hoist": true,
         "mentionable": true
       },
@@ -567,7 +573,7 @@
         "name": "Tʜᴇ Builders",
         "color": 3066993,
         "permissions": "693674280513",
-        "position": 65,
+        "position": 66,
         "hoist": true,
         "mentionable": false
       },
@@ -576,7 +582,7 @@
         "name": "---Random Roles---",
         "color": 920074,
         "permissions": "0",
-        "position": 62,
+        "position": 63,
         "hoist": false,
         "mentionable": false
       },
@@ -585,7 +591,7 @@
         "name": "Duck",
         "color": 7402800,
         "permissions": "0",
-        "position": 61,
+        "position": 62,
         "hoist": false,
         "mentionable": false
       },
@@ -594,7 +600,7 @@
         "name": "〲⚒ Moderator",
         "color": 2752510,
         "permissions": "6814762465229761",
-        "position": 76,
+        "position": 77,
         "hoist": true,
         "mentionable": true
       },
@@ -603,7 +609,7 @@
         "name": "Mineᴄʀᴀғᴛ 🏝️",
         "color": 7263632,
         "permissions": "137440297025",
-        "position": 60,
+        "position": 61,
         "hoist": true,
         "mentionable": false
       },
@@ -612,7 +618,7 @@
         "name": "✰*Partners 〲✰*",
         "color": 3456731,
         "permissions": "6892820396109633",
-        "position": 72,
+        "position": 73,
         "hoist": true,
         "mentionable": false
       },
@@ -621,7 +627,7 @@
         "name": "Female",
         "color": 15693297,
         "permissions": "0",
-        "position": 57,
+        "position": 58,
         "hoist": false,
         "mentionable": false
       },
@@ -630,7 +636,7 @@
         "name": "Restricted bot",
         "color": 15277667,
         "permissions": "0",
-        "position": 14,
+        "position": 15,
         "hoist": false,
         "mentionable": false
       },
@@ -639,7 +645,7 @@
         "name": "〲Owner  ⛅ـﮩ",
         "color": 555744,
         "permissions": "7175412882865097",
-        "position": 81,
+        "position": 82,
         "hoist": true,
         "mentionable": true
       },
@@ -648,7 +654,7 @@
         "name": "Youtuber",
         "color": 16319235,
         "permissions": "0",
-        "position": 70,
+        "position": 71,
         "hoist": true,
         "mentionable": false
       },
@@ -657,7 +663,7 @@
         "name": "Pings",
         "color": 3066993,
         "permissions": "1024",
-        "position": 47,
+        "position": 48,
         "hoist": false,
         "mentionable": false
       },
@@ -666,7 +672,7 @@
         "name": "---Bot Roles---",
         "color": 920074,
         "permissions": "0",
-        "position": 49,
+        "position": 50,
         "hoist": false,
         "mentionable": false
       },
@@ -675,11 +681,11 @@
         "name": "i call them cool",
         "color": 3447003,
         "permissions": "0",
-        "position": 54,
+        "position": 55,
         "hoist": true,
         "mentionable": false
       }
     ],
-    "updated": 1786642123994
+    "updated": 1796964267887
   }
 }

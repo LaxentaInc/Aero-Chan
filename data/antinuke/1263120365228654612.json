@@ -28,9 +28,30 @@
         "type": 0,
         "position": 0,
         "parentId": "1263120365228654613"
+      },
+      {
+        "id": "1558123875651424347",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1558123877983584286",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1558123875651424347"
+      },
+      {
+        "id": "1558123879325765763",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1558123875651424347"
       }
     ],
     "roles": [],
-    "updated": 1786642124024
+    "updated": 1796964267958
   }
 }

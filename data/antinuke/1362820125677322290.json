@@ -1,0 +1,36 @@
+{
+  "backup": {
+    "channels": [
+      {
+        "id": "1362820125677322291",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1362820125677322292",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1362820125677322293",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1362820125677322291"
+      },
+      {
+        "id": "1362820125677322294",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1362820125677322292"
+      }
+    ],
+    "roles": [],
+    "updated": 1796964267965
+  }
+}

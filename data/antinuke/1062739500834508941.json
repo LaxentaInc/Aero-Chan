@@ -96,7 +96,7 @@
         "id": "1468663456520470549",
         "name": "Aero",
         "type": 4,
-        "position": 3,
+        "position": 4,
         "parentId": null
       },
       {
@@ -119,6 +119,34 @@
         "type": 4,
         "position": 1,
         "parentId": null
+      },
+      {
+        "id": "1577412105534046372",
+        "name": "🟢 Players Online 0/4",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1577412221187789042",
+        "name": "server-announcements",
+        "type": 0,
+        "position": 0,
+        "parentId": "1577412105534046372"
+      },
+      {
+        "id": "1577412401307979977",
+        "name": "server-players",
+        "type": 0,
+        "position": 1,
+        "parentId": "1577412105534046372"
+      },
+      {
+        "id": "1577412989517308135",
+        "name": "server-farms",
+        "type": 0,
+        "position": 2,
+        "parentId": "1577412105534046372"
       }
     ],
     "roles": [
@@ -127,7 +155,7 @@
         "name": "Owner",
         "color": 10038562,
         "permissions": "28587301797887",
-        "position": 9,
+        "position": 10,
         "hoist": false,
         "mentionable": false
       },
@@ -136,7 +164,7 @@
         "name": "Admin",
         "color": 2067276,
         "permissions": "28587301797887",
-        "position": 8,
+        "position": 9,
         "hoist": false,
         "mentionable": false
       },
@@ -145,7 +173,7 @@
         "name": "Designer",
         "color": 7419530,
         "permissions": "1084550016065",
-        "position": 7,
+        "position": 8,
         "hoist": false,
         "mentionable": true
       },
@@ -154,7 +182,7 @@
         "name": "Balkan",
         "color": 3447003,
         "permissions": "981470792769",
-        "position": 6,
+        "position": 7,
         "hoist": false,
         "mentionable": true
       },
@@ -163,11 +191,11 @@
         "name": "Moderator",
         "color": 15158332,
         "permissions": "28582167964785",
-        "position": 5,
+        "position": 6,
         "hoist": false,
         "mentionable": false
       }
     ],
-    "updated": 1786642123943
+    "updated": 1796964267785
   }
 }

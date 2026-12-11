@@ -10,7 +10,7 @@
       },
       {
         "id": "1534764107172020336",
-        "name": "🎃・wall-of-shame",
+        "name": "🎃・hall-of-shame",
         "type": 0,
         "position": 8,
         "parentId": "1527005452171346141"
@@ -768,6 +768,6 @@
         "mentionable": true
       }
     ],
-    "updated": 1786642124096
+    "updated": 1790021449861
   }
 }
