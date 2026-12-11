@@ -252,6 +252,62 @@ function extractLocalFallbackArgs(userInput: string, entry: CommandCatalogEntry)
     }
   }
 
+  if (entry.name === 'channel' && entry.subcommand === 'delete') {
+    const channelMention = /<#(\d+)>/.exec(userInput);
+    if (channelMention?.[1] !== undefined) {
+      return [channelMention[1]];
+    }
+    const idMatch = /\b(\d{17,21})\b/.exec(userInput);
+    if (idMatch?.[1] !== undefined) {
+      return [idMatch[1]];
+    }
+    const cleaned = userInput
+      .replace(
+        /\b(?:uh+|um+|please|pls|can|you|could|would|just|the|this|that|a|an|delete|remove|del|destroy|drop|channel|thing|stuff|called|named)\b/gi,
+        ' ',
+      )
+      .replace(/\s+/g, ' ')
+      .trim();
+    return cleaned.length > 0 ? [cleaned] : [];
+  }
+
+  if (entry.name === 'channel' && entry.subcommand === 'create') {
+    let type = 'text';
+    if (/\b(?:voice|vc)\b/i.test(userInput)) {
+      type = 'voice';
+    } else if (/\bannouncement\b/i.test(userInput)) {
+      type = 'announcement';
+    }
+
+    let working = userInput;
+    let category: string | undefined;
+    let createCategory = false;
+
+    const catMatch =
+      /\b(?:in|under|into)\s+(?:(?:a|the)\s+)?(new\s+)?category\s+["']?([a-zA-Z0-9 _-]+?)["']?$/i.exec(
+        working,
+      );
+    if (catMatch !== null) {
+      createCategory = Boolean(catMatch[1]);
+      category = (catMatch[2] ?? '').trim();
+      working = working.slice(0, catMatch.index).trim();
+    }
+
+    const name = working
+      .replace(
+        /\b(?:uh+|um+|please|pls|can|you|create|make|add|new|a|an|the|text|voice|vc|announcement|channel|called|named)\b/gi,
+        ' ',
+      )
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    const resolvedName = name.length > 0 ? name : 'new-channel';
+    if (category !== undefined && category.length > 0) {
+      return [resolvedName, type, category, createCategory ? 'true' : 'false'];
+    }
+    return [resolvedName, type];
+  }
+
   if (entry.name === 'clear' || entry.name === 'purgeuser') {
     const numMatch = /\b(\d{1,3})\b/.exec(userInput);
     if (numMatch?.[1] !== undefined) {

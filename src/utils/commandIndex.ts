@@ -79,6 +79,12 @@ const SEMANTIC_SYNONYMS: Record<string, string | undefined> = {
   clearmsg: 'clear',
   deletemsg: 'clear',
   clearmsgs: 'clear',
+  createchannel: 'slash:channel:create',
+  makechannel: 'slash:channel:create',
+  newchannel: 'slash:channel:create',
+  deletechannel: 'slash:channel:delete',
+  removechannel: 'slash:channel:delete',
+  delchannel: 'slash:channel:delete',
   userpurge: 'purgeuser',
   userclear: 'purgeuser',
   mute: 'timeout',
@@ -881,6 +887,42 @@ export function fuzzyMatchCommand(
     const antiraidPanel = findEntryByTarget('antiraid:panel', safeCatalog);
     if (antiraidPanel !== null) {
       return { entry: antiraidPanel, confidence: 0.95, method: 'control-phrase' };
+    }
+  }
+
+  // check channel management phrases before single-token synonyms so "delete ... channel" does not map to "clear"
+  const mentionsChannel =
+    tokensToCheck.includes('channel') ||
+    tokensToCheck.includes('vc') ||
+    tokensToCheck.includes('category');
+  if (mentionsChannel) {
+    if (
+      tokensToCheck.some((t) => t === 'delete' || t === 'remove' || t === 'del' || t === 'destroy' || t === 'drop')
+    ) {
+      const channelDelete = findEntryByTarget('slash:channel:delete', safeCatalog);
+      if (channelDelete !== null) {
+        return { entry: channelDelete, confidence: 0.95, method: 'channel-phrase' };
+      }
+    }
+    if (
+      tokensToCheck.some((t) => t === 'create' || t === 'make' || t === 'add' || t === 'new')
+    ) {
+      const channelCreate = findEntryByTarget('slash:channel:create', safeCatalog);
+      if (channelCreate !== null) {
+        return { entry: channelCreate, confidence: 0.95, method: 'channel-phrase' };
+      }
+    }
+    if (tokensToCheck.some((t) => t === 'unlock' || t === 'unfreeze')) {
+      const channelUnlock = findEntryByTarget('slash:channel:unlock', safeCatalog);
+      if (channelUnlock !== null) {
+        return { entry: channelUnlock, confidence: 0.93, method: 'channel-phrase' };
+      }
+    }
+    if (tokensToCheck.some((t) => t === 'lock' || t === 'freeze')) {
+      const channelLock = findEntryByTarget('slash:channel:lock', safeCatalog);
+      if (channelLock !== null) {
+        return { entry: channelLock, confidence: 0.93, method: 'channel-phrase' };
+      }
     }
   }
 

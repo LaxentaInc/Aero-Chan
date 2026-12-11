@@ -974,4 +974,67 @@ void describe('Milestone 5: OpenRouter LLM Interpreter & AI Agent', () => {
 
     resetAgentGuardStateForTesting();
   });
+
+  void it('routes natural-language channel delete/create phrases to slash:channel instead of clear', async () => {
+    const channelCatalog: CommandCatalogEntry[] = [
+      {
+        id: 'clear',
+        kind: 'prefix',
+        name: 'clear',
+        aliases: [],
+        description: 'Bulk delete messages',
+        options: [],
+        requiredPermissions: [],
+        category: 'moderation',
+      },
+      {
+        id: 'slash:channel:create',
+        kind: 'slash',
+        name: 'channel',
+        subcommand: 'create',
+        aliases: [],
+        description: 'Create a new channel',
+        options: [
+          { name: 'name', type: 'string', required: true },
+          { name: 'type', type: 'string', required: false },
+          { name: 'category', type: 'string', required: false },
+          { name: 'create_category', type: 'boolean', required: false },
+        ],
+        requiredPermissions: [],
+        category: 'moderation',
+      },
+      {
+        id: 'slash:channel:delete',
+        kind: 'slash',
+        name: 'channel',
+        subcommand: 'delete',
+        aliases: [],
+        description: 'Delete a channel',
+        options: [
+          { name: 'query', type: 'string', required: false },
+          { name: 'channel', type: 'channel', required: false },
+        ],
+        requiredPermissions: [],
+        category: 'moderation',
+      },
+    ];
+
+    const delRes = await interpretCommand(
+      'uh delete the subscriber vc channel thing',
+      channelCatalog,
+      { apiKey: '' },
+    );
+    assert.equal(delRes.ok, true);
+    assert.equal(delRes.actions[0]?.command, 'slash:channel:delete');
+    assert.deepEqual(delRes.actions[0]?.args, ['subscriber vc']);
+
+    const createRes = await interpretCommand(
+      'create a voice channel called gaming in new category Voice',
+      channelCatalog,
+      { apiKey: '' },
+    );
+    assert.equal(createRes.ok, true);
+    assert.equal(createRes.actions[0]?.command, 'slash:channel:create');
+    assert.deepEqual(createRes.actions[0]?.args, ['gaming', 'voice', 'Voice', 'true']);
+  });
 });

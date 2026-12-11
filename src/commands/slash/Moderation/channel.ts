@@ -240,18 +240,18 @@ export default {
       sub
         .setName('delete')
         .setDescription('Delete a channel by ID/mention or search by name with ephemeral confirmation')
-        .addChannelOption((opt: any) =>
-          opt
-            .setName('channel')
-            .setDescription('Channel to delete directly')
-            .setRequired(false),
-        )
         .addStringOption((opt: any) =>
           opt
             .setName('query')
             .setDescription('Channel ID or name text to search for')
             .setRequired(false)
             .setMaxLength(100),
+        )
+        .addChannelOption((opt: any) =>
+          opt
+            .setName('channel')
+            .setDescription('Channel to delete directly')
+            .setRequired(false),
         ),
     )
     .addSubcommand((sub: any) => sub.setName('lock').setDescription('Lock a channel - prevents everyone from sending messages').addChannelOption((opt: any) => opt.setName('channel').setDescription('Channel to lock (default: current)').addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)).addStringOption((opt: any) => opt.setName('reason').setDescription('Reason for locking').setMaxLength(200)).addIntegerOption((opt: any) => opt.setName('duration').setDescription('Auto-unlock after this many minutes (leave empty for permanent)').setMinValue(1).setMaxValue(10080) // 7 days max
