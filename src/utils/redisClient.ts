@@ -82,6 +82,7 @@ export class AeroRedisClient implements IRedisClient {
   private tcpCooldownUntil = 0;
   private circuitWarned = false;
   private missingConfigWarned = false;
+  private connectPromise: Promise<TcpTransportLike | null> | null = null;
 
   constructor(options: AeroRedisClientOptions = {}) {
     this.circuitCooldownMs = options.circuitCooldownMs ?? DEFAULT_CIRCUIT_COOLDOWN_MS;
@@ -186,23 +187,34 @@ export class AeroRedisClient implements IRedisClient {
     if (this.tcpClient.status === 'ready') {
       return this.tcpClient;
     }
+    // share a single in-flight handshake so concurrent startup calls do not write while connecting
+    if (this.connectPromise !== null) {
+      return this.connectPromise;
+    }
     if (this.tcpClient.status === 'wait') {
-      try {
-        await this.tcpClient.connect();
-        return this.tcpClient;
-      } catch (error: unknown) {
-        this.tcpCooldownUntil = Date.now() + this.tcpCooldownMs;
-        logger.warn(
-          `[Redis:TCP] connect failed, falling back to REST for ${String(this.tcpCooldownMs)}ms: ${formatErrorMessage(error)}`,
-        );
-        return null;
-      }
+      const tcp = this.tcpClient;
+      this.connectPromise = (async () => {
+        try {
+          await tcp.connect();
+          return tcp.status === 'ready' ? tcp : null;
+        } catch (error: unknown) {
+          this.tcpCooldownUntil = Date.now() + this.tcpCooldownMs;
+          logger.warn(
+            `[Redis:TCP] connect failed, falling back to REST for ${String(this.tcpCooldownMs)}ms: ${formatErrorMessage(error)}`,
+          );
+          return null;
+        } finally {
+          this.connectPromise = null;
+        }
+      })();
+      return this.connectPromise;
     }
     if (this.tcpClient.status === 'end' || this.tcpClient.status === 'close') {
       this.tcpCooldownUntil = Date.now() + this.tcpCooldownMs;
       return null;
     }
-    return this.tcpClient;
+    // status is connecting/connect/reconnecting without our promise; use rest for this call without benching tcp
+    return null;
   }
 
   private async executeWithFallback<T>(
