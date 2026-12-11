@@ -361,7 +361,7 @@ async function validateVoiceState(interaction: any) {
   if (!interaction.guild) {
     return {
       success: false,
-      title: 'Invalid Context',
+      title: 'Weird and sus, are you in a server? Maybe not, if yes then queue is empty, why try to clear it?',
       message: 'This command can only be used in a server.'
     };
   }

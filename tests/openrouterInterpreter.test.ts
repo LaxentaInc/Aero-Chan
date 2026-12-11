@@ -804,7 +804,7 @@ void describe('Milestone 5: OpenRouter LLM Interpreter & AI Agent', () => {
     }
   });
 
-  void it('triggers on leading "Aero" sentence, enforces single in-flight per user, and suspends concurrent spammers for 24h', async () => {
+  void it('triggers on leading "Aero" sentence, queues sequential requests per user, and suspends spammers exceeding 3 queued for 24h', async () => {
     resetAgentGuardStateForTesting();
     const { client, executedCalls } = createSampleClient();
 
@@ -838,16 +838,76 @@ void describe('Milestone 5: OpenRouter LLM Interpreter & AI Agent', () => {
       true,
     );
 
-    // concurrent second request from same user id suspends them for 24h and skips openrouter on subsequent calls
-    let releaseFirstPost!: () => void;
-    const firstPostGate = new Promise<void>((resolve) => {
-      releaseFirstPost = resolve;
+    // 1. normal user sending 2 overlapping requests queues them sequentially without suspending
+    let releaseFirstNormal!: () => void;
+    const firstNormalGate = new Promise<void>((resolve) => {
+      releaseFirstNormal = resolve;
     });
-    let httpCalls = 0;
+    let normalInFlight = 0;
+    let normalMaxConcurrent = 0;
+    let normalHttpCalls = 0;
 
-    const slowHttpPost: OpenRouterHttpPost = async () => {
-      httpCalls += 1;
-      await firstPostGate;
+    const normalHttpPost: OpenRouterHttpPost = async () => {
+      normalHttpCalls += 1;
+      normalInFlight += 1;
+      normalMaxConcurrent = Math.max(normalMaxConcurrent, normalInFlight);
+      if (normalHttpCalls === 1) {
+        await firstNormalGate;
+      }
+      normalInFlight -= 1;
+      return {
+        data: {
+          choices: [
+            {
+              message: {
+                content: '[{"command":"automod","subcommand":"panel","args":{}}]',
+              },
+            },
+          ],
+        },
+      };
+    };
+
+    const queuedUser = makeFakeUser('queue-user-1', 'QueuedUser');
+    const queuedMember = makeFakeMember(queuedUser, [PermissionFlagsBits.ManageGuild]);
+    const qMsg1 = createMockGuildMessage({
+      content: 'Aero open automod panel',
+      user: queuedUser,
+      member: queuedMember,
+      client,
+    });
+    const qMsg2 = createMockGuildMessage({
+      content: 'Aero open automod panel',
+      user: queuedUser,
+      member: queuedMember,
+      client,
+    });
+
+    const qPromise1 = handleAgentMessage(qMsg1.message, client, {
+      interpretOptions: { apiKey: 'test-key', httpPost: normalHttpPost },
+    });
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    const qPromise2 = handleAgentMessage(qMsg2.message, client, {
+      interpretOptions: { apiKey: 'test-key', httpPost: normalHttpPost },
+    });
+
+    // second request is queued, so only 1 openrouter call has started so far
+    assert.equal(normalHttpCalls, 1);
+    releaseFirstNormal();
+    await Promise.all([qPromise1, qPromise2]);
+    assert.equal(normalHttpCalls, 2);
+    assert.equal(normalMaxConcurrent, 1);
+
+    // 2. spammer sending >3 queued requests while 1 is active (5th concurrent) gets suspended for 24h
+    let releaseSpamFirst!: () => void;
+    const spamGate = new Promise<void>((resolve) => {
+      releaseSpamFirst = resolve;
+    });
+    let spamHttpCalls = 0;
+
+    const spamHttpPost: OpenRouterHttpPost = async () => {
+      spamHttpCalls += 1;
+      await spamGate;
       return {
         data: {
           choices: [
@@ -863,51 +923,54 @@ void describe('Milestone 5: OpenRouter LLM Interpreter & AI Agent', () => {
 
     const spammerUser = makeFakeUser('spam-user-1', 'Spammer');
     const spammerMember = makeFakeMember(spammerUser, [PermissionFlagsBits.ManageGuild]);
-    const firstMsg = createMockGuildMessage({
-      content: 'Aero open automod panel',
-      user: spammerUser,
-      member: spammerMember,
-      client,
-    });
-    const secondMsg = createMockGuildMessage({
-      content: 'Aero open automod panel',
-      user: spammerUser,
-      member: spammerMember,
-      client,
-    });
+    const makeSpamMsg = () =>
+      createMockGuildMessage({
+        content: 'Aero open automod panel',
+        user: spammerUser,
+        member: spammerMember,
+        client,
+      });
 
-    const firstPromise = handleAgentMessage(firstMsg.message, client, {
-      interpretOptions: { apiKey: 'test-key', httpPost: slowHttpPost },
+    const activeMsg = makeSpamMsg();
+    const activePromise = handleAgentMessage(activeMsg.message, client, {
+      interpretOptions: { apiKey: 'test-key', httpPost: spamHttpPost },
     });
-
-    // wait briefly so first request enters inFlightUsers and awaits slowHttpPost
     await new Promise((resolve) => setTimeout(resolve, 10));
 
-    const secondHandled = await handleAgentMessage(secondMsg.message, client, {
-      interpretOptions: { apiKey: 'test-key', httpPost: slowHttpPost },
+    // queue 3 requests (allowed)
+    const queuedPromises = [
+      handleAgentMessage(makeSpamMsg().message, client, {
+        interpretOptions: { apiKey: 'test-key', httpPost: spamHttpPost },
+      }),
+      handleAgentMessage(makeSpamMsg().message, client, {
+        interpretOptions: { apiKey: 'test-key', httpPost: spamHttpPost },
+      }),
+      handleAgentMessage(makeSpamMsg().message, client, {
+        interpretOptions: { apiKey: 'test-key', httpPost: spamHttpPost },
+      }),
+    ];
+
+    // 4th queued (5th total concurrent) triggers 24h suspension and cancels pending queue
+    const overflowMsg = makeSpamMsg();
+    const overflowHandled = await handleAgentMessage(overflowMsg.message, client, {
+      interpretOptions: { apiKey: 'test-key', httpPost: spamHttpPost },
     });
-    assert.equal(secondHandled, true);
+    assert.equal(overflowHandled, true);
     assert.equal(
-      secondMsg.replies[0]?.embeds?.[0]?.data.description?.includes('24 hours'),
+      overflowMsg.replies[0]?.embeds?.[0]?.data.description?.includes('24 hours'),
       true,
     );
 
-    releaseFirstPost();
-    await firstPromise;
-    assert.equal(httpCalls, 1);
+    releaseSpamFirst();
+    await Promise.all([activePromise, ...queuedPromises]);
+    assert.equal(spamHttpCalls, 1);
 
-    // third request after suspension must not hit openrouter at all
-    const thirdMsg = createMockGuildMessage({
-      content: 'Aero open automod panel',
-      user: spammerUser,
-      member: spammerMember,
-      client,
+    // subsequent request while suspended must not hit openrouter
+    const postSuspendMsg = makeSpamMsg();
+    await handleAgentMessage(postSuspendMsg.message, client, {
+      interpretOptions: { apiKey: 'test-key', httpPost: spamHttpPost },
     });
-    const thirdHandled = await handleAgentMessage(thirdMsg.message, client, {
-      interpretOptions: { apiKey: 'test-key', httpPost: slowHttpPost },
-    });
-    assert.equal(thirdHandled, true);
-    assert.equal(httpCalls, 1);
+    assert.equal(spamHttpCalls, 1);
 
     resetAgentGuardStateForTesting();
   });

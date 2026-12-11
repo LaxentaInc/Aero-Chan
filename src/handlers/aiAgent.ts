@@ -40,9 +40,20 @@ import type {
 const SUSPEND_DURATION_SECONDS = 86_400;
 const SUSPEND_DURATION_MS = SUSPEND_DURATION_SECONDS * 1000;
 const SUSPENSION_NOTICE_COOLDOWN_MS = 30_000;
+const MAX_QUEUED_PER_USER = 3;
 const AI_SUSPEND_KEY_PREFIX = 'aero:ai:suspend:';
 
-const inFlightUsers = new Set<string>();
+interface QueuedAgentTask {
+  context: AgentContext;
+  requestText: string;
+  client: ExtendedClient;
+  options: AgentExecutionOptions;
+  resolve: (summary: AgentExecutionSummary) => void;
+  reject: (error: unknown) => void;
+}
+
+const activeUsers = new Set<string>();
+const pendingQueues = new Map<string, QueuedAgentTask[]>();
 const suspendedUsersMemory = new Map<string, number>();
 const suspensionNoticeCooldowns = new Map<string, number>();
 
@@ -1362,11 +1373,28 @@ function shouldSendSuspensionNotice(userId: string): boolean {
   return true;
 }
 
-// clears per-user lock and suspension state for deterministic unit tests
+// clears per-user lock, pending queue, and suspension state for deterministic unit tests
 export function resetAgentGuardStateForTesting(): void {
-  inFlightUsers.clear();
+  activeUsers.clear();
+  pendingQueues.clear();
   suspendedUsersMemory.clear();
   suspensionNoticeCooldowns.clear();
+}
+
+function buildEmptySummary(fallbackMessage: string): AgentExecutionSummary {
+  return {
+    handled: true,
+    interpretResult: {
+      ok: false,
+      modelUsed: null,
+      usedFallbackModel: false,
+      actions: [],
+      fallbackMessage,
+    },
+    executedCommands: [],
+    deniedCommands: [],
+    failedCommands: [],
+  };
 }
 
 // shared interpretation, permission validation, and command execution pipeline used by Aero/<mention>, !ai, and /ai
@@ -1377,13 +1405,6 @@ export async function executeAgentRequest(
   options: AgentExecutionOptions = {},
 ): Promise<AgentExecutionSummary> {
   const trimmedRequest = requestText.trim();
-  const emptyInterpret: InterpretResult = {
-    ok: false,
-    modelUsed: null,
-    usedFallbackModel: false,
-    actions: [],
-    fallbackMessage: 'Tell me what command or setting you need.',
-  };
 
   if (trimmedRequest.length === 0) {
     await context.reply({
@@ -1394,13 +1415,7 @@ export async function executeAgentRequest(
         }),
       ],
     });
-    return {
-      handled: true,
-      interpretResult: emptyInterpret,
-      executedCommands: [],
-      deniedCommands: [],
-      failedCommands: [],
-    };
+    return buildEmptySummary('Tell me what command or setting you need.');
   }
 
   const userId = context.user.id;
@@ -1417,46 +1432,105 @@ export async function executeAgentRequest(
         ],
       });
     }
-    return {
-      handled: true,
-      interpretResult: {
-        ...emptyInterpret,
-        fallbackMessage: 'User AI access is suspended.',
-      },
-      executedCommands: [],
-      deniedCommands: [],
-      failedCommands: [],
-    };
+    return buildEmptySummary('User AI access is suspended.');
   }
 
-  // enforce a strict single in-flight request per user id; concurrent spam triggers a 24h suspension
-  if (inFlightUsers.has(userId)) {
-    await suspendUserForDay(userId);
-    logger.warn(`[AIAgent] suspended user ${userId} for 24h due to concurrent AI request spam`);
-    suspensionNoticeCooldowns.set(userId, Date.now() + SUSPENSION_NOTICE_COOLDOWN_MS);
-    await context.reply({
-      embeds: [
-        createPlainEmbed({
-          title: 'AI Access Suspended',
-          description:
-            'You sent another AI request while your previous one was still processing. Your AI command access has been suspended for 24 hours.',
-        }),
-      ],
+  // allow one active request at a time per user; queue up to MAX_QUEUED_PER_USER, and suspend for 24h if exceeded
+  if (activeUsers.has(userId)) {
+    const queue = pendingQueues.get(userId) ?? [];
+    if (queue.length >= MAX_QUEUED_PER_USER) {
+      await suspendUserForDay(userId);
+      logger.warn(
+        `[AIAgent] suspended user ${userId} for 24h due to spamming (${String(queue.length)} already queued)`,
+      );
+      suspensionNoticeCooldowns.set(userId, Date.now() + SUSPENSION_NOTICE_COOLDOWN_MS);
+
+      // cancel any waiting queued tasks for this user without leaking unresolved promises
+      pendingQueues.delete(userId);
+      for (const queuedTask of queue) {
+        queuedTask.resolve(buildEmptySummary('Cancelled due to 24-hour spam suspension.'));
+      }
+
+      await context.reply({
+        embeds: [
+          createPlainEmbed({
+            title: 'AI Access Suspended',
+            description:
+              'You spammed too many requests while commands were already queued. Your AI command access has been suspended for 24 hours.',
+          }),
+        ],
+      });
+      return buildEmptySummary('Suspended for 24 hours due to request queue spam.');
+    }
+
+    return new Promise<AgentExecutionSummary>((resolve, reject) => {
+      queue.push({
+        context,
+        requestText: trimmedRequest,
+        client,
+        options,
+        resolve,
+        reject,
+      });
+      pendingQueues.set(userId, queue);
     });
-    return {
-      handled: true,
-      interpretResult: {
-        ...emptyInterpret,
-        fallbackMessage: 'Suspended for 24 hours due to concurrent request spam.',
-      },
-      executedCommands: [],
-      deniedCommands: [],
-      failedCommands: [],
-    };
   }
 
-  inFlightUsers.add(userId);
+  activeUsers.add(userId);
   try {
+    const firstSummary = await runSingleAgentRequest(context, trimmedRequest, client, options);
+
+    // drain queued requests sequentially one at a time while user remains unsuspended
+    while (true) {
+      const queue = pendingQueues.get(userId);
+      if (queue === undefined || queue.length === 0) {
+        pendingQueues.delete(userId);
+        break;
+      }
+
+      const activeSuspension = await getUserSuspensionExpiry(userId);
+      if (activeSuspension !== null) {
+        pendingQueues.delete(userId);
+        for (const remainingTask of queue) {
+          remainingTask.resolve(buildEmptySummary('Cancelled due to 24-hour spam suspension.'));
+        }
+        break;
+      }
+
+      const nextTask = queue.shift();
+      if (nextTask === undefined) {
+        continue;
+      }
+      if (queue.length === 0) {
+        pendingQueues.delete(userId);
+      }
+
+      try {
+        const nextSummary = await runSingleAgentRequest(
+          nextTask.context,
+          nextTask.requestText,
+          nextTask.client,
+          nextTask.options,
+        );
+        nextTask.resolve(nextSummary);
+      } catch (taskError: unknown) {
+        nextTask.reject(taskError);
+      }
+    }
+
+    return firstSummary;
+  } finally {
+    activeUsers.delete(userId);
+  }
+}
+
+// executes a single interpreted command request without queue orchestration
+async function runSingleAgentRequest(
+  context: AgentContext,
+  trimmedRequest: string,
+  client: ExtendedClient,
+  options: AgentExecutionOptions = {},
+): Promise<AgentExecutionSummary> {
 
   // resolve full guild member when possible so permission checks always have fresh member roles
   let resolvedMember = context.member;
@@ -1721,9 +1795,6 @@ export async function executeAgentRequest(
     deniedCommands,
     failedCommands,
   };
-  } finally {
-    inFlightUsers.delete(userId);
-  }
 }
 
 // extracts natural-language request when message starts with "aero" or mentions @Aero
