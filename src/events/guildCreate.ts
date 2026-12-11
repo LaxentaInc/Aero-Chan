@@ -110,7 +110,7 @@ export default {
               description: [
                 `Thanks for adding **${botName}** to **${guild.name}**.`,
                 '',
-                '[Notice] **This bot will be shut down once it reaches 1,000 servers.** Please migrate your server to the new bot instance as soon as possible:',
+                '[Notice] **This version of Aero will be shut down once it reaches 1,000 servers.** Please migrate your server to the new bot instance as soon as possible:',
                 `Migration Invite: ${MIGRATION_URL}`,
                 '',
                 `Main Product Website: ${PRODUCT_WEBSITE}`,
@@ -143,7 +143,7 @@ export default {
                 },
               ],
               footer: {
-                text: 'Aero Security & Utilities | Controlled in Discord only',
+                text: 'Aero Antiraid & Music | /help | (Windows)Desktop customization app by us: https://colorwall.xyz',
                 iconURL: me.displayAvatarURL(),
               },
               timestamp: true,
