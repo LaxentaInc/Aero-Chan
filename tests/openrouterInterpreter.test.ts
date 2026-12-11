@@ -22,6 +22,7 @@ import {
   handleAgentInteraction,
   handleAgentMessage,
   handleAgentPrefixCommand,
+  resetAgentGuardStateForTesting,
 } from '../src/handlers/aiAgent';
 import type {
   ExtendedClient,
@@ -801,5 +802,113 @@ void describe('Milestone 5: OpenRouter LLM Interpreter & AI Agent', () => {
     if (fallbackEmbed !== undefined) {
       assert.equal(assertPlainEmbed(fallbackEmbed), true);
     }
+  });
+
+  void it('triggers on leading "Aero" sentence, enforces single in-flight per user, and suspends concurrent spammers for 24h', async () => {
+    resetAgentGuardStateForTesting();
+    const { client, executedCalls } = createSampleClient();
+
+    // non-matching word starting with "aero" must not trigger
+    const normalUser = makeFakeUser('aero-user-0', 'NormalUser');
+    const ignoredMsg = createMockGuildMessage({
+      content: 'aerodynamic wings are cool',
+      user: normalUser,
+      member: makeFakeMember(normalUser, [PermissionFlagsBits.ManageGuild]),
+      client,
+    });
+    const ignoredHandled = await handleAgentMessage(ignoredMsg.message, client, {
+      interpretOptions: { apiKey: '' },
+    });
+    assert.equal(ignoredHandled, false);
+
+    // leading "Aero ..." triggers interpretation
+    const aeroUser = makeFakeUser('aero-user-1', 'AeroStarter');
+    const aeroMsg = createMockGuildMessage({
+      content: 'Aero open automod panel',
+      user: aeroUser,
+      member: makeFakeMember(aeroUser, [PermissionFlagsBits.ManageGuild]),
+      client,
+    });
+    const aeroHandled = await handleAgentMessage(aeroMsg.message, client, {
+      interpretOptions: { apiKey: '' },
+    });
+    assert.equal(aeroHandled, true);
+    assert.equal(
+      executedCalls.some((c: { name: string }) => c.name === 'automod'),
+      true,
+    );
+
+    // concurrent second request from same user id suspends them for 24h and skips openrouter on subsequent calls
+    let releaseFirstPost!: () => void;
+    const firstPostGate = new Promise<void>((resolve) => {
+      releaseFirstPost = resolve;
+    });
+    let httpCalls = 0;
+
+    const slowHttpPost: OpenRouterHttpPost = async () => {
+      httpCalls += 1;
+      await firstPostGate;
+      return {
+        data: {
+          choices: [
+            {
+              message: {
+                content: '[{"command":"automod","subcommand":"panel","args":{}}]',
+              },
+            },
+          ],
+        },
+      };
+    };
+
+    const spammerUser = makeFakeUser('spam-user-1', 'Spammer');
+    const spammerMember = makeFakeMember(spammerUser, [PermissionFlagsBits.ManageGuild]);
+    const firstMsg = createMockGuildMessage({
+      content: 'Aero open automod panel',
+      user: spammerUser,
+      member: spammerMember,
+      client,
+    });
+    const secondMsg = createMockGuildMessage({
+      content: 'Aero open automod panel',
+      user: spammerUser,
+      member: spammerMember,
+      client,
+    });
+
+    const firstPromise = handleAgentMessage(firstMsg.message, client, {
+      interpretOptions: { apiKey: 'test-key', httpPost: slowHttpPost },
+    });
+
+    // wait briefly so first request enters inFlightUsers and awaits slowHttpPost
+    await new Promise((resolve) => setTimeout(resolve, 10));
+
+    const secondHandled = await handleAgentMessage(secondMsg.message, client, {
+      interpretOptions: { apiKey: 'test-key', httpPost: slowHttpPost },
+    });
+    assert.equal(secondHandled, true);
+    assert.equal(
+      secondMsg.replies[0]?.embeds?.[0]?.data.description?.includes('24 hours'),
+      true,
+    );
+
+    releaseFirstPost();
+    await firstPromise;
+    assert.equal(httpCalls, 1);
+
+    // third request after suspension must not hit openrouter at all
+    const thirdMsg = createMockGuildMessage({
+      content: 'Aero open automod panel',
+      user: spammerUser,
+      member: spammerMember,
+      client,
+    });
+    const thirdHandled = await handleAgentMessage(thirdMsg.message, client, {
+      interpretOptions: { apiKey: 'test-key', httpPost: slowHttpPost },
+    });
+    assert.equal(thirdHandled, true);
+    assert.equal(httpCalls, 1);
+
+    resetAgentGuardStateForTesting();
   });
 });

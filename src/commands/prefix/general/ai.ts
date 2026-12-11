@@ -8,12 +8,12 @@ function formatErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-// prefix command entry point routing !ai <request> through the shared openrouter agent pipeline
+// prefix command entry point routing !aero / !ask / !agent / !ai <request> through the shared openrouter agent pipeline
 export default {
   name: 'ai',
-  aliases: ['ask', 'agent'],
+  aliases: ['aero', 'ask', 'agent'],
   description: 'Interpret and run bot commands from natural language',
-  usage: '!ai <request>',
+  usage: '!aero <request>',
   cooldown: 3,
   category: 'general',
   async execute(message: Message, args: string[], client?: ExtendedClient): Promise<void> {
@@ -27,9 +27,9 @@ export default {
       await message.reply({
         embeds: [
           createPlainEmbed({
-            title: 'AI Command Interpreter',
+            title: 'Aero Command Interpreter',
             description:
-              'Provide a natural-language request after `!ai`. Example: `!ai check server info` or `!ai open automod panel`.',
+              'Provide a natural-language request after `!aero` (or start a message with `Aero`). Example: `Aero open automod panel` or `!aero check server info`.',
           }),
         ],
       });

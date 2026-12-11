@@ -18,6 +18,7 @@ import {
 } from 'discord.js';
 import { logger } from '../utils/logger';
 import { createPlainEmbed } from '../utils/plainEmbed';
+import { getRedisClient } from '../utils/redisClient';
 import {
   buildCommandCatalog,
   type CommandCatalogEntry,
@@ -36,8 +37,14 @@ import type {
   SlashCommandEntry,
 } from '../types/client';
 
-const COOLDOWN_MS = 5000;
-const cooldowns = new Map<string, number>();
+const SUSPEND_DURATION_SECONDS = 86_400;
+const SUSPEND_DURATION_MS = SUSPEND_DURATION_SECONDS * 1000;
+const SUSPENSION_NOTICE_COOLDOWN_MS = 30_000;
+const AI_SUSPEND_KEY_PREFIX = 'aero:ai:suspend:';
+
+const inFlightUsers = new Set<string>();
+const suspendedUsersMemory = new Map<string, number>();
+const suspensionNoticeCooldowns = new Map<string, number>();
 
 // explicit permission requirements for moderation and admin commands that may also check permissions inside execute()
 export const MODERATED_COMMAND_PERMISSIONS: Readonly<Record<string, readonly bigint[] | undefined>> = {
@@ -1281,23 +1288,88 @@ function createInteractionAgentContext(interaction: ChatInputCommandInteraction)
   };
 }
 
-function checkCooldown(userId: string): boolean {
-  const now = Date.now();
-  const expiresAt = cooldowns.get(userId);
-  if (expiresAt !== undefined && now < expiresAt) {
-    return true;
+function formatRemainingDuration(remainingMs: number): string {
+  const totalMinutes = Math.max(1, Math.ceil(remainingMs / 60_000));
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  if (hours > 0 && minutes > 0) {
+    return `${String(hours)}h ${String(minutes)}m`;
   }
-  cooldowns.set(userId, now + COOLDOWN_MS);
-  const timer = setTimeout(() => {
-    cooldowns.delete(userId);
-  }, COOLDOWN_MS);
-  if (typeof timer.unref === 'function') {
-    timer.unref();
+  if (hours > 0) {
+    return `${String(hours)}h`;
   }
-  return false;
+  return `${String(minutes)}m`;
 }
 
-// shared interpretation, permission validation, and command execution pipeline used by @Aero, !ai, and /ai
+// checks redis first then in-memory fallback for an active 24h ai spam suspension
+async function getUserSuspensionExpiry(userId: string): Promise<number | null> {
+  const now = Date.now();
+  const memExpiry = suspendedUsersMemory.get(userId);
+  if (memExpiry !== undefined) {
+    if (now < memExpiry) {
+      return memExpiry;
+    }
+    suspendedUsersMemory.delete(userId);
+  }
+
+  const redis = getRedisClient();
+  if (redis.isAvailable()) {
+    try {
+      const raw = await redis.get(`${AI_SUSPEND_KEY_PREFIX}${userId}`);
+      if (raw !== null) {
+        const parsedExpiry = Number(raw);
+        if (Number.isFinite(parsedExpiry) && now < parsedExpiry) {
+          suspendedUsersMemory.set(userId, parsedExpiry);
+          return parsedExpiry;
+        }
+      }
+    } catch (error: unknown) {
+      logger.warn(`[AIAgent] redis suspension lookup failed for ${userId}: ${formatErrorMessage(error)}`);
+    }
+  }
+
+  return null;
+}
+
+// suspends a user's ai interpreter access for 24 hours in redis and memory
+async function suspendUserForDay(userId: string): Promise<number> {
+  const expiresAt = Date.now() + SUSPEND_DURATION_MS;
+  suspendedUsersMemory.set(userId, expiresAt);
+
+  const redis = getRedisClient();
+  if (redis.isAvailable()) {
+    try {
+      await redis.set(
+        `${AI_SUSPEND_KEY_PREFIX}${userId}`,
+        String(expiresAt),
+        SUSPEND_DURATION_SECONDS,
+      );
+    } catch (error: unknown) {
+      logger.warn(`[AIAgent] redis suspension write failed for ${userId}: ${formatErrorMessage(error)}`);
+    }
+  }
+
+  return expiresAt;
+}
+
+function shouldSendSuspensionNotice(userId: string): boolean {
+  const now = Date.now();
+  const nextAllowedAt = suspensionNoticeCooldowns.get(userId);
+  if (nextAllowedAt !== undefined && now < nextAllowedAt) {
+    return false;
+  }
+  suspensionNoticeCooldowns.set(userId, now + SUSPENSION_NOTICE_COOLDOWN_MS);
+  return true;
+}
+
+// clears per-user lock and suspension state for deterministic unit tests
+export function resetAgentGuardStateForTesting(): void {
+  inFlightUsers.clear();
+  suspendedUsersMemory.clear();
+  suspensionNoticeCooldowns.clear();
+}
+
+// shared interpretation, permission validation, and command execution pipeline used by Aero/<mention>, !ai, and /ai
 export async function executeAgentRequest(
   context: AgentContext,
   requestText: string,
@@ -1330,6 +1402,61 @@ export async function executeAgentRequest(
       failedCommands: [],
     };
   }
+
+  const userId = context.user.id;
+  const suspendedUntil = await getUserSuspensionExpiry(userId);
+  if (suspendedUntil !== null) {
+    if (shouldSendSuspensionNotice(userId)) {
+      const remaining = formatRemainingDuration(suspendedUntil - Date.now());
+      await context.reply({
+        embeds: [
+          createPlainEmbed({
+            title: 'AI Access Suspended',
+            description: `Your AI command access is suspended for spamming. Time remaining: ${remaining}.`,
+          }),
+        ],
+      });
+    }
+    return {
+      handled: true,
+      interpretResult: {
+        ...emptyInterpret,
+        fallbackMessage: 'User AI access is suspended.',
+      },
+      executedCommands: [],
+      deniedCommands: [],
+      failedCommands: [],
+    };
+  }
+
+  // enforce a strict single in-flight request per user id; concurrent spam triggers a 24h suspension
+  if (inFlightUsers.has(userId)) {
+    await suspendUserForDay(userId);
+    logger.warn(`[AIAgent] suspended user ${userId} for 24h due to concurrent AI request spam`);
+    suspensionNoticeCooldowns.set(userId, Date.now() + SUSPENSION_NOTICE_COOLDOWN_MS);
+    await context.reply({
+      embeds: [
+        createPlainEmbed({
+          title: 'AI Access Suspended',
+          description:
+            'You sent another AI request while your previous one was still processing. Your AI command access has been suspended for 24 hours.',
+        }),
+      ],
+    });
+    return {
+      handled: true,
+      interpretResult: {
+        ...emptyInterpret,
+        fallbackMessage: 'Suspended for 24 hours due to concurrent request spam.',
+      },
+      executedCommands: [],
+      deniedCommands: [],
+      failedCommands: [],
+    };
+  }
+
+  inFlightUsers.add(userId);
+  try {
 
   // resolve full guild member when possible so permission checks always have fresh member roles
   let resolvedMember = context.member;
@@ -1594,9 +1721,27 @@ export async function executeAgentRequest(
     deniedCommands,
     failedCommands,
   };
+  } finally {
+    inFlightUsers.delete(userId);
+  }
 }
 
-// entry point for @Aero <request> mentions in messageCreate.ts
+// extracts natural-language request when message starts with "aero" or mentions @Aero
+function extractAgentRequestFromMessage(content: string, botUserId: string): string | null {
+  const botMentionRegex = new RegExp(`<@!?${botUserId}>`);
+  if (botMentionRegex.test(content)) {
+    return content.replace(botMentionRegex, '').trim();
+  }
+
+  const aeroPrefixMatch = /^\s*aero(?:\s+|[:,]\s*|$)([\s\S]*)$/i.exec(content);
+  if (aeroPrefixMatch !== null) {
+    return (aeroPrefixMatch[1] ?? '').trim();
+  }
+
+  return null;
+}
+
+// entry point for "Aero <request>" and @Aero <request> messages in messageCreate.ts
 export async function handleAgentMessage(
   message: Message,
   client: ExtendedClient,
@@ -1606,12 +1751,11 @@ export async function handleAgentMessage(
     return false;
   }
 
-  const botMentionRegex = new RegExp(`<@!?${client.user.id}>`);
-  if (!botMentionRegex.test(message.content)) {
+  const userRequest = extractAgentRequestFromMessage(message.content, client.user.id);
+  if (userRequest === null) {
     return false;
   }
 
-  const userRequest = message.content.replace(botMentionRegex, '').trim();
   const context = createMessageAgentContext(message);
 
   if (userRequest.length === 0) {
@@ -1623,10 +1767,6 @@ export async function handleAgentMessage(
         }),
       ],
     });
-    return true;
-  }
-
-  if (checkCooldown(message.author.id)) {
     return true;
   }
 
