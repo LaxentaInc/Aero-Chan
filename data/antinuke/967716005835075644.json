@@ -44,13 +44,6 @@
         "parentId": "971552138503282698"
       },
       {
-        "id": "1258648638285156413",
-        "name": "💎｜ VC for Patreons",
-        "type": 2,
-        "position": 0,
-        "parentId": "1115563919763832852"
-      },
-      {
         "id": "1513990770141565058",
         "name": "friends-table",
         "type": 0,
@@ -287,6 +280,13 @@
         "type": 11,
         "position": 0,
         "parentId": "1112092417093541979"
+      },
+      {
+        "id": "1580892400153268324",
+        "name": "💎｜-vc-for-patreons",
+        "type": 2,
+        "position": 0,
+        "parentId": "1115563919763832852"
       }
     ],
     "roles": [
@@ -687,6 +687,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1796984273887
+    "updated": 1796984523638
   }
 }

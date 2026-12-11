@@ -85,12 +85,12 @@ export default {
           {
             name: 'Notice: Migration & 1,000-Server Shutdown',
             value:
-              `This bot will be shut down once it reaches 1,000 servers. Please migrate your server here: ${MIGRATION_URL}`,
+              `Aero will be migrated once it reaches 1,000 servers, only 1k servers can have this bot, you could keep it as an antique maybe. Please migrate to Aero here: ${MIGRATION_URL}`,
             inline: false,
           },
         ],
         footer: {
-          text: 'Laxenta Inc | Controlled in Discord only',
+          text: 'Presented to you by https://github.com/LaxentaInc',
           iconURL: botUser.displayAvatarURL(),
         },
         timestamp: true,
