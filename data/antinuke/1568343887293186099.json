@@ -1,7 +1,1332 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796984247123
+    "channels": [
+      {
+        "id": "1570271576270700598",
+        "name": "Logs & Statitics",
+        "type": 4,
+        "position": 13,
+        "parentId": null
+      },
+      {
+        "id": "1570271615646965831",
+        "name": "「🔊」5 STACK 2",
+        "type": 2,
+        "position": 5,
+        "parentId": "1570271558507827350"
+      },
+      {
+        "id": "1570271665966026892",
+        "name": "「🔊」voice",
+        "type": 0,
+        "position": 2,
+        "parentId": "1570271576270700598"
+      },
+      {
+        "id": "1570271600417439836",
+        "name": "「➕」DUO 2",
+        "type": 2,
+        "position": 1,
+        "parentId": "1570271557413109861"
+      },
+      {
+        "id": "1570271550148710560",
+        "name": "━━━━━[ Info ]━━━━━━",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1570271558507827350",
+        "name": "━━━[Teams UNRANKED]━━",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1570271575066935386",
+        "name": "Community Management",
+        "type": 4,
+        "position": 12,
+        "parentId": null
+      },
+      {
+        "id": "1570271619128229888",
+        "name": "「🔊」Server Support",
+        "type": 2,
+        "position": 1,
+        "parentId": "1570271559678038128"
+      },
+      {
+        "id": "1570271582872674395",
+        "name": "「💫」new-members",
+        "type": 0,
+        "position": 3,
+        "parentId": "1570271550148710560"
+      },
+      {
+        "id": "1570271598236139541",
+        "name": "「❓」lfg",
+        "type": 0,
+        "position": 2,
+        "parentId": "1570271556121137283"
+      },
+      {
+        "id": "1570271642314342480",
+        "name": "「💬」chat",
+        "type": 0,
+        "position": 2,
+        "parentId": "1570271571719884834"
+      },
+      {
+        "id": "1570271571719884834",
+        "name": "━━━━━[Monitoring Room]━━━━━",
+        "type": 4,
+        "position": 10,
+        "parentId": null
+      },
+      {
+        "id": "1570271597128843385",
+        "name": "「📹」events",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570271556121137283"
+      },
+      {
+        "id": "1570271646428696656",
+        "name": "「📝」admin-instructions",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570271573338886155"
+      },
+      {
+        "id": "1570271551356669963",
+        "name": "━━━[ Community ]━━━━",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1570271621770645556",
+        "name": "「👥」team-coaching",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570271560990851142"
+      },
+      {
+        "id": "1570271589516181694",
+        "name": "「🎬」clips",
+        "type": 0,
+        "position": 4,
+        "parentId": "1570271551356669963"
+      },
+      {
+        "id": "1570271663323488348",
+        "name": "「👥」join-leave",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570271576270700598"
+      },
+      {
+        "id": "1570271667593150524",
+        "name": "「🔐」moderation",
+        "type": 0,
+        "position": 3,
+        "parentId": "1570271576270700598"
+      },
+      {
+        "id": "1570271591902744681",
+        "name": "「💌」discord-feedback",
+        "type": 0,
+        "position": 6,
+        "parentId": "1570271551356669963"
+      },
+      {
+        "id": "1570271664401420341",
+        "name": "「💬」message",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570271576270700598"
+      },
+      {
+        "id": "1570271634210689074",
+        "name": "mudae",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570271568804839455"
+      },
+      {
+        "id": "1570271560990851142",
+        "name": "━━[ Coaching with Isagi ]━━",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1570271559678038128",
+        "name": "━━━━[ Support ]━━━━",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1570271640955129947",
+        "name": "「⁉」votes",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570271571719884834"
+      },
+      {
+        "id": "1570271659133505626",
+        "name": "「🧹」commands",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570271575066935386"
+      },
+      {
+        "id": "1570271647573876767",
+        "name": "「📖」text-meetings",
+        "type": 0,
+        "position": 3,
+        "parentId": "1570271573338886155"
+      },
+      {
+        "id": "1570271608495677510",
+        "name": "「➕」5 STACK 3",
+        "type": 2,
+        "position": 6,
+        "parentId": "1570271557413109861"
+      },
+      {
+        "id": "1570271579961692170",
+        "name": "「📬」server-news",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570271550148710560"
+      },
+      {
+        "id": "1570271588299964558",
+        "name": "「👊」fan-art",
+        "type": 0,
+        "position": 3,
+        "parentId": "1570271551356669963"
+      },
+      {
+        "id": "1570271612110897303",
+        "name": "「🔊」TRIO 1",
+        "type": 2,
+        "position": 2,
+        "parentId": "1570271558507827350"
+      },
+      {
+        "id": "1570271614195732482",
+        "name": "「🔊」5 STACK 1",
+        "type": 2,
+        "position": 4,
+        "parentId": "1570271558507827350"
+      },
+      {
+        "id": "1570271607421804554",
+        "name": "「➕」5 STACK 2",
+        "type": 2,
+        "position": 5,
+        "parentId": "1570271557413109861"
+      },
+      {
+        "id": "1570271661922459699",
+        "name": "「🔊」cm meeting",
+        "type": 2,
+        "position": 0,
+        "parentId": "1570271575066935386"
+      },
+      {
+        "id": "1570271632751333496",
+        "name": "「🔊」private VC",
+        "type": 2,
+        "position": 0,
+        "parentId": "1570271566917406811"
+      },
+      {
+        "id": "1570271609707560960",
+        "name": "「🔊」DUO 1",
+        "type": 2,
+        "position": 0,
+        "parentId": "1570271558507827350"
+      },
+      {
+        "id": "1570271566917406811",
+        "name": "━━[ Premium Chats]━━",
+        "type": 4,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1570271623356096634",
+        "name": "「💬」coaching-tips",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570271560990851142"
+      },
+      {
+        "id": "1570271606226423988",
+        "name": "「➕」5 STACK 1",
+        "type": 2,
+        "position": 4,
+        "parentId": "1570271557413109861"
+      },
+      {
+        "id": "1570271577688379476",
+        "name": "「📃」rules-guidelines",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570271550148710560"
+      },
+      {
+        "id": "1570271643656257606",
+        "name": "「🔊」meeting",
+        "type": 2,
+        "position": 0,
+        "parentId": "1570271571719884834"
+      },
+      {
+        "id": "1570271581672964237",
+        "name": "「📈」server-support",
+        "type": 0,
+        "position": 2,
+        "parentId": "1570271550148710560"
+      },
+      {
+        "id": "1570271657996853279",
+        "name": "「🙋」support-role",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570271575066935386"
+      },
+      {
+        "id": "1570271624513458217",
+        "name": "「💬」coaching-chat",
+        "type": 0,
+        "position": 2,
+        "parentId": "1570271560990851142"
+      },
+      {
+        "id": "1570271594641887294",
+        "name": "「🔊」Just Talk II",
+        "type": 2,
+        "position": 1,
+        "parentId": "1570271551356669963"
+      },
+      {
+        "id": "1570271630897320021",
+        "name": "「💬」server-support-priority",
+        "type": 0,
+        "position": 2,
+        "parentId": "1570271566917406811"
+      },
+      {
+        "id": "1570271652540063745",
+        "name": "「🤖」botchat",
+        "type": 0,
+        "position": 5,
+        "parentId": "1570271573338886155"
+      },
+      {
+        "id": "1570271639885717504",
+        "name": "「📢」announcements",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570271571719884834"
+      },
+      {
+        "id": "1570271660286939199",
+        "name": "「💬」cm-chat",
+        "type": 0,
+        "position": 2,
+        "parentId": "1570271575066935386"
+      },
+      {
+        "id": "1570271644822274100",
+        "name": "「📝」announcement-notes",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570271573338886155"
+      },
+      {
+        "id": "1570271636651909140",
+        "name": "bluelock-tcg",
+        "type": 0,
+        "position": 2,
+        "parentId": "1570271568804839455"
+      },
+      {
+        "id": "1570283408997752964",
+        "name": "「📝」transcripts",
+        "type": 0,
+        "position": 2,
+        "parentId": "1570271573338886155"
+      },
+      {
+        "id": "1570271568804839455",
+        "name": "--[Relaxation Theater]--",
+        "type": 4,
+        "position": 8,
+        "parentId": null
+      },
+      {
+        "id": "1570271585783513129",
+        "name": "「📃」introductions",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570271551356669963"
+      },
+      {
+        "id": "1570271625838985330",
+        "name": "「🔊」training VC",
+        "type": 2,
+        "position": 0,
+        "parentId": "1570271560990851142"
+      },
+      {
+        "id": "1570271610777116844",
+        "name": "「🔊」DUO 2",
+        "type": 2,
+        "position": 1,
+        "parentId": "1570271558507827350"
+      },
+      {
+        "id": "1570271629047763086",
+        "name": "「💬」private-chat",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570271566917406811"
+      },
+      {
+        "id": "1570271620608823306",
+        "name": "「🔊」Stream Support",
+        "type": 2,
+        "position": 2,
+        "parentId": "1570271559678038128"
+      },
+      {
+        "id": "1570271599339380756",
+        "name": "「➕」DUO 1",
+        "type": 2,
+        "position": 0,
+        "parentId": "1570271557413109861"
+      },
+      {
+        "id": "1570271556121137283",
+        "name": "━━━━[ Valorant ]━━━━",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1570271671657566360",
+        "name": "「📊」Bots:",
+        "type": 2,
+        "position": 1,
+        "parentId": "1570271576270700598"
+      },
+      {
+        "id": "1570271654087626822",
+        "name": "「🔊」voice meetings",
+        "type": 2,
+        "position": 0,
+        "parentId": "1570271573338886155"
+      },
+      {
+        "id": "1570271672949284884",
+        "name": "「📊」Online:",
+        "type": 2,
+        "position": 2,
+        "parentId": "1570271576270700598"
+      },
+      {
+        "id": "1570271586932490303",
+        "name": "「💬」chat",
+        "type": 0,
+        "position": 2,
+        "parentId": "1570271551356669963"
+      },
+      {
+        "id": "1570271570612584591",
+        "name": "━━━━━━[ AFK ]━━━━━━",
+        "type": 4,
+        "position": 9,
+        "parentId": null
+      },
+      {
+        "id": "1570271604905082943",
+        "name": "「➕」TRIO 2",
+        "type": 2,
+        "position": 3,
+        "parentId": "1570271557413109861"
+      },
+      {
+        "id": "1570271593211371644",
+        "name": "「🔊」Just Talk",
+        "type": 2,
+        "position": 0,
+        "parentId": "1570271551356669963"
+      },
+      {
+        "id": "1570271637906001993",
+        "name": "AFK",
+        "type": 2,
+        "position": 0,
+        "parentId": "1570271570612584591"
+      },
+      {
+        "id": "1570271669119877140",
+        "name": "「🌐」game-update",
+        "type": 0,
+        "position": 4,
+        "parentId": "1570271576270700598"
+      },
+      {
+        "id": "1570271617613963375",
+        "name": "「🔊」Game Support",
+        "type": 2,
+        "position": 0,
+        "parentId": "1570271559678038128"
+      },
+      {
+        "id": "1570271650967199824",
+        "name": "「📚」system-updates",
+        "type": 0,
+        "position": 4,
+        "parentId": "1570271573338886155"
+      },
+      {
+        "id": "1570271670198083725",
+        "name": "「📊」Members:",
+        "type": 2,
+        "position": 0,
+        "parentId": "1570271576270700598"
+      },
+      {
+        "id": "1570271635582361651",
+        "name": "mudae-commands",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570271568804839455"
+      },
+      {
+        "id": "1570271601671274526",
+        "name": "「➕」TRIO 1",
+        "type": 2,
+        "position": 2,
+        "parentId": "1570271557413109861"
+      },
+      {
+        "id": "1570271573338886155",
+        "name": "Administration",
+        "type": 4,
+        "position": 11,
+        "parentId": null
+      },
+      {
+        "id": "1570271584269107401",
+        "name": "「📌」ping-roles",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570271551356669963"
+      },
+      {
+        "id": "1570271557413109861",
+        "name": "━━━[Teams RANKED]━━━",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1570271613268791308",
+        "name": "「🔊」TRIO 2",
+        "type": 2,
+        "position": 3,
+        "parentId": "1570271558507827350"
+      },
+      {
+        "id": "1570271590552441022",
+        "name": "「📺」stream-feed",
+        "type": 0,
+        "position": 5,
+        "parentId": "1570271551356669963"
+      },
+      {
+        "id": "1570271627332288594",
+        "name": "「👥」isagis-lobby",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570271566917406811"
+      },
+      {
+        "id": "1570271596076208229",
+        "name": "「🔱」tips-und-tricks",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570271556121137283"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1568760875962208377",
+        "name": "Tejo Main",
+        "color": 11704362,
+        "permissions": "0",
+        "position": 53,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568758647142613153",
+        "name": "Omen Main",
+        "color": 2231373,
+        "permissions": "0",
+        "position": 76,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568812566602449006",
+        "name": "Lock Off",
+        "color": 16711680,
+        "permissions": "0",
+        "position": 39,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271531777659013",
+        "name": "━━━━[Benachrichtigung]━━━━",
+        "color": 0,
+        "permissions": "4294967360",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568716218767253638",
+        "name": "Anri Teieri",
+        "color": 16727808,
+        "permissions": "8864258447638527",
+        "position": 92,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1570271520364961822",
+        "name": "Immortal",
+        "color": 11478332,
+        "permissions": "0",
+        "position": 19,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1568760993046077662",
+        "name": "Miks Main",
+        "color": 16755001,
+        "permissions": "0",
+        "position": 51,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568761172298301481",
+        "name": "Veto Main",
+        "color": 211005,
+        "permissions": "0",
+        "position": 49,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568711947078213772",
+        "name": "The EGOIST",
+        "color": 20991,
+        "permissions": "0",
+        "position": 94,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1568758809294282762",
+        "name": "Hush Main",
+        "color": 15098569,
+        "permissions": "0",
+        "position": 75,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271521354686615",
+        "name": "Diamond",
+        "color": 13926642,
+        "permissions": "0",
+        "position": 18,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1570271504820732014",
+        "name": "Event Manager",
+        "color": 0,
+        "permissions": "103183092801",
+        "position": 31,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1570271531043651635",
+        "name": "Bots",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 10,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1570271528426283008",
+        "name": "Unranked",
+        "color": 0,
+        "permissions": "4398894657",
+        "position": 12,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1568759242691715163",
+        "name": "Chamber Main",
+        "color": 6323595,
+        "permissions": "0",
+        "position": 72,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568795650659717181",
+        "name": "Bronze",
+        "color": 5585951,
+        "permissions": "0",
+        "position": 47,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1570271534218616892",
+        "name": "Server-News",
+        "color": 0,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568760467898236969",
+        "name": "Raze Main",
+        "color": 16748288,
+        "permissions": "0",
+        "position": 58,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271526400299108",
+        "name": "Bronze",
+        "color": 8940353,
+        "permissions": "0",
+        "position": 14,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1568759299763740844",
+        "name": "Breach Main",
+        "color": 15438606,
+        "permissions": "0",
+        "position": 71,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568760179514806403",
+        "name": "Waylay Main",
+        "color": 12745742,
+        "permissions": "0",
+        "position": 61,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271525318164552",
+        "name": "Silver",
+        "color": 12303804,
+        "permissions": "0",
+        "position": 15,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1568760080931758100",
+        "name": "Jett Main",
+        "color": 8372974,
+        "permissions": "0",
+        "position": 62,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568758266236772452",
+        "name": "Sentinel",
+        "color": 0,
+        "permissions": "0",
+        "position": 80,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271496339718184",
+        "name": "Admin",
+        "color": 0,
+        "permissions": "4330638409",
+        "position": 37,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568758347736416316",
+        "name": "Controller",
+        "color": 0,
+        "permissions": "0",
+        "position": 79,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568795789562609919",
+        "name": "Diamond",
+        "color": 10511567,
+        "permissions": "0",
+        "position": 43,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1570271517458042892",
+        "name": "━━━━[aktueller Rang]━━━━━",
+        "color": 0,
+        "permissions": "0",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271498038677655",
+        "name": "━━━━[Community Part]━━━━",
+        "color": 0,
+        "permissions": "0",
+        "position": 36,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271516380110909",
+        "name": "Team Jojo",
+        "color": 0,
+        "permissions": "687298645057",
+        "position": 22,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271512366289007",
+        "name": "InCubi",
+        "color": 0,
+        "permissions": "4415671873",
+        "position": 25,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1570271505869439046",
+        "name": "Coach",
+        "color": 0,
+        "permissions": "103199870017",
+        "position": 30,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271514958372885",
+        "name": "➖➖➖➖➖➖",
+        "color": 0,
+        "permissions": "0",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568760931146666024",
+        "name": "Astra Main",
+        "color": 7536895,
+        "permissions": "0",
+        "position": 52,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568761012767817768",
+        "name": "Viper Main",
+        "color": 220175,
+        "permissions": "0",
+        "position": 50,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568760418749521980",
+        "name": "Yoru Main",
+        "color": 1179849,
+        "permissions": "0",
+        "position": 59,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568795821372346530",
+        "name": "Ascendant",
+        "color": 2128958,
+        "permissions": "0",
+        "position": 42,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1570271499498299524",
+        "name": "Owner",
+        "color": 0,
+        "permissions": "8589410303",
+        "position": 35,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1568758870799556628",
+        "name": "Sage Main",
+        "color": 1752220,
+        "permissions": "0",
+        "position": 74,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271532851265638",
+        "name": "Spielersuche",
+        "color": 0,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1568795691399118858",
+        "name": "Silver",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 46,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1568758071948345345",
+        "name": "Duelist",
+        "color": 0,
+        "permissions": "0",
+        "position": 82,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271536160579756",
+        "name": "Stumm geschaltet",
+        "color": 8487814,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568717064624013312",
+        "name": "Striker",
+        "color": 2360,
+        "permissions": "137475951681",
+        "position": 83,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1570271527289622568",
+        "name": "Iron",
+        "color": 5987163,
+        "permissions": "0",
+        "position": 13,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1570271513582510242",
+        "name": "Trox",
+        "color": 0,
+        "permissions": "240622046273",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568718622589853837",
+        "name": "Bots",
+        "color": 2067276,
+        "permissions": "0",
+        "position": 84,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1570271529994813631",
+        "name": "Rangprüfung",
+        "color": 0,
+        "permissions": "0",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271506968219788",
+        "name": "Content Creator",
+        "color": 0,
+        "permissions": "103183092801",
+        "position": 29,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271510818459689",
+        "name": "Invite Junior",
+        "color": 0,
+        "permissions": "103183092801",
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568760522470326272",
+        "name": "Phoenix Main",
+        "color": 16726272,
+        "permissions": "0",
+        "position": 57,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271500743868626",
+        "name": "Support",
+        "color": 3066993,
+        "permissions": "103183092801",
+        "position": 34,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1570271535233765447",
+        "name": "Muted",
+        "color": 8487814,
+        "permissions": "103183092801",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568758202299064460",
+        "name": "Initiator",
+        "color": 0,
+        "permissions": "0",
+        "position": 81,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271508780032082",
+        "name": "Server Unterstützer",
+        "color": 0,
+        "permissions": "103183092801",
+        "position": 28,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1570271523900629064",
+        "name": "Gold",
+        "color": 15974467,
+        "permissions": "0",
+        "position": 16,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1570271519316250635",
+        "name": "Radiant",
+        "color": 16578749,
+        "permissions": "0",
+        "position": 20,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1568760595493294200",
+        "name": "Gekko Main",
+        "color": 9699072,
+        "permissions": "0",
+        "position": 56,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570283406447870083",
+        "name": "Tickets Support",
+        "color": 0,
+        "permissions": "2248089065819201",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568759848521175171",
+        "name": "Deadlock Main",
+        "color": 15199158,
+        "permissions": "0",
+        "position": 64,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271503721824366",
+        "name": "PR Manager",
+        "color": 0,
+        "permissions": "103183092801",
+        "position": 32,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1568759733936980100",
+        "name": "Cypher Main",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 66,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568759685517942804",
+        "name": "Harbor Main",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 67,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568759471499509840",
+        "name": "Fade Main",
+        "color": 2632516,
+        "permissions": "0",
+        "position": 69,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568760647683018862",
+        "name": "KAY/O Main",
+        "color": 16639,
+        "permissions": "0",
+        "position": 55,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568795880188936222",
+        "name": "Radiant",
+        "color": 16773458,
+        "permissions": "0",
+        "position": 40,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1568760241221275688",
+        "name": "Neon Main",
+        "color": 33791,
+        "permissions": "0",
+        "position": 60,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568795726929203290",
+        "name": "Gold",
+        "color": 6838302,
+        "permissions": "0",
+        "position": 45,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1568758536220180571",
+        "name": "Killjoy Main",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 78,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568759073468317777",
+        "name": "Skye Main",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 73,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568795609547284581",
+        "name": "Iron",
+        "color": 13355979,
+        "permissions": "0",
+        "position": 48,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1568759789339541514",
+        "name": "Vyse Main",
+        "color": 1574441,
+        "permissions": "0",
+        "position": 65,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570283407806828695",
+        "name": "Tickets Admin",
+        "color": 0,
+        "permissions": "2248089065819201",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568750337018437692",
+        "name": "Jinpachi Ego/Server Coach",
+        "color": 7419530,
+        "permissions": "7358380741398273",
+        "position": 93,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1568759563216224416",
+        "name": "Clove Main",
+        "color": 15305097,
+        "permissions": "0",
+        "position": 68,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568795753113985076",
+        "name": "Platinum",
+        "color": 1324877,
+        "permissions": "0",
+        "position": 44,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1568758600258691183",
+        "name": "Iso Main",
+        "color": 795257,
+        "permissions": "0",
+        "position": 77,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568759360379682988",
+        "name": "Brimstone Main",
+        "color": 11027200,
+        "permissions": "0",
+        "position": 70,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568759912954335232",
+        "name": "Reyna Main",
+        "color": 5048927,
+        "permissions": "0",
+        "position": 63,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568795852418457631",
+        "name": "Immortal",
+        "color": 4785428,
+        "permissions": "0",
+        "position": 41,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1570271522571030528",
+        "name": "Platinum",
+        "color": 6530466,
+        "permissions": "0",
+        "position": 17,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1568760809054801992",
+        "name": "Sova Main",
+        "color": 1727879,
+        "permissions": "0",
+        "position": 54,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570271502249631827",
+        "name": "Community Manager",
+        "color": 0,
+        "permissions": "103334259777",
+        "position": 33,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1570271509891645491",
+        "name": "Invite Pro",
+        "color": 0,
+        "permissions": "103183092801",
+        "position": 27,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796989519256
   }
 }

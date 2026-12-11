@@ -1,7 +1,57 @@
 {
   "backup": {
-    "channels": [],
+    "channels": [
+      {
+        "id": "1578926417066860686",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1578926417066860687",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1578926417066860686"
+      },
+      {
+        "id": "1578926417066860688",
+        "name": "spam",
+        "type": 0,
+        "position": 1,
+        "parentId": "1578926417066860686"
+      },
+      {
+        "id": "1578926417066860689",
+        "name": "music",
+        "type": 0,
+        "position": 2,
+        "parentId": "1578926417066860686"
+      },
+      {
+        "id": "1578926417066860690",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1578926417066860691",
+        "name": "Lounge",
+        "type": 2,
+        "position": 0,
+        "parentId": "1578926417066860690"
+      },
+      {
+        "id": "1578926417066860692",
+        "name": "Stream Room",
+        "type": 2,
+        "position": 1,
+        "parentId": "1578926417066860690"
+      }
+    ],
     "roles": [],
-    "updated": 1796984245800
+    "updated": 1796989518298
   }
 }

@@ -13,17 +13,28 @@ import { getRedisClient } from '../../../utils/redisClient';
 
 const SEARCH_CACHE_TTL_SECONDS = 900;
 const SEARCH_TIMEOUT_MS = 6000;
-const MAX_RESULTS = 5;
+const MAX_RESULTS = 8;
+const NOKIA_WML_UA =
+  'Nokia7610/2.0 (5.0509.0) SymbianOS/7.0s Series60/2.1 Profile/MIDP-2.0 Configuration/CLDC-1.0';
 
 export interface SearchResultItem {
   title: string;
   url: string;
+  domain: string;
   snippet: string;
+}
+
+export interface SearchOverview {
+  text: string;
+  source: string;
+  url: string;
+  thumbnailUrl?: string;
 }
 
 export interface SearchResponse {
   engine: string;
   cached: boolean;
+  overview: SearchOverview | null;
   results: SearchResultItem[];
 }
 
@@ -37,7 +48,15 @@ function buildSearchCacheKey(query: string): string {
     .update(query.trim().toLowerCase())
     .digest('hex')
     .slice(0, 24);
-  return `aero:search:${hash}`;
+  return `aero:search:v2:${hash}`;
+}
+
+function extractDomain(rawUrl: string): string {
+  try {
+    return new URL(rawUrl).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
 }
 
 function unwrapDuckDuckGoUrl(rawHref: string): string {
@@ -55,58 +74,95 @@ function unwrapDuckDuckGoUrl(rawHref: string): string {
   }
 }
 
+function unwrapBingUrl(rawHref: string): string {
+  if (!rawHref) return '';
+  try {
+    const parsed = new URL(rawHref);
+    if (parsed.hostname.endsWith('bing.com') && parsed.pathname.startsWith('/ck/a')) {
+      const encoded = parsed.searchParams.get('u');
+      if (encoded !== null && encoded.startsWith('a1') && encoded.length > 2) {
+        const b64 = encoded.slice(2).replace(/-/g, '+').replace(/_/g, '/');
+        const decoded = Buffer.from(b64, 'base64').toString('utf8');
+        if (decoded.startsWith('http://') || decoded.startsWith('https://')) {
+          return decoded;
+        }
+      }
+    }
+    return rawHref.startsWith('http') ? rawHref : '';
+  } catch {
+    return rawHref.startsWith('http') ? rawHref : '';
+  }
+}
+
+function unwrapGoogleUrl(rawHref: string): string {
+  if (!rawHref) return '';
+  try {
+    const parsed = new URL(rawHref, 'https://www.google.com');
+    if (parsed.pathname === '/url') {
+      const target = parsed.searchParams.get('q') ?? parsed.searchParams.get('url');
+      if (target !== null && target.startsWith('http')) {
+        return target;
+      }
+    }
+    return parsed.href.startsWith('http') && !parsed.hostname.endsWith('google.com')
+      ? parsed.href
+      : '';
+  } catch {
+    return rawHref.startsWith('http') ? rawHref : '';
+  }
+}
+
 function truncateText(text: string, maxLen: number): string {
   const clean = text.replace(/\s+/g, ' ').trim();
   if (clean.length <= maxLen) return clean;
   return `${clean.slice(0, maxLen - 3).trimEnd()}...`;
 }
 
-// tier 1: duckduckgo html endpoint parsed via cheerio without headless browser overhead
-async function fetchDuckDuckGoHtml(query: string): Promise<SearchResultItem[] | null> {
+// tier 1: google wml endpoint with nokia user-agent and consent cookie (falls back cleanly on 403/302)
+async function fetchGoogleWml(query: string): Promise<SearchResultItem[] | null> {
   try {
-    const url = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}`;
+    const url = `https://www.google.com/wml/search?q=${encodeURIComponent(query)}`;
     const resp = await axios.get<string>(url, {
-      timeout: SEARCH_TIMEOUT_MS,
+      timeout: 3000,
       headers: {
-        'User-Agent': 'AeroBot/1.0 (https://colorwall.xyz)',
+        'User-Agent': NOKIA_WML_UA,
+        Cookie: 'CONSENT=YES+',
         Accept: 'text/html,application/xhtml+xml',
       },
       responseType: 'text',
+      validateStatus: () => true,
     });
 
+    if (resp.status === 403 || resp.status === 302 || resp.status >= 400) {
+      return null;
+    }
+
     const html = typeof resp.data === 'string' ? resp.data : '';
-    if (
-      html.includes('bots use DuckDuckGo too') ||
-      html.includes('g-recaptcha') ||
-      html.includes('cf-turnstile')
-    ) {
-      logger.warn('[googlesearch] duckduckgo html returned anti-bot challenge; falling back');
+    if (html.includes('403. That’s an error.') || html.includes('302 Moved') || html.includes('unusual traffic')) {
       return null;
     }
 
     const $ = cheerio.load(html);
     const results: SearchResultItem[] = [];
 
-    $('.result').each((_, el) => {
+    $('a').each((_, el) => {
       if (results.length >= MAX_RESULTS) return false;
-      const anchor = $(el).find('.result__a').first();
-      const title = truncateText(anchor.text(), 90);
-      const urlValue = unwrapDuckDuckGoUrl(anchor.attr('href') ?? '');
-      const snippet = truncateText($(el).find('.result__snippet').text(), 220);
-
-      if (title.length > 0 && urlValue.length > 0) {
+      const href = unwrapGoogleUrl($(el).attr('href') ?? '');
+      const title = truncateText($(el).text(), 90);
+      if (title.length > 2 && href.length > 0) {
+        const parentText = truncateText($(el).parent().text().replace(title, ''), 180);
         results.push({
           title,
-          url: urlValue,
-          snippet: snippet.length > 0 ? snippet : 'No description available.',
+          url: href,
+          domain: extractDomain(href),
+          snippet: parentText.length > 10 ? parentText : 'Google WML search result.',
         });
       }
       return undefined;
     });
 
     return results.length > 0 ? results : null;
-  } catch (error: unknown) {
-    logger.warn(`[googlesearch] duckduckgo html failed: ${formatErrorMessage(error)}`);
+  } catch {
     return null;
   }
 }
@@ -125,11 +181,6 @@ async function fetchBingHtml(query: string): Promise<SearchResultItem[] | null> 
     });
 
     const html = typeof resp.data === 'string' ? resp.data : '';
-    if (html.includes('g-recaptcha') || html.includes('cf-turnstile')) {
-      logger.warn('[googlesearch] bing returned anti-bot challenge; falling back');
-      return null;
-    }
-
     const $ = cheerio.load(html);
     const results: SearchResultItem[] = [];
 
@@ -137,13 +188,71 @@ async function fetchBingHtml(query: string): Promise<SearchResultItem[] | null> 
       if (results.length >= MAX_RESULTS) return false;
       const anchor = $(el).find('h2 a').first();
       const title = truncateText(anchor.text(), 90);
-      const href = anchor.attr('href') ?? '';
-      const snippet = truncateText($(el).find('.b_caption p, p').first().text(), 220);
+      const href = unwrapBingUrl(anchor.attr('href') ?? '');
+      const snippet = truncateText($(el).find('.b_caption p, p').first().text(), 180);
 
       if (title.length > 0 && href.startsWith('http')) {
         results.push({
           title,
           url: href,
+          domain: extractDomain(href),
+          snippet: snippet.length > 0 ? snippet : 'No description available.',
+        });
+      }
+      return undefined;
+    });
+
+    if (results.length > 0) {
+      return results;
+    }
+
+    if (html.includes('g-recaptcha') || html.includes('cf-turnstile')) {
+      logger.warn('[googlesearch] bing returned anti-bot challenge; falling back');
+    }
+    return null;
+  } catch (error: unknown) {
+    logger.warn(`[googlesearch] bing html failed: ${formatErrorMessage(error)}`);
+    return null;
+  }
+}
+
+// tier 3: duckduckgo html endpoint parsed via cheerio
+async function fetchDuckDuckGoHtml(query: string): Promise<SearchResultItem[] | null> {
+  try {
+    const url = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(query)}`;
+    const resp = await axios.get<string>(url, {
+      timeout: SEARCH_TIMEOUT_MS,
+      headers: {
+        'User-Agent': 'AeroBot/1.0 (https://colorwall.xyz)',
+        Accept: 'text/html,application/xhtml+xml',
+      },
+      responseType: 'text',
+    });
+
+    const html = typeof resp.data === 'string' ? resp.data : '';
+    if (
+      html.includes('bots use DuckDuckGo too') ||
+      html.includes('g-recaptcha') ||
+      html.includes('cf-turnstile')
+    ) {
+      return null;
+    }
+
+    const $ = cheerio.load(html);
+    const results: SearchResultItem[] = [];
+
+    $('.result').each((_, el) => {
+      if (results.length >= MAX_RESULTS) return false;
+      const anchor = $(el).find('.result__a').first();
+      const title = truncateText(anchor.text(), 90);
+      const urlValue = unwrapDuckDuckGoUrl(anchor.attr('href') ?? '');
+      const snippet = truncateText($(el).find('.result__snippet').text(), 180);
+
+      if (title.length > 0 && urlValue.length > 0) {
+        results.push({
+          title,
+          url: urlValue,
+          domain: extractDomain(urlValue),
           snippet: snippet.length > 0 ? snippet : 'No description available.',
         });
       }
@@ -152,22 +261,23 @@ async function fetchBingHtml(query: string): Promise<SearchResultItem[] | null> 
 
     return results.length > 0 ? results : null;
   } catch (error: unknown) {
-    logger.warn(`[googlesearch] bing html failed: ${formatErrorMessage(error)}`);
+    logger.warn(`[googlesearch] duckduckgo html failed: ${formatErrorMessage(error)}`);
     return null;
   }
 }
 
-// tier 3: duckduckgo instant answer json api for quick factual summaries
-async function fetchDuckDuckGoInstant(query: string): Promise<SearchResultItem[] | null> {
+// fetches quick summary + thumbnail image from duckduckgo instant answer api in parallel
+async function fetchInstantOverview(query: string): Promise<SearchOverview | null> {
   try {
     const url = `https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_html=1&skip_disambig=1`;
     const resp = await axios.get<{
       Heading?: string;
       AbstractText?: string;
+      AbstractSource?: string;
       AbstractURL?: string;
-      RelatedTopics?: { Text?: string; FirstURL?: string }[];
+      Image?: string;
     }>(url, {
-      timeout: SEARCH_TIMEOUT_MS,
+      timeout: 2500,
       headers: {
         'User-Agent': 'AeroBot/1.0 (https://colorwall.xyz)',
         Accept: 'application/json',
@@ -175,42 +285,30 @@ async function fetchDuckDuckGoInstant(query: string): Promise<SearchResultItem[]
     });
 
     const data = resp.data;
-    const results: SearchResultItem[] = [];
+    const rawImg = typeof data?.Image === 'string' ? data.Image.trim() : '';
+    const thumbnailUrl =
+      rawImg.length > 0
+        ? rawImg.startsWith('http')
+          ? rawImg
+          : `https://duckduckgo.com${rawImg.startsWith('/') ? '' : '/'}${rawImg}`
+        : undefined;
 
-    if (
-      typeof data?.AbstractText === 'string' &&
-      data.AbstractText.trim().length > 0 &&
-      typeof data.AbstractURL === 'string' &&
-      data.AbstractURL.startsWith('http')
-    ) {
-      results.push({
-        title: truncateText(data.Heading || query, 90),
-        url: data.AbstractURL,
-        snippet: truncateText(data.AbstractText, 240),
-      });
+    const abstractText = typeof data?.AbstractText === 'string' ? data.AbstractText.trim() : '';
+    const abstractUrl = typeof data?.AbstractURL === 'string' ? data.AbstractURL.trim() : '';
+
+    if (abstractText.length === 0 && thumbnailUrl === undefined) {
+      return null;
     }
 
-    if (Array.isArray(data?.RelatedTopics)) {
-      for (const topic of data.RelatedTopics) {
-        if (results.length >= MAX_RESULTS) break;
-        if (
-          typeof topic?.Text === 'string' &&
-          topic.Text.trim().length > 0 &&
-          typeof topic.FirstURL === 'string' &&
-          topic.FirstURL.startsWith('http')
-        ) {
-          results.push({
-            title: truncateText(topic.Text.split(' - ')[0] ?? query, 90),
-            url: topic.FirstURL,
-            snippet: truncateText(topic.Text, 200),
-          });
-        }
-      }
-    }
-
-    return results.length > 0 ? results : null;
-  } catch (error: unknown) {
-    logger.warn(`[googlesearch] duckduckgo instant api failed: ${formatErrorMessage(error)}`);
+    return {
+      text: abstractText.length > 0 ? truncateText(abstractText, 280) : '',
+      source: typeof data?.AbstractSource === 'string' && data.AbstractSource.length > 0
+        ? data.AbstractSource
+        : 'Overview',
+      url: abstractUrl.startsWith('http') ? abstractUrl : '',
+      thumbnailUrl,
+    };
+  } catch {
     return null;
   }
 }
@@ -241,12 +339,14 @@ async function fetchWikipediaSearch(query: string): Promise<SearchResultItem[] |
 
       const rawSnippet = typeof item.snippet === 'string' ? item.snippet : '';
       const plainSnippet = cheerio.load(rawSnippet).text();
+      const wikiUrl = `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/\s+/g, '_'))}`;
       results.push({
         title: truncateText(title, 90),
-        url: `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/\s+/g, '_'))}`,
+        url: wikiUrl,
+        domain: 'en.wikipedia.org',
         snippet:
           plainSnippet.trim().length > 0
-            ? truncateText(plainSnippet, 220)
+            ? truncateText(plainSnippet, 180)
             : 'Wikipedia article result.',
       });
     }
@@ -266,11 +366,16 @@ export async function runWebSearch(query: string): Promise<SearchResponse | null
     try {
       const raw = await redis.get(cacheKey);
       if (raw !== null) {
-        const parsed = JSON.parse(raw) as { engine: string; results: SearchResultItem[] };
+        const parsed = JSON.parse(raw) as {
+          engine: string;
+          overview: SearchOverview | null;
+          results: SearchResultItem[];
+        };
         if (Array.isArray(parsed.results) && parsed.results.length > 0) {
           return {
             engine: parsed.engine,
             cached: true,
+            overview: parsed.overview ?? null,
             results: parsed.results,
           };
         }
@@ -280,8 +385,11 @@ export async function runWebSearch(query: string): Promise<SearchResponse | null
     }
   }
 
-  let engine = 'DuckDuckGo';
-  let results = await fetchDuckDuckGoHtml(query);
+  // fetch overview/thumbnail in parallel with web search so it adds zero latency
+  const overviewPromise = fetchInstantOverview(query);
+
+  let engine = 'Google WML';
+  let results = await fetchGoogleWml(query);
 
   if (results === null) {
     engine = 'Bing';
@@ -289,13 +397,27 @@ export async function runWebSearch(query: string): Promise<SearchResponse | null
   }
 
   if (results === null) {
-    engine = 'Instant Answer';
-    results = await fetchDuckDuckGoInstant(query);
+    engine = 'DuckDuckGo';
+    results = await fetchDuckDuckGoHtml(query);
   }
 
   if (results === null) {
     engine = 'Wikipedia';
     results = await fetchWikipediaSearch(query);
+  }
+
+  const overview = await overviewPromise;
+
+  if (results === null && overview !== null && overview.url.length > 0) {
+    engine = overview.source;
+    results = [
+      {
+        title: truncateText(query, 90),
+        url: overview.url,
+        domain: extractDomain(overview.url),
+        snippet: overview.text,
+      },
+    ];
   }
 
   if (results === null) {
@@ -306,7 +428,7 @@ export async function runWebSearch(query: string): Promise<SearchResponse | null
     try {
       await redis.set(
         cacheKey,
-        JSON.stringify({ engine, results }),
+        JSON.stringify({ engine, overview, results }),
         SEARCH_CACHE_TTL_SECONDS,
       );
     } catch (error: unknown) {
@@ -317,13 +439,14 @@ export async function runWebSearch(query: string): Promise<SearchResponse | null
   return {
     engine,
     cached: false,
+    overview,
     results,
   };
 }
 
 export default {
   data: new SlashCommandBuilder()
-    .setName('searchgoogle')
+    .setName('googlesearch')
     .setDescription('Search the web quickly and display clean results')
     .setContexts(InteractionContextType.Guild)
     .addStringOption((option) =>
@@ -367,23 +490,40 @@ export default {
         return;
       }
 
-      const description = response.results
-        .map(
-          (item, idx) =>
-            `**${String(idx + 1)}. [${item.title}](${item.url})**\n${item.snippet}`,
-        )
-        .join('\n\n');
+      const sections: string[] = [];
+      if (response.overview !== null && response.overview.text.length > 0) {
+        const sourceLink =
+          response.overview.url.length > 0
+            ? ` ([${response.overview.source}](${response.overview.url}))`
+            : '';
+        sections.push(`**Overview**${sourceLink}\n${response.overview.text}`);
+      }
 
-      await interaction.editReply({
-        embeds: [
-          createPlainEmbed({
-            title: `Search: ${truncateText(query, 80)}`,
-            description,
-            footer: `Source: ${response.engine}${response.cached ? ' (cached)' : ''}`,
-            timestamp: true,
-          }),
-        ],
+      const resultBlocks = response.results.map((item, idx) => {
+        const domainLine = item.domain.length > 0 ? `\`${item.domain}\` - ` : '';
+        return `**${String(idx + 1)}. [${item.title}](${item.url})**\n${domainLine}${item.snippet}`;
       });
+
+      // keep embed description safely under discord's 4096-character cap
+      let description = sections.join('\n\n');
+      for (const block of resultBlocks) {
+        const candidate = description.length > 0 ? `${description}\n\n${block}` : block;
+        if (candidate.length > 3950) break;
+        description = candidate;
+      }
+
+      const embed = createPlainEmbed({
+        title: `Search: ${truncateText(query, 80)}`,
+        description,
+        footer: `Source: ${response.engine} | ${String(response.results.length)} results${response.cached ? ' (cached)' : ''}`,
+        timestamp: true,
+      });
+
+      if (response.overview?.thumbnailUrl !== undefined) {
+        embed.setThumbnail(response.overview.thumbnailUrl);
+      }
+
+      await interaction.editReply({ embeds: [embed] });
     } catch (error: unknown) {
       logger.error(`[/googlesearch] command failed: ${formatErrorMessage(error)}`);
       await interaction.editReply({
