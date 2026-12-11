@@ -371,6 +371,20 @@
         "type": 11,
         "position": 0,
         "parentId": "1580582522406961353"
+      },
+      {
+        "id": "1580931765323694162",
+        "name": "Aero",
+        "type": 4,
+        "position": 10,
+        "parentId": null
+      },
+      {
+        "id": "1580931771070029927",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1580931765323694162"
       }
     ],
     "roles": [
@@ -942,6 +956,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1796989538433
+    "updated": 1796993909316
   }
 }

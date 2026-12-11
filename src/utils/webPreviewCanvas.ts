@@ -22,6 +22,11 @@ export interface PageSnapshot {
   paragraphs: string[];
 }
 
+export interface PreviewFallback {
+  title?: string;
+  snippet?: string;
+}
+
 function formatErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
@@ -86,9 +91,91 @@ function cleanText(raw: string, maxLen: number): string {
   return `${normalized.slice(0, maxLen - 3).trimEnd()}...`;
 }
 
-// fetches html and extracts title, opengraph metadata, headings, and readable body excerpts
-export async function fetchPageSnapshot(rawUrl: string): Promise<PageSnapshot> {
+// fetches reddit post json directly when previewing a reddit.com/r/.../comments/... thread
+async function tryFetchRedditPostSnapshot(safeUrl: URL): Promise<PageSnapshot | null> {
+  const host = safeUrl.hostname.toLowerCase();
+  if (!host.endsWith('reddit.com') || !safeUrl.pathname.includes('/comments/')) {
+    return null;
+  }
+
+  try {
+    const cleanPath = safeUrl.pathname.replace(/\/+$/, '');
+    const jsonUrl = `https://www.reddit.com${cleanPath}.json?raw_json=1&limit=3`;
+    const resp = await axios.get<unknown>(jsonUrl, {
+      timeout: PAGE_FETCH_TIMEOUT_MS,
+      headers: {
+        'User-Agent': 'AeroBot/1.0 (https://colorwall.xyz)',
+        Accept: 'application/json',
+      },
+    });
+
+    if (!Array.isArray(resp.data) || resp.data.length === 0) {
+      return null;
+    }
+
+    const postData = resp.data[0]?.data?.children?.[0]?.data;
+    if (typeof postData !== 'object' || postData === null) {
+      return null;
+    }
+
+    const subreddit = typeof postData.subreddit_name_prefixed === 'string'
+      ? postData.subreddit_name_prefixed
+      : 'reddit.com';
+    const author = typeof postData.author === 'string' ? `u/${postData.author}` : '';
+    const score = typeof postData.score === 'number' ? `${String(postData.score)} upvotes` : '';
+    const commentsCount =
+      typeof postData.num_comments === 'number' ? `${String(postData.num_comments)} comments` : '';
+
+    const metaBits = [author, score, commentsCount].filter((b) => b.length > 0);
+    const title = cleanText(String(postData.title ?? 'Reddit Post'), 130);
+    const selftext = typeof postData.selftext === 'string' ? cleanText(postData.selftext, 420) : '';
+
+    const topCommentBody =
+      typeof resp.data[1]?.data?.children?.[0]?.data?.body === 'string'
+        ? cleanText(resp.data[1].data.children[0].data.body, 220)
+        : '';
+
+    const paragraphs: string[] = [];
+    if (selftext.length > 0) paragraphs.push(selftext);
+    if (topCommentBody.length > 0) paragraphs.push(`Top comment: ${topCommentBody}`);
+
+    const rawPreviewImg = postData.preview?.images?.[0]?.source?.url;
+    let imageUrl: string | null = null;
+    if (typeof rawPreviewImg === 'string' && rawPreviewImg.startsWith('http')) {
+      try {
+        await assertSafePublicUrl(rawPreviewImg);
+        imageUrl = rawPreviewImg;
+      } catch {
+        imageUrl = null;
+      }
+    }
+
+    return {
+      url: safeUrl.toString(),
+      domain: 'reddit.com',
+      title,
+      siteName: subreddit,
+      description: metaBits.join('  |  '),
+      imageUrl,
+      headings: [],
+      paragraphs,
+    };
+  } catch {
+    return null;
+  }
+}
+
+// fetches html and extracts title, opengraph metadata, json-ld, headings, and readable body excerpts
+export async function fetchPageSnapshot(
+  rawUrl: string,
+  fallback: PreviewFallback = {},
+): Promise<PageSnapshot> {
   const safeUrl = await assertSafePublicUrl(rawUrl);
+
+  const redditSnap = await tryFetchRedditPostSnapshot(safeUrl);
+  if (redditSnap !== null) {
+    return redditSnap;
+  }
 
   const resp = await axios.get<string>(safeUrl.toString(), {
     timeout: PAGE_FETCH_TIMEOUT_MS,
@@ -103,12 +190,37 @@ export async function fetchPageSnapshot(rawUrl: string): Promise<PageSnapshot> {
   const html = typeof resp.data === 'string' ? resp.data : '';
   const $ = cheerio.load(html);
 
+  // extract json-ld description/headline before stripping script tags
+  let ldHeadline = '';
+  let ldDescription = '';
+  $('script[type="application/ld+json"]').each((_, el) => {
+    if (ldDescription.length > 0) return false;
+    try {
+      const parsed = JSON.parse($(el).text()) as Record<string, unknown>;
+      if (typeof parsed.headline === 'string' && ldHeadline.length === 0) {
+        ldHeadline = parsed.headline;
+      }
+      if (typeof parsed.description === 'string') {
+        ldDescription = parsed.description;
+      } else if (typeof parsed.articleBody === 'string') {
+        ldDescription = parsed.articleBody;
+      }
+    } catch {
+      // ignore malformed ld+json blocks
+    }
+    return undefined;
+  });
+
   // strip script, style, nav, and footer noise before reading paragraphs
   $('script, style, noscript, svg, nav, footer, header, aside').remove();
 
   const ogTitle = $('meta[property="og:title"]').attr('content') ?? '';
   const docTitle = $('title').first().text() ?? '';
-  const title = cleanText(ogTitle || docTitle || safeUrl.hostname, 120);
+  const rawTitle = ogTitle || ldHeadline || docTitle || fallback.title || safeUrl.hostname;
+  const title = cleanText(
+    rawTitle.toLowerCase() === 'reddit' && fallback.title ? fallback.title : rawTitle,
+    120,
+  );
 
   const ogSite = $('meta[property="og:site_name"]').attr('content') ?? '';
   const domain = safeUrl.hostname.replace(/^www\./, '');
@@ -116,7 +228,7 @@ export async function fetchPageSnapshot(rawUrl: string): Promise<PageSnapshot> {
 
   const ogDesc = $('meta[property="og:description"]').attr('content') ?? '';
   const metaDesc = $('meta[name="description"]').attr('content') ?? '';
-  const description = cleanText(ogDesc || metaDesc, 260);
+  const description = cleanText(ogDesc || metaDesc || ldDescription, 260);
 
   const rawImage =
     $('meta[property="og:image"]').attr('content') ??
@@ -158,6 +270,10 @@ export async function fetchPageSnapshot(rawUrl: string): Promise<PageSnapshot> {
     }
     return undefined;
   });
+
+  if (paragraphs.length === 0 && typeof fallback.snippet === 'string' && fallback.snippet.trim().length > 0) {
+    paragraphs.push(cleanText(fallback.snippet, 300));
+  }
 
   return {
     url: safeUrl.toString(),
@@ -249,16 +365,62 @@ async function tryLoadHeroImage(imageUrl: string | null) {
 }
 
 // renders a clean browser-style reader preview png from fetched page metadata and content
-export async function renderWebPreviewPng(rawUrl: string): Promise<{
+export async function renderWebPreviewPng(
+  rawUrl: string,
+  fallback: PreviewFallback = {},
+): Promise<{
   buffer: Buffer;
   snapshot: PageSnapshot;
 }> {
   await registerFonts();
-  const snapshot = await fetchPageSnapshot(rawUrl);
+  const snapshot = await fetchPageSnapshot(rawUrl, fallback);
   const heroImage = await tryLoadHeroImage(snapshot.imageUrl);
 
   const width = 1000;
-  const height = 620;
+  const maxHeight = 620;
+  const measureCanvas = createCanvas(width, maxHeight);
+  const mCtx = measureCanvas.getContext('2d');
+
+  // pre-measure content to size the card tightly without empty trailing space
+  let contentWidth = width - 84;
+  if (heroImage !== null) {
+    contentWidth = width - 84 - 290 - 24;
+  }
+
+  mCtx.font = '700 28px Inter, sans-serif';
+  const titleLines = wrapTextLines(mCtx, snapshot.title, contentWidth, 3);
+  mCtx.font = '400 18px Inter, sans-serif';
+  const descLines =
+    snapshot.description.length > 0 ? wrapTextLines(mCtx, snapshot.description, contentWidth, 4) : [];
+
+  let headerEndY = 114 + 32 + titleLines.length * 34 + (descLines.length > 0 ? 6 + descLines.length * 25 : 0);
+  headerEndY = Math.max(headerEndY + 18, heroImage !== null ? 304 : headerEndY + 18);
+
+  const fullWidth = width - 84;
+  let bodyY = headerEndY + 28;
+
+  mCtx.font = '600 17px Inter, sans-serif';
+  const wrappedHeadings =
+    snapshot.headings.length > 0
+      ? wrapTextLines(mCtx, cleanText(`Topics: ${snapshot.headings.join('  |  ')}`, 110), fullWidth, 2)
+      : [];
+  if (wrappedHeadings.length > 0) {
+    bodyY += wrappedHeadings.length * 24 + 6;
+  }
+
+  mCtx.font = '400 16px Inter, sans-serif';
+  const bodyText =
+    snapshot.paragraphs.length > 0
+      ? snapshot.paragraphs.join(' ')
+      : snapshot.description.length === 0
+        ? 'No readable article body was exposed by this page.'
+        : '';
+  const bodyLines = bodyText.length > 0 ? wrapTextLines(mCtx, bodyText, fullWidth, 8) : [];
+  if (bodyLines.length > 0) {
+    bodyY += bodyLines.length * 23;
+  }
+
+  const height = Math.max(360, Math.min(maxHeight, bodyY + 68));
   const canvas = createCanvas(width, height);
   const ctx = canvas.getContext('2d');
 
@@ -284,8 +446,7 @@ export async function renderWebPreviewPng(rawUrl: string): Promise<{
   const displayUrl = cleanText(snapshot.url, 86);
   ctx.fillText(displayUrl, 54, 65);
 
-  let contentX = 42;
-  let contentWidth = width - 84;
+  const contentX = 42;
   let cursorY = 114;
 
   // optional hero thumbnail on the right side
@@ -300,8 +461,6 @@ export async function renderWebPreviewPng(rawUrl: string): Promise<{
     ctx.clip();
     ctx.drawImage(heroImage, thumbX, thumbY, thumbW, thumbH);
     ctx.restore();
-
-    contentWidth = width - 84 - thumbW - 24;
   }
 
   // site name badge
@@ -313,26 +472,23 @@ export async function renderWebPreviewPng(rawUrl: string): Promise<{
   // page title
   ctx.font = '700 28px Inter, sans-serif';
   ctx.fillStyle = '#f3f4f6';
-  const titleLines = wrapTextLines(ctx, snapshot.title, contentWidth, 3);
   for (const line of titleLines) {
     ctx.fillText(line, contentX, cursorY);
     cursorY += 34;
   }
 
   // description
-  if (snapshot.description.length > 0) {
+  if (descLines.length > 0) {
     cursorY += 6;
     ctx.font = '400 18px Inter, sans-serif';
     ctx.fillStyle = '#cbd5e1';
-    const descLines = wrapTextLines(ctx, snapshot.description, contentWidth, 4);
     for (const line of descLines) {
       ctx.fillText(line, contentX, cursorY);
       cursorY += 25;
     }
   }
 
-  // move below hero image if needed before full-width article body
-  cursorY = Math.max(cursorY + 18, heroImage !== null ? 304 : cursorY + 18);
+  cursorY = headerEndY;
 
   // divider line
   ctx.strokeStyle = '#2a2e39';
@@ -343,13 +499,9 @@ export async function renderWebPreviewPng(rawUrl: string): Promise<{
   ctx.stroke();
   cursorY += 28;
 
-  const fullWidth = width - 84;
-
-  if (snapshot.headings.length > 0 && cursorY < height - 110) {
+  if (wrappedHeadings.length > 0) {
     ctx.font = '600 17px Inter, sans-serif';
     ctx.fillStyle = '#e2e8f0';
-    const headingsLine = cleanText(`Topics: ${snapshot.headings.join('  |  ')}`, 110);
-    const wrappedHeadings = wrapTextLines(ctx, headingsLine, fullWidth, 2);
     for (const line of wrappedHeadings) {
       ctx.fillText(line, 42, cursorY);
       cursorY += 24;
@@ -357,20 +509,13 @@ export async function renderWebPreviewPng(rawUrl: string): Promise<{
     cursorY += 6;
   }
 
-  if (snapshot.paragraphs.length > 0 && cursorY < height - 70) {
+  if (bodyLines.length > 0) {
     ctx.font = '400 16px Inter, sans-serif';
     ctx.fillStyle = '#94a3b8';
-    const bodyText = snapshot.paragraphs.join(' ');
-    const maxBodyLines = Math.max(1, Math.floor((height - 64 - cursorY) / 23));
-    const bodyLines = wrapTextLines(ctx, bodyText, fullWidth, Math.min(8, maxBodyLines));
     for (const line of bodyLines) {
       ctx.fillText(line, 42, cursorY);
       cursorY += 23;
     }
-  } else if (snapshot.description.length === 0 && cursorY < height - 70) {
-    ctx.font = '400 16px Inter, sans-serif';
-    ctx.fillStyle = '#94a3b8';
-    ctx.fillText('No readable article body was exposed by this page.', 42, cursorY);
   }
 
   // subtle footer

@@ -115,6 +115,7 @@ function ensureSearchPreviewButtonRouter(): void {
 
     const targetUrl = typeof meta?.data?.url === 'string' ? meta.data.url : '';
     const targetTitle = typeof meta?.data?.title === 'string' ? meta.data.title : 'Page Preview';
+    const targetSnippet = typeof meta?.data?.snippet === 'string' ? meta.data.snippet : '';
     if (targetUrl.length === 0) {
       await interaction.reply({
         embeds: [
@@ -144,7 +145,10 @@ function ensureSearchPreviewButtonRouter(): void {
     activePreviewUsers.add(interaction.user.id);
     try {
       await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-      const { buffer, snapshot } = await renderWebPreviewPng(targetUrl);
+      const { buffer, snapshot } = await renderWebPreviewPng(targetUrl, {
+        title: targetTitle,
+        snippet: targetSnippet,
+      });
       const attachment = new AttachmentBuilder(buffer, { name: 'preview.png' });
       const previewEmbed = createPlainEmbed({
         title: truncateText(snapshot.title || targetTitle, 100),
@@ -671,6 +675,7 @@ export default {
           data: {
             url: item.url,
             title: item.title,
+            snippet: item.snippet,
           },
         });
         previewRow.addComponents(
