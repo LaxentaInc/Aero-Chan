@@ -1,7 +1,180 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844519
+    "channels": [
+      {
+        "id": "1553485815743774850",
+        "name": "𝙞𝙢𝙥𝙤𝙧𝙩𝙖𝙣𝙩𝙚",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1553485815743774854",
+        "name": "𝓬𝓸𝓶𝓾𝓷𝓲𝓽𝔂",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1553485815743774858",
+        "name": "𝕠𝕥𝕒𝕜𝕦 𝕧𝕠𝕫",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1553487086244597770",
+        "name": "💭⋆𝙤𝙩𝙖𝙠𝙪-𝙜𝙚𝙧𝙖𝙡",
+        "type": 0,
+        "position": 1,
+        "parentId": "1553485815743774854"
+      },
+      {
+        "id": "1553487298614657074",
+        "name": "📷☆midias-animes",
+        "type": 0,
+        "position": 0,
+        "parentId": "1553485815743774854"
+      },
+      {
+        "id": "1553487462238650491",
+        "name": "👁️✿discussão-anime",
+        "type": 0,
+        "position": 2,
+        "parentId": "1553485815743774854"
+      },
+      {
+        "id": "1553487833925423195",
+        "name": "💝✵anime-favorito",
+        "type": 0,
+        "position": 3,
+        "parentId": "1553485815743774854"
+      },
+      {
+        "id": "1553492494103085118",
+        "name": "🌕animes✵",
+        "type": 0,
+        "position": 1,
+        "parentId": "1553485815743774850"
+      },
+      {
+        "id": "1553516722265268404",
+        "name": "📢⋆avisos",
+        "type": 0,
+        "position": 0,
+        "parentId": "1553485815743774850"
+      },
+      {
+        "id": "1553516841173778483",
+        "name": "Aero",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1553516844139286608",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1553516841173778483"
+      },
+      {
+        "id": "1553516856567005294",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1553516841173778483"
+      },
+      {
+        "id": "1553517081754869890",
+        "name": "call⋆animes¹",
+        "type": 2,
+        "position": 0,
+        "parentId": "1553485815743774858"
+      },
+      {
+        "id": "1553517369605881996",
+        "name": "call⋆animes²",
+        "type": 2,
+        "position": 1,
+        "parentId": "1553485815743774858"
+      },
+      {
+        "id": "1553517573688270939",
+        "name": "call⋆anime³",
+        "type": 2,
+        "position": 2,
+        "parentId": "1553485815743774858"
+      },
+      {
+        "id": "1553517641816084501",
+        "name": "call⋆animes⁴",
+        "type": 2,
+        "position": 3,
+        "parentId": "1553485815743774858"
+      },
+      {
+        "id": "1553517815187644456",
+        "name": "call⋆animes⁵",
+        "type": 2,
+        "position": 4,
+        "parentId": "1553485815743774858"
+      },
+      {
+        "id": "1553817042908348607",
+        "name": "🤝❄parcerias",
+        "type": 0,
+        "position": 2,
+        "parentId": "1553485815743774850"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1553494312132542484",
+        "name": "one✿piece",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1553494422623363073",
+        "name": "hunter x hunter",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1553494576986062888",
+        "name": "demon slayer",
+        "color": 16711680,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1553494856196948030",
+        "name": "attack on titan",
+        "color": 5912329,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1553496262454812704",
+        "name": "novo cargo",
+        "color": 0,
+        "permissions": "0",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980316238
   }
 }

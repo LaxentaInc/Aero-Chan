@@ -1,7 +1,29 @@
 {
   "backup": {
-    "channels": [],
+    "channels": [
+      {
+        "id": "1536113520683261972",
+        "name": "Tekstkanalen",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1536113520683261973",
+        "name": "Spraakkanalen",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1536113520683261975",
+        "name": "Algemeen",
+        "type": 2,
+        "position": 0,
+        "parentId": "1536113520683261973"
+      }
+    ],
     "roles": [],
-    "updated": 1796964844783
+    "updated": 1796980327027
   }
 }

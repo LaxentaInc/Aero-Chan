@@ -1,7 +1,456 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845148
+    "channels": [
+      {
+        "id": "1551793587312791633",
+        "name": "☕・cozy-corner",
+        "type": 0,
+        "position": 2,
+        "parentId": "1551253105700769802"
+      },
+      {
+        "id": "1551828695100948540",
+        "name": "☁・games",
+        "type": 0,
+        "position": 1,
+        "parentId": "1551828299343466618"
+      },
+      {
+        "id": "1551828929281527888",
+        "name": "🌷・art",
+        "type": 0,
+        "position": 3,
+        "parentId": "1551828299343466618"
+      },
+      {
+        "id": "1551795423067512832",
+        "name": "🌷 𝐈𝐧𝐟𝐨",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1553659087558938694",
+        "name": "extra-ids",
+        "type": 0,
+        "position": 4,
+        "parentId": "1551828299343466618"
+      },
+      {
+        "id": "1551796788506140752",
+        "name": "🏴‍☠️rules",
+        "type": 0,
+        "position": 2,
+        "parentId": "1551795423067512832"
+      },
+      {
+        "id": "1552679862236483624",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1552679859757785193"
+      },
+      {
+        "id": "1551794667736010823",
+        "name": "✦・Trio VC",
+        "type": 2,
+        "position": 3,
+        "parentId": "1551253105700769803"
+      },
+      {
+        "id": "1551798044423622748",
+        "name": "✦・roles",
+        "type": 0,
+        "position": 0,
+        "parentId": "1551797960281432184"
+      },
+      {
+        "id": "1554486799949107320",
+        "name": "🎏giveaway",
+        "type": 0,
+        "position": 3,
+        "parentId": "1551795423067512832"
+      },
+      {
+        "id": "1552679863645638666",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1552679859757785193"
+      },
+      {
+        "id": "1551826705407152282",
+        "name": "✧squad-up-here-for-game",
+        "type": 0,
+        "position": 4,
+        "parentId": "1551253105700769802"
+      },
+      {
+        "id": "1552679859757785193",
+        "name": "Aero",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1554855891835297964",
+        "name": "new-give-us-ur-intro",
+        "type": 0,
+        "position": 4,
+        "parentId": "1551795423067512832"
+      },
+      {
+        "id": "1551253105700769802",
+        "name": "*💬 𝐌𝐚𝐢𝐧 𝐀𝐫𝐞𝐧𝐚*",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1551796546457313331",
+        "name": "☁・server-info",
+        "type": 0,
+        "position": 1,
+        "parentId": "1551795423067512832"
+      },
+      {
+        "id": "1551826647697727508",
+        "name": "୨୧-score-and-clip-flex",
+        "type": 0,
+        "position": 3,
+        "parentId": "1551253105700769802"
+      },
+      {
+        "id": "1551828872180269106",
+        "name": "₊˚・media",
+        "type": 0,
+        "position": 2,
+        "parentId": "1551828299343466618"
+      },
+      {
+        "id": "1551828299343466618",
+        "name": "🎀 𝐅𝐮𝐧",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1551795126999846982",
+        "name": "♛・Admins VC",
+        "type": 2,
+        "position": 1,
+        "parentId": "1551253105700769803"
+      },
+      {
+        "id": "1551794421773639720",
+        "name": "୨୧・Duo VC",
+        "type": 2,
+        "position": 2,
+        "parentId": "1551253105700769803"
+      },
+      {
+        "id": "1551797960281432184",
+        "name": "📦 𝐎𝐭𝐡𝐞𝐫𝐬",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1554489619305734145",
+        "name": "new-other-games-than-discord",
+        "type": 0,
+        "position": 5,
+        "parentId": "1551253105700769802"
+      },
+      {
+        "id": "1551828600112545832",
+        "name": "✦・memes",
+        "type": 0,
+        "position": 0,
+        "parentId": "1551828299343466618"
+      },
+      {
+        "id": "1551834155715657749",
+        "name": "・bot-commands",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1551797152391495721",
+        "name": "୨୧-𝐖𝐄𝐋𝐂𝐎𝐌𝐄-୨୧",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1551253105700769803",
+        "name": "🎙️ 𝐕𝐨𝐢𝐜𝐞 𝐂𝐡𝐚𝐧𝐧𝐞𝐥𝐬",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1551253105700769805",
+        "name": "☁・General VC",
+        "type": 2,
+        "position": 0,
+        "parentId": "1551253105700769803"
+      },
+      {
+        "id": "1551797008233271317",
+        "name": "♡・rules",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1551253105700769804",
+        "name": "₊˚・general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1551253105700769802"
+      },
+      {
+        "id": "1551795576977489990",
+        "name": "✦・announcements",
+        "type": 0,
+        "position": 0,
+        "parentId": "1551795423067512832"
+      },
+      {
+        "id": "1551794921575292989",
+        "name": "♡・Squad VC",
+        "type": 2,
+        "position": 4,
+        "parentId": "1551253105700769803"
+      },
+      {
+        "id": "1551793484015603753",
+        "name": "♡・chat",
+        "type": 0,
+        "position": 1,
+        "parentId": "1551253105700769802"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1552317661772251156",
+        "name": "new role",
+        "color": 0,
+        "permissions": "0",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551836032129826846",
+        "name": "Genin ☘️",
+        "color": 10038562,
+        "permissions": "1201353894665281",
+        "position": 35,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551255355357667328",
+        "name": "Hokage 👑",
+        "color": 16711765,
+        "permissions": "8864258448162815",
+        "position": 40,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1551841963328798720",
+        "name": "Avengers",
+        "color": 13078415,
+        "permissions": "0",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551841389241827430",
+        "name": "18-",
+        "color": 16036009,
+        "permissions": "0",
+        "position": 27,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1551857521948627014",
+        "name": "Botss",
+        "color": 8975872,
+        "permissions": "0",
+        "position": 13,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1551833523663409254",
+        "name": "Gaming",
+        "color": 917504,
+        "permissions": "0",
+        "position": 31,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1553027277896548413",
+        "name": "new role",
+        "color": 0,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551833733697507489",
+        "name": "Trading",
+        "color": 2123412,
+        "permissions": "0",
+        "position": 30,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551833440159268924",
+        "name": "Artist",
+        "color": 16120831,
+        "permissions": "0",
+        "position": 32,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551834974674751499",
+        "name": "Jonin 🏅",
+        "color": 65497,
+        "permissions": "4360560073760345",
+        "position": 37,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1551834430803410964",
+        "name": "Academy learner 🌱",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 34,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551842116274233385",
+        "name": "Magical world",
+        "color": 4218713,
+        "permissions": "0",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551840944108740689",
+        "name": "girlie",
+        "color": 16745901,
+        "permissions": "0",
+        "position": 29,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1551842502758109244",
+        "name": "VC person",
+        "color": 8650796,
+        "permissions": "0",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551842375289278474",
+        "name": "Chat revival",
+        "color": 688956,
+        "permissions": "0",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551842240597332069",
+        "name": "Kpop",
+        "color": 8876432,
+        "permissions": "0",
+        "position": 22,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551841707312812032",
+        "name": "Anime fan",
+        "color": 11771996,
+        "permissions": "0",
+        "position": 25,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551841294526054450",
+        "name": "guyy",
+        "color": 11132415,
+        "permissions": "0",
+        "position": 28,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1551841571643723846",
+        "name": "18+",
+        "color": 15318013,
+        "permissions": "0",
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551833348232577034",
+        "name": "YouTuber",
+        "color": 15215403,
+        "permissions": "0",
+        "position": 33,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551835186961059850",
+        "name": "Hokage Assistant 🎖",
+        "color": 16774144,
+        "permissions": "8864262743130111",
+        "position": 38,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1553026821895757904",
+        "name": "admin",
+        "color": 0,
+        "permissions": "4529996764947486",
+        "position": 5,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1551834551792439306",
+        "name": "Chunin 🍀",
+        "color": 10181046,
+        "permissions": "1809418286440001",
+        "position": 36,
+        "hoist": true,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980338909
   }
 }

@@ -1,7 +1,682 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844701
+    "channels": [
+      {
+        "id": "1567704384312189130",
+        "name": "begging-promo",
+        "type": 0,
+        "position": 25,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1562416569521279037",
+        "name": "music",
+        "type": 0,
+        "position": 24,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1554199705259483217",
+        "name": "___hidden___",
+        "type": 0,
+        "position": 20,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1537348111037497395",
+        "name": "oc-intro",
+        "type": 15,
+        "position": 1,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1533076755378868277",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1534518427480494200",
+        "name": "annc",
+        "type": 0,
+        "position": 10,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1533077328027058326",
+        "name": "oc-discussion",
+        "type": 0,
+        "position": 4,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1542897827884179588",
+        "name": "art",
+        "type": 0,
+        "position": 14,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1545471060172873748",
+        "name": "oc-questions",
+        "type": 0,
+        "position": 16,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1533081992709800018",
+        "name": "Sleeping",
+        "type": 2,
+        "position": 3,
+        "parentId": "1533076755378868276"
+      },
+      {
+        "id": "1534119002052493332",
+        "name": "Activity/Events",
+        "type": 2,
+        "position": 4,
+        "parentId": "1533076755378868276"
+      },
+      {
+        "id": "1553309269250805831",
+        "name": "faces",
+        "type": 0,
+        "position": 19,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1533081937319821474",
+        "name": "Art",
+        "type": 2,
+        "position": 2,
+        "parentId": "1533076755378868276"
+      },
+      {
+        "id": "1533435753244393574",
+        "name": "bots",
+        "type": 0,
+        "position": 7,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1534193388763611318",
+        "name": "ship-rants",
+        "type": 0,
+        "position": 8,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1553305653940854875",
+        "name": "hair-txt",
+        "type": 0,
+        "position": 18,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1548283688893292604",
+        "name": "wishlist",
+        "type": 15,
+        "position": 5,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1533081866293477539",
+        "name": "Music",
+        "type": 2,
+        "position": 1,
+        "parentId": "1533076755378868276"
+      },
+      {
+        "id": "1533076755378868275",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1534194605464224146",
+        "name": "rulesok",
+        "type": 0,
+        "position": 9,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1542495788683501628",
+        "name": "request",
+        "type": 0,
+        "position": 13,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1534478442513567877",
+        "name": "emergency",
+        "type": 2,
+        "position": 5,
+        "parentId": "1533076755378868276"
+      },
+      {
+        "id": "1533077393365799002",
+        "name": "bird-slander",
+        "type": 0,
+        "position": 6,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1554784145383624714",
+        "name": "umi-game😸",
+        "type": 0,
+        "position": 21,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1535528187310645310",
+        "name": "roleplay-tupper",
+        "type": 0,
+        "position": 12,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1543991191681372180",
+        "name": "irl-pics",
+        "type": 0,
+        "position": 15,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1533076755378868278",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1533076755378868276"
+      },
+      {
+        "id": "1558547581406027827",
+        "name": "___hidden___",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1555180501667545098",
+        "name": "birthday",
+        "type": 0,
+        "position": 22,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1543228791676211221",
+        "name": "personal-intro",
+        "type": 15,
+        "position": 3,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1537084571600822272",
+        "name": "___hidden___",
+        "type": 2,
+        "position": 6,
+        "parentId": "1533076755378868276"
+      },
+      {
+        "id": "1547543287752163459",
+        "name": "roles",
+        "type": 0,
+        "position": 17,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1555632505028083833",
+        "name": "general-2-off-topic",
+        "type": 0,
+        "position": 23,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1533076755378868276",
+        "name": "Vc",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1533077304094363698",
+        "name": "media",
+        "type": 0,
+        "position": 2,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1534524987464089650",
+        "name": "rant",
+        "type": 0,
+        "position": 11,
+        "parentId": "1533076755378868275"
+      },
+      {
+        "id": "1544491703199866970",
+        "name": "☆ — Ushimaru Ayaka ;;",
+        "type": 11,
+        "position": 0,
+        "parentId": "1537348111037497395"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1533078546866507807",
+        "name": "Charles",
+        "color": 16747917,
+        "permissions": "0",
+        "position": 56,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1547542328472895518",
+        "name": "Random/Silly",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533080776764293190",
+        "name": "Neoprns",
+        "color": 11342935,
+        "permissions": "0",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1547548821620264960",
+        "name": "16-17",
+        "color": 4802889,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533080721114267830",
+        "name": "Any prns",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550722997545865316",
+        "name": "ᛝ Candy Concord ੭﹕﹒",
+        "color": 6357156,
+        "permissions": "0",
+        "position": 38,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550722114041155644",
+        "name": "› Tropical Blueberry ༘⋆ ₊ ⊹",
+        "color": 8712447,
+        "permissions": "0",
+        "position": 41,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550725526346272839",
+        "name": "☏ ˚. ᵎᵎ Rusted Voicemail 𝄞𝄢",
+        "color": 5324071,
+        "permissions": "0",
+        "position": 31,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533080917038465159",
+        "name": "They/Them",
+        "color": 16760889,
+        "permissions": "0",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1555180356078927902",
+        "name": "Super mod",
+        "color": 10410495,
+        "permissions": "0",
+        "position": 54,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550718700926144592",
+        "name": "Peachy ❤︎ Rose ⊹ ࣪ ˖",
+        "color": 16764124,
+        "permissions": "0",
+        "position": 48,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550724260337549364",
+        "name": "𓂃 ࣪˖ ִֶָ 𓈈 Licorice ★",
+        "color": 4013373,
+        "permissions": "0",
+        "position": 36,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533147090832723968",
+        "name": "The big fee fi fo funk",
+        "color": 786549,
+        "permissions": "0",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550717777277616168",
+        "name": "゛ Strawberry Glaze . ۫ ·",
+        "color": 16727654,
+        "permissions": "0",
+        "position": 51,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550725189858230382",
+        "name": "♬⋆.˚ Angelic Melody ᭝ ᨳଓ ՟",
+        "color": 16185078,
+        "permissions": "0",
+        "position": 32,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550722336406118560",
+        "name": "ꉂ`𖦹. Electric Blue ⚡︎",
+        "color": 7785983,
+        "permissions": "0",
+        "position": 40,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533079725512200292",
+        "name": "Haaland lamb chop",
+        "color": 16728128,
+        "permissions": "0",
+        "position": 25,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550720218639368244",
+        "name": "𓏲 Matcha Drizzle - ☆",
+        "color": 10141034,
+        "permissions": "0",
+        "position": 43,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533078685664411729",
+        "name": "Newgens 🙄",
+        "color": 10181046,
+        "permissions": "4351839356583923",
+        "position": 53,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1550723508563214467",
+        "name": "ꨄ︎ - Onyx Porcelain ✚",
+        "color": 70174,
+        "permissions": "0",
+        "position": 37,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1547548923013632131",
+        "name": "18 +",
+        "color": 986895,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533079542229635122",
+        "name": "Sombr Stan",
+        "color": 16775595,
+        "permissions": "0",
+        "position": 27,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535903808142713004",
+        "name": "Matt Dillon lover",
+        "color": 7098166,
+        "permissions": "1721826618638327",
+        "position": 57,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1550724542995890177",
+        "name": "𝄞⨾𓍢ִ໋ Molten Silver 〃",
+        "color": 8158332,
+        "permissions": "0",
+        "position": 35,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1547542398547140698",
+        "name": "Announcements",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550719533952663572",
+        "name": "⚓︎ Sun-Kissed Beige 🫧⋆｡˚",
+        "color": 16051143,
+        "permissions": "0",
+        "position": 44,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550722526077001808",
+        "name": ".☘︎ ݁˖ Lucky violet ⚡︎",
+        "color": 12274175,
+        "permissions": "0",
+        "position": 39,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533079617701675118",
+        "name": "Mosalah lover",
+        "color": 15581183,
+        "permissions": "0",
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533080636775206985",
+        "name": "He/Him",
+        "color": 15158332,
+        "permissions": "0",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533079840671141959",
+        "name": "Lilytino yumeshipper",
+        "color": 13631427,
+        "permissions": "0",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533080681234694348",
+        "name": "She/Her",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 22,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550724962669826161",
+        "name": "𑣲⋆ Frosty Chamomile ๋࣭ ⭑",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 33,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533079475326161036",
+        "name": "Future bae",
+        "color": 12248319,
+        "permissions": "0",
+        "position": 28,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1565214767361302648",
+        "name": "Temp co",
+        "color": 16760779,
+        "permissions": "1721826618638327",
+        "position": 55,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533079416874467338",
+        "name": "Rahul lover",
+        "color": 16761301,
+        "permissions": "0",
+        "position": 29,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1547548751676051466",
+        "name": "13-15",
+        "color": 9807270,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550718291667066940",
+        "name": "⏖ Retro pink ೀ",
+        "color": 16611757,
+        "permissions": "0",
+        "position": 49,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550725787848679455",
+        "name": "༘⋆ Frightened Fawn ₊⊹",
+        "color": 14004100,
+        "permissions": "0",
+        "position": 30,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550718983198740570",
+        "name": "｡𖦹°‧ Orange Parfait ഒ·˚",
+        "color": 16745779,
+        "permissions": "0",
+        "position": 47,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550719138253639700",
+        "name": "⟢ Citrus Float ⸝⸝",
+        "color": 16760949,
+        "permissions": "0",
+        "position": 46,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550720431357427772",
+        "name": "゛Blossoming Valley ⸝⸝.ᐟ⋆",
+        "color": 15794142,
+        "permissions": "0",
+        "position": 42,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550719341396361256",
+        "name": "Ი𐑼 Custard Cream .ᐟ",
+        "color": 16773275,
+        "permissions": "0",
+        "position": 45,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1547542273053433856",
+        "name": "Events",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533078804690370721",
+        "name": "Little fart busters 😬😡",
+        "color": 3066993,
+        "permissions": "1711911791480385",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550718045738242228",
+        "name": "᭄᭡ Berry Bliss ! ⋆˚࿔",
+        "color": 16741003,
+        "permissions": "0",
+        "position": 50,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550724760739127376",
+        "name": "⤿ Chrome Shutters ּ ֶָ֢.",
+        "color": 10923699,
+        "permissions": "0",
+        "position": 34,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980324044
   }
 }

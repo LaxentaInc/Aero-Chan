@@ -1,7 +1,43 @@
 {
   "backup": {
-    "channels": [],
+    "channels": [
+      {
+        "id": "1531379608656805988",
+        "name": "Textkanäle",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1531379608656805989",
+        "name": "Sprachkanäle",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1531379608656805990",
+        "name": "Allgemein",
+        "type": 0,
+        "position": 0,
+        "parentId": "1531379608656805988"
+      },
+      {
+        "id": "1531379608656805991",
+        "name": "Allgemein",
+        "type": 2,
+        "position": 0,
+        "parentId": "1531379608656805989"
+      },
+      {
+        "id": "1533518001716858950",
+        "name": "games",
+        "type": 0,
+        "position": 1,
+        "parentId": "1531379608656805988"
+      }
+    ],
     "roles": [],
-    "updated": 1796964845063
+    "updated": 1796980335958
   }
 }

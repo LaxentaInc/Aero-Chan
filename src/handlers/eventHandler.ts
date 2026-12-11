@@ -1,108 +1,136 @@
-// @ts-nocheck
-import fs from "fs";
-import path from "path";
-import { logger } from "../utils/logger";
-/**
- * Load events from the events directory on bot start, handler for index.js ready event
- * @param {import('discord.js').Client} client 
- */
-async function loadEvents(client: Client) {
-  try {
-    logger.info("📂 Loading events...");
+import fs from 'fs';
+import path from 'path';
+import { Client } from 'discord.js';
+import { logger } from '../utils/logger';
 
-    // this file is in src/handlers/, so we go up one level to src, then to events
-    // OR better yet, pass the root dir or use process.cwd()
-    // Using strict relative path based on project structure:
+interface EventModule {
+  name?: string;
+  once?: boolean;
+  execute?: (...args: unknown[]) => unknown;
+}
+
+function formatErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function getErrorStack(error: unknown): string | undefined {
+  return error instanceof Error ? error.stack : undefined;
+}
+
+function unwrapEventModule(rawModule: unknown): EventModule | null {
+  if (typeof rawModule === 'object' && rawModule !== null && 'default' in rawModule) {
+    const inner = rawModule.default;
+    if (typeof inner === 'object' && inner !== null) {
+      return inner;
+    }
+  }
+  if (typeof rawModule === 'object' && rawModule !== null) {
+    return rawModule;
+  }
+  return null;
+}
+
+// loads all .ts event handlers from src/events and catches both sync throws and async promise rejections
+function loadEvents(client: Client): Promise<void> {
+  try {
+    logger.info('[EventHandler] loading events...');
+
     const eventsPath = path.join(__dirname, '..', 'events');
     if (!fs.existsSync(eventsPath)) {
-      logger.warn(`⚠️ Events directory not found: ${eventsPath}`);
-      return;
+      logger.warn(`[EventHandler] events directory not found: ${eventsPath}`);
+      return Promise.resolve();
     }
-    const eventFiles = fs.readdirSync(eventsPath).filter((file: any) => file.endsWith('.ts'));
+
+    const eventFiles = fs.readdirSync(eventsPath).filter((file) => file.endsWith('.ts'));
     if (eventFiles.length === 0) {
-      logger.warn("⚠️ No event files found in events directory");
-      return;
+      logger.warn('[EventHandler] no event files found in events directory');
+      return Promise.resolve();
     }
+
     let loadedCount = 0;
     let errorCount = 0;
+
     for (const file of eventFiles) {
       try {
         const eventPath = path.join(eventsPath, file);
-        delete require.cache[require.resolve(eventPath)];
-        const rawEvent = require(eventPath);
-        const event = rawEvent.default || rawEvent;
-        if (!event.name || typeof event.execute !== 'function') {
-          logger.warn(`⚠️ Skipping invalid event file: ${file} (missing name or execute function)`);
+        const resolved = require.resolve(eventPath);
+        Reflect.deleteProperty(require.cache, resolved);
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        const rawEvent: unknown = require(eventPath);
+        const event = unwrapEventModule(rawEvent);
+
+        if (
+          event === null ||
+          typeof event.name !== 'string' ||
+          event.name.trim().length === 0 ||
+          typeof event.execute !== 'function'
+        ) {
+          logger.warn(
+            `[EventHandler] skipping invalid event file: ${file} (missing name or execute function)`,
+          );
           continue;
         }
-        const handler = (...args: any[]) => {
-          try {
-            // Pass specific arguments based on event name if needed, but usually just passing all args + client matches the existing pattern
-            // Existing pattern in index.js checks event names.
-            // Let's replicate the exact logic for safety.
 
-            switch (event.name) {
-              case 'guildMemberAdd':
-              case 'guildMemberRemove':
-              case 'guildMemberUpdate':
-                event.execute(...args, client);
-                break;
-              case 'messageCreate':
-              case 'messageUpdate':
-              case 'messageDelete':
-                event.execute(...args, client);
-                break;
-              case 'interactionCreate':
-                event.execute(...args, client);
-                break;
-              case 'ready':
-                event.execute(client);
-                break;
-              case 'guildCreate':
-              case 'guildDelete':
-                event.execute(...args, client);
-                break;
-              default:
-                event.execute(...args, client);
-                break;
-            }
-          } catch (execError: any) {
-            console.error(`[EVENT ERROR] ${event.name} execution failed:`, execError);
-            logger.error(`Error executing event ${event.name}:`, {
-              message: execError.message,
-              stack: execError.stack,
-              file: file,
-              eventName: event.name
+        const eventName = event.name;
+        const executeFn = event.execute;
+
+        const handler = (...args: unknown[]): void => {
+          try {
+            const result =
+              eventName === 'ready'
+                ? executeFn(client)
+                : executeFn(...args, client);
+
+            // attach rejection handler so async event failures are always logged instead of leaking
+            void Promise.resolve(result).catch((asyncError: unknown) => {
+              logger.error(`[EventHandler] async error executing event ${eventName} (${file}):`, {
+                message: formatErrorMessage(asyncError),
+                stack: getErrorStack(asyncError),
+                file,
+                eventName,
+              });
+            });
+          } catch (syncError: unknown) {
+            logger.error(`[EventHandler] sync error executing event ${eventName} (${file}):`, {
+              message: formatErrorMessage(syncError),
+              stack: getErrorStack(syncError),
+              file,
+              eventName,
             });
           }
         };
-        if (event.once) {
-          client.once(event.name, handler);
-          logger.info(`✅ Loaded event (once): ${event.name} (${file})`);
+
+        if (event.once === true) {
+          client.once(eventName, handler);
+          logger.info(`[EventHandler] loaded event (once): ${eventName} (${file})`);
         } else {
-          client.on(event.name, handler);
-          logger.info(`✅ Loaded event: ${event.name} (${file})`);
+          client.on(eventName, handler);
+          logger.info(`[EventHandler] loaded event: ${eventName} (${file})`);
         }
-        loadedCount++;
-      } catch (err: any) {
-        errorCount++;
-        logger.error(`❌ Failed to load event ${file}:`, {
-          message: err.message,
-          stack: err.stack
+        loadedCount += 1;
+      } catch (loadError: unknown) {
+        errorCount += 1;
+        logger.error(`[EventHandler] failed to load event ${file}:`, {
+          message: formatErrorMessage(loadError),
+          stack: getErrorStack(loadError),
         });
-        console.error(`💥 [EVENT LOAD ERROR] Failed to load ${file}:`, err);
       }
     }
-    logger.info(`📊 Events loading complete: ${loadedCount} loaded, ${errorCount} failed`);
-  } catch (error: any) {
-    logger.error('💥 Critical error loading events:', {
-      message: error.message,
-      stack: error.stack
+
+    logger.info(
+      `[EventHandler] loading complete: ${String(loadedCount)} loaded, ${String(errorCount)} failed`,
+    );
+    return Promise.resolve();
+  } catch (error: unknown) {
+    logger.error('[EventHandler] critical error loading events:', {
+      message: formatErrorMessage(error),
+      stack: getErrorStack(error),
     });
-    throw error;
+    return Promise.reject(error instanceof Error ? error : new Error(formatErrorMessage(error)));
   }
 }
+
 export { loadEvents };
 export default {
-  loadEvents
+  loadEvents,
 };

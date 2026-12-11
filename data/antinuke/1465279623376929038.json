@@ -1,7 +1,457 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844444
+    "channels": [
+      {
+        "id": "1545411337696448625",
+        "name": "[×] Staf Only",
+        "type": 2,
+        "position": 1,
+        "parentId": "1465279625121894438"
+      },
+      {
+        "id": "1465279624857649155",
+        "name": "⌠ SUPPORT ⌡",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1465279624241090638",
+        "name": "Bots: 3",
+        "type": 2,
+        "position": 2,
+        "parentId": "1465279624241090635"
+      },
+      {
+        "id": "1465279625121894440",
+        "name": "〘🤖〙command-bot",
+        "type": 0,
+        "position": 1,
+        "parentId": "1465279625121894438"
+      },
+      {
+        "id": "1465279624857649158",
+        "name": "⌠ VOICE ROOM ⌡",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1465288303912812658",
+        "name": "〘🎭〙take・role",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1465279625121894437",
+        "name": "⌠ VIP ORDER ⌡",
+        "type": 4,
+        "position": 9,
+        "parentId": null
+      },
+      {
+        "id": "1544920082352963584",
+        "name": "closed-0005",
+        "type": 0,
+        "position": 6,
+        "parentId": "1465279625121894438"
+      },
+      {
+        "id": "1465279624568111243",
+        "name": "〢💳payment",
+        "type": 0,
+        "position": 3,
+        "parentId": "1465279624568111239"
+      },
+      {
+        "id": "1546871647670374438",
+        "name": "Aero",
+        "type": 4,
+        "position": 11,
+        "parentId": null
+      },
+      {
+        "id": "1546871658579497094",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1546871647670374438"
+      },
+      {
+        "id": "1465279624241090640",
+        "name": "〢rules",
+        "type": 0,
+        "position": 0,
+        "parentId": "1465279624241090639"
+      },
+      {
+        "id": "1544762424354279536",
+        "name": "closed-0003",
+        "type": 0,
+        "position": 4,
+        "parentId": "1465279625121894438"
+      },
+      {
+        "id": "1465279625121894432",
+        "name": "〢😴AFK",
+        "type": 2,
+        "position": 0,
+        "parentId": "1465279625121894431"
+      },
+      {
+        "id": "1544761637813096590",
+        "name": "closed-0002",
+        "type": 0,
+        "position": 3,
+        "parentId": "1465279625121894438"
+      },
+      {
+        "id": "1465279624568111247",
+        "name": "〢💬public-chat",
+        "type": 0,
+        "position": 0,
+        "parentId": "1465279624568111246"
+      },
+      {
+        "id": "1465279624241090636",
+        "name": "All Members: 4",
+        "type": 2,
+        "position": 0,
+        "parentId": "1465279624241090635"
+      },
+      {
+        "id": "1544760218318020648",
+        "name": "closed-0001",
+        "type": 0,
+        "position": 2,
+        "parentId": "1465279625121894438"
+      },
+      {
+        "id": "1465279625121894434",
+        "name": "〢💎vip",
+        "type": 0,
+        "position": 0,
+        "parentId": "1465279625121894433"
+      },
+      {
+        "id": "1465279624241090641",
+        "name": "〢🤙welcome",
+        "type": 0,
+        "position": 1,
+        "parentId": "1465279624241090639"
+      },
+      {
+        "id": "1465279625121894431",
+        "name": "⌠ AFK⌡",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1546871651700965417",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1546871647670374438"
+      },
+      {
+        "id": "1544759351380811826",
+        "name": "open-ticket",
+        "type": 0,
+        "position": 0,
+        "parentId": "1465279625121894436"
+      },
+      {
+        "id": "1465279624241090642",
+        "name": "〢➕invite•logs",
+        "type": 0,
+        "position": 2,
+        "parentId": "1465279624241090639"
+      },
+      {
+        "id": "1465279625121894436",
+        "name": "⌠ TICKET ORDER ⌡",
+        "type": 4,
+        "position": 8,
+        "parentId": null
+      },
+      {
+        "id": "1465279624857649153",
+        "name": "〢🤖chat-bot",
+        "type": 0,
+        "position": 2,
+        "parentId": "1465279624568111246"
+      },
+      {
+        "id": "1465279625121894433",
+        "name": "⌠ VIP ⌡",
+        "type": 4,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1544922582183186503",
+        "name": "closed-0007",
+        "type": 0,
+        "position": 8,
+        "parentId": "1465279625121894438"
+      },
+      {
+        "id": "1465279624568111240",
+        "name": "〢🛒order",
+        "type": 0,
+        "position": 0,
+        "parentId": "1465279624568111239"
+      },
+      {
+        "id": "1465279625121894435",
+        "name": "〢💎ROOM VIP",
+        "type": 2,
+        "position": 0,
+        "parentId": "1465279625121894433"
+      },
+      {
+        "id": "1465288242617126973",
+        "name": "©riyukastore_id",
+        "type": 0,
+        "position": 0,
+        "parentId": "1465279624241090635"
+      },
+      {
+        "id": "1465279624568111239",
+        "name": "⌠ STORE ⌡",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1465279624568111248",
+        "name": "〢🌍chat-english",
+        "type": 0,
+        "position": 1,
+        "parentId": "1465279624568111246"
+      },
+      {
+        "id": "1465279624241090643",
+        "name": "〢🎊giveaway",
+        "type": 0,
+        "position": 3,
+        "parentId": "1465279624241090639"
+      },
+      {
+        "id": "1465279624857649161",
+        "name": "〢🎧 Music",
+        "type": 2,
+        "position": 1,
+        "parentId": "1465279624857649158"
+      },
+      {
+        "id": "1544781439042593022",
+        "name": "closed-0004",
+        "type": 0,
+        "position": 5,
+        "parentId": "1465279625121894438"
+      },
+      {
+        "id": "1465279625121894439",
+        "name": "moderator-only",
+        "type": 0,
+        "position": 0,
+        "parentId": "1465279625121894438"
+      },
+      {
+        "id": "1465279624857649154",
+        "name": "〢🎮chat-mabar",
+        "type": 0,
+        "position": 3,
+        "parentId": "1465279624568111246"
+      },
+      {
+        "id": "1465279624857649160",
+        "name": "〢🗣Chilling",
+        "type": 2,
+        "position": 0,
+        "parentId": "1465279624857649158"
+      },
+      {
+        "id": "1465279624568111242",
+        "name": "〢🔔promo",
+        "type": 0,
+        "position": 2,
+        "parentId": "1465279624568111239"
+      },
+      {
+        "id": "1465279624568111244",
+        "name": "〢🔎testimonials",
+        "type": 0,
+        "position": 4,
+        "parentId": "1465279624568111239"
+      },
+      {
+        "id": "1465279624568111246",
+        "name": "⌠ LOBBY ⌡",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1465279624241090639",
+        "name": "⌠ INFORMATION ⌡",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1465279624241090635",
+        "name": "📊 SERVER STATS 📊",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1465279624857649157",
+        "name": "〢✍feedback",
+        "type": 0,
+        "position": 1,
+        "parentId": "1465279624857649155"
+      },
+      {
+        "id": "1465279624857649162",
+        "name": "〢🕹Gaming Room",
+        "type": 2,
+        "position": 2,
+        "parentId": "1465279624857649158"
+      },
+      {
+        "id": "1465279624241090637",
+        "name": "Members: 1",
+        "type": 2,
+        "position": 1,
+        "parentId": "1465279624241090635"
+      },
+      {
+        "id": "1465279625121894438",
+        "name": "⌠ STAF ⌡",
+        "type": 4,
+        "position": 10,
+        "parentId": null
+      },
+      {
+        "id": "1465279625356640326",
+        "name": "Meeting",
+        "type": 2,
+        "position": 0,
+        "parentId": "1465279625121894438"
+      },
+      {
+        "id": "1465279624568111241",
+        "name": "〢📌product",
+        "type": 0,
+        "position": 1,
+        "parentId": "1465279624568111239"
+      },
+      {
+        "id": "1465279624568111245",
+        "name": "〢🌟rating",
+        "type": 0,
+        "position": 5,
+        "parentId": "1465279624568111239"
+      },
+      {
+        "id": "1465279624241090644",
+        "name": "〢🚀booster",
+        "type": 0,
+        "position": 4,
+        "parentId": "1465279624241090639"
+      },
+      {
+        "id": "1544922213893939240",
+        "name": "closed-0006",
+        "type": 0,
+        "position": 7,
+        "parentId": "1465279625121894438"
+      },
+      {
+        "id": "1465279624857649156",
+        "name": "〢❓help",
+        "type": 0,
+        "position": 0,
+        "parentId": "1465279624857649155"
+      },
+      {
+        "id": "1465279624857649159",
+        "name": "〢🎵plays-music",
+        "type": 0,
+        "position": 0,
+        "parentId": "1465279624857649158"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1465279623376929040",
+        "name": "Buyer",
+        "color": 15728384,
+        "permissions": "551940378177",
+        "position": 8,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1465279623376929041",
+        "name": "Verified Member",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 7,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1465279623376929042",
+        "name": "VIP",
+        "color": 16711680,
+        "permissions": "551974063681",
+        "position": 9,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1465279623376929043",
+        "name": "Reseller",
+        "color": 7419530,
+        "permissions": "552007626305",
+        "position": 10,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1465279623376929044",
+        "name": "Seller",
+        "color": 65509,
+        "permissions": "552007626305",
+        "position": 11,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1465279623376929045",
+        "name": "BOT",
+        "color": 12745742,
+        "permissions": "1656233651807",
+        "position": 12,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1465279623704215552",
+        "name": "OWNER",
+        "color": 39935,
+        "permissions": "2108863302074367",
+        "position": 14,
+        "hoist": true,
+        "mentionable": true
+      }
+    ],
+    "updated": 1796980314466
   }
 }

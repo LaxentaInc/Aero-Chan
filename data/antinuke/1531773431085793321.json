@@ -1,7 +1,118 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845142
+    "channels": [
+      {
+        "id": "1531773432444883135",
+        "name": "Canais de Texto",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1531773432444883136",
+        "name": "Canais de Voz",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1531773432444883137",
+        "name": "𝙂𝙚𝙧𝙖𝙡🔊",
+        "type": 0,
+        "position": 0,
+        "parentId": "1531773432444883135"
+      },
+      {
+        "id": "1531780993675952191",
+        "name": "𝓡𝓟🐻‍❄️",
+        "type": 0,
+        "position": 1,
+        "parentId": "1531773432444883135"
+      },
+      {
+        "id": "1531830764340121690",
+        "name": "𝓟𝓮𝓻𝓼𝓸𝓷𝓪𝓰𝓮𝓷𝓼🎭",
+        "type": 0,
+        "position": 2,
+        "parentId": "1531773432444883135"
+      },
+      {
+        "id": "1532936564085227580",
+        "name": "𝖀𝖓𝖎𝖛𝖊𝖗𝖘𝖔✨",
+        "type": 0,
+        "position": 3,
+        "parentId": "1531773432444883135"
+      },
+      {
+        "id": "1532952360098336892",
+        "name": "𝕋𝕖𝕤𝕥𝕖𝕤✏️",
+        "type": 0,
+        "position": 4,
+        "parentId": "1531773432444883135"
+      },
+      {
+        "id": "1532954645675380796",
+        "name": "𝒪𝒻𝒻🪾",
+        "type": 0,
+        "position": 5,
+        "parentId": "1531773432444883135"
+      },
+      {
+        "id": "1545264993233145916",
+        "name": "𝕻𝖆𝖕𝖔🎲",
+        "type": 0,
+        "position": 6,
+        "parentId": "1531773432444883135"
+      },
+      {
+        "id": "1549084397754392706",
+        "name": "𝑹𝒆𝒈𝒓𝒂𝒔🖋️",
+        "type": 0,
+        "position": 7,
+        "parentId": "1531773432444883135"
+      },
+      {
+        "id": "1552859424958451712",
+        "name": "🎲-𝓡𝓹²",
+        "type": 0,
+        "position": 8,
+        "parentId": "1531773432444883135"
+      },
+      {
+        "id": "1552859936218685510",
+        "name": "📣-𝕬𝖓ú𝖓𝖈𝖎𝖔𝖘",
+        "type": 0,
+        "position": 9,
+        "parentId": "1531773432444883135"
+      },
+      {
+        "id": "1560005215846015067",
+        "name": "resenha avaliada",
+        "type": 2,
+        "position": 0,
+        "parentId": "1531773432444883136"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1531776892405944491",
+        "name": "Gerência",
+        "color": 0,
+        "permissions": "2003293005410295",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1531846788309450842",
+        "name": "Grr grr",
+        "color": 0,
+        "permissions": "1721807559716807",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980338904
   }
 }

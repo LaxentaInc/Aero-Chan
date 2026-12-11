@@ -1,7 +1,146 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844788
+    "channels": [
+      {
+        "id": "1460238959123632128",
+        "name": "Home💬",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1460238959123632129",
+        "name": "vc🗣️",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1460238959123632130",
+        "name": "chat",
+        "type": 0,
+        "position": 0,
+        "parentId": "1460238959123632128"
+      },
+      {
+        "id": "1460238959123632131",
+        "name": "chat",
+        "type": 2,
+        "position": 0,
+        "parentId": "1460238959123632129"
+      },
+      {
+        "id": "1544416473517400075",
+        "name": "bots",
+        "type": 0,
+        "position": 0,
+        "parentId": "1547831492108091502"
+      },
+      {
+        "id": "1547831492108091502",
+        "name": "Bots⌨️",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1547831629248987167",
+        "name": "daily",
+        "type": 0,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1547831674048614400",
+        "name": "casino-coins",
+        "type": 0,
+        "position": 1,
+        "parentId": "1547831492108091502"
+      },
+      {
+        "id": "1548858984738455592",
+        "name": "Eventos",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1548859371503747193",
+        "name": "reglas",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1548859371503747196",
+        "name": "chat-mods",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1548859532804096142",
+        "name": "eventos",
+        "type": 13,
+        "position": 0,
+        "parentId": "1548858984738455592"
+      },
+      {
+        "id": "1548860840017526794",
+        "name": "media",
+        "type": 15,
+        "position": 1,
+        "parentId": "1460238959123632128"
+      },
+      {
+        "id": "1548862120354123806",
+        "name": "wlc",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1552152893791019043",
+        "name": "Aero",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1552152899990327417",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 0,
+        "parentId": "1552152893791019043"
+      },
+      {
+        "id": "1552152902557245506",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 1,
+        "parentId": "1552152893791019043"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1547828763197308938",
+        "name": "Botijas",
+        "color": 3443163,
+        "permissions": "2251801157055504",
+        "position": 8,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1547829309824041030",
+        "name": "edgelord",
+        "color": 8109118,
+        "permissions": "0",
+        "position": 9,
+        "hoist": true,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980327031
   }
 }

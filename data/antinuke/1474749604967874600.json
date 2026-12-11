@@ -1,7 +1,57 @@
 {
   "backup": {
-    "channels": [],
+    "channels": [
+      {
+        "id": "1474749605630578718",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1474749605630578719",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1474749605630578720",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1474749605630578718"
+      },
+      {
+        "id": "1474749605630578721",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1474749605630578719"
+      },
+      {
+        "id": "1501153014956687420",
+        "name": "vent",
+        "type": 0,
+        "position": 1,
+        "parentId": "1474749605630578718"
+      },
+      {
+        "id": "1527874786779205663",
+        "name": "please",
+        "type": 0,
+        "position": 2,
+        "parentId": "1474749605630578718"
+      },
+      {
+        "id": "1534792998389288960",
+        "name": "no",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      }
+    ],
     "roles": [],
-    "updated": 1796964844384
+    "updated": 1796980302382
   }
 }

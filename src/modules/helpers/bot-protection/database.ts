@@ -1,128 +1,203 @@
+import type { Collection, Document } from 'mongodb';
+import type NodeCache from 'node-cache';
+import { getOrHydrate, REDIS_KEYS, REDIS_TTL, writeThrough } from '../../../cache/redisCache';
+import { getCollection } from '../../../utils/CloudDB';
+import { logger } from '../../../utils/logger';
+import {
+  BotProtectionSettings,
+  getDefaultConfig,
+  normalizeBotProtectionConfig,
+} from './config';
 
-import { getCollection } from "../../../utils/CloudDB";
-import { getDefaultConfig } from "./config";
-/**
- * MongoDB Database Operations for Bot Protection
- * uses shared mongodb connection from CloudDB
- */
+export interface BotProtectionConfigDoc extends Document {
+  guildId: string;
+  config: Partial<BotProtectionSettings>;
+  lastUpdated?: Date;
+  createdAt?: Date;
+}
 
-/**
- * initialize mongodb — returns the shared collection handle
- */
-async function initDB() {
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+async function initDB(): Promise<{ collection: Collection<BotProtectionConfigDoc> | null }> {
   try {
-    const collection = await getCollection('bot_protection_configs', 'antiraid');
-    console.log('[bot-protection] connected to MongoDB (shared pool)');
-    return {
-      collection
-    };
-  } catch (error: any) {
-    console.error('[bot-protection] MongoDB connection failed:', error.message);
-    return {
-      collection: null
-    };
+    const collection = await getCollection<BotProtectionConfigDoc>(
+      'bot_protection_configs',
+      'antiraid',
+    );
+    logger.info('[bot-protection] connected to MongoDB (shared pool)');
+    return { collection };
+  } catch (error: unknown) {
+    logger.error(`[bot-protection] mongodb connection failed: ${formatError(error)}`);
+    return { collection: null };
   }
 }
 
-/**
- * sync all configurations from MongoDB
- */
-async function syncConfigs(collection: any, configs: any) {
-  if (!collection) return;
+async function syncConfigs(
+  collection: Collection<BotProtectionConfigDoc> | null,
+  configs: NodeCache,
+): Promise<void> {
+  if (collection === null) return;
   try {
-    const dbConfigs = await (collection.find({}) as any).toArray();
+    const dbConfigs = await collection.find({}).toArray();
     for (const dbConfig of dbConfigs) {
       const guildId = dbConfig.guildId;
-      let finalConfig = dbConfig.config;
+      const finalConfig = normalizeBotProtectionConfig(dbConfig.config);
 
-      // auto-repair: check for corrupted config (missing 'enabled')
-      if (finalConfig && typeof finalConfig.enabled === 'undefined') {
-        finalConfig = {
-          ...getDefaultConfig(),
-          ...finalConfig
-        };
-
-        // save repaired config back to db
-        await collection.updateOne({
-          guildId
-        }, {
-          $set: {
-            config: finalConfig,
-            lastUpdated: new Date()
-          }
-        });
+      if (dbConfig.config.enabled === undefined) {
+        await collection.updateOne(
+          { guildId },
+          {
+            $set: {
+              config: finalConfig,
+              lastUpdated: new Date(),
+            },
+          },
+        );
       }
-      const cachedConfig = configs.get(guildId) as any;
 
-      // only update if changed
-      if (!cachedConfig || JSON.stringify(cachedConfig) !== JSON.stringify(finalConfig)) {
+      const cachedConfig = configs.get<BotProtectionSettings>(guildId);
+      if (cachedConfig === undefined || JSON.stringify(cachedConfig) !== JSON.stringify(finalConfig)) {
         configs.set(guildId, finalConfig);
       }
     }
-  } catch (error: any) {
-    console.error('[bot-protection] config sync failed:', error.message);
+  } catch (error: unknown) {
+    logger.error(`[bot-protection] config sync failed: ${formatError(error)}`);
   }
 }
 
-/**
- * update config in MongoDB
- */
-async function updateConfig(collection: any, guildId: any, newConfig: any, configs: any) {
-  if (!collection) return false;
-  try {
-    const mongoUpdate: Record<string, any> = {};
-    for (const [key, value] of Object.entries(newConfig)) {
-      mongoUpdate[`config.${key}`] = value;
-    }
-    mongoUpdate.lastUpdated = new Date();
-    await collection.updateOne({
-      guildId
-    }, {
-      $set: mongoUpdate
-    }, {
-      upsert: true
-    });
-    const currentCache = configs.get(guildId) as any || {};
-    configs.set(guildId, {
-      ...currentCache,
-      ...newConfig
-    });
-    return true;
-  } catch (error: any) {
-    console.error('[bot-protection] failed to update config:', error.message);
-    return false;
-  }
-}
+async function getConfigAsync(
+  collection: Collection<BotProtectionConfigDoc> | null,
+  configs: NodeCache,
+  guildId: string,
+): Promise<BotProtectionSettings> {
+  const key = REDIS_KEYS.cfg('bot-protection', guildId);
 
-/**
- * create default config for a guild in MongoDB
- */
-async function createDefaultConfig(collection: any, guildId: any, defaultConfig: any, configs: any) {
-  if (!collection) return null;
-  try {
-    await collection.updateOne({
-      guildId
-    }, {
-      $set: {
-        guildId,
-        config: defaultConfig,
-        lastUpdated: new Date(),
-        createdAt: new Date()
+  const resolved = await getOrHydrate<BotProtectionSettings>(
+    key,
+    REDIS_TTL.CONFIG,
+    async () => {
+      if (collection !== null) {
+        try {
+          const doc = await collection.findOne({ guildId });
+          if (doc !== null) {
+            return normalizeBotProtectionConfig(doc.config);
+          }
+        } catch (error: unknown) {
+          logger.error(
+            `[bot-protection] mongodb findOne failed for ${guildId}: ${formatError(error)}`,
+          );
+        }
       }
-    }, {
-      upsert: true
-    });
-    configs.set(guildId, defaultConfig);
-    return defaultConfig;
-  } catch (error: any) {
-    console.error('[bot-protection] failed to create default config:', error.message);
-    return defaultConfig;
+      return getDefaultConfig();
+    },
+    {
+      get: () => configs.get<BotProtectionSettings>(guildId),
+      set: (_k: string, val: BotProtectionSettings) => {
+        configs.set(guildId, val);
+      },
+    },
+  );
+
+  const normalized = normalizeBotProtectionConfig(resolved ?? undefined);
+  configs.set(guildId, normalized);
+  return normalized;
+}
+
+async function updateConfig(
+  collection: Collection<BotProtectionConfigDoc> | null,
+  guildId: string,
+  newConfig: Partial<BotProtectionSettings>,
+  configs: NodeCache,
+): Promise<boolean> {
+  let current = configs.get<Partial<BotProtectionSettings>>(guildId);
+
+  if (current === undefined && collection !== null) {
+    try {
+      const doc = await collection.findOne({ guildId });
+      if (doc !== null) {
+        current = doc.config;
+      }
+    } catch (error: unknown) {
+      logger.error(
+        `[bot-protection] failed loading current config for ${guildId}: ${formatError(error)}`,
+      );
+    }
+  }
+
+  const merged = normalizeBotProtectionConfig({
+    ...(current ?? {}),
+    ...newConfig,
+  });
+  configs.set(guildId, merged);
+
+  const key = REDIS_KEYS.cfg('bot-protection', guildId);
+  return writeThrough<BotProtectionSettings>(
+    key,
+    REDIS_TTL.CONFIG,
+    merged,
+    async (val) => {
+      if (collection === null) {
+        return true;
+      }
+      try {
+        await collection.updateOne(
+          { guildId },
+          {
+            $set: {
+              guildId,
+              config: val,
+              lastUpdated: new Date(),
+            },
+          },
+          { upsert: true },
+        );
+        return true;
+      } catch (error: unknown) {
+        logger.error(
+          `[bot-protection] failed updating config in mongodb for ${guildId}: ${formatError(error)}`,
+        );
+        return false;
+      }
+    },
+  );
+}
+
+async function createDefaultConfig(
+  collection: Collection<BotProtectionConfigDoc> | null,
+  guildId: string,
+  defaultConfig: BotProtectionSettings,
+  configs: NodeCache,
+): Promise<BotProtectionSettings | null> {
+  const normalized = normalizeBotProtectionConfig(defaultConfig);
+  configs.set(guildId, normalized);
+  if (collection === null) return normalized;
+  try {
+    await collection.updateOne(
+      { guildId },
+      {
+        $set: {
+          guildId,
+          config: normalized,
+          lastUpdated: new Date(),
+          createdAt: new Date(),
+        },
+      },
+      { upsert: true },
+    );
+    return normalized;
+  } catch (error: unknown) {
+    logger.error(`[bot-protection] failed to create default config: ${formatError(error)}`);
+    return normalized;
   }
 }
-export { initDB, syncConfigs, updateConfig, createDefaultConfig };
+
+export { initDB, syncConfigs, getConfigAsync, updateConfig, createDefaultConfig };
 export default {
   initDB,
   syncConfigs,
+  getConfigAsync,
   updateConfig,
-  createDefaultConfig
+  createDefaultConfig,
 };

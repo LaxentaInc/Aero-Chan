@@ -1,123 +1,192 @@
-import { getCollection } from "../../../utils/CloudDB";
-/**
- * AMA Database Management
- * uses shared mongodb connection from CloudDB
- */
+import type { Collection, Document } from 'mongodb';
+import type NodeCache from 'node-cache';
+import { getOrHydrate, REDIS_KEYS, REDIS_TTL, writeThrough } from '../../../cache/redisCache';
+import { getCollection } from '../../../utils/CloudDB';
+import { logger } from '../../../utils/logger';
+import { AMASettings, getDefaultConfig } from './config';
 
-/**
- * initialize mongodb — returns the shared collection handle
- */
-async function initMongoDB() {
+export interface AMAConfigDoc extends Document {
+  guildId: string;
+  config: Partial<AMASettings>;
+  lastUpdated?: Date;
+  createdAt?: Date;
+}
+
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+async function initMongoDB(): Promise<{ collection: Collection<AMAConfigDoc> | null }> {
   try {
-    const collection = await getCollection('mass_action_protection_configs', 'antiraid');
-    console.log(`[mass-action-protection] ✅ connected to MongoDB (shared pool)`);
-    return {
-      collection
-    };
-  } catch (error: any) {
-    console.error(`[mass-action-protection] ❌ MongoDB connection failed:`, error.message);
-    return {
-      collection: null
-    };
+    const collection = await getCollection<AMAConfigDoc>(
+      'mass_action_protection_configs',
+      'antiraid',
+    );
+    logger.info('[mass-action-protection] connected to MongoDB (shared pool)');
+    return { collection };
+  } catch (error: unknown) {
+    logger.error(`[mass-action-protection] mongodb connection failed: ${formatError(error)}`);
+    return { collection: null };
   }
 }
 
-/**
- * sync configurations from MongoDB
- */
-async function syncConfigs(collection: any, configs: any) {
-  if (!collection) return;
+async function syncConfigs(
+  collection: Collection<AMAConfigDoc> | null,
+  configs: NodeCache,
+): Promise<void> {
+  if (collection === null) return;
   try {
-    const dbConfigs = await (collection.find({}) as any).toArray();
-    const defaults = require('./config').getDefaultConfig();
+    const dbConfigs = await collection.find({}).toArray();
+    const defaults = getDefaultConfig();
     for (const dbConfig of dbConfigs) {
       const guildId = dbConfig.guildId;
-      const cachedConfig = configs.get(guildId) as any;
-
-      // merge db config with defaults for robustness
-      const fullConfig = {
+      const cachedConfig = configs.get<AMASettings>(guildId);
+      const fullConfig: AMASettings = {
         ...defaults,
-        ...(dbConfig.config || {})
+        ...dbConfig.config,
       };
-
-      // only update if changed
-      if (!cachedConfig || JSON.stringify(cachedConfig) !== JSON.stringify(fullConfig)) {
+      if (cachedConfig === undefined || JSON.stringify(cachedConfig) !== JSON.stringify(fullConfig)) {
         configs.set(guildId, fullConfig);
       }
     }
-  } catch (error: any) {
-    console.error(`[mass-action-protection] ❌ config sync failed:`, error.message);
+  } catch (error: unknown) {
+    logger.error(`[mass-action-protection] config sync failed: ${formatError(error)}`);
   }
 }
 
-/**
- * create default config for a guild in MongoDB
- */
-async function createDefaultConfig(collection: any, configs: any, guildId: any, defaultConfig: any) {
-  if (!collection) return null;
-  try {
-    await collection.updateOne({
-      guildId
-    }, {
-      $set: {
-        guildId,
-        config: defaultConfig,
-        lastUpdated: new Date(),
-        createdAt: new Date()
+async function getConfigAsync(
+  collection: Collection<AMAConfigDoc> | null,
+  configs: NodeCache,
+  guildId: string,
+): Promise<AMASettings> {
+  const defaults = getDefaultConfig();
+  const key = REDIS_KEYS.cfg('ama', guildId);
+
+  const resolved = await getOrHydrate<AMASettings>(
+    key,
+    REDIS_TTL.CONFIG,
+    async () => {
+      if (collection !== null) {
+        try {
+          const doc = await collection.findOne({ guildId });
+          if (doc !== null) {
+            return { ...defaults, ...doc.config };
+          }
+        } catch (error: unknown) {
+          logger.error(
+            `[mass-action-protection] mongodb findOne failed for ${guildId}: ${formatError(error)}`,
+          );
+        }
       }
-    }, {
-      upsert: true
-    });
-    configs.set(guildId, defaultConfig);
+      return defaults;
+    },
+    {
+      get: () => configs.get<AMASettings>(guildId),
+      set: (_k: string, val: AMASettings) => {
+        configs.set(guildId, val);
+      },
+    },
+  );
+
+  const finalConfig = { ...defaults, ...(resolved ?? {}) };
+  configs.set(guildId, finalConfig);
+  return finalConfig;
+}
+
+async function createDefaultConfig(
+  collection: Collection<AMAConfigDoc> | null,
+  configs: NodeCache,
+  guildId: string,
+  defaultConfig: AMASettings,
+): Promise<AMASettings | null> {
+  configs.set(guildId, defaultConfig);
+  if (collection === null) return defaultConfig;
+  try {
+    await collection.updateOne(
+      { guildId },
+      {
+        $set: {
+          guildId,
+          config: defaultConfig,
+          lastUpdated: new Date(),
+          createdAt: new Date(),
+        },
+      },
+      { upsert: true },
+    );
     return defaultConfig;
-  } catch (error: any) {
-    console.error(`[mass-action-protection] ❌ failed to create default config:`, error.message);
+  } catch (error: unknown) {
+    logger.error(`[mass-action-protection] failed to create default config: ${formatError(error)}`);
     return defaultConfig;
   }
 }
 
-/**
- * update config in MongoDB
- */
-async function updateConfig(collection: any, configs: any, guildId: any, newConfig: any) {
-  if (!collection) return false;
-  try {
-    let currentConfig = configs.get(guildId) as any;
-    const defaults = require('./config').getDefaultConfig();
-    if (!currentConfig) {
-      const doc = await (collection.findOne({
-        guildId
-      }) as any);
-      currentConfig = doc?.config || defaults;
+async function updateConfig(
+  collection: Collection<AMAConfigDoc> | null,
+  configs: NodeCache,
+  guildId: string,
+  newConfig: Partial<AMASettings>,
+): Promise<boolean> {
+  const defaults = getDefaultConfig();
+  let currentConfig = configs.get<Partial<AMASettings>>(guildId);
+
+  if (currentConfig === undefined && collection !== null) {
+    try {
+      const doc = await collection.findOne({ guildId });
+      if (doc !== null) {
+        currentConfig = doc.config;
+      }
+    } catch (error: unknown) {
+      logger.error(
+        `[mass-action-protection] failed reading current config for ${guildId}: ${formatError(error)}`,
+      );
     }
-
-    // merge defaults -> current -> newConfig
-    const finalConfig = {
-      ...defaults,
-      ...currentConfig,
-      ...newConfig
-    };
-    await collection.updateOne({
-      guildId
-    }, {
-      $set: {
-        config: finalConfig,
-        lastUpdated: new Date()
-      }
-    }, {
-      upsert: true
-    });
-    configs.set(guildId, finalConfig);
-    return true;
-  } catch (error: any) {
-    console.error(`[mass-action-protection] ❌ failed to update config:`, error.message);
-    return false;
   }
+
+  const finalConfig: AMASettings = {
+    ...defaults,
+    ...(currentConfig ?? {}),
+    ...newConfig,
+  };
+  configs.set(guildId, finalConfig);
+
+  const key = REDIS_KEYS.cfg('ama', guildId);
+  return writeThrough<AMASettings>(
+    key,
+    REDIS_TTL.CONFIG,
+    finalConfig,
+    async (val) => {
+      if (collection === null) {
+        return true;
+      }
+      try {
+        await collection.updateOne(
+          { guildId },
+          {
+            $set: {
+              guildId,
+              config: val,
+              lastUpdated: new Date(),
+            },
+          },
+          { upsert: true },
+        );
+        return true;
+      } catch (error: unknown) {
+        logger.error(
+          `[mass-action-protection] failed updating config for ${guildId}: ${formatError(error)}`,
+        );
+        return false;
+      }
+    },
+  );
 }
-export { initMongoDB, syncConfigs, createDefaultConfig, updateConfig };
+
+export { initMongoDB, syncConfigs, getConfigAsync, createDefaultConfig, updateConfig };
 export default {
   initMongoDB,
   syncConfigs,
+  getConfigAsync,
   createDefaultConfig,
-  updateConfig
+  updateConfig,
 };

@@ -1,363 +1,523 @@
+import {
+  ActionRowBuilder,
+  ButtonBuilder,
+  ButtonInteraction,
+  ButtonStyle,
+  EmbedBuilder,
+  Guild,
+  GuildMember,
+  MessageActionRowComponentBuilder,
+  User,
+} from 'discord.js';
+import {
+  registerButtonPrefix,
+  replySafe,
+  savePersistentButton,
+} from '../../../handlers/buttonHandler';
+import type { ButtonMetadata } from '../../../types/client';
+import { logger } from '../../../utils/logger';
+import { APASettings } from './config';
+import { isTrusted } from './detection';
+import { restoreRolePermissions } from './neutralize';
+import { restoreUserRoles, stripDangerousRoles } from './punishment';
+import {
+  APAButtonRecord,
+  BUTTON_EXPIRY_MS,
+  loadButtons,
+  persistButtons,
+} from './storage';
 
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from "discord.js";
-import { registerButton } from "../../../handlers/buttonHandler";
-import { saveButtons, loadButtons, loadAllButtons, persistButtons, BUTTON_EXPIRY_MS } from "./storage";
-import { restoreUserRoles } from "./punishment";
-import { restoreRolePermissions } from "./neutralize";
-import { isTrusted } from "./detection";
-/**
- * APA (Anti-Permission Abuse) Button Helpers
- * Persistent buttons for owner control with apa_{action}_{id} format
- */
-
-// Lazy getter to avoid circular dependency
-function getAPAInstance() {
-  // Points to src/modules/APA.js which exports the singleton instance
-  return require('../../APA');
+interface APAInstanceLike {
+  getConfig?: (guildId: string) => APASettings;
+  updateConfig?: (guildId: string, config: Partial<APASettings>) => Promise<boolean>;
 }
 
-/**
- * Register all stored APA buttons on startup so they survive restarts.
- */
-async function registerStoredButtons(client: any) {
-  try {
-    const all = loadAllButtons();
-    for (const [guildId, buttons] of all.entries()) {
-      for (const [customId, _meta] of Object.entries(buttons as any)) {
-        const meta = _meta as any;
-        // Skip expired buttons
-        if (meta.expiresAt && meta.expiresAt < Date.now()) continue;
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
 
-        // Ensure guildId is always present on restored metadata
-        const fullMeta = {
-          ...meta,
-          guildId
-        };
-        await registerButton(customId, [], async (interaction: any) => {
-          await handleButtonAction(interaction, fullMeta);
-        });
-      }
+function getDiscordErrorCode(error: unknown): number | undefined {
+  if (typeof error === 'object' && error !== null && 'code' in error) {
+    const code = (error as { code?: unknown }).code;
+    return typeof code === 'number' ? code : undefined;
+  }
+  return undefined;
+}
+
+// lazily resolves and unwraps the apa singleton so commonjs default wrapper never hides methods
+function getAPAInstance(): APAInstanceLike {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const mod = require('../../APA') as { default?: APAInstanceLike } & APAInstanceLike;
+  return mod.default ?? mod;
+}
+
+async function disableButtonsOnMessage(
+  interaction: ButtonInteraction,
+  disableAll = true,
+): Promise<void> {
+  try {
+    const msg = interaction.message;
+    if (!Array.isArray(msg.components) || msg.components.length === 0) return;
+    const updatedRows = msg.components.map((row) => {
+      const newRow = new ActionRowBuilder<MessageActionRowComponentBuilder>();
+      if (!('components' in row) || !Array.isArray(row.components)) return newRow;
+      const newButtons = row.components.map((component) => {
+        const btn = ButtonBuilder.from(
+          component as unknown as Parameters<typeof ButtonBuilder.from>[0],
+        );
+        if (disableAll || ('customId' in component && component.customId === interaction.customId)) {
+          btn.setDisabled(true);
+        }
+        return btn;
+      });
+      return newRow.addComponents(newButtons);
+    });
+    await msg.edit({ components: updatedRows });
+  } catch (err: unknown) {
+    const code = getDiscordErrorCode(err);
+    if (code === 50001 || code === 10008) {
+      logger.warn(`[APA] skipped button disable edit (code ${String(code)}): ${formatError(err)}`);
+      return;
     }
-    console.log(`[APA] 📂 Registered stored buttons for ${all.size} guilds`);
-  } catch (err: any) {
-    console.error('[APA] Failed to register stored buttons:', err);
+    logger.error(`[APA] failed to disable buttons: ${formatError(err)}`);
   }
 }
 
-/**
- * Build owner action buttons for UNTRUSTED user notifications
- * - Whitelist User
- * - Restore User Roles (for punished executor)
- * - Restore Role Perms (if role was neutralized)
- */
-function buildOwnerActionRow(executor: any, roleId: any, wasRoleNeutralized: any) {
+// registers the single 'apa_' prefix router with buttonHandler instead of scanning disk at boot
+function registerStoredButtons(): Promise<void> {
+  registerButtonPrefix('apa_', handleAPAPrefixButton);
+  logger.info('[APA] registered apa_ button prefix router');
+  return Promise.resolve();
+}
+
+function buildOwnerActionRow(
+  executor: User | GuildMember,
+  roleId: string,
+  wasRoleNeutralized: boolean,
+): {
+  row: ActionRowBuilder<MessageActionRowComponentBuilder>;
+  whitelistId: string;
+  restoreUserRolesId: string;
+  restoreRolePermsId: string;
+} {
   const whitelistId = `apa_whitelist_${executor.id}`;
   const restoreUserRolesId = `apa_restore_user_${executor.id}`;
   const restoreRolePermsId = `apa_restore_role_${roleId}`;
-  const buttons = [new ButtonBuilder().setCustomId(whitelistId).setLabel('Whitelist User').setStyle(ButtonStyle.Success), new ButtonBuilder().setCustomId(restoreUserRolesId).setLabel('Restore User Roles').setStyle(ButtonStyle.Primary)];
+  const buttons: ButtonBuilder[] = [
+    new ButtonBuilder()
+      .setCustomId(whitelistId)
+      .setLabel('Whitelist User')
+      .setStyle(ButtonStyle.Success),
+    new ButtonBuilder()
+      .setCustomId(restoreUserRolesId)
+      .setLabel('Restore User Roles')
+      .setStyle(ButtonStyle.Primary),
+  ];
   if (wasRoleNeutralized) {
-    buttons.push(new ButtonBuilder().setCustomId(restoreRolePermsId).setLabel('Restore Role Perms').setStyle(ButtonStyle.Secondary));
+    buttons.push(
+      new ButtonBuilder()
+        .setCustomId(restoreRolePermsId)
+        .setLabel('Restore Role Perms')
+        .setStyle(ButtonStyle.Secondary),
+    );
   }
   return {
-    row: new ActionRowBuilder().addComponents(buttons),
+    row: new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(buttons),
     whitelistId,
     restoreUserRolesId,
-    restoreRolePermsId
+    restoreRolePermsId,
   };
 }
 
-/**
- * Build action buttons for WHITELISTED user notifications
- * - Unwhitelist
- * - Strip Roles
- * - Kick
- * - Ban
- */
-function buildWhitelistedActionRow(executor: any) {
+function buildWhitelistedActionRow(executor: User | GuildMember): {
+  row: ActionRowBuilder<MessageActionRowComponentBuilder>;
+  unWhitelistId: string;
+  stripId: string;
+  kickId: string;
+  banId: string;
+} {
   const unWhitelistId = `apa_unwhitelist_${executor.id}`;
   const stripId = `apa_strip_${executor.id}`;
   const kickId = `apa_kick_${executor.id}`;
   const banId = `apa_ban_${executor.id}`;
-  const row = new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId(unWhitelistId).setLabel('Unwhitelist').setStyle(ButtonStyle.Secondary), new ButtonBuilder().setCustomId(stripId).setLabel('Strip Roles').setStyle(ButtonStyle.Primary), new ButtonBuilder().setCustomId(kickId).setLabel('Kick').setStyle(ButtonStyle.Danger), new ButtonBuilder().setCustomId(banId).setLabel('Ban').setStyle(ButtonStyle.Danger));
+  const row = new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
+    new ButtonBuilder()
+      .setCustomId(unWhitelistId)
+      .setLabel('Unwhitelist')
+      .setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder()
+      .setCustomId(stripId)
+      .setLabel('Strip Roles')
+      .setStyle(ButtonStyle.Primary),
+    new ButtonBuilder()
+      .setCustomId(kickId)
+      .setLabel('Kick')
+      .setStyle(ButtonStyle.Danger),
+    new ButtonBuilder()
+      .setCustomId(banId)
+      .setLabel('Ban')
+      .setStyle(ButtonStyle.Danger),
+  );
   return {
     row,
     unWhitelistId,
     stripId,
     kickId,
-    banId
+    banId,
   };
 }
 
-/**
- * Register handlers for a set of buttons AND persist them to JSON.
- * This ensures buttons are clickable immediately and also survive restarts.
- */
-async function registerAndPersistButtons(guildId: any, buttonMetas: any) {
-  // Register handlers in memory
-  for (const meta of buttonMetas) {
-    const {
-      customId
-    } = meta;
-    await registerButton(customId, [], async (interaction: any) => {
-      await handleButtonAction(interaction, meta);
-    });
+// writes button metadata to redis and local json while preserving relatedMessages
+async function registerAndPersistButtons(
+  guildId: string,
+  buttonMetas: APAButtonRecord[],
+): Promise<void> {
+  registerButtonPrefix('apa_', handleAPAPrefixButton);
+  const now = Date.now();
+
+  for (const item of buttonMetas) {
+    if (item.customId === undefined || item.customId.length === 0) continue;
+    const redisPayload: ButtonMetadata = {
+      customId: item.customId,
+      type: item.type,
+      guildId: item.guildId || guildId,
+      userId: item.userId ?? undefined,
+      roleId: item.roleId ?? undefined,
+      ownerId: item.ownerId ?? null,
+      relatedMessages: item.relatedMessages,
+      createdAt: item.createdAt ?? now,
+      expiresAt: item.expiresAt ?? now + BUTTON_EXPIRY_MS,
+    };
+    await savePersistentButton(redisPayload);
   }
 
-  // Persist metadata for restart recovery
   persistButtons(guildId, buttonMetas);
 }
 
-/**
- * Shared handler for APA buttons
- */
-async function handleButtonAction(interaction: any, meta: any) {
-  if (!meta) return;
+function parseAPACustomId(customId: string, guildId: string | null): APAButtonRecord | null {
+  if (guildId === null) return null;
+  const now = Date.now();
+
+  const roleMatch = /^apa_restore_role_(\d+)$/.exec(customId);
+  if (roleMatch !== null) {
+    return {
+      customId,
+      type: 'restore_role',
+      roleId: roleMatch[1],
+      guildId,
+      createdAt: now,
+      expiresAt: now + BUTTON_EXPIRY_MS,
+    };
+  }
+
+  const userRestoreMatch = /^apa_restore_user_(\d+)$/.exec(customId);
+  if (userRestoreMatch !== null) {
+    return {
+      customId,
+      type: 'restore_user',
+      userId: userRestoreMatch[1],
+      guildId,
+      createdAt: now,
+      expiresAt: now + BUTTON_EXPIRY_MS,
+    };
+  }
+
+  const userActionMatch = /^apa_(whitelist|unwhitelist|strip|kick|ban)_(\d+)$/.exec(customId);
+  if (userActionMatch !== null) {
+    return {
+      customId,
+      type: userActionMatch[1],
+      userId: userActionMatch[2],
+      guildId,
+      createdAt: now,
+      expiresAt: now + BUTTON_EXPIRY_MS,
+    };
+  }
+
+  return null;
+}
+
+async function handleAPAPrefixButton(
+  interaction: ButtonInteraction,
+  redisMeta: ButtonMetadata | null,
+): Promise<void> {
+  let resolvedMeta: APAButtonRecord | null =
+    redisMeta !== null
+      ? {
+          customId: redisMeta.customId,
+          type: redisMeta.type,
+          userId: redisMeta.userId ?? null,
+          roleId: redisMeta.roleId ?? null,
+          guildId: redisMeta.guildId,
+          ownerId: redisMeta.ownerId ?? null,
+          relatedMessages: redisMeta.relatedMessages,
+          createdAt: redisMeta.createdAt,
+          expiresAt: redisMeta.expiresAt,
+        }
+      : null;
+
+  if (resolvedMeta === null && interaction.guildId !== null) {
+    const localButtons = loadButtons(interaction.guildId);
+    const localMatch = localButtons[interaction.customId];
+    if (localMatch !== undefined) {
+      resolvedMeta = {
+        ...localMatch,
+        guildId: localMatch.guildId.length > 0 ? localMatch.guildId : interaction.guildId,
+      };
+    }
+  }
+
+  if (resolvedMeta === null && interaction.guildId !== null) {
+    resolvedMeta = parseAPACustomId(interaction.customId, interaction.guildId);
+  }
+
+  if (
+    resolvedMeta === null ||
+    (typeof resolvedMeta.expiresAt === 'number' && resolvedMeta.expiresAt < Date.now())
+  ) {
+    await disableButtonsOnMessage(interaction, true);
+    await replySafe(interaction, 'This APA alert button has expired.');
+    return;
+  }
+
+  await handleButtonAction(interaction, resolvedMeta);
+}
+
+async function handleButtonAction(
+  interaction: ButtonInteraction,
+  meta: APAButtonRecord,
+): Promise<void> {
   const client = interaction.client;
   const metaGuildId = meta.guildId;
 
-  // Resolve guild: from interaction when in a guild, or from stored guildId when in DMs
-  let guild = interaction.guild;
-  if (!guild && metaGuildId) {
-    guild = client.guilds.cache.get(metaGuildId) as any || (await client.guilds.fetch(metaGuildId).catch(() => null));
+  let guild: Guild | null = interaction.guild;
+  if (guild === null && metaGuildId.length > 0) {
+    guild =
+      client.guilds.cache.get(metaGuildId) ??
+      (await client.guilds.fetch(metaGuildId).catch(() => null));
   }
-  if (!guild) {
-    console.error('[APA] Button action without guild context; meta:', meta);
-    if (!interaction.deferred && !interaction.replied) {
-      await interaction.reply({
-        content: 'Unable to resolve server context for this APA button. It may be expired.',
-        ephemeral: true
-      }).catch(() => {});
-    }
+
+  if (guild === null) {
+    logger.warn(`[APA] button action without guild context for "${interaction.customId}"`);
+    await disableButtonsOnMessage(interaction, true);
+    await replySafe(
+      interaction,
+      'Unable to resolve server context for this APA button. It may be expired.',
+    );
     return;
   }
-  const targetUserId = meta.userId;
-  const targetRoleId = meta.roleId;
+
+  const targetUserId = meta.userId ?? null;
+  const targetRoleId = meta.roleId ?? null;
   const actionType = meta.type;
 
-  // Lazy load APA instance to avoid circular dependency
-  let apaInstance;
+  let apaInstance: APAInstanceLike | null;
   try {
     apaInstance = getAPAInstance();
-  } catch (e: any) {
-    // Fallback: try to get configs from the guild
+  } catch (err: unknown) {
+    logger.warn(`[APA] failed loading APA singleton in button handler: ${formatError(err)}`);
     apaInstance = null;
   }
+
   const guildId = guild.id;
-  const currentConfig = apaInstance?.getConfig?.(guildId) || {
+  const currentConfig: Partial<APASettings> = apaInstance?.getConfig?.(guildId) ?? {
     trustedUsers: [],
     trustedRoles: [],
-    whitelistedUsers: []
+    whitelistedUsers: [],
   };
 
-  // Resolve executor member (owner / trusted user) even in DMs
-  let executorMember = interaction.member || guild.members.cache.get(interaction.user.id) as any;
-  if (!executorMember) {
-    executorMember = await guild.members.fetch(interaction.user.id).catch(() => null);
+  const executorMember =
+    guild.members.cache.get(interaction.user.id) ??
+    (await guild.members.fetch(interaction.user.id).catch(() => null));
+
+  const isOwner =
+    interaction.user.id === guild.ownerId ||
+    (meta.ownerId !== null && meta.ownerId !== undefined && interaction.user.id === meta.ownerId);
+
+  if (executorMember === null && !isOwner) {
+    await replySafe(interaction, 'You are not allowed to use APA owner controls.');
+    return;
   }
 
-  // Only owner or trusted users can use these controls
-  const isOwner = interaction.user.id === guild.ownerId || meta.ownerId && interaction.user.id === meta.ownerId;
-  if (!executorMember && !isOwner) {
-    if (!interaction.replied && !interaction.deferred) {
-      await interaction.reply({
-        content: 'You are not allowed to use APA owner controls.',
-        ephemeral: true
-      }).catch(() => {});
-    }
+  if (executorMember !== null && !isOwner && !isTrusted(interaction.user, guild, currentConfig)) {
+    await replySafe(interaction, 'You are not allowed to use APA owner controls.');
     return;
   }
-  if (executorMember && !isOwner && !isTrusted(interaction.user, guild, currentConfig)) {
-    if (!interaction.replied && !interaction.deferred) {
-      await interaction.reply({
-        content: 'You are not allowed to use APA owner controls.',
-        ephemeral: true
-      }).catch(() => {});
-    }
-    return;
-  }
+
   try {
-    // Get target user/member for user actions
-    let targetUser = null;
-    let targetMember = null;
-    if (targetUserId) {
-      targetUser = await client.users.fetch(targetUserId).catch(() => null);
-      targetMember = await guild.members.fetch(targetUserId).catch(() => null);
-    }
+    const targetUser =
+      targetUserId !== null && targetUserId.length > 0
+        ? await client.users.fetch(targetUserId).catch(() => null)
+        : null;
+    const targetMember =
+      targetUserId !== null && targetUserId.length > 0
+        ? await guild.members.fetch(targetUserId).catch(() => null)
+        : null;
 
-    // Handle different action types
-    if (actionType === 'whitelist') {
-      // Add user to APA whitelist
-      const list = Array.isArray(currentConfig.whitelistedUsers) ? currentConfig.whitelistedUsers : [];
+    if (actionType === 'whitelist' && targetUserId !== null) {
+      const list = Array.isArray(currentConfig.whitelistedUsers)
+        ? [...currentConfig.whitelistedUsers]
+        : [];
       if (!list.includes(targetUserId)) {
         list.push(targetUserId);
       }
-      const newConfig = {
-        ...currentConfig,
-        whitelistedUsers: list
-      };
-      if (apaInstance?.updateConfig) {
-        await apaInstance.updateConfig(guildId, newConfig);
+      if (apaInstance?.updateConfig !== undefined) {
+        await apaInstance.updateConfig(guildId, { whitelistedUsers: list });
       }
-      await interaction.reply({
-        content: `✅ **${targetUser?.username || targetUserId}** has been whitelisted for APA.`,
-        ephemeral: true
-      }).catch(() => {});
-    } else if (actionType === 'unwhitelist') {
-      // Remove user from APA whitelist
-      const list = Array.isArray(currentConfig.whitelistedUsers) ? currentConfig.whitelistedUsers : [];
-      const filtered = list.filter((id: any) => id !== targetUserId);
-      const newConfig = {
-        ...currentConfig,
-        whitelistedUsers: filtered
-      };
-      if (apaInstance?.updateConfig) {
-        await apaInstance.updateConfig(guildId, newConfig);
+      await replySafe(
+        interaction,
+        `**${targetUser?.username ?? targetUserId}** has been whitelisted for APA.`,
+      );
+    } else if (actionType === 'unwhitelist' && targetUserId !== null) {
+      const list = Array.isArray(currentConfig.whitelistedUsers)
+        ? currentConfig.whitelistedUsers
+        : [];
+      const filtered = list.filter((id) => id !== targetUserId);
+      if (apaInstance?.updateConfig !== undefined) {
+        await apaInstance.updateConfig(guildId, { whitelistedUsers: filtered });
       }
-      await interaction.reply({
-        content: `✅ **${targetUser?.username || targetUserId}** has been removed from the APA whitelist.`,
-        ephemeral: true
-      }).catch(() => {});
-    } else if (actionType === 'restore_user') {
-      // Restore stripped roles to the user
+      await replySafe(
+        interaction,
+        `**${targetUser?.username ?? targetUserId}** has been removed from the APA whitelist.`,
+      );
+    } else if (actionType === 'restore_user' && targetUserId !== null) {
       const result = await restoreUserRoles(guild, targetUserId);
       if (result.success) {
-        await interaction.reply({
-          content: `✅ Restored **${result.restoredCount}** role(s) to ${targetUser?.username || targetUserId}.`,
-          ephemeral: true
-        }).catch(() => {});
+        await replySafe(
+          interaction,
+          `Restored **${String(result.restoredCount)}** role(s) to ${targetUser?.username ?? targetUserId}.`,
+        );
       } else {
-        await interaction.reply({
-          content: `⚠️ Could not restore roles: ${result.errors?.join('\n') || 'No stored data'}`,
-          ephemeral: true
-        }).catch(() => {});
+        await replySafe(
+          interaction,
+          `Could not restore roles: ${result.errors.join('\n') || 'No stored data'}`,
+        );
       }
-    } else if (actionType === 'restore_role') {
-      // Restore neutralized role permissions
+    } else if (actionType === 'restore_role' && targetRoleId !== null) {
       const result = await restoreRolePermissions(guild, targetRoleId);
       if (result.success) {
-        await interaction.reply({
-          content: `✅ Restored permissions for role **${result.roleName}**.`,
-          ephemeral: true
-        }).catch(() => {});
+        await replySafe(
+          interaction,
+          `Restored permissions for role **${result.roleName ?? targetRoleId}**.`,
+        );
       } else {
-        await interaction.reply({
-          content: `⚠️ Could not restore role permissions: ${result.reason}`,
-          ephemeral: true
-        }).catch(() => {});
+        await replySafe(
+          interaction,
+          `Could not restore role permissions: ${result.reason ?? 'Unknown reason'}`,
+        );
       }
-    } else if (actionType === 'strip' && targetMember) {
-      // Strip dangerous roles from user again
-      const {
-        stripDangerousRoles
-      } = require('./punishment');
+    } else if (actionType === 'strip' && targetMember !== null && targetUser !== null) {
       const result = await stripDangerousRoles(guild, targetUser, targetMember);
-      await interaction.reply({
-        content: result.success ? `🛡️ Stripped **${result.count}** dangerous role(s) from ${targetUser?.username || targetUserId}.` : `⚠️ Could not strip roles: ${result.reason}`,
-        ephemeral: true
-      }).catch(() => {});
-    } else if (actionType === 'kick' && targetMember) {
-      // Kick the user
+      await replySafe(
+        interaction,
+        result.success
+          ? `Stripped **${String(result.count)}** dangerous role(s) from ${targetUser.username}.`
+          : `Could not strip roles: ${result.reason ?? 'Unknown reason'}`,
+      );
+    } else if (actionType === 'kick' && targetMember !== null) {
       await targetMember.kick('APA: Owner action via button');
-      await interaction.reply({
-        content: `👢 Kicked **${targetUser?.username || targetUserId}** from the server.`,
-        ephemeral: true
-      }).catch(() => {});
-    } else if (actionType === 'ban' && targetMember) {
-      // Ban the user
-      await targetMember.ban({
-        reason: 'APA: Owner action via button'
-      });
-      await interaction.reply({
-        content: `🔨 Banned **${targetUser?.username || targetUserId}** from the server.`,
-        ephemeral: true
-      }).catch(() => {});
-    } else if ((actionType === 'kick' || actionType === 'ban' || actionType === 'strip') && !targetMember) {
-      await interaction.reply({
-        content: '⚠️ The target user is no longer in the server.',
-        ephemeral: true
-      }).catch(() => {});
+      await replySafe(
+        interaction,
+        `Kicked **${targetUser?.username ?? targetUserId ?? 'user'}** from the server.`,
+      );
+    } else if (actionType === 'ban' && targetMember !== null) {
+      await targetMember.ban({ reason: 'APA: Owner action via button' });
+      await replySafe(
+        interaction,
+        `Banned **${targetUser?.username ?? targetUserId ?? 'user'}** from the server.`,
+      );
+    } else if (
+      (actionType === 'kick' || actionType === 'ban' || actionType === 'strip') &&
+      targetMember === null
+    ) {
+      await replySafe(interaction, 'The target user is no longer in the server.');
+      return;
+    } else {
+      await replySafe(interaction, 'Unknown or incomplete APA button action.');
+      return;
     }
 
-    // Simultaneous Update Logic
-    const relatedMessages = meta.relatedMessages || [];
-
-    // Include the interaction message itself if not present/legacy
-    if (!relatedMessages.some((m: any) => m.messageId === interaction.message.id)) {
+    const relatedMessages = [...(meta.relatedMessages ?? [])];
+    if (!relatedMessages.some((m) => m.messageId === interaction.message.id)) {
       relatedMessages.push({
         channelId: interaction.channelId,
-        messageId: interaction.message.id
+        messageId: interaction.message.id,
       });
     }
-    const {
-      EmbedBuilder
-    } = require('discord.js');
-    const updatePromises = relatedMessages.map(async (info: any) => {
-      try {
-        // Fetch channel (handle DM or Guild)
-        let channel = interaction.client.channels.cache.get(info.channelId) as any;
-        if (!channel) {
-          try {
-            channel = await interaction.client.channels.fetch(info.channelId);
-          } catch (e: any) {
-            return;
-          }
-        }
-        if (!channel) return;
-        const msg = await channel.messages.fetch(info.messageId).catch(() => null);
-        if (!msg) return;
 
-        // Create disabled buttons
-        const updatedRows = msg.components.map((row: any) => {
-          const newRow = new ActionRowBuilder();
-          const newButtons = row.components.map((component: any) => {
-            const btn = ButtonBuilder.from(component);
-            // Disable all buttons, mark the clicked one as success/selected
-            btn.setDisabled(true);
-            if (component.customId === interaction.customId) {
-              btn.setStyle(ButtonStyle.Success);
-              btn.setEmoji('✅');
-            }
-            return btn;
+    await Promise.all(
+      relatedMessages.map(async (info) => {
+        try {
+          const channel =
+            interaction.client.channels.cache.get(info.channelId) ??
+            (await interaction.client.channels.fetch(info.channelId).catch(() => null));
+          if (channel === null || !('messages' in channel)) return;
+          const msg = await channel.messages.fetch(info.messageId).catch(() => null);
+          if (msg === null) return;
+
+          const updatedRows = msg.components.map((row) => {
+            const newRow = new ActionRowBuilder<MessageActionRowComponentBuilder>();
+            if (!('components' in row) || !Array.isArray(row.components)) return newRow;
+            const newButtons = row.components.map((component) => {
+              const btn = ButtonBuilder.from(
+                component as unknown as Parameters<typeof ButtonBuilder.from>[0],
+              );
+              btn.setDisabled(true);
+              if ('customId' in component && component.customId === interaction.customId) {
+                btn.setStyle(ButtonStyle.Success);
+              }
+              return btn;
+            });
+            return newRow.addComponents(newButtons);
           });
-          return newRow.addComponents(newButtons);
-        });
 
-        // Update Embed (Green + Action Field)
-        const newEmbed = EmbedBuilder.from(msg.embeds[0]);
-        newEmbed.setColor(0x57F287);
-        // Avoid adding duplicate fields if already updated
-        const alreadyUpdated = newEmbed.data.fields?.some((f: any) => f.name && f.name.includes('ACTION UPDATE'));
-        if (!alreadyUpdated) {
-          newEmbed.addFields({
-            name: '✅ ACTION UPDATE',
-            value: `**Action (${actionType}) taken** by ${interaction.user.username}`,
-            inline: false
-          } as any);
+          if (msg.embeds.length > 0) {
+            const embed = EmbedBuilder.from(msg.embeds[0]);
+            const alreadyUpdated = embed.data.fields?.some(
+              (f) => f.name.includes('ACTION UPDATE'),
+            );
+            if (alreadyUpdated !== true) {
+              embed.addFields({
+                name: 'ACTION UPDATE',
+                value: `**Action (${actionType}) taken** by ${interaction.user.username}`,
+                inline: false,
+              });
+            }
+            await msg.edit({
+              embeds: [embed],
+              components: updatedRows,
+            });
+          } else {
+            await msg.edit({
+              components: updatedRows,
+            });
+          }
+        } catch (e: unknown) {
+          logger.error(
+            `[APA] failed to update related message ${info.messageId}: ${formatError(e)}`,
+          );
         }
-        await msg.edit({
-          embeds: [newEmbed],
-          components: updatedRows
-        });
-      } catch (e: any) {
-        console.error(`[APA] Failed to update related message ${info.messageId}:`, e.message);
-      }
-    });
-    await Promise.all(updatePromises);
-  } catch (err: any) {
-    console.error('[APA] Button action failed:', err);
-    if (!interaction.replied) {
-      await interaction.reply({
-        content: `❌ Failed to process APA button action: ${err.message}`,
-        ephemeral: true
-      }).catch(() => {});
-    }
+      }),
+    );
+  } catch (err: unknown) {
+    logger.error(`[APA] button action "${actionType}" failed: ${formatError(err)}`);
+    await replySafe(interaction, `Failed to process APA button action: ${formatError(err)}`);
   }
 }
-export { buildOwnerActionRow, buildWhitelistedActionRow, registerStoredButtons, registerAndPersistButtons, handleButtonAction };
+
+export {
+  buildOwnerActionRow,
+  buildWhitelistedActionRow,
+  registerStoredButtons,
+  registerAndPersistButtons,
+  handleButtonAction,
+  handleAPAPrefixButton,
+};
 export default {
   buildOwnerActionRow,
   buildWhitelistedActionRow,
   registerStoredButtons,
   registerAndPersistButtons,
-  handleButtonAction
+  handleButtonAction,
+  handleAPAPrefixButton,
 };

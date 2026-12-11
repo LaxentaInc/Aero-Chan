@@ -25,7 +25,7 @@ function getUserActivity(userActivity: any, guildId: GuildId, userId: UserId) {
 /**
  * Track a message for the user
  */
-function trackMessage(userActivity: any, guildId: GuildId, userId: UserId, message: Message & { webhookId?: string }, config: any) {
+function trackMessage(userActivity: any, guildId: GuildId, userId: UserId, message: Message, config: any) {
   const activity = getUserActivity(userActivity, guildId, userId);
   const now = Date.now();
   activity.messages.push({

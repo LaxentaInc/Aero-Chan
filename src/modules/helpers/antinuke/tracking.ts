@@ -1,100 +1,123 @@
-import { GuildId, UserId, ActionType } from "../../../types/antiraid";
+import type NodeCache from 'node-cache';
+import { ActionType, GuildId, UserId } from '../../../types/antiraid';
+import type { DeletedChannelRecord, DeletedRoleRecord } from './restoration';
 
-/**
- * AntiNuke Tracking
- * Track deletions and actions for threshold counting
- */
-
-/**
- * Track a deleted channel for batch restoration
- * THIS IS ALWAYS CALLED FIRST - NEVER SKIP
- */
-function trackDeletion(deletedChannels: Map<GuildId, any[]>, guildId: GuildId, target: any) {
-  if (!deletedChannels.has(guildId)) {
-    deletedChannels.set(guildId, []);
-  }
-  (deletedChannels.get(guildId) as any).push({
-    id: target.id,
-    name: target.name,
-    type: target.type,
-    parentId: target.parentId || null,
-    position: target.position,
-    timestamp: Date.now()
-  });
-  console.log(`[AntiNuke] 📝 Tracked channel deletion: ${target.name} (guild: ${guildId})`);
+export interface TrackedUserAction {
+  type: ActionType;
+  timestamp: number;
 }
 
-/**
- * Track a deleted role for batch restoration
- */
-function trackRoleDeletion(deletedRoles: Map<GuildId, any[]>, guildId: GuildId, target: any) {
-  if (!deletedRoles.has(guildId)) {
-    deletedRoles.set(guildId, []);
+// records a deleted channel in memory for batch restoration
+function trackDeletion(
+  deletedChannels: Map<GuildId, DeletedChannelRecord[]>,
+  guildId: GuildId,
+  target: { id?: string; name?: string; type?: number; parentId?: string | null; position?: number },
+): void {
+  let list = deletedChannels.get(guildId);
+  if (list === undefined) {
+    list = [];
+    deletedChannels.set(guildId, list);
   }
-  (deletedRoles.get(guildId) as any).push({
-    id: target.id,
-    name: target.name,
-    color: target.color,
-    permissions: target.permissions,
+  list.push({
+    id: target.id ?? '',
+    name: target.name ?? 'unknown',
+    type: target.type ?? 0,
+    parentId: target.parentId ?? null,
     position: target.position,
-    hoist: target.hoist,
-    mentionable: target.mentionable,
-    timestamp: Date.now()
+    timestamp: Date.now(),
   });
-  console.log(`[AntiNuke] 📝 Tracked role deletion: ${target.name} (guild: ${guildId})`);
 }
 
-/**
- * Track a user action with timestamp
- */
-function trackAction(recentActions: any, guildId: GuildId, userId: UserId, eventType: ActionType) {
+// records a deleted role in memory for batch restoration
+function trackRoleDeletion(
+  deletedRoles: Map<GuildId, DeletedRoleRecord[]>,
+  guildId: GuildId,
+  target: {
+    id?: string;
+    name?: string;
+    color?: number;
+    permissions?: unknown;
+    position?: number;
+    hoist?: boolean;
+    mentionable?: boolean;
+  },
+): void {
+  let list = deletedRoles.get(guildId);
+  if (list === undefined) {
+    list = [];
+    deletedRoles.set(guildId, list);
+  }
+  list.push({
+    id: target.id ?? '',
+    name: target.name ?? 'unknown',
+    color: target.color ?? 0,
+    permissions: target.permissions ?? 0n,
+    position: target.position ?? 0,
+    hoist: target.hoist ?? false,
+    mentionable: target.mentionable ?? false,
+    timestamp: Date.now(),
+  });
+}
+
+// tracks a destructive user action with timestamp for rolling threshold counting
+function trackAction(
+  recentActions: NodeCache,
+  guildId: GuildId,
+  userId: UserId,
+  eventType: ActionType,
+): void {
   const key = `${guildId}-${userId}`;
-  const actions = recentActions.get(key) || [];
+  const actions = recentActions.get<TrackedUserAction[]>(key) ?? [];
   actions.push({
     type: eventType,
-    timestamp: Date.now()
+    timestamp: Date.now(),
   });
   recentActions.set(key, actions);
 }
 
-/**
- * Get count of recent actions by a user (within 30s window)
- */
-function getActionCount(recentActions: any, guildId: GuildId, userId: UserId, eventType: ActionType | null = null): number {
+// returns count of recent destructive actions by a user within the 30s window
+function getActionCount(
+  recentActions: NodeCache,
+  guildId: GuildId,
+  userId: UserId,
+  eventType: ActionType | null = null,
+): number {
   const now = Date.now();
   const key = `${guildId}-${userId}`;
-  const actions = recentActions.get(key) || [];
-  return actions.filter((action: any) => {
-    const withinWindow = now - action.timestamp < 30000;
-    const matchesType = !eventType || action.type === eventType;
+  const actions = recentActions.get<TrackedUserAction[]>(key) ?? [];
+  return actions.filter((action) => {
+    const withinWindow = now - action.timestamp < 30_000;
+    const matchesType = eventType === null || action.type === eventType;
     return withinWindow && matchesType;
   }).length;
 }
 
-/**
- * Clear action tracking for a user (after punishment)
- */
-function clearUserActions(recentActions: any, guildId: GuildId, userId: UserId) {
+// clears tracked action history for a punished user
+function clearUserActions(recentActions: NodeCache, guildId: GuildId, userId: UserId): void {
   recentActions.del(`${guildId}-${userId}`);
 }
 
-/**
- * Clean up old action tracking data (called periodically)
- */
-// Deprecated: NodeCache handles this internally
-
-/**
- * Clean up old deletion tracking (called after restore)
- */
-function clearDeletions(deletedChannels: Map<GuildId, any[]>, guildId: GuildId) {
+// clears queued channel deletions for a guild after restoration
+function clearDeletions(
+  deletedChannels: Map<GuildId, DeletedChannelRecord[]>,
+  guildId: GuildId,
+): void {
   deletedChannels.set(guildId, []);
 }
-export { trackDeletion, trackRoleDeletion, trackAction, getActionCount, clearUserActions, clearDeletions };
+
+export {
+  trackDeletion,
+  trackRoleDeletion,
+  trackAction,
+  getActionCount,
+  clearUserActions,
+  clearDeletions,
+};
 export default {
   trackDeletion,
   trackRoleDeletion,
   trackAction,
   getActionCount,
   clearUserActions,
-  clearDeletions
+  clearDeletions,
 };

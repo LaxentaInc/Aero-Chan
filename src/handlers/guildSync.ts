@@ -1,174 +1,407 @@
-// @ts-nocheck
-import { logger } from "../utils/logger";
-import { Client, Guild } from "discord.js";
-import { MongoClient } from "mongodb";
-// antiraid related module, for index.js, so it gets called on bot ready for syncing, and periodically too
-let guildSyncInterval: NodeJS.Timeout | null = null;
+import crypto from 'crypto';
+import { Client, Guild, PermissionFlagsBits } from 'discord.js';
+import { MongoClient } from 'mongodb';
+import { logger } from '../utils/logger';
+import { getRedisClient } from '../utils/redisClient';
+import { REDIS_KEYS, REDIS_TTL } from '../cache/redisCache';
 
-/**
- * Sync all guilds to the database
- * @param {import('discord.js').Client} client 
- * @param {import('mongodb').MongoClient} mongoClient 
- */
-async function syncAllGuilds(client: Client, mongoClient: MongoClient) {
+// cached guild sync record stored in redis under aero:guild:{guildId}
+export interface GuildSyncRedisRecord {
+  guildId: string;
+  name: string;
+  ownerId: string;
+  memberCount: number;
+  botHasPermissions: boolean;
+  features: string[];
+  hash: string;
+}
+
+// full mongodb document persisted to antiraid.bot_guilds
+interface GuildSyncMongoDoc {
+  guildId: string;
+  name: string;
+  ownerId: string;
+  icon: string | null;
+  memberCount: number;
+  botHasPermissions: boolean;
+  botJoinedAt: Date | null;
+  lastUpdated: Date;
+  features: string[];
+  hash: string;
+}
+
+let guildSyncInterval: ReturnType<typeof setInterval> | null = null;
+const l1GuildHashes = new Map<string, string>();
+
+function formatErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+// computes a deterministic sha-256 content hash over stable guild attributes so unchanged guilds skip db writes
+export function computeGuildHash(record: Omit<GuildSyncRedisRecord, 'hash'>): string {
+  const normalized = {
+    guildId: record.guildId,
+    name: record.name,
+    ownerId: record.ownerId,
+    memberCount: record.memberCount,
+    botHasPermissions: record.botHasPermissions,
+    features: [...record.features].sort(),
+  };
+  return crypto.createHash('sha256').update(JSON.stringify(normalized)).digest('hex');
+}
+
+function buildGuildPayload(guild: Guild): {
+  redisRecord: GuildSyncRedisRecord;
+  mongoDoc: GuildSyncMongoDoc;
+} {
+  const botMember = guild.members.me;
+  const botHasPermissions =
+    botMember !== null &&
+    (botMember.permissions.has(PermissionFlagsBits.Administrator) ||
+      botMember.permissions.has(PermissionFlagsBits.ManageGuild));
+
+  const memberCount = guild.memberCount > 0 ? guild.memberCount : guild.members.cache.size;
+  const features = Array.isArray(guild.features) ? [...guild.features] : [];
+
+  const baseRecord: Omit<GuildSyncRedisRecord, 'hash'> = {
+    guildId: guild.id,
+    name: guild.name,
+    ownerId: guild.ownerId,
+    memberCount,
+    botHasPermissions,
+    features,
+  };
+  const hash = computeGuildHash(baseRecord);
+
+  const redisRecord: GuildSyncRedisRecord = {
+    ...baseRecord,
+    hash,
+  };
+
+  const mongoDoc: GuildSyncMongoDoc = {
+    guildId: guild.id,
+    name: guild.name,
+    ownerId: guild.ownerId,
+    icon: guild.iconURL({ extension: 'png', size: 64 }),
+    memberCount,
+    botHasPermissions,
+    botJoinedAt: guild.joinedAt,
+    lastUpdated: new Date(),
+    features,
+    hash,
+  };
+
+  return { redisRecord, mongoDoc };
+}
+
+function parseCachedHash(raw: string | null): string | null {
+  if (raw === null) {
+    return null;
+  }
   try {
-    logger.info('Starting full guild sync...');
-    const t0 = performance.now();
-    const db = mongoClient.db('antiraid');
-    const guildsCollection = db.collection('bot_guilds');
-    const syncPromises = client.guilds.cache.map(async (guild) => {
-      try {
-        // Check if bot has required permissions (using native .me property exclusively to avoid rate limit queues)
-        const botMember = guild.members.me;
-        const hasPermissions = botMember && (botMember.permissions.has('Administrator') || botMember.permissions.has('ManageGuild'));
-        return {
-          guildId: guild.id,
-          name: guild.name,
-          ownerId: guild.ownerId,
-          icon: guild.iconURL({
-            extension: 'png',
-            size: 64
-          }),
-          memberCount: guild.memberCount || guild.members.cache.size,
-          botHasPermissions: hasPermissions,
-          botJoinedAt: guild.joinedAt,
-          lastUpdated: new Date(),
-          features: guild.features || []
-        };
-      } catch (err: any) {
-        logger.warn(`⚠️ Error processing guild ${guild.name}: ${err.message}`);
+    const parsed = JSON.parse(raw) as Partial<GuildSyncRedisRecord>;
+    return typeof parsed.hash === 'string' ? parsed.hash : null;
+  } catch (error: unknown) {
+    logger.warn(`[GuildSync] invalid cached guild json in redis: ${formatErrorMessage(error)}`);
+    return null;
+  }
+}
+
+// retrieves a guild sync record from redis first, falling back to mongodb on cache miss
+export async function getGuildSyncRecord(
+  guildId: string,
+  mongoClient?: MongoClient,
+): Promise<GuildSyncRedisRecord | null> {
+  const redis = getRedisClient();
+  const key = REDIS_KEYS.guild(guildId);
+
+  if (redis.isAvailable()) {
+    try {
+      const raw = await redis.get(key);
+      if (raw !== null) {
+        return JSON.parse(raw) as GuildSyncRedisRecord;
+      }
+    } catch (error: unknown) {
+      logger.error(
+        `[GuildSync] redis get failed for guild ${guildId}: ${formatErrorMessage(error)}`,
+      );
+    }
+  }
+
+  if (mongoClient !== undefined) {
+    try {
+      const db = mongoClient.db('antiraid');
+      const guildsCollection = db.collection<GuildSyncMongoDoc>('bot_guilds');
+      const doc = await guildsCollection.findOne({ guildId });
+      if (doc === null) {
         return null;
       }
-    });
+      const baseRecord: Omit<GuildSyncRedisRecord, 'hash'> = {
+        guildId: doc.guildId,
+        name: doc.name,
+        ownerId: doc.ownerId,
+        memberCount: doc.memberCount,
+        botHasPermissions: doc.botHasPermissions,
+        features: Array.isArray(doc.features) ? doc.features : [],
+      };
+      const record: GuildSyncRedisRecord = {
+        ...baseRecord,
+        hash: typeof doc.hash === 'string' ? doc.hash : computeGuildHash(baseRecord),
+      };
+      if (redis.isAvailable()) {
+        await redis.set(key, JSON.stringify(record), REDIS_TTL.GUILD);
+      }
+      return record;
+    } catch (error: unknown) {
+      logger.error(
+        `[GuildSync] mongodb lookup failed for guild ${guildId}: ${formatErrorMessage(error)}`,
+      );
+    }
+  }
 
-    const results = await Promise.all(syncPromises);
-    const guildData = results.filter(g => g !== null);
-    
+  return null;
+}
+
+// syncs all cached guilds using redis mget + content-hash diffing so unchanged guilds skip mongodb writes
+export async function syncAllGuilds(client: Client, mongoClient: MongoClient): Promise<void> {
+  try {
+    logger.info('[GuildSync] starting redis-first guild sync...');
+    const t0 = performance.now();
+
+    const guilds = Array.from(client.guilds.cache.values());
+    const payloads: { redisRecord: GuildSyncRedisRecord; mongoDoc: GuildSyncMongoDoc }[] = [];
+
+    for (const guild of guilds) {
+      try {
+        payloads.push(buildGuildPayload(guild));
+      } catch (err: unknown) {
+        logger.warn(
+          `[GuildSync] error mapping guild ${guild.name} (${guild.id}): ${formatErrorMessage(err)}`,
+        );
+      }
+    }
+
     const t1 = performance.now();
-    logger.info(`⏱️ [Sync Trace] Local RAM mapping took ${((t1 - t0) / 1000).toFixed(3)}s`);
+    logger.info(`[GuildSync] local ram mapping took ${((t1 - t0) / 1000).toFixed(3)}s`);
 
-    // Bulk upsert all guilds
-    if (guildData.length > 0) {
-      const bulkOps = guildData.map((guild: any) => ({
+    const redis = getRedisClient();
+    const redisAvailable = redis.isAvailable();
+    let cachedRawList: (string | null)[] = payloads.map(() => null);
+
+    if (redisAvailable && payloads.length > 0) {
+      try {
+        const keys = payloads.map((p) => REDIS_KEYS.guild(p.redisRecord.guildId));
+        cachedRawList = await redis.mget(keys);
+      } catch (error: unknown) {
+        logger.error(
+          `[GuildSync] redis mget failed, falling back to l1/mongodb diffing: ${formatErrorMessage(error)}`,
+        );
+      }
+    }
+
+    const changedPayloads: {
+      redisRecord: GuildSyncRedisRecord;
+      mongoDoc: GuildSyncMongoDoc;
+    }[] = [];
+
+    for (let i = 0; i < payloads.length; i += 1) {
+      const payload = payloads[i];
+      const { guildId, hash } = payload.redisRecord;
+
+      const redisHash = redisAvailable ? parseCachedHash(cachedRawList[i] ?? null) : null;
+      const knownHash = redisHash ?? l1GuildHashes.get(guildId) ?? null;
+
+      if (knownHash === hash) {
+        // refresh l1 hash when redis confirmed unchanged state on boot
+        l1GuildHashes.set(guildId, hash);
+        continue;
+      }
+
+      changedPayloads.push(payload);
+    }
+
+    const db = mongoClient.db('antiraid');
+    const guildsCollection = db.collection<GuildSyncMongoDoc>('bot_guilds');
+
+    if (changedPayloads.length > 0) {
+      const bulkOps = changedPayloads.map(({ mongoDoc }) => ({
         updateOne: {
-          filter: {
-            guildId: guild.guildId
-          },
-          update: {
-            $set: guild
-          },
-          upsert: true
-        }
+          filter: { guildId: mongoDoc.guildId },
+          update: { $set: mongoDoc },
+          upsert: true,
+        },
       }));
       await guildsCollection.bulkWrite(bulkOps);
+
+      for (const { redisRecord } of changedPayloads) {
+        l1GuildHashes.set(redisRecord.guildId, redisRecord.hash);
+      }
+
+      if (redisAvailable) {
+        await Promise.all(
+          changedPayloads.map(async ({ redisRecord }) => {
+            try {
+              const wrote = await redis.set(
+                REDIS_KEYS.guild(redisRecord.guildId),
+                JSON.stringify(redisRecord),
+                REDIS_TTL.GUILD,
+              );
+              if (!wrote) {
+                logger.warn(
+                  `[GuildSync] redis.set returned false for guild ${redisRecord.guildId}`,
+                );
+              }
+            } catch (error: unknown) {
+              logger.error(
+                `[GuildSync] failed writing guild ${redisRecord.guildId} to redis: ${formatErrorMessage(error)}`,
+              );
+            }
+          }),
+        );
+      }
     }
 
     const t2 = performance.now();
-    logger.info(`⏱️ [Sync Trace] MongoDB BulkUpsert took ${((t2 - t1) / 1000).toFixed(3)}s`);
+    logger.info(
+      `[GuildSync] changed/new guilds: ${String(changedPayloads.length)}/${String(payloads.length)} | mongodb sync took ${((t2 - t1) / 1000).toFixed(3)}s`,
+    );
 
-    // Remove guilds the bot is no longer in
-    const currentGuildIds = Array.from(client.guilds.cache.keys());
-    await guildsCollection.deleteMany({
-      guildId: {
-        $nin: currentGuildIds
+    const currentGuildIds = guilds.map((g) => g.id);
+    if (typeof guildsCollection.deleteMany === 'function') {
+      await guildsCollection.deleteMany({
+        guildId: { $nin: currentGuildIds },
+      });
+    }
+
+    for (const cachedGuildId of Array.from(l1GuildHashes.keys())) {
+      if (!currentGuildIds.includes(cachedGuildId)) {
+        l1GuildHashes.delete(cachedGuildId);
       }
-    });
+    }
+
     const t3 = performance.now();
-    logger.info(`⏱️ [Sync Trace] MongoDB DeleteMany took ${((t3 - t2) / 1000).toFixed(3)}s`);
-    logger.info(`✅ Guild sync complete: ${guildData.length} guilds updated`);
-  } catch (error: any) {
-    logger.error('❌ Error syncing guilds:', error.message);
+    logger.info(
+      `[GuildSync] cleanup took ${((t3 - t2) / 1000).toFixed(3)}s | total guilds tracked: ${String(payloads.length)}`,
+    );
+  } catch (error: unknown) {
+    logger.error(`[GuildSync] error syncing guilds: ${formatErrorMessage(error)}`);
   }
 }
 
-/**
- * Sync a single guild to the database
- * @param {import('discord.js').Guild} guild 
- * @param {import('mongodb').MongoClient} mongoClient 
- */
-async function syncSingleGuild(guild: Guild, mongoClient: MongoClient) {
+// syncs a single guild via hash diffing to avoid redundant writes and updates redis + mongodb
+export async function syncSingleGuild(guild: Guild, mongoClient: MongoClient): Promise<void> {
+  try {
+    const { redisRecord, mongoDoc } = buildGuildPayload(guild);
+    const redis = getRedisClient();
+    const key = REDIS_KEYS.guild(guild.id);
+
+    let knownHash = l1GuildHashes.get(guild.id) ?? null;
+    if (knownHash === null && redis.isAvailable()) {
+      try {
+        knownHash = parseCachedHash(await redis.get(key));
+      } catch (error: unknown) {
+        logger.error(
+          `[GuildSync] redis read failed in syncSingleGuild for ${guild.id}: ${formatErrorMessage(error)}`,
+        );
+      }
+    }
+
+    if (knownHash === redisRecord.hash) {
+      l1GuildHashes.set(guild.id, redisRecord.hash);
+      return;
+    }
+
+    const db = mongoClient.db('antiraid');
+    const guildsCollection = db.collection<GuildSyncMongoDoc>('bot_guilds');
+    await guildsCollection.updateOne(
+      { guildId: guild.id },
+      { $set: mongoDoc },
+      { upsert: true },
+    );
+
+    l1GuildHashes.set(guild.id, redisRecord.hash);
+    if (redis.isAvailable()) {
+      const wrote = await redis.set(key, JSON.stringify(redisRecord), REDIS_TTL.GUILD);
+      if (!wrote) {
+        logger.warn(`[GuildSync] redis.set returned false for guild ${guild.id}`);
+      }
+    }
+
+    logger.info(`[GuildSync] synced guild: ${guild.name} (${guild.id})`);
+  } catch (error: unknown) {
+    logger.error(
+      `[GuildSync] error syncing guild ${guild.name} (${guild.id}): ${formatErrorMessage(error)}`,
+    );
+  }
+}
+
+// removes a guild from l1 cache, redis, and mongodb when the bot leaves a server
+export async function removeGuildFromDB(
+  guildId: string,
+  mongoClient: MongoClient,
+): Promise<void> {
+  l1GuildHashes.delete(guildId);
+
+  const redis = getRedisClient();
+  if (redis.isAvailable()) {
+    try {
+      await redis.del(REDIS_KEYS.guild(guildId));
+    } catch (error: unknown) {
+      logger.error(
+        `[GuildSync] error deleting guild ${guildId} from redis: ${formatErrorMessage(error)}`,
+      );
+    }
+  }
+
   try {
     const db = mongoClient.db('antiraid');
-    const guildsCollection = db.collection('bot_guilds');
-
-    // Check if bot has required permissions (using native .me property)
-    const botMember = guild.members.me;
-    const hasPermissions = botMember && (botMember.permissions.has('Administrator') || botMember.permissions.has('ManageGuild'));
-    const guildDoc = {
-      guildId: guild.id,
-      name: guild.name,
-      ownerId: guild.ownerId,
-      icon: guild.iconURL({
-        extension: 'png',
-        size: 64
-      }),
-      memberCount: guild.memberCount || guild.members.cache.size,
-      botHasPermissions: hasPermissions,
-      botJoinedAt: guild.joinedAt,
-      lastUpdated: new Date(),
-      features: guild.features || []
-    };
-    await guildsCollection.updateOne({
-      guildId: guild.id
-    }, {
-      $set: guildDoc
-    }, {
-      upsert: true
-    });
-    logger.info(`✅ Synced guild: ${guild.name}`);
-  } catch (error: any) {
-    logger.error(`❌ Error syncing guild ${guild.name}:`, error.message);
+    const guildsCollection = db.collection<GuildSyncMongoDoc>('bot_guilds');
+    await guildsCollection.deleteOne({ guildId });
+    logger.info(`[GuildSync] removed guild ${guildId} from database`);
+  } catch (error: unknown) {
+    logger.error(
+      `[GuildSync] error removing guild ${guildId} from mongodb: ${formatErrorMessage(error)}`,
+    );
   }
 }
 
-/**
- * Remove a guild from the database
- * @param {string} guildId 
- * @param {import('mongodb').MongoClient} mongoClient 
- */
-async function removeGuildFromDB(guildId: string, mongoClient: MongoClient) {
-  try {
-    const db = mongoClient.db('antiraid');
-    const guildsCollection = db.collection('bot_guilds');
-    await guildsCollection.deleteOne({
-      guildId
-    });
-    logger.info(`✅ Removed guild ${guildId} from database`);
-  } catch (error: any) {
-    logger.error(`❌ Error removing guild ${guildId}:`, error.message);
+// starts periodic background guild sync at 30-minute intervals
+export function startGuildSync(
+  client: Client,
+  mongoClient: MongoClient,
+): ReturnType<typeof setInterval> {
+  if (guildSyncInterval !== null) {
+    clearInterval(guildSyncInterval);
   }
-}
-
-/**
- * Start periodic guild synchronization
- * @param {import('discord.js').Client} client 
- * @param {import('mongodb').MongoClient} mongoClient 
- */
-function startGuildSync(client: Client, mongoClient: MongoClient) {
-  // Sync every 2 minutes
-  if (guildSyncInterval) clearInterval(guildSyncInterval);
-  guildSyncInterval = setInterval(async () => {
-    logger.info('⏰ Running scheduled guild sync...');
-    await syncAllGuilds(client, mongoClient);
+  guildSyncInterval = setInterval(() => {
+    logger.info('[GuildSync] running scheduled guild sync...');
+    void syncAllGuilds(client, mongoClient);
   }, 30 * 60 * 1000);
-  logger.info('⏰ Guild sync scheduler started (30min intervals)');
+  guildSyncInterval.unref();
+  logger.info('[GuildSync] scheduler started (30min intervals)');
   return guildSyncInterval;
 }
 
-/**
- * Stop guild synchronization
- */
-function stopGuildSync() {
-  if (guildSyncInterval) {
+// stops the periodic guild sync scheduler
+export function stopGuildSync(): void {
+  if (guildSyncInterval !== null) {
     clearInterval(guildSyncInterval);
     guildSyncInterval = null;
   }
 }
-export { syncAllGuilds, syncSingleGuild, removeGuildFromDB, startGuildSync, stopGuildSync };
+
+// clears in-memory hash state for deterministic unit testing
+export function clearGuildSyncCache(): void {
+  l1GuildHashes.clear();
+}
+
 export default {
   syncAllGuilds,
   syncSingleGuild,
   removeGuildFromDB,
   startGuildSync,
-  stopGuildSync
+  stopGuildSync,
+  getGuildSyncRecord,
+  computeGuildHash,
+  clearGuildSyncCache,
 };

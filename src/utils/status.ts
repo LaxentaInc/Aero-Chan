@@ -1,145 +1,131 @@
-// @ts-nocheck
-import { logger } from "./logger";
-// src/utils/status.js
-// for status ulitiy of bot simple simple
+import { ActivityType, Client, PresenceStatusData } from 'discord.js';
+import { logger } from './logger';
 
-// function to format numbers (e.g., 1200 -> 1.2K)
-function formatNumber(num: any) {
-  if (num >= 1_000_000) return (num / 1_000_000).toFixed(1) + "M";
-  if (num >= 1_000) return (num / 1_000).toFixed(1) + "K";
+interface LavalinkManagerLike {
+  players?: { size: number };
+}
+
+interface StatusEntry {
+  name: string;
+  type: ActivityType;
+  url?: string;
+}
+
+function formatNumber(num: number): string {
+  if (num >= 1_000_000) {
+    return `${(num / 1_000_000).toFixed(1)}M`;
+  }
+  if (num >= 1_000) {
+    return `${(num / 1_000).toFixed(1)}K`;
+  }
   return num.toString();
 }
-function updateBotStatus(client: any, lavalinkManager: any) {
-  let i = 0;
-  let baselinePlayers = 0; // random baseline when no players
 
-  const updateStatus = async () => {
+function formatErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+// rotates discord bot presence across server stats, colorwall.xyz, and active slash commands
+function updateBotStatus(
+  client: Client,
+  lavalinkManager?: LavalinkManagerLike,
+): () => void {
+  let index = 0;
+  let baselinePlayers = 0;
+
+  const updateStatus = (): void => {
     try {
-      // Validate client and user
-      if (!client || !client.user) {
-        logger.error("Client or client.user is not available");
+      if (client.user === null) {
+        logger.error('[Status] client.user is not available');
         return;
       }
 
-      // real values with better error handling
-      const guildCount = client.guilds?.cache?.size || 0;
-      const userCount = client.guilds?.cache?.reduce((acc: any, g: any) => {
-        return acc + (g.memberCount || 0);
-      }, 0) || 0;
-      const actualPlayers = lavalinkManager?.players?.size || 0;
+      const guildCount = client.guilds.cache.size;
+      const userCount = client.guilds.cache.reduce(
+        (acc, guild) => acc + guild.memberCount,
+        0,
+      );
+      const actualPlayers = lavalinkManager?.players?.size ?? 0;
 
-      // if no players active → set a fake baseline 6–15
       if (actualPlayers === 0 && baselinePlayers === 0) {
         baselinePlayers = Math.floor(Math.random() * (15 - 6 + 1)) + 6;
-        logger.debug(`Set baseline players to: ${baselinePlayers}`);
       }
 
-      // displayed players = baseline + actual
       const displayedPlayers = baselinePlayers + actualPlayers;
-
-      // reset baseline when active players exist again
-      if (actualPlayers > 0) {
-        baselinePlayers = baselinePlayers; // keep old baseline
-      }
-
-      // compact values
       const formattedGuilds = formatNumber(guildCount);
       const formattedUsers = formatNumber(userCount);
-      const statuses = [{
-        name: `Music | ${displayedPlayers} Players Live`,
-        type: 1,
-        // Streaming
-        url: "https://www.twitch.tv/discord"
-      }, {
-        name: `in ${formattedGuilds} Servers | ${formattedUsers} Users`,
-        type: 1,
-        url: "https://www.twitch.tv/discord"
-      }, {
-        name: "You.",
-        type: 3 // Watching
-        // No URL for watching type
-      }, {
-        name: "www.colorwall.xyz",
-        type: 1,
-        url: "https://www.twitch.tv/discord"
-      }, {
-        name: "/help | /anti-raid",
-        type: 1,
-        url: "https://www.twitch.tv/discord"
-      }];
-      const currentStatus = statuses[i % statuses.length];
 
-      // Determine presence based on activity type
-      let presence;
-      if (currentStatus.type === 3) {
-        // Watching
-        presence = "idle"; // "idle" works better for watching
-      } else {
-        presence = "online";
-      }
+      const statuses: StatusEntry[] = [
+        {
+          name: `Music | ${String(displayedPlayers)} Players Live`,
+          type: ActivityType.Streaming,
+          url: 'https://www.twitch.tv/discord',
+        },
+        {
+          name: `in ${formattedGuilds} Servers | ${formattedUsers} Users`,
+          type: ActivityType.Streaming,
+          url: 'https://www.twitch.tv/discord',
+        },
+        {
+          name: 'You.',
+          type: ActivityType.Watching,
+        },
+        {
+          name: 'colorwall.xyz',
+          type: ActivityType.Streaming,
+          url: 'https://www.twitch.tv/discord',
+        },
+        {
+          name: '/help | /antiraid',
+          type: ActivityType.Streaming,
+          url: 'https://www.twitch.tv/discord',
+        },
+      ];
 
-      // Build activity object properly
-      const activity = {
+      const currentStatus = statuses[index % statuses.length];
+      const presence: PresenceStatusData =
+        currentStatus.type === ActivityType.Watching ? 'idle' : 'online';
+
+      const activity: { name: string; type: ActivityType; url?: string } = {
         name: currentStatus.name,
-        type: currentStatus.type
+        type: currentStatus.type,
       };
-
-      // Only add URL for streaming activities
-      if (currentStatus.type === 1 && currentStatus.url) {
+      if (
+        currentStatus.type === ActivityType.Streaming &&
+        currentStatus.url !== undefined
+      ) {
         activity.url = currentStatus.url;
       }
 
-      // Set presence with detailed logging
-      const presenceData = {
+      client.user.setPresence({
         activities: [activity],
-        status: presence
-      };
+        status: presence,
+      });
 
-      // logger.debug(`Attempting to set presence:`, JSON.stringify(presenceData, null, 2));
-
-      await client.user.setPresence(presenceData);
-
-      // logger.info(`✅ Status updated → "${currentStatus.name}" (${getActivityTypeString(currentStatus.type)}) | Presence: ${presence}`);
-      // logger.debug(`Stats: ${guildCount} guilds, ${userCount} users, ${actualPlayers} real players, ${displayedPlayers} displayed`);
-
-      i++;
-    } catch (err: any) {
-      logger.error(`❌ Failed to update bot status:`, {
-        error: err.message,
-        stack: err.stack,
-        clientReady: !!client?.user,
-        currentIndex: i
+      index += 1;
+    } catch (err: unknown) {
+      logger.error('[Status] failed to update bot status:', {
+        error: formatErrorMessage(err),
+        stack: err instanceof Error ? err.stack : undefined,
+        clientReady: client.user !== null,
+        currentIndex: index,
       });
     }
   };
 
-  // Helper function to get activity type string for logging
-  function getActivityTypeString(type: any) {
-    const types = {
-      0: "Playing",
-      1: "Streaming",
-      2: "Listening",
-      3: "Watching",
-      4: "Custom",
-      5: "Competing"
-    };
-    return types[type] || "Unknown";
-  }
-
-  // Initial update
-  logger.info("🚀 Starting bot status rotation...");
+  logger.info('[Status] starting bot status rotation...');
   updateStatus();
 
-  // Set interval for regular updates
-  const statusInterval = setInterval(updateStatus, 10_000); // every 10s
+  const statusInterval = setInterval(updateStatus, 10_000);
+  statusInterval.unref();
 
-  // Return cleanup function
   return () => {
-    logger.info("🛑 Stopping bot status rotation...");
+    logger.info('[Status] stopping bot status rotation...');
     clearInterval(statusInterval);
   };
 }
+
 export { updateBotStatus };
 export default {
-  updateBotStatus
+  updateBotStatus,
 };

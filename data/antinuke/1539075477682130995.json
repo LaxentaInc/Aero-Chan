@@ -1,7 +1,185 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844809
+    "channels": [
+      {
+        "id": "1539075478571192380",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1539075478571192381",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1539075478571192382",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539075478571192380"
+      },
+      {
+        "id": "1539075478571192383",
+        "name": "vc⸝⸝",
+        "type": 2,
+        "position": 0,
+        "parentId": "1539075478571192381"
+      },
+      {
+        "id": "1539119577999614033",
+        "name": "𑣲clips",
+        "type": 0,
+        "position": 0,
+        "parentId": "1540560350926213140"
+      },
+      {
+        "id": "1539396797024444436",
+        "name": "stinky-bots",
+        "type": 0,
+        "position": 1,
+        "parentId": "1539075478571192380"
+      },
+      {
+        "id": "1540560350926213140",
+        "name": "Media",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1540560502277677106",
+        "name": "face-revealᯓ★",
+        "type": 0,
+        "position": 1,
+        "parentId": "1540560350926213140"
+      },
+      {
+        "id": "1540915243428085760",
+        "name": "Aero",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1540915245797871656",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1540915243428085760"
+      },
+      {
+        "id": "1540915247274131498",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1540915243428085760"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1539120225021202452",
+        "name": "allhailyuma",
+        "color": 16774296,
+        "permissions": "1721826618638327",
+        "position": 15,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1539355224005808128",
+        "name": "babi macie",
+        "color": 3223857,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539355501664411749",
+        "name": "ryo-chan",
+        "color": 16755649,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539393729667006495",
+        "name": "one peak",
+        "color": 5111552,
+        "permissions": "8797972073662",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539398306189279322",
+        "name": "sandy cheeks",
+        "color": 16769516,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539398410891821168",
+        "name": "stupid loser",
+        "color": 5439488,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539473973786579004",
+        "name": "doxxed",
+        "color": 16754401,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539793970320908338",
+        "name": "cutie yana",
+        "color": 7063039,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540907485706330206",
+        "name": "taco funk",
+        "color": 2319,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540907840737124493",
+        "name": "catboy",
+        "color": 12445183,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540908212616953996",
+        "name": "nadi bobini",
+        "color": 8060928,
+        "permissions": "0",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980327660
   }
 }

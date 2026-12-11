@@ -1,7 +1,88 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845140
+    "channels": [
+      {
+        "id": "1532662510233325700",
+        "name": "Kênh Chat",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1532662510233325701",
+        "name": "Kênh đàm thoại",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1532662510233325702",
+        "name": "𝐆𝐢𝐚𝐨-𝐥𝐮𝐮",
+        "type": 0,
+        "position": 0,
+        "parentId": "1532662510233325700"
+      },
+      {
+        "id": "1532662510233325703",
+        "name": "𝐍𝐠𝐡𝐞 𝐧𝐡𝐚𝐜",
+        "type": 2,
+        "position": 0,
+        "parentId": "1532662510233325701"
+      },
+      {
+        "id": "1544593155024883742",
+        "name": "𝐍𝐨𝐢 𝐜𝐡𝐮𝐲𝐞𝐧",
+        "type": 2,
+        "position": 2,
+        "parentId": "1532662510233325701"
+      },
+      {
+        "id": "1544718388880867358",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1544718391460372570",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1544718388880867358"
+      },
+      {
+        "id": "1544718393490411675",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1544718388880867358"
+      },
+      {
+        "id": "1551241254505943191",
+        "name": "𝐂𝐡𝐚𝐭-𝟏𝟖",
+        "type": 0,
+        "position": 1,
+        "parentId": "1532662510233325700"
+      },
+      {
+        "id": "1551241595632750602",
+        "name": "𝙂𝙖𝙢𝙚🐱",
+        "type": 2,
+        "position": 1,
+        "parentId": "1532662510233325701"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1544594074907049994",
+        "name": "Công chúa đáng yêu",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980338901
   }
 }

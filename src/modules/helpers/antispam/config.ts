@@ -1,108 +1,142 @@
-import { PermissionFlagsBits } from "discord.js";
-/**
- * Default configuration for spam protection
- */
-function getDefaultConfig() {
+import { GuildMember, PermissionFlagsBits } from 'discord.js';
+import { GuildId, UserId } from '../../../types/antiraid';
+
+export interface AntiSpamSettings {
+  enabled: boolean;
+  messageSpamEnabled: boolean;
+  messageCount: number;
+  messageTimeWindow: number;
+  linkSpamEnabled: boolean;
+  linkAction: 'warn' | 'instant' | string;
+  blockAllLinks: boolean;
+  blockedDomains: string[];
+  imageSpamEnabled: boolean;
+  imageCount: number;
+  imageTimeWindow: number;
+  webhookSpamEnabled: boolean;
+  webhookMessageCount: number;
+  webhookTimeWindow: number;
+  punishmentType: 'timeout' | 'kick' | 'ban' | string;
+  timeoutDuration: number;
+  timeoutMinutes?: number;
+  maxStrikes: number;
+  strikeExpiry: number;
+  sendWarningInChannel: boolean;
+  deleteWarningAfter: number;
+  sendWarningDM: boolean;
+  trustedUsers: string[];
+  trustedRoles: string[];
+  bypassRoles: string[];
+  notifyOwner: boolean;
+  logChannelId: string | null;
+  deleteSpamMessages: boolean;
+  batchDeleteDelay: number;
+  punishmentLockTime: number;
+  notificationDebounce: number;
+  debug: boolean;
+  [key: string]: unknown;
+}
+
+// returns default antispam guild configuration
+function getDefaultConfig(): AntiSpamSettings {
   return {
     enabled: true,
-    // Message spam detection
     messageSpamEnabled: true,
     messageCount: 3,
-    // messages
     messageTimeWindow: 3,
-    // seconds
-
-    // Link spam detection
     linkSpamEnabled: true,
     linkAction: 'warn',
-    // 'warn' or 'instant'
     blockAllLinks: false,
     blockedDomains: ['discord.gg', 'grabify.link', 'iplogger.org', 'bit.ly', 'tinyurl.com'],
-    // Image/GIF spam
     imageSpamEnabled: false,
     imageCount: 3,
     imageTimeWindow: 5,
-    // Webhook spam
     webhookSpamEnabled: true,
     webhookMessageCount: 3,
     webhookTimeWindow: 5,
-    // Punishment settings
     punishmentType: 'timeout',
-    // 'kick', 'ban', 'timeout'
     timeoutDuration: 300,
-    // seconds (5 min)
     maxStrikes: 3,
     strikeExpiry: 10800,
-    // seconds (3 hrs)
-
-    // Warning settings
     sendWarningInChannel: true,
     deleteWarningAfter: 3,
     sendWarningDM: true,
-    // Whitelist
     trustedUsers: [],
     trustedRoles: [],
     bypassRoles: [],
-    // Notifications
     notifyOwner: true,
     logChannelId: null,
-    // Misc
     deleteSpamMessages: true,
     batchDeleteDelay: 500,
-    // ms to wait before batch delete
     punishmentLockTime: 5000,
-    // ms to lock after punishment
     notificationDebounce: 10000,
-    // ms between notifications for same user
-    debug: false
+    debug: false,
   };
 }
 
-/**
- * Build Sets for fast O(1) trusted user/role lookup
- */
-function buildTrustedSets(guildId: any, config: any, trustedUsersSets: any, trustedRolesSets: any) {
-  trustedUsersSets.set(guildId, new Set(config.trustedUsers));
-  trustedRolesSets.set(guildId, new Set([...config.trustedRoles, ...config.bypassRoles]));
+// builds o(1) lookup sets for trusted users and roles per guild
+function buildTrustedSets(
+  guildId: GuildId,
+  config: Partial<AntiSpamSettings>,
+  trustedUsersSets: Map<GuildId, Set<UserId>>,
+  trustedRolesSets: Map<GuildId, Set<string>>,
+): void {
+  trustedUsersSets.set(guildId, new Set(config.trustedUsers ?? []));
+  trustedRolesSets.set(
+    guildId,
+    new Set([...(config.trustedRoles ?? []), ...(config.bypassRoles ?? [])]),
+  );
 }
 
-/**
- * Check if member has Admin/ManageMessages permissions
- */
-function hasAdminPermissions(member: any) {
-  if (!member) return false;
-  return member.permissions.has(PermissionFlagsBits.ManageMessages) || member.permissions.has(PermissionFlagsBits.Administrator);
+// checks whether a guild member has admin or manage messages permissions, safe on null webhook members
+function hasAdminPermissions(member: GuildMember | null | undefined): boolean {
+  if (member === null || member === undefined) return false;
+  return (
+    member.permissions.has(PermissionFlagsBits.ManageMessages) ||
+    member.permissions.has(PermissionFlagsBits.Administrator)
+  );
 }
 
-/**
- * Check if member is in the whitelist (Sets)
- */
-function isWhitelisted(member: any, guildId: any, config: any, trustedUsersSets: any, trustedRolesSets: any) {
-  if (!member) return false;
+// checks whether a guild member is in the antispam whitelist, safe on null webhook members
+function isWhitelisted(
+  member: GuildMember | null | undefined,
+  guildId: GuildId,
+  _config: Partial<AntiSpamSettings>,
+  trustedUsersSets: Map<GuildId, Set<UserId>>,
+  trustedRolesSets: Map<GuildId, Set<string>>,
+): boolean {
+  if (member === null || member === undefined) return false;
 
-  // Check cached Sets (O(1) lookup)
-  const trustedUsers = trustedUsersSets.get(guildId) as any;
-  if (trustedUsers?.has(member.id)) return true;
-  const trustedRoles = trustedRolesSets.get(guildId) as any;
-  if (trustedRoles) {
-    for (const role of member.roles.cache.keys()) {
-      if (trustedRoles.has(role)) return true;
+  const trustedUsers = trustedUsersSets.get(guildId);
+  if (trustedUsers?.has(member.id) === true) return true;
+
+  const trustedRoles = trustedRolesSets.get(guildId);
+  if (trustedRoles !== undefined) {
+    for (const roleId of member.roles.cache.keys()) {
+      if (trustedRoles.has(roleId)) return true;
     }
   }
   return false;
 }
 
-/**
- * Legacy wrapper (if needed elsewhere)
- */
-function isTrustedFast(member: any, guildId: any, config: any, trustedUsersSets: any, trustedRolesSets: any) {
-  return hasAdminPermissions(member) || isWhitelisted(member, guildId, config, trustedUsersSets, trustedRolesSets);
+function isTrustedFast(
+  member: GuildMember | null | undefined,
+  guildId: GuildId,
+  config: Partial<AntiSpamSettings>,
+  trustedUsersSets: Map<GuildId, Set<UserId>>,
+  trustedRolesSets: Map<GuildId, Set<string>>,
+): boolean {
+  return (
+    hasAdminPermissions(member) ||
+    isWhitelisted(member, guildId, config, trustedUsersSets, trustedRolesSets)
+  );
 }
+
 export { getDefaultConfig, buildTrustedSets, isTrustedFast, hasAdminPermissions, isWhitelisted };
 export default {
   getDefaultConfig,
   buildTrustedSets,
   isTrustedFast,
   hasAdminPermissions,
-  isWhitelisted
+  isWhitelisted,
 };

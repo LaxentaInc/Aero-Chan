@@ -1,7 +1,232 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844851
+    "channels": [
+      {
+        "id": "1554446543669432465",
+        "name": "Informações",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1554446543669432466",
+        "name": "lei-absoluta",
+        "type": 0,
+        "position": 0,
+        "parentId": "1554446543669432465"
+      },
+      {
+        "id": "1554446543669432467",
+        "name": "anúncios",
+        "type": 0,
+        "position": 1,
+        "parentId": "1554446543669432465"
+      },
+      {
+        "id": "1554446543669432468",
+        "name": "Canais de texto",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1554446543669432469",
+        "name": "chat-libre",
+        "type": 0,
+        "position": 0,
+        "parentId": "1554446543669432468"
+      },
+      {
+        "id": "1554446543669432470",
+        "name": "bots-e-chat-memezado",
+        "type": 0,
+        "position": 1,
+        "parentId": "1554446543669432468"
+      },
+      {
+        "id": "1554446543669432471",
+        "name": "pensamentos-intrusivos",
+        "type": 0,
+        "position": 2,
+        "parentId": "1554446543669432468"
+      },
+      {
+        "id": "1554446544126615652",
+        "name": "Canais de voz",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1554446544126615653",
+        "name": "FODA_SE🤬",
+        "type": 2,
+        "position": 0,
+        "parentId": "1554446544126615652"
+      },
+      {
+        "id": "1554446544126615654",
+        "name": "ZERKISTINHAS🦅",
+        "type": 2,
+        "position": 1,
+        "parentId": "1554446544126615652"
+      },
+      {
+        "id": "1554446544126615655",
+        "name": "Talvez uma humildade ZERKISTA em contrudo grupal.🐳",
+        "type": 2,
+        "position": 2,
+        "parentId": "1554446544126615652"
+      },
+      {
+        "id": "1554446641917071360",
+        "name": "OS DESFAVORECIDOS PELO ZERKISMO🐑",
+        "type": 2,
+        "position": 3,
+        "parentId": "1554446544126615652"
+      },
+      {
+        "id": "1554447022252236861",
+        "name": "rules",
+        "type": 0,
+        "position": 2,
+        "parentId": "1554446543669432465"
+      },
+      {
+        "id": "1554454351299477585",
+        "name": "Aero",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1554454667977818222",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 0,
+        "parentId": "1554454351299477585"
+      },
+      {
+        "id": "1554454670183899196",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 1,
+        "parentId": "1554454351299477585"
+      },
+      {
+        "id": "1554463246914822144",
+        "name": "ZERKISTA GOAT🐐",
+        "type": 2,
+        "position": 4,
+        "parentId": "1554446544126615652"
+      },
+      {
+        "id": "1556252142556282920",
+        "name": "AFK💤",
+        "type": 2,
+        "position": 5,
+        "parentId": "1554446544126615652"
+      },
+      {
+        "id": "1562751859800674464",
+        "name": "Celestia",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1562751861864398928",
+        "name": "lovelles",
+        "type": 2,
+        "position": 0,
+        "parentId": "1562751859800674464"
+      },
+      {
+        "id": "1562751863395319848",
+        "name": "textinhos",
+        "type": 0,
+        "position": 0,
+        "parentId": "1562751859800674464"
+      },
+      {
+        "id": "1562751867514130462",
+        "name": "celestia-logs",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1562751869493973075",
+        "name": "moderation-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1562751867514130462"
+      },
+      {
+        "id": "1562751871398060063",
+        "name": "message-logs",
+        "type": 0,
+        "position": 1,
+        "parentId": "1562751867514130462"
+      },
+      {
+        "id": "1562751873855783023",
+        "name": "member-logs",
+        "type": 0,
+        "position": 2,
+        "parentId": "1562751867514130462"
+      },
+      {
+        "id": "1562751875659341834",
+        "name": "joins-leaves",
+        "type": 0,
+        "position": 3,
+        "parentId": "1562751867514130462"
+      },
+      {
+        "id": "1562751877089730612",
+        "name": "role-logs",
+        "type": 0,
+        "position": 4,
+        "parentId": "1562751867514130462"
+      },
+      {
+        "id": "1562751879379943434",
+        "name": "server-logs",
+        "type": 0,
+        "position": 5,
+        "parentId": "1562751867514130462"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1554448152038350888",
+        "name": "DEVOTOS AO ZERKISMO",
+        "color": 5533306,
+        "permissions": "4343040449175361",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1554449328074920016",
+        "name": "⛧°𓃵 ⋆༺⸸༻⋆ 𓃵°⛧",
+        "color": 16777215,
+        "permissions": "8864258447638527",
+        "position": 23,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1555267048370602024",
+        "name": "ZERKISTINHAS",
+        "color": 0,
+        "permissions": "1201390434604544",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980329391
   }
 }

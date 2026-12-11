@@ -1,7 +1,118 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844503
+    "channels": [
+      {
+        "id": "1532368141454413874",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1532368141454413875",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1532368141454413874"
+      },
+      {
+        "id": "1532368141454413876",
+        "name": "clips-and-highlights",
+        "type": 0,
+        "position": 1,
+        "parentId": "1532368141454413874"
+      },
+      {
+        "id": "1532368141454413877",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1532368141454413878",
+        "name": "Lobby",
+        "type": 2,
+        "position": 0,
+        "parentId": "1532368141454413877"
+      },
+      {
+        "id": "1532368141454413879",
+        "name": "Gaming",
+        "type": 2,
+        "position": 1,
+        "parentId": "1532368141454413877"
+      },
+      {
+        "id": "1532368816192098427",
+        "name": "dank-memers",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1532369318082252962",
+        "name": "cat",
+        "type": 0,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1536371900383494295",
+        "name": "rules",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1536371900383494298",
+        "name": "moderator-only",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1549365911469826124",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1549365914590384198",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1549365911469826124"
+      },
+      {
+        "id": "1549366256514109471",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1549365911469826124"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1536375422730772560",
+        "name": "SERVER MANAGER",
+        "color": 11081238,
+        "permissions": "1721826619162615",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1537051107270987847",
+        "name": "MODERATOR",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980315713
   }
 }

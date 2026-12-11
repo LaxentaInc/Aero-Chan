@@ -1,7 +1,713 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844452
+    "channels": [
+      {
+        "id": "1557823548192727082",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1557823587463987362",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1557823548192727082"
+      },
+      {
+        "id": "1557823592220065852",
+        "name": "AFK",
+        "type": 2,
+        "position": 1,
+        "parentId": "1557823548192727082"
+      },
+      {
+        "id": "1557823596301127781",
+        "name": "Music",
+        "type": 2,
+        "position": 2,
+        "parentId": "1557823548192727082"
+      },
+      {
+        "id": "1557825200673005680",
+        "name": "Aero",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1557825204632293479",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1557825200673005680"
+      },
+      {
+        "id": "1557825305052192798",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1557825200673005680"
+      },
+      {
+        "id": "1569860015844499516",
+        "name": "msg",
+        "type": 0,
+        "position": 0,
+        "parentId": "1557823548192727082"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1557823452445147136",
+        "name": "» Moderator",
+        "color": 10181046,
+        "permissions": "1316327107",
+        "position": 24,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823449957801988",
+        "name": "» Bots",
+        "color": 3066993,
+        "permissions": "2147483647",
+        "position": 11,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823468903469160",
+        "name": "» Friends",
+        "color": 15277667,
+        "permissions": "104189504",
+        "position": 10,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1557823105219559555",
+        "name": "Turquoise",
+        "color": 4251856,
+        "permissions": "0",
+        "position": 52,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823087133851769",
+        "name": "LimeGreen",
+        "color": 3329330,
+        "permissions": "0",
+        "position": 65,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823133115879607",
+        "name": "DarkSlateBlue",
+        "color": 4734347,
+        "permissions": "0",
+        "position": 37,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823089218424902",
+        "name": "ForestGreen",
+        "color": 2263842,
+        "permissions": "0",
+        "position": 64,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823127776399571",
+        "name": "CornflowerBlue",
+        "color": 6591981,
+        "permissions": "0",
+        "position": 41,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823130389585930",
+        "name": "Navy",
+        "color": 128,
+        "permissions": "0",
+        "position": 39,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823475832586260",
+        "name": "Event Ping",
+        "color": 0,
+        "permissions": "104140353",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823460699545630",
+        "name": "» Content Creator",
+        "color": 817051,
+        "permissions": "104140353",
+        "position": 18,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823455670435910",
+        "name": "» Bots",
+        "color": 0,
+        "permissions": "104189504",
+        "position": 21,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823134642479245",
+        "name": "SlateBlue",
+        "color": 6970061,
+        "permissions": "0",
+        "position": 36,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823106439970930",
+        "name": "DarkTurquoise",
+        "color": 52945,
+        "permissions": "0",
+        "position": 51,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823471449546804",
+        "name": "» Community",
+        "color": 1146986,
+        "permissions": "104140353",
+        "position": 8,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823443934642268",
+        "name": "» Server Developer",
+        "color": 11408844,
+        "permissions": "2146959359",
+        "position": 28,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823098214940693",
+        "name": "MediumSpringGreen",
+        "color": 64154,
+        "permissions": "0",
+        "position": 57,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823458807652512",
+        "name": "» Team Player",
+        "color": 16711680,
+        "permissions": "104189504",
+        "position": 19,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823096948400168",
+        "name": "SpringGreen",
+        "color": 65407,
+        "permissions": "0",
+        "position": 58,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823447592079393",
+        "name": "» Server Overseer",
+        "color": 1114112,
+        "permissions": "1844641519",
+        "position": 26,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1557823445591654482",
+        "name": "» Fortnite Leader",
+        "color": 11075839,
+        "permissions": "104189504",
+        "position": 27,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823110512902284",
+        "name": "SlateGray",
+        "color": 7372944,
+        "permissions": "0",
+        "position": 49,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823093198561360",
+        "name": "DarkSeaGreen",
+        "color": 9419919,
+        "permissions": "0",
+        "position": 61,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823463505399888",
+        "name": "» Tryout Host",
+        "color": 2101986,
+        "permissions": "104189505",
+        "position": 16,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823465950810275",
+        "name": "» Homies",
+        "color": 10038562,
+        "permissions": "104189504",
+        "position": 14,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823122512683038",
+        "name": "SkyBlue",
+        "color": 8900331,
+        "permissions": "0",
+        "position": 45,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823437001596970",
+        "name": "Xin B.O.D",
+        "color": 7419530,
+        "permissions": "104189504",
+        "position": 35,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1557823472648855594",
+        "name": "Media Ping",
+        "color": 0,
+        "permissions": "104140353",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823464646250516",
+        "name": "» Scouted",
+        "color": 14988288,
+        "permissions": "238358081",
+        "position": 15,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1557823438872256542",
+        "name": "» Founder",
+        "color": 1114369,
+        "permissions": "2146959359",
+        "position": 33,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1557823440747241534",
+        "name": "» Executive",
+        "color": 127981,
+        "permissions": "1878523903",
+        "position": 31,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823101017002065",
+        "name": "MediumAquamarine",
+        "color": 6737322,
+        "permissions": "0",
+        "position": 55,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823439765635163",
+        "name": "» Co - Founder",
+        "color": 501759,
+        "permissions": "2146959359",
+        "position": 32,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1557823467913740318",
+        "name": "» Active",
+        "color": 11342935,
+        "permissions": "103927297",
+        "position": 12,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823442739265550",
+        "name": "» Administrator",
+        "color": 13244374,
+        "permissions": "372768479",
+        "position": 29,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823126493073539",
+        "name": "DodgerBlue",
+        "color": 2003199,
+        "permissions": "0",
+        "position": 42,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823074714394684",
+        "name": "GreenYellow",
+        "color": 11403055,
+        "permissions": "0",
+        "position": 68,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823103642370060",
+        "name": "DarkCyan",
+        "color": 35723,
+        "permissions": "0",
+        "position": 53,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557822825165881426",
+        "name": "👑 Dono",
+        "color": 16777215,
+        "permissions": "6546775617",
+        "position": 69,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823099473502219",
+        "name": "CadetBlue",
+        "color": 6266528,
+        "permissions": "0",
+        "position": 56,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823121006923816",
+        "name": "LightBlue",
+        "color": 11393254,
+        "permissions": "0",
+        "position": 46,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823457591435365",
+        "name": "» Fortnite Team",
+        "color": 6718463,
+        "permissions": "104189504",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823129114509402",
+        "name": "MediumBlue",
+        "color": 205,
+        "permissions": "0",
+        "position": 40,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823437966286888",
+        "name": "Xin C.E.O",
+        "color": 7419530,
+        "permissions": "104189504",
+        "position": 34,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1557823469973012480",
+        "name": "Xin",
+        "color": 12522637,
+        "permissions": "104189504",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823092003307590",
+        "name": "SeaGreen",
+        "color": 3050327,
+        "permissions": "0",
+        "position": 62,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557822818207670343",
+        "name": "🎬・Editor",
+        "color": 10181046,
+        "permissions": "8",
+        "position": 73,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823451127873619",
+        "name": "» Head Moderator",
+        "color": 11342935,
+        "permissions": "1609944783",
+        "position": 25,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823476977500261",
+        "name": "Muted",
+        "color": 8487814,
+        "permissions": "104189504",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823117655670894",
+        "name": "SteelBlue",
+        "color": 4620980,
+        "permissions": "0",
+        "position": 47,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823123527704682",
+        "name": "LightSkyBlue",
+        "color": 8900346,
+        "permissions": "0",
+        "position": 44,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823474603528262",
+        "name": "Giveaway Ping",
+        "color": 0,
+        "permissions": "104140353",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823094431948850",
+        "name": "LightGreen",
+        "color": 9498256,
+        "permissions": "0",
+        "position": 60,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823085758119947",
+        "name": "LawnGreen",
+        "color": 8190976,
+        "permissions": "0",
+        "position": 66,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557822824012447754",
+        "name": "🛠️",
+        "color": 0,
+        "permissions": "1071698533961",
+        "position": 70,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823466944864419",
+        "name": "» V.I.P",
+        "color": 16072254,
+        "permissions": "104189505",
+        "position": 13,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823112857526343",
+        "name": "LightSteelBlue",
+        "color": 11584734,
+        "permissions": "0",
+        "position": 48,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823131576700939",
+        "name": "MidnightBlue",
+        "color": 1644912,
+        "permissions": "0",
+        "position": 38,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823102543462571",
+        "name": "Seal",
+        "color": 32896,
+        "permissions": "0",
+        "position": 54,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823441619517451",
+        "name": "» Head Administrator",
+        "color": 10948881,
+        "permissions": "2146959343",
+        "position": 30,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1569854241609228379",
+        "name": "novo cargo",
+        "color": 0,
+        "permissions": "0",
+        "position": 1,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557822822523604993",
+        "name": "Admin",
+        "color": 0,
+        "permissions": "8589410039",
+        "position": 71,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1557829192828321802",
+        "name": "novo cargo",
+        "color": 0,
+        "permissions": "0",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823090761662664",
+        "name": "DarkGreen",
+        "color": 25600,
+        "permissions": "0",
+        "position": 63,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823453787324476",
+        "name": "» Trial Moderator",
+        "color": 12155771,
+        "permissions": "104173251",
+        "position": 23,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557822821265182820",
+        "name": "🎨・Editor HL",
+        "color": 15277667,
+        "permissions": "8",
+        "position": 72,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823462448308384",
+        "name": "» Events Host",
+        "color": 13928212,
+        "permissions": "104140353",
+        "position": 17,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823454726852728",
+        "name": "» RC Reviewer",
+        "color": 15789071,
+        "permissions": "104189505",
+        "position": 22,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557823095602151464",
+        "name": "PaleGreen",
+        "color": 10025880,
+        "permissions": "0",
+        "position": 59,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823076039921785",
+        "name": "Chartreuse",
+        "color": 8388352,
+        "permissions": "0",
+        "position": 67,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823125419327650",
+        "name": "DeepSkyBlue",
+        "color": 49151,
+        "permissions": "0",
+        "position": 43,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557823108029620235",
+        "name": "LightSlateGray",
+        "color": 7833753,
+        "permissions": "0",
+        "position": 50,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980314474
   }
 }

@@ -1,7 +1,385 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845243
+    "channels": [
+      {
+        "id": "1551757531364204604",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1551757528759537757"
+      },
+      {
+        "id": "1551763486567047359",
+        "name": "☩﹕self",
+        "type": 0,
+        "position": 2,
+        "parentId": "1551763215313149983"
+      },
+      {
+        "id": "1551762521600561273",
+        "name": "🜏﹕pics",
+        "type": 0,
+        "position": 1,
+        "parentId": "1551762231040151673"
+      },
+      {
+        "id": "1559632184581820457",
+        "name": "blade-ball",
+        "type": 0,
+        "position": 3,
+        "parentId": "1559631672184676442"
+      },
+      {
+        "id": "1551757532723281944",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1551757528759537757"
+      },
+      {
+        "id": "1559631927508471998",
+        "name": "bloodstrike",
+        "type": 0,
+        "position": 2,
+        "parentId": "1559631672184676442"
+      },
+      {
+        "id": "1578259151375696053",
+        "name": "updates",
+        "type": 0,
+        "position": 4,
+        "parentId": "1544771217028808774"
+      },
+      {
+        "id": "1544771217028808776",
+        "name": "𝖂𝖊𝖑𝖈𝖔𝖒𝖊",
+        "type": 0,
+        "position": 0,
+        "parentId": "1544771217028808774"
+      },
+      {
+        "id": "1551762294495645776",
+        "name": "🜏﹕chat",
+        "type": 0,
+        "position": 0,
+        "parentId": "1551762231040151673"
+      },
+      {
+        "id": "1551763415394033755",
+        "name": "☩﹕rant",
+        "type": 0,
+        "position": 1,
+        "parentId": "1551763215313149983"
+      },
+      {
+        "id": "1551763105166528593",
+        "name": "ᛝ﹕meme",
+        "type": 0,
+        "position": 3,
+        "parentId": "1551762876056997968"
+      },
+      {
+        "id": "1577543295280742522",
+        "name": "rules",
+        "type": 0,
+        "position": 2,
+        "parentId": "1544771217028808774"
+      },
+      {
+        "id": "1551763062594338856",
+        "name": "ᛝ﹕pet",
+        "type": 0,
+        "position": 2,
+        "parentId": "1551762876056997968"
+      },
+      {
+        "id": "1544771217028808777",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1544771217028808775"
+      },
+      {
+        "id": "1551763007296503879",
+        "name": "ᛝ﹕irl",
+        "type": 0,
+        "position": 1,
+        "parentId": "1551762876056997968"
+      },
+      {
+        "id": "1551760995934933032",
+        "name": "𖤐﹕intro",
+        "type": 0,
+        "position": 2,
+        "parentId": "1551760777093058631"
+      },
+      {
+        "id": "1551760777093058631",
+        "name": "𝕾𝖊𝖑𝖋",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1558563830328729670",
+        "name": "new-stuff",
+        "type": 5,
+        "position": 1,
+        "parentId": "1544771217028808774"
+      },
+      {
+        "id": "1558571109509496934",
+        "name": "shame-room",
+        "type": 0,
+        "position": 4,
+        "parentId": "1551762876056997968"
+      },
+      {
+        "id": "1551760903794466837",
+        "name": "𖤐﹕roles",
+        "type": 0,
+        "position": 1,
+        "parentId": "1551760777093058631"
+      },
+      {
+        "id": "1559631790124306582",
+        "name": "codm",
+        "type": 0,
+        "position": 0,
+        "parentId": "1559631672184676442"
+      },
+      {
+        "id": "1559631672184676442",
+        "name": "GAMING",
+        "type": 4,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1559002934694645820",
+        "name": "Sleep call",
+        "type": 2,
+        "position": 3,
+        "parentId": "1544771217028808775"
+      },
+      {
+        "id": "1558571259212726443",
+        "name": "gaming🩸",
+        "type": 2,
+        "position": 2,
+        "parentId": "1544771217028808775"
+      },
+      {
+        "id": "1544771217028808775",
+        "name": "Tweak Zone",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1551759784271937626",
+        "name": "ᛪ﹕rules",
+        "type": 0,
+        "position": 3,
+        "parentId": "1544771217028808774"
+      },
+      {
+        "id": "1544771217028808774",
+        "name": "New stuff",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1559631890804248697",
+        "name": "minecraft",
+        "type": 0,
+        "position": 1,
+        "parentId": "1559631672184676442"
+      },
+      {
+        "id": "1551763357973872731",
+        "name": "☩﹕vent",
+        "type": 0,
+        "position": 0,
+        "parentId": "1551763215313149983"
+      },
+      {
+        "id": "1551757528759537757",
+        "name": "Aero",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1551762231040151673",
+        "name": "𝕸𝖆𝖎𝖓",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1551763215313149983",
+        "name": "𝖁𝖊𝖓𝖙𝖎𝖓𝖌",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1551762963369828462",
+        "name": "ᛝ﹕art",
+        "type": 0,
+        "position": 0,
+        "parentId": "1551762876056997968"
+      },
+      {
+        "id": "1551762394743570522",
+        "name": "🜏﹕bots",
+        "type": 0,
+        "position": 2,
+        "parentId": "1551762231040151673"
+      },
+      {
+        "id": "1557524991430365214",
+        "name": "Chilling",
+        "type": 2,
+        "position": 1,
+        "parentId": "1544771217028808775"
+      },
+      {
+        "id": "1551760847448178789",
+        "name": "𖤐﹕entry",
+        "type": 0,
+        "position": 0,
+        "parentId": "1551760777093058631"
+      },
+      {
+        "id": "1551762876056997968",
+        "name": "𝕸𝖊𝖉𝖎𝖆",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      }
+    ],
+    "roles": [
+      {
+        "id": "1551804523272609812",
+        "name": "Cat lover",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552041086573351023",
+        "name": "Dog lover",
+        "color": 7419530,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557522493164757033",
+        "name": "Loser",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 12,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1558555291543675062",
+        "name": "ᛟ . 13-15",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 11,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1558555375463170099",
+        "name": "ᛟ . 16-19",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 10,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1558555476365418636",
+        "name": "ᛟ . 20+",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1558555652409000027",
+        "name": "♆ . he/him",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 8,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1558555735586119790",
+        "name": "♆ . she/her",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 7,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1558555800819990548",
+        "name": "♆ . they/them",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1558562329640181810",
+        "name": "Helper",
+        "color": 15158332,
+        "permissions": "8863162963066867",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1559573429126963280",
+        "name": "𖤐owner𖤐",
+        "color": 8598580,
+        "permissions": "2003310185807863",
+        "position": 4,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1559575654276796498",
+        "name": "𝔟𝔩𝔬𝔬𝔡𝔶 𝔰𝔭𝔦𝔯𝔦𝔱",
+        "color": 6236971,
+        "permissions": "1721826619162615",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578259875417297077",
+        "name": "Member",
+        "color": 3066993,
+        "permissions": "1720707884371521",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980340844
   }
 }

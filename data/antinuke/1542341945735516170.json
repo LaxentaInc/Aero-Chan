@@ -1,7 +1,374 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845300
+    "channels": [
+      {
+        "id": "1542341946448683008",
+        "name": "Talking Or Whatever Thingy Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1542341946448683009",
+        "name": "Streaming And Music Channels",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1542341946448683010",
+        "name": "talking-and-conversation",
+        "type": 0,
+        "position": 0,
+        "parentId": "1542341946448683008"
+      },
+      {
+        "id": "1542341946448683011",
+        "name": "Stream's And Music",
+        "type": 2,
+        "position": 0,
+        "parentId": "1542341946448683009"
+      },
+      {
+        "id": "1543526411233398904",
+        "name": "images-pictures-and-fanart",
+        "type": 0,
+        "position": 0,
+        "parentId": "1573245638722850866"
+      },
+      {
+        "id": "1543526588597932072",
+        "name": "the-jockie-music-requester",
+        "type": 0,
+        "position": 1,
+        "parentId": "1542341946448683008"
+      },
+      {
+        "id": "1543528963366985758",
+        "name": "the-key-bypasser",
+        "type": 0,
+        "position": 1,
+        "parentId": "1573245609723568179"
+      },
+      {
+        "id": "1544311862928212028",
+        "name": "the-script-vault",
+        "type": 15,
+        "position": 0,
+        "parentId": "1573245609723568179"
+      },
+      {
+        "id": "1544659509228605550",
+        "name": "Showcase Script",
+        "type": 2,
+        "position": 1,
+        "parentId": "1542341946448683009"
+      },
+      {
+        "id": "1553027128730198116",
+        "name": "akinator-best-answerer",
+        "type": 0,
+        "position": 0,
+        "parentId": "1573254689334493184"
+      },
+      {
+        "id": "1553652775592792164",
+        "name": "jarvis-thingy",
+        "type": 0,
+        "position": 0,
+        "parentId": "1573246134321946674"
+      },
+      {
+        "id": "1554349239960739840",
+        "name": "random-post-shit",
+        "type": 0,
+        "position": 1,
+        "parentId": "1573245638722850866"
+      },
+      {
+        "id": "1556317934886977718",
+        "name": "Aero",
+        "type": 4,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1556317937135001731",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1556317934886977718"
+      },
+      {
+        "id": "1556317938527764701",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1556317934886977718"
+      },
+      {
+        "id": "1573245609723568179",
+        "name": "script",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1573245638722850866",
+        "name": "Images",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1573245663309729912",
+        "name": "Random-Rblx",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1573245902070612008",
+        "name": "script-request",
+        "type": 0,
+        "position": 2,
+        "parentId": "1573245609723568179"
+      },
+      {
+        "id": "1573246134321946674",
+        "name": "Jarvis",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1573246260440342620",
+        "name": "jarvis-meme",
+        "type": 0,
+        "position": 1,
+        "parentId": "1573246134321946674"
+      },
+      {
+        "id": "1573246586845143040",
+        "name": "bullshit-announcement",
+        "type": 0,
+        "position": 1,
+        "parentId": "1573245663309729912"
+      },
+      {
+        "id": "1573246679153508443",
+        "name": "rblx-game-announcement",
+        "type": 0,
+        "position": 0,
+        "parentId": "1573245663309729912"
+      },
+      {
+        "id": "1573246849207242874",
+        "name": "HALLS",
+        "type": 4,
+        "position": 8,
+        "parentId": null
+      },
+      {
+        "id": "1573246943621025842",
+        "name": "hall-of-peak",
+        "type": 0,
+        "position": 0,
+        "parentId": "1573246849207242874"
+      },
+      {
+        "id": "1573246979780247584",
+        "name": "hall-of-flex",
+        "type": 0,
+        "position": 1,
+        "parentId": "1573246849207242874"
+      },
+      {
+        "id": "1573249724075606026",
+        "name": "flavibot-updates",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1573251223602331709",
+        "name": "security-logs",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1573254689334493184",
+        "name": "BOTS",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1573254721794216006",
+        "name": "owo",
+        "type": 0,
+        "position": 1,
+        "parentId": "1573254689334493184"
+      },
+      {
+        "id": "1573255144005443744",
+        "name": "flavi",
+        "type": 0,
+        "position": 2,
+        "parentId": "1573254689334493184"
+      },
+      {
+        "id": "1545760918745653378",
+        "name": "Rivals (not tested)",
+        "type": 11,
+        "position": 0,
+        "parentId": "1544311862928212028"
+      },
+      {
+        "id": "1555871152088285254",
+        "name": "Temu/Prop Script Save File (u can take it if u want)",
+        "type": 11,
+        "position": 0,
+        "parentId": "1544311862928212028"
+      },
+      {
+        "id": "1571356079604895835",
+        "name": "rivals (tested only aimbot)",
+        "type": 11,
+        "position": 0,
+        "parentId": "1544311862928212028"
+      },
+      {
+        "id": "1571431737379266712",
+        "name": "fling things and people exploits",
+        "type": 11,
+        "position": 0,
+        "parentId": "1544311862928212028"
+      },
+      {
+        "id": "1571446424275652708",
+        "name": "rivals (not tested)",
+        "type": 11,
+        "position": 0,
+        "parentId": "1544311862928212028"
+      },
+      {
+        "id": "1571892312898928771",
+        "name": "Forsaken Force Stats Checker",
+        "type": 11,
+        "position": 0,
+        "parentId": "1544311862928212028"
+      },
+      {
+        "id": "1572247370622574702",
+        "name": "My Emergency Script Forsaken Ig",
+        "type": 11,
+        "position": 0,
+        "parentId": "1544311862928212028"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1543286259466637332",
+        "name": "Authorized Admin Of Prop And Temu",
+        "color": 14594560,
+        "permissions": "8864258447638527",
+        "position": 26,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1552312681875382403",
+        "name": "Authorized Bots Of Prop And Temu",
+        "color": 11665408,
+        "permissions": "8864262742605823",
+        "position": 22,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1556331729206247476",
+        "name": "Jarvis",
+        "color": 14005504,
+        "permissions": "1721826618638327",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1572922956747767919",
+        "name": "In Memory Of...",
+        "color": 1031,
+        "permissions": "1721826618638327",
+        "position": 17,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1573251250244423690",
+        "name": "Player",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1573256458357841971",
+        "name": "Owner 👑",
+        "color": 16768512,
+        "permissions": "1721826618638335",
+        "position": 27,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1575162747832770650",
+        "name": "announcements",
+        "color": 0,
+        "permissions": "0",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575470727715356715",
+        "name": "Chat revive 💔-->❤️",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1577280557845454980",
+        "name": "Important announcments",
+        "color": 16711680,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1577280645246357635",
+        "name": "Less important announcments",
+        "color": 7419530,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578082941840396358",
+        "name": "HUGE ANNOUNCEMENT",
+        "color": 4718847,
+        "permissions": "0",
+        "position": 1,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980342627
   }
 }

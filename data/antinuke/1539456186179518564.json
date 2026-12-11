@@ -1,7 +1,85 @@
 {
   "backup": {
-    "channels": [],
+    "channels": [
+      {
+        "id": "1539456187098202242",
+        "name": "Canales de texto",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1539456187098202243",
+        "name": "Canales de voz",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1539456187098202244",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539456187098202242"
+      },
+      {
+        "id": "1539456187098202245",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1539456187098202243"
+      },
+      {
+        "id": "1539456480162619512",
+        "name": "galerías",
+        "type": 0,
+        "position": 1,
+        "parentId": "1539456187098202242"
+      },
+      {
+        "id": "1539456517886058616",
+        "name": "proyectadas",
+        "type": 0,
+        "position": 2,
+        "parentId": "1539456187098202242"
+      },
+      {
+        "id": "1539456599536435333",
+        "name": "Juegos",
+        "type": 2,
+        "position": 1,
+        "parentId": "1539456187098202243"
+      },
+      {
+        "id": "1539456636882653264",
+        "name": "Musica",
+        "type": 2,
+        "position": 2,
+        "parentId": "1539456187098202243"
+      },
+      {
+        "id": "1539460473030967458",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1539460475601948742",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539460473030967458"
+      },
+      {
+        "id": "1539460476986204180",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1539460473030967458"
+      }
+    ],
     "roles": [],
-    "updated": 1796964844992
+    "updated": 1796980333036
   }
 }

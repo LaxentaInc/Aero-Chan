@@ -1,7 +1,681 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844820
+    "channels": [
+      {
+        "id": "1536218207495651412",
+        "name": "🪽︰ꜱᴜᴘᴘᴏʀᴛ",
+        "type": 0,
+        "position": 4,
+        "parentId": "1536218206744748107"
+      },
+      {
+        "id": "1536218207818481735",
+        "name": "🎮︰ɢᴀᴍᴇ",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1536218207495651415",
+        "name": "🌙︰ɢᴀᴍɪɴɢ-ᴄʜᴀᴛ",
+        "type": 0,
+        "position": 1,
+        "parentId": "1536218207495651413"
+      },
+      {
+        "id": "1536218206409334797",
+        "name": "⚙️︰ᴄᴍᴅ",
+        "type": 0,
+        "position": 2,
+        "parentId": "1536218206409334794"
+      },
+      {
+        "id": "1536218208032268291",
+        "name": "🔗︰ᴘᴀʀᴛɴᴇʀꜱʜɪᴘ",
+        "type": 0,
+        "position": 0,
+        "parentId": "1536218208032268290"
+      },
+      {
+        "id": "1536218206744748107",
+        "name": "🌙︰ɴᴀᴋꜱʜᴀ",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1536218208032268295",
+        "name": "📋︰ʟᴏɢ",
+        "type": 0,
+        "position": 1,
+        "parentId": "1536218208032268293"
+      },
+      {
+        "id": "1536218206409334796",
+        "name": "🌙︰ꜱᴛᴀꜰꜰ-ᴄʜᴀᴛ",
+        "type": 0,
+        "position": 1,
+        "parentId": "1536218206409334794"
+      },
+      {
+        "id": "1536218207495651414",
+        "name": "🎀︰ᴄʜᴀᴛ",
+        "type": 0,
+        "position": 0,
+        "parentId": "1536218207495651413"
+      },
+      {
+        "id": "1544286173298430032",
+        "name": "Aero",
+        "type": 4,
+        "position": 12,
+        "parentId": null
+      },
+      {
+        "id": "1536218207818481737",
+        "name": "🎯︰ᴠᴀʟᴏʀᴀɴᴛ-ᴄʜᴀᴛ",
+        "type": 0,
+        "position": 1,
+        "parentId": "1536218207818481735"
+      },
+      {
+        "id": "1536218206744748105",
+        "name": "🌷: ꜱᴛᴀꜰꜰ-ᴀᴘᴘʟʏ",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1536218208032268293",
+        "name": "📁︰ꜰɪʟᴇꜱ",
+        "type": 4,
+        "position": 9,
+        "parentId": null
+      },
+      {
+        "id": "1536218207818481736",
+        "name": "💬︰ʀᴏʙʟᴏx-ᴄʜᴀᴛ",
+        "type": 0,
+        "position": 0,
+        "parentId": "1536218207818481735"
+      },
+      {
+        "id": "1536218207818481738",
+        "name": "⛏️︰ᴍɪɴᴇᴄʀᴀꜰᴛ-ᴄʜᴀᴛ",
+        "type": 0,
+        "position": 2,
+        "parentId": "1536218207818481735"
+      },
+      {
+        "id": "1536218206409334794",
+        "name": "🛡️︰ꜱᴛᴀꜰꜰ",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1536218206409334800",
+        "name": "💫︰ʟᴏɢ",
+        "type": 0,
+        "position": 5,
+        "parentId": "1536218206409334794"
+      },
+      {
+        "id": "1536218208032268294",
+        "name": "☁️︰ꜱᴇʀᴠᴇʀ-ʙᴀᴄᴋᴜᴘ",
+        "type": 0,
+        "position": 0,
+        "parentId": "1536218208032268293"
+      },
+      {
+        "id": "1536218208032268289",
+        "name": "🌙︰ɢᴀᴍɪɴɢ",
+        "type": 2,
+        "position": 3,
+        "parentId": "1536218207818481740"
+      },
+      {
+        "id": "1536218206409334802",
+        "name": "🌸︰ᴡᴇʟᴄᴏᴍᴇ",
+        "type": 0,
+        "position": 0,
+        "parentId": "1536218206409334801"
+      },
+      {
+        "id": "1536218207818481742",
+        "name": "🌸︰ᴄʀᴇᴀᴛᴇ",
+        "type": 2,
+        "position": 0,
+        "parentId": "1536218207818481740"
+      },
+      {
+        "id": "1536218207495651419",
+        "name": "🎨︰ᴀʀᴛꜱ",
+        "type": 0,
+        "position": 1,
+        "parentId": "1536218207495651417"
+      },
+      {
+        "id": "1536218206409334801",
+        "name": "☁️︰ᴍɪꜱᴛ",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1536218207818481734",
+        "name": "🌙︰ᴇᴅɪᴛ",
+        "type": 0,
+        "position": 2,
+        "parentId": "1536218207495651417"
+      },
+      {
+        "id": "1536218206744748106",
+        "name": "🌸︰ꜱᴛᴀꜰꜰ-ᴀᴘᴘʟʏ",
+        "type": 0,
+        "position": 0,
+        "parentId": "1536218206744748105"
+      },
+      {
+        "id": "1536218207495651411",
+        "name": "💎︰ʙᴏᴏꜱᴛ-ᴘᴇʀᴋꜱ",
+        "type": 0,
+        "position": 3,
+        "parentId": "1536218206744748107"
+      },
+      {
+        "id": "1536218207818481739",
+        "name": "🧩︰ᴇᴛᴄ",
+        "type": 0,
+        "position": 3,
+        "parentId": "1536218207818481735"
+      },
+      {
+        "id": "1544286179321585664",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 1,
+        "parentId": "1544286173298430032"
+      },
+      {
+        "id": "1536218208032268296",
+        "name": "📨︰ᴛɪᴄᴋᴇᴛ-ᴏᴘᴇɴ",
+        "type": 4,
+        "position": 10,
+        "parentId": null
+      },
+      {
+        "id": "1536218208351297577",
+        "name": "naksha-support-1",
+        "type": 0,
+        "position": 0,
+        "parentId": "1536218208032268297"
+      },
+      {
+        "id": "1536218207495651410",
+        "name": "🌙︰ɴᴇᴛ",
+        "type": 0,
+        "position": 2,
+        "parentId": "1536218206744748107"
+      },
+      {
+        "id": "1544286177828278343",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 0,
+        "parentId": "1544286173298430032"
+      },
+      {
+        "id": "1536218206744748109",
+        "name": "📖︰ʀᴜʟᴇꜱ",
+        "type": 0,
+        "position": 1,
+        "parentId": "1536218206744748107"
+      },
+      {
+        "id": "1536218208032268288",
+        "name": "🤍︰ʜᴏᴍɪᴇꜱ",
+        "type": 2,
+        "position": 2,
+        "parentId": "1536218207818481740"
+      },
+      {
+        "id": "1536218206744748104",
+        "name": "⭐︰ʀᴏʟᴇꜱ",
+        "type": 0,
+        "position": 3,
+        "parentId": "1536218206409334801"
+      },
+      {
+        "id": "1536218207495651418",
+        "name": "🖼️︰ᴍᴇᴅɪᴀ",
+        "type": 0,
+        "position": 0,
+        "parentId": "1536218207495651417"
+      },
+      {
+        "id": "1536218207495651413",
+        "name": "🧸︰ʟᴏᴜɴɢᴇ",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1536218208032268290",
+        "name": "✨︰ᴘᴀʀᴛɴᴇʀꜱʜɪᴘ",
+        "type": 4,
+        "position": 8,
+        "parentId": null
+      },
+      {
+        "id": "1536218207818481743",
+        "name": "🎧︰ᴍᴜꜱɪᴄ",
+        "type": 2,
+        "position": 1,
+        "parentId": "1536218207818481740"
+      },
+      {
+        "id": "1536218207818481740",
+        "name": "💫︰ᴠᴄ",
+        "type": 4,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1536218206409334795",
+        "name": "📢︰ᴀɴɴᴄ",
+        "type": 0,
+        "position": 0,
+        "parentId": "1536218206409334794"
+      },
+      {
+        "id": "1536218206744748108",
+        "name": "📢︰ᴀɴɴᴏᴜɴᴄᴇᴍᴇɴᴛ",
+        "type": 0,
+        "position": 0,
+        "parentId": "1536218206744748107"
+      },
+      {
+        "id": "1536218207495651417",
+        "name": "🎬︰ᴍᴇᴅɪᴀ",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1536218207818481741",
+        "name": "🪽︰ɪɴᴛᴇʀғᴀᴄᴇ",
+        "type": 0,
+        "position": 0,
+        "parentId": "1536218207818481740"
+      },
+      {
+        "id": "1536218207495651416",
+        "name": "🐼︰ᴍᴇᴍᴇ",
+        "type": 0,
+        "position": 2,
+        "parentId": "1536218207495651413"
+      },
+      {
+        "id": "1536218206409334798",
+        "name": "🌙︰ʟᴏɢꜱ",
+        "type": 0,
+        "position": 3,
+        "parentId": "1536218206409334794"
+      },
+      {
+        "id": "1536218206409334799",
+        "name": "🔨︰ᴍᴏᴅ-ʟᴏɢ",
+        "type": 0,
+        "position": 4,
+        "parentId": "1536218206409334794"
+      },
+      {
+        "id": "1536218208032268297",
+        "name": "🌙︰ᴛɪᴄᴋᴇᴛ-ᴄʟᴏꜱᴇ",
+        "type": 4,
+        "position": 11,
+        "parentId": null
+      },
+      {
+        "id": "1536218206744748103",
+        "name": "⚡︰ᴜᴘᴅᴀᴛᴇ",
+        "type": 0,
+        "position": 2,
+        "parentId": "1536218206409334801"
+      },
+      {
+        "id": "1536218208032268292",
+        "name": "🪽︰ᴘʀᴏᴍᴏᴛɪᴏɴ",
+        "type": 0,
+        "position": 1,
+        "parentId": "1536218208032268290"
+      },
+      {
+        "id": "1536218206409334803",
+        "name": "🔗︰ɪɴᴠɪᴛᴇ",
+        "type": 0,
+        "position": 1,
+        "parentId": "1536218206409334801"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1536218205859881067",
+        "name": "❯❯❯˚⋆₊♡ Amethyst 20",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 11,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205876527140",
+        "name": "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀LEVEL⠀⠀⠀⠀⠀⠀⠀",
+        "color": 0,
+        "permissions": "0",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205859881063",
+        "name": "❯❯❯˚⋆₊♡ Z+ SECURITY",
+        "color": 16711680,
+        "permissions": "8",
+        "position": 7,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205909946451",
+        "name": "❯❯❯˚⋆₊♡ DHUNDLA",
+        "color": 65421,
+        "permissions": "8",
+        "position": 37,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205885042752",
+        "name": "❯❯❯˚⋆₊♡  STAFF",
+        "color": 15158332,
+        "permissions": "1024",
+        "position": 28,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205885042754",
+        "name": "❯❯❯˚⋆₊♡ T ADMIN",
+        "color": 3066993,
+        "permissions": "1099511628800",
+        "position": 30,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205909946453",
+        "name": "♡",
+        "color": 0,
+        "permissions": "8",
+        "position": 39,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205909946450",
+        "name": "❯❯❯˚⋆₊♡ OWNER",
+        "color": 15158332,
+        "permissions": "8",
+        "position": 36,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205859881069",
+        "name": "❯❯❯˚⋆₊♡ Jade 40",
+        "color": 63231,
+        "permissions": "0",
+        "position": 13,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205859881065",
+        "name": "❯❯❯˚⋆₊♡ Quartz 1",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 9,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205859881064",
+        "name": "❯❯❯˚⋆₊♡ NAKSHA",
+        "color": 65416,
+        "permissions": "0",
+        "position": 8,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205885042756",
+        "name": "❯❯❯˚⋆₊♡ SENIOR ADMIN",
+        "color": 15277667,
+        "permissions": "1099511628800",
+        "position": 32,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205876527135",
+        "name": "❯❯❯˚⋆₊♡ Ruby 60",
+        "color": 65463,
+        "permissions": "0",
+        "position": 15,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205876527137",
+        "name": "❯❯❯˚⋆₊♡ Diamond  80",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 17,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205909946452",
+        "name": "❯❯❯˚⋆₊♡ KITTY",
+        "color": 1115140,
+        "permissions": "8",
+        "position": 38,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205885042749",
+        "name": "❯❯❯˚⋆₊♡  BOOSTERZ",
+        "color": 65501,
+        "permissions": "0",
+        "position": 25,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205885042748",
+        "name": "❯❯❯˚⋆₊♡  BANDA KAAM KA",
+        "color": 16711684,
+        "permissions": "0",
+        "position": 24,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205876527141",
+        "name": "❯❯❯˚⋆₊♡  VIP",
+        "color": 15158332,
+        "permissions": "0",
+        "position": 21,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205909946449",
+        "name": "❯❯❯˚⋆₊♡ ADMINISTER",
+        "color": 65488,
+        "permissions": "1032",
+        "position": 35,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205876527134",
+        "name": "❯❯❯˚⋆₊♡ Sapphire 50",
+        "color": 16732221,
+        "permissions": "0",
+        "position": 14,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205876527138",
+        "name": "❯❯❯˚⋆₊♡ Black Diamond 90",
+        "color": 333068,
+        "permissions": "0",
+        "position": 18,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205876527139",
+        "name": "❯❯❯˚⋆₊♡ Eternal Crystal 100",
+        "color": 16711680,
+        "permissions": "0",
+        "position": 19,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205859881061",
+        "name": "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀SPECIAL⠀⠀⠀⠀⠀⠀⠀",
+        "color": 0,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205885042755",
+        "name": "❯❯❯˚⋆₊♡ ADMIN",
+        "color": 3447003,
+        "permissions": "1099511628800",
+        "position": 31,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205885042757",
+        "name": "❯❯❯˚⋆₊♡ MANAGER",
+        "color": 15105570,
+        "permissions": "1099511628800",
+        "position": 33,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205885042750",
+        "name": "❯❯❯˚⋆₊♡ MOVIE NIGHT HOSTER",
+        "color": 15277667,
+        "permissions": "1024",
+        "position": 26,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205885042751",
+        "name": "❯❯❯˚⋆₊♡  T STAFF",
+        "color": 3066993,
+        "permissions": "1024",
+        "position": 27,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205859881068",
+        "name": "❯❯❯˚⋆₊♡ Opal 30",
+        "color": 65412,
+        "permissions": "0",
+        "position": 12,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205876527142",
+        "name": "❯❯❯˚⋆₊♡ CURSE ONE",
+        "color": 16711684,
+        "permissions": "0",
+        "position": 22,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205885042753",
+        "name": "❯❯❯˚⋆₊♡  SENIOR STAFF",
+        "color": 15277667,
+        "permissions": "1024",
+        "position": 29,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205859881066",
+        "name": "❯❯❯˚⋆₊♡ Topaz 10",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 10,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205859881062",
+        "name": "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀CUSTOM ROLE⠀⠀⠀⠀⠀⠀⠀",
+        "color": 0,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205876527136",
+        "name": "❯❯❯˚⋆₊♡ Crystal 70",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 16,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205909946448",
+        "name": "❯❯❯˚⋆₊♡ LEADER OF STAFF",
+        "color": 62719,
+        "permissions": "1099780064274",
+        "position": 34,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1536218205876527143",
+        "name": "❯❯❯˚⋆₊♡  OG",
+        "color": 65352,
+        "permissions": "0",
+        "position": 23,
+        "hoist": true,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980328302
   }
 }

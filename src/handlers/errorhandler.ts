@@ -1,19 +1,76 @@
-import * as Discord from "discord.js";
-import { red, yellow } from "colorette";
-import { logger } from "../utils/logger";
-// Using colorette for colorful logs
+import { DiscordAPIError, MessageFlags, RepliableInteraction } from 'discord.js';
+import { red, yellow } from 'colorette';
+import { logger } from '../utils/logger';
+
+interface HandledErrorMarker {
+  _handled?: boolean;
+}
+
+function formatErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function getErrorStack(error: unknown): string {
+  return error instanceof Error && error.stack !== undefined ? error.stack : 'no stack available';
+}
+
+function getErrorName(error: unknown): string {
+  return error instanceof Error ? error.name : typeof error;
+}
+
+async function sendFallbackReply(
+  interaction: RepliableInteraction | undefined,
+  content: string,
+): Promise<void> {
+  if (interaction === undefined || interaction.replied || interaction.deferred) {
+    return;
+  }
+  try {
+    await interaction.reply({
+      content,
+      flags: MessageFlags.Ephemeral,
+    });
+  } catch (replyError: unknown) {
+    logger.error(red(`[ErrorHandler] failed sending fallback reply: ${formatErrorMessage(replyError)}`));
+  }
+}
+
+process.on('unhandledRejection', (reason: unknown) => {
+  logger.error(
+    red(
+      `[ErrorHandler] unhandled rejection: ${formatErrorMessage(reason)}\nStack:\n${getErrorStack(reason)}`,
+    ),
+  );
+});
+
+process.on('uncaughtException', (error: Error) => {
+  logger.error(
+    red(`[ErrorHandler] uncaught exception: ${error.message}\nStack:\n${getErrorStack(error)}`),
+  );
+});
+
+// centralized runtime error logger and safe interaction fallback responder
 export default {
-  handle: async (error: any, source: any, interaction?: any) => {
-    // Prevent double handling of the same error.
-    if (error._handled) return;
-    error._handled = true;
+  async handle(
+    error: unknown,
+    source: string,
+    interaction?: RepliableInteraction,
+  ): Promise<void> {
+    if (typeof error === 'object' && error !== null) {
+      const marker = error as HandledErrorMarker;
+      if (marker._handled === true) {
+        return;
+      }
+      marker._handled = true;
+    }
 
-    // Log the full error stack trace in red for easy visibility.
-    logger.error(red(`Error in ${source}: ${error.message}\nStack trace:\n${error.stack}`));
+    const message = formatErrorMessage(error);
+    const stack = getErrorStack(error);
 
-    // Handle Discord API errors.
-    if (error instanceof Discord.DiscordAPIError) {
-      logger.error(red(`Discord API Error: ${error.message} (Code: ${error.code})`));
+    logger.error(red(`[ErrorHandler] error in ${source}: ${message}\nStack trace:\n${stack}`));
+
+    if (error instanceof DiscordAPIError) {
+      logger.error(red(`Discord API Error: ${error.message} (Code: ${String(error.code)})`));
       switch (error.code) {
         case 50013:
           logger.error(red('Missing Permissions.'));
@@ -28,105 +85,47 @@ export default {
           logger.error(red('Invalid Form Body: Check interaction payload or message structure.'));
           break;
         default:
-          logger.error(red(`Unhandled API error code: ${error.code}`));
+          logger.error(red(`Unhandled API error code: ${String(error.code)}`));
       }
-      if (interaction && !interaction.replied && !interaction.deferred) {
-        try {
-          await interaction.reply({
-            content: 'A Discord API error occurred. Please try again later!',
-            ephemeral: true
-          });
-        } catch (replyError: any) {
-          logger.error(red(`Error sending fallback reply: ${replyError.message}`));
-        }
-      }
+      await sendFallbackReply(interaction, 'A Discord API error occurred. Please try again later!');
       return;
     }
 
-    // Handle specific error messages.
-    if (error.message?.includes('rate limit')) {
+    const lowerMessage = message.toLowerCase();
+    if (lowerMessage.includes('rate limit')) {
       logger.warn(yellow('Hit rate limit. Consider implementing retry logic.'));
-      if (interaction && !interaction.replied && !interaction.deferred) {
-        try {
-          await interaction.reply({
-            content: 'Rate limit hit. Please try again later!',
-            ephemeral: true
-          });
-        } catch (replyError: any) {
-          logger.error(red(`Error sending fallback reply: ${replyError.message}`));
-        }
-      }
+      await sendFallbackReply(interaction, 'Rate limit hit. Please try again later!');
       return;
-    } else if (error.message?.includes('timeout')) {
+    }
+
+    if (lowerMessage.includes('timeout')) {
       logger.warn(yellow('Timeout error detected.'));
-      if (interaction && !interaction.replied && !interaction.deferred) {
-        try {
-          await interaction.reply({
-            content: 'Request timed out. Please try again later!',
-            ephemeral: true
-          });
-        } catch (replyError: any) {
-          logger.error(red(`Error sending fallback reply: ${replyError.message}`));
-        }
-      }
+      await sendFallbackReply(interaction, 'Request timed out. Please try again later!');
       return;
-    } else if (error.message?.includes('connection')) {
+    }
+
+    if (lowerMessage.includes('connection')) {
       logger.error(red('Connection error detected.'));
-      if (interaction && !interaction.replied && !interaction.deferred) {
-        try {
-          await interaction.reply({
-            content: 'Connection error occurred. Please try again later!',
-            ephemeral: true
-          });
-        } catch (replyError: any) {
-          logger.error(red(`Error sending fallback reply: ${replyError.message}`));
-        }
-      }
+      await sendFallbackReply(interaction, 'Connection error occurred. Please try again later!');
       return;
     }
 
-    // Handle button expiration error.
-    if (error.message === 'This button has expired. Please try again.') {
-      if (interaction && !interaction.replied && !interaction.deferred) {
-        try {
-          await interaction.reply({
-            content: 'This button has expired. Please try again.',
-            ephemeral: true
-          });
-        } catch (replyError: any) {
-          logger.error(red(`Error sending fallback reply: ${replyError.message}`));
-        }
-      }
+    if (message === 'This button has expired. Please try again.') {
+      await sendFallbackReply(interaction, 'This button has expired. Please try again.');
       return;
     }
 
-    // Default error handling: reply if the interaction hasn't been responded to yet.
-    if (interaction && !interaction.replied && !interaction.deferred) {
-      try {
-        await interaction.reply({
-          content: 'An unexpected error occurred. Please try again later!',
-          ephemeral: true
-        });
-      } catch (replyError: any) {
-        logger.error(red(`Error sending fallback reply: ${replyError.message}`));
-      }
-    }
+    await sendFallbackReply(interaction, 'An unexpected error occurred. Please try again later!');
+    logger.error(
+      red(`[ErrorHandler] unhandled error: ${getErrorName(error)} - ${message}\nStack trace:\n${stack}`),
+    );
+  },
 
-    // Log unhandled errors as a final catch-all.
-    logger.error(red(`Unhandled error: ${error.name} - ${error.message}\nStack trace:\n${error.stack}`));
+  handleUnknownInteraction(interaction: { type: unknown }): void {
+    logger.warn(yellow(`[ErrorHandler] unknown interaction detected: ${String(interaction.type)}`));
   },
-  handleUnknownInteraction: (interaction: any) => {
-    logger.warn(yellow(`Unknown interaction detected: ${interaction.type}`));
+
+  handleUnknownMessage(message: { content: string }): void {
+    logger.warn(yellow(`[ErrorHandler] unknown message received: ${message.content}`));
   },
-  handleUnknownMessage: (message: any) => {
-    logger.warn(yellow(`Unknown message received: ${message.content}`));
-  }
-}; // Global Error Handlers
-process.on('unhandledRejection', (reason: any, promise: any) => {
-  logger.error(red(`Unhandled Rejection at: ${promise}\nReason: ${reason}`));
-});
-process.on('uncaughtException', (error: any) => {
-  logger.error(red(`Uncaught Exception: ${error.message}\nStack trace:\n${error.stack}`));
-  // Uncomment the following line to exit the process after a fatal error.
-  // process.exit(1);
-});
+};

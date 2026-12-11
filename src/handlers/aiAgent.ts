@@ -1,1040 +1,1696 @@
-// @ts-nocheck
-import axios from "axios";
-import { EmbedBuilder, Collection } from "discord.js";
-// --- authorized users who can talk to the ai agent ---
-const AUTHORIZED_USER_IDS = ['1246380709124378674', '1444822340864315475 ', '993196090654457898', '1331145720216158208'];
-const API_KEY = process.env.APEXIFY_API_KEY || 'no_api_here';
+import {
+  ApplicationCommandOptionType,
+  Channel,
+  Collection,
+  ChatInputCommandInteraction,
+  Guild,
+  GuildMember,
+  Message,
+  MessageCreateOptions,
+  MessageEditOptions,
+  MessageFlags,
+  PermissionFlagsBits,
+  PermissionResolvable,
+  PermissionsBitField,
+  Role,
+  TextBasedChannel,
+  User,
+} from 'discord.js';
+import { logger } from '../utils/logger';
+import { createPlainEmbed } from '../utils/plainEmbed';
+import {
+  buildCommandCatalog,
+  type CommandCatalogEntry,
+  fuzzyMatchCommand,
+  isOperatorOnlyCommandName,
+} from '../utils/commandIndex';
+import {
+  type InterpretAction,
+  type InterpretOptions,
+  type InterpretResult,
+  interpretCommand,
+} from '../utils/openrouterInterpreter';
+import type {
+  ExtendedClient,
+  PrefixCommandEntry,
+  SlashCommandEntry,
+} from '../types/client';
 
-// cooldown to prevent spam (5 seconds)
-const cooldowns = new Map();
 const COOLDOWN_MS = 5000;
+const cooldowns = new Map<string, number>();
 
-// ============================================================================
-//  DEBUG LOGGER — shows the entire ai pipeline in console
-// ============================================================================
-const DEBUG = true;
-const LOG_PREFIX = '\x1b[35m[AI-AGENT]\x1b[0m';
-const LOG_FUZZY = '\x1b[36m[FUZZY]\x1b[0m';
-const LOG_EXEC = '\x1b[33m[EXEC]\x1b[0m';
-const LOG_LLM = '\x1b[32m[LLM]\x1b[0m';
-const LOG_ERR = '\x1b[31m[ERROR]\x1b[0m';
-const LOG_SLASH = '\x1b[34m[SLASH]\x1b[0m';
-function dbg(...args: any[]) {
-  if (DEBUG) console.log(LOG_PREFIX, ...args);
-}
-function dbgFuzzy(...args: any[]) {
-  if (DEBUG) console.log(LOG_FUZZY, ...args);
-}
-function dbgExec(...args: any[]) {
-  if (DEBUG) console.log(LOG_EXEC, ...args);
-}
-function dbgLLM(...args: any[]) {
-  if (DEBUG) console.log(LOG_LLM, ...args);
-}
-function dbgSlash(...args: any[]) {
-  if (DEBUG) console.log(LOG_SLASH, ...args);
-}
-function dbgErr(...args: any[]) {
-  console.error(LOG_ERR, ...args);
-}
-
-// ============================================================================
-//  FUZZY MATCHING ENGINE — 7 strategies layered together
-// ============================================================================
-
-function levenshteinDistance(a: any, b: any) {
-  const la = a.length,
-    lb = b.length;
-  if (la === 0) return lb;
-  if (lb === 0) return la;
-  let prev = Array.from({
-    length: lb + 1
-  }, (_: any, i: any) => i);
-  let curr = new Array(lb + 1);
-  for (let i = 1; i <= la; i++) {
-    curr[0] = i;
-    for (let j = 1; j <= lb; j++) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
-    }
-    [prev, curr] = [curr, prev];
-  }
-  return prev[lb];
-}
-function levenshteinSimilarity(a: any, b: any) {
-  if (a === b) return 1.0;
-  const maxLen = Math.max(a.length, b.length);
-  if (maxLen === 0) return 1.0;
-  return 1.0 - levenshteinDistance(a, b) / maxLen;
-}
-function damerauLevenshteinDistance(a: any, b: any) {
-  const la = a.length,
-    lb = b.length;
-  const d = Array.from({
-    length: la + 1
-  }, () => new Array(lb + 1).fill(0));
-  for (let i = 0; i <= la; i++) d[i][0] = i;
-  for (let j = 0; j <= lb; j++) d[0][j] = j;
-  for (let i = 1; i <= la; i++) {
-    for (let j = 1; j <= lb; j++) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
-      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
-        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + cost);
-      }
-    }
-  }
-  return d[la][lb];
-}
-function damerauSimilarity(a: any, b: any) {
-  if (a === b) return 1.0;
-  const maxLen = Math.max(a.length, b.length);
-  if (maxLen === 0) return 1.0;
-  return 1.0 - damerauLevenshteinDistance(a, b) / maxLen;
-}
-function jaroSimilarity(s1: any, s2: any) {
-  if (s1 === s2) return 1.0;
-  const len1 = s1.length,
-    len2 = s2.length;
-  if (len1 === 0 || len2 === 0) return 0.0;
-  const matchWindow = Math.max(Math.floor(Math.max(len1, len2) / 2) - 1, 0);
-  const s1Matches = new Array(len1).fill(false);
-  const s2Matches = new Array(len2).fill(false);
-  let matches = 0,
-    transpositions = 0;
-  for (let i = 0; i < len1; i++) {
-    const start = Math.max(0, i - matchWindow);
-    const end = Math.min(i + matchWindow + 1, len2);
-    for (let j = start; j < end; j++) {
-      if (s2Matches[j] || s1[i] !== s2[j]) continue;
-      s1Matches[i] = true;
-      s2Matches[j] = true;
-      matches++;
-      break;
-    }
-  }
-  if (matches === 0) return 0.0;
-  let k = 0;
-  for (let i = 0; i < len1; i++) {
-    if (!s1Matches[i]) continue;
-    while (!s2Matches[k]) k++;
-    if (s1[i] !== s2[k]) transpositions++;
-    k++;
-  }
-  return (matches / len1 + matches / len2 + (matches - transpositions / 2) / matches) / 3;
-}
-function jaroWinklerSimilarity(s1: any, s2: any) {
-  const jaroScore = jaroSimilarity(s1, s2);
-  let prefixLen = 0;
-  for (let i = 0; i < Math.min(s1.length, s2.length, 4); i++) {
-    if (s1[i] === s2[i]) prefixLen++;else break;
-  }
-  return jaroScore + prefixLen * 0.1 * (1 - jaroScore);
-}
-function getNGrams(str: any, n: number = 2) {
-  const grams = new Set();
-  const padded = `$${str}$`;
-  for (let i = 0; i <= padded.length - n; i++) grams.add(padded.substring(i, i + n));
-  return grams;
-}
-function ngramSimilarity(a: any, b: any, n: number = 2) {
-  const gramsA = getNGrams(a, n),
-    gramsB = getNGrams(b, n);
-  let intersection = 0;
-  for (const gram of gramsA) if (gramsB.has(gram)) intersection++;
-  const union = gramsA.size + gramsB.size - intersection;
-  return union === 0 ? 0 : intersection / union;
-}
-function isSubsequence(sub: any, str: any) {
-  let si = 0;
-  for (let i = 0; i < str.length && si < sub.length; i++) if (sub[si] === str[i]) si++;
-  return si === sub.length;
-}
-function subsequenceScore(input: any, target: any) {
-  return isSubsequence(input, target) ? Math.min(1.0, input.length / target.length) : 0;
-}
-function prefixScore(input: any, target: any) {
-  return target.startsWith(input) ? 0.7 + 0.3 * (input.length / target.length) : 0;
-}
-function containsScore(input: any, target: any) {
-  if (target.includes(input)) return 0.5 + 0.3 * (input.length / target.length);
-  if (input.includes(target)) return 0.4 + 0.2 * (target.length / input.length);
-  return 0;
-}
-
-// --- semantic synonyms ---
-const SEMANTIC_SYNONYMS: Record<string, any> = {
-  // moderation
-  'delete': 'clear',
-  'purge': 'clear',
-  'clean': 'clear',
-  'prune': 'clear',
-  'erase': 'clear',
-  'wipe': 'clear',
-  'mute': 'timeout',
-  'silence': 'timeout',
-  'shutup': 'timeout',
-  'stfu': 'timeout',
-  'hush': 'timeout',
-  'unmute': 'untimeout',
-  'unsilence': 'untimeout',
-  'banish': 'ban',
-  'exile': 'ban',
-  'permaban': 'ban',
-  'hammer': 'ban',
-  'boot': 'kick',
-  'yeet': 'kick',
-  'eject': 'kick',
-  'pardon': 'unban',
-  'forgive': 'unban',
-  'unexile': 'unban',
-  'strike': 'warn',
-  'warning': 'warn',
-  'caution': 'warn',
-  'freeze': 'lock',
-  'lockdown': 'lock',
-  'unfreeze': 'unlock',
-  'open': 'unlock',
-  // economy
-  'money': 'balance',
-  'bal': 'balance',
-  'coins': 'balance',
-  'wallet': 'balance',
-  'cash': 'balance',
-  'gamble': 'cf',
-  'coinflip': 'cf',
-  'flip': 'cf',
-  'bet': 'cf',
-  'slot': 'slots',
-  'slotmachine': 'slots',
-  'spin': 'slots',
-  'give': 'pay',
-  'send': 'pay',
-  'transfer': 'pay',
-  'donate': 'pay',
-  'job': 'work',
-  'grind': 'work',
-  'earn': 'work',
-  'claim': 'daily',
-  'reward': 'daily',
-  'lb': 'leaderboard',
-  'top': 'leaderboard',
-  'ranking': 'leaderboard',
-  'marry': 'wife',
-  'propose': 'wife',
-  'waifu': 'wife',
-  // general
-  'pfp': 'avatar',
-  'profilepic': 'avatar',
-  'dp': 'avatar',
-  'pic': 'avatar',
-  'latency': 'ping',
-  'pong': 'ping',
-  'speed': 'ping',
-  'commands': 'help',
-  'cmds': 'help',
-  'menu': 'help',
-  'botinfo': 'info',
-  'about': 'info',
-  'stats': 'info',
-  'link': 'invite',
-  'addbot': 'invite',
-  'funny': 'meme',
-  'joke': 'meme',
-  'reddit': 'meme',
-  'speak': 'say',
-  'echo': 'say',
-  'repeat': 'say',
-  'vote': 'poll',
-  'survey': 'poll',
-  'love': 'ship',
-  'match': 'ship',
-  'compatibility': 'ship',
-  'brb': 'afk',
-  'away': 'afk',
-  'busy': 'afk',
-  // whois / userinfo
-  'userinfo': 'whois',
-  'who': 'whois',
-  'ui': 'whois',
-  'lookup': 'whois',
-  'profile': 'whois',
-  // tempban
-  'tban': 'tempban',
-  'temporaryban': 'tempban',
-  'timeban': 'tempban',
-  // server info
-  'serverinfo': 'server',
-  'si': 'server',
-  'guild': 'server',
-  'guildinfo': 'server',
-  // suggest
-  'suggestion': 'suggest',
-  'feedback': 'suggest',
-  'report': 'suggest',
-  'idea': 'suggest',
-  // prefix
-  'prefix': 'setprefix',
-  'changeprefix': 'setprefix',
-  // music (mapped to slash:music subcommands)
-  'play': 'slash:music:play',
-  'song': 'slash:music:play',
-  'listen': 'slash:music:play',
-  'stream': 'slash:music:play',
-  'queue': 'slash:music:queue',
-  'q': 'slash:music:queue',
-  'playlist': 'slash:music:queue',
-  'skip': 'slash:music:skip',
-  'next': 'slash:music:skip',
-  'skipsong': 'slash:music:skip',
-  'stop': 'slash:music:stop',
-  'stopmusic': 'slash:music:stop',
-  'stopsong': 'slash:music:stop',
-  'nowplaying': 'slash:music:nowplaying',
-  'np': 'slash:music:nowplaying',
-  'current': 'slash:music:nowplaying',
-  'playing': 'slash:music:nowplaying',
-  'loop': 'slash:music:loop',
-  // @ts-ignore
-  'repeat': 'slash:music:loop',
-  'disconnect': 'slash:music:disconnect',
-  'dc': 'slash:music:disconnect',
-  'leave': 'slash:music:disconnect',
-  'fuckoff': 'slash:music:disconnect',
-  'clearqueue': 'slash:music:clear',
-  // antiraid (mapped to slash:antiraid subcommands)
-  'antiraid': 'slash:antiraid:status',
-  'raid': 'slash:antiraid:status',
-  'raidstatus': 'slash:antiraid:status',
-  'antiraidtoggle': 'slash:antiraid:toggle',
-  'raidtoggle': 'slash:antiraid:toggle',
-  'emergencydisable': 'slash:antiraid:emergency',
-  'emergencyoff': 'slash:antiraid:emergency',
-  'panicmode': 'slash:antiraid:emergency',
-  'raidstats': 'slash:antiraid:stats',
-  // urlscan
-  'scan': 'urlscan',
-  'scanurl': 'urlscan',
-  'checksafe': 'urlscan',
-  'checkurl': 'urlscan',
-  'urlcheck': 'urlscan',
-  'linkscan': 'urlscan',
-  // compound commands
-  'purgemessages': 'clear',
-  'delmsg': 'clear',
-  'delmessages': 'clear',
-  'clearmsg': 'clear',
-  'deletemsg': 'clear',
-  'clearmsgs': 'clear',
-  'userpurge': 'purgeuser',
-  'userclear': 'purgeuser',
-  'addrole': 'roleall',
-  'giverole': 'roleall',
-  'massrole': 'roleall',
-  'addmoney': 'eco',
-  'removemoney': 'eco',
-  'setbalance': 'eco'
+// explicit permission requirements for moderation and admin commands that may also check permissions inside execute()
+export const MODERATED_COMMAND_PERMISSIONS: Readonly<Record<string, readonly bigint[] | undefined>> = {
+  ban: [PermissionFlagsBits.BanMembers, PermissionFlagsBits.Administrator],
+  tempban: [PermissionFlagsBits.BanMembers, PermissionFlagsBits.Administrator],
+  unban: [PermissionFlagsBits.BanMembers, PermissionFlagsBits.Administrator],
+  kick: [PermissionFlagsBits.KickMembers, PermissionFlagsBits.Administrator],
+  timeout: [PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.Administrator],
+  untimeout: [PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.Administrator],
+  warn: [PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.Administrator],
+  mod: [PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.Administrator],
+  clear: [PermissionFlagsBits.ManageMessages, PermissionFlagsBits.Administrator],
+  purgeuser: [PermissionFlagsBits.ManageMessages, PermissionFlagsBits.Administrator],
+  userclear: [PermissionFlagsBits.ManageMessages, PermissionFlagsBits.Administrator],
+  lock: [PermissionFlagsBits.ManageChannels, PermissionFlagsBits.Administrator],
+  unlock: [PermissionFlagsBits.ManageChannels, PermissionFlagsBits.Administrator],
+  channel: [PermissionFlagsBits.ManageChannels, PermissionFlagsBits.Administrator],
+  roleall: [PermissionFlagsBits.ManageRoles, PermissionFlagsBits.Administrator],
+  automod: [PermissionFlagsBits.ManageGuild, PermissionFlagsBits.Administrator],
+  antiraid: [PermissionFlagsBits.ManageGuild, PermissionFlagsBits.Administrator],
 };
 
-// ============================================================================
-//  COMPOSITE FUZZY RESOLVER
-// ============================================================================
-function fuzzyResolveCommand(input: any, prefixCommands: any, slashCommands: any) {
-  const inputLower = input.toLowerCase().trim();
-  const startTime = Date.now();
-  dbgFuzzy(`┌─── fuzzy resolve: "${inputLower}"`);
-  dbgFuzzy(`│ available: prefix=${prefixCommands.size}, slash=${slashCommands?.size || 0}`);
-
-  // phase 0: check for slash:command:subcommand format (from llm)
-  if (inputLower.startsWith('slash:')) {
-    const parts = inputLower.split(':');
-    if (parts.length >= 3) {
-      const cmdName = parts[1];
-      const subName = parts[2];
-      const slashCmd = slashCommands?.get(cmdName);
-      if (slashCmd) {
-        dbgFuzzy(`│ ✅ SLASH match: "${cmdName}" subcommand="${subName}"`);
-        dbgFuzzy(`└─── resolved in ${Date.now() - startTime}ms`);
-        return {
-          command: slashCmd,
-          name: cmdName,
-          subcommand: subName,
-          confidence: 1.0,
-          method: 'slash-exact',
-          isSlash: true
-        };
-      }
-    }
-  }
-
-  // phase 1: exact prefix match — always preferred over slash
-  if (prefixCommands.has(inputLower)) {
-    dbgFuzzy(`│ ✅ EXACT prefix: "${inputLower}"`);
-    dbgFuzzy(`└─── resolved in ${Date.now() - startTime}ms`);
-    return {
-      command: prefixCommands.get(inputLower) as any,
-      name: inputLower,
-      confidence: 1.0,
-      method: 'exact'
-    };
-  }
-
-  // phase 2: semantic synonym lookup
-  const synonym = SEMANTIC_SYNONYMS[inputLower];
-  if (synonym) {
-    // check if synonym points to a slash command
-    if (synonym.startsWith('slash:')) {
-      const parts = synonym.split(':');
-      const cmdName = parts[1],
-        subName = parts[2];
-      const slashCmd = slashCommands?.get(cmdName);
-      if (slashCmd) {
-        dbgFuzzy(`│ ✅ SYNONYM→SLASH: "${inputLower}" → "${cmdName}:${subName}"`);
-        dbgFuzzy(`└─── resolved in ${Date.now() - startTime}ms`);
-        return {
-          command: slashCmd,
-          name: cmdName,
-          subcommand: subName,
-          confidence: 0.95,
-          method: 'synonym-slash',
-          isSlash: true
-        };
-      }
-    }
-    if (prefixCommands.has(synonym)) {
-      dbgFuzzy(`│ ✅ SYNONYM: "${inputLower}" → "${synonym}"`);
-      dbgFuzzy(`└─── resolved in ${Date.now() - startTime}ms`);
-      return {
-        command: prefixCommands.get(synonym) as any,
-        name: synonym,
-        confidence: 0.95,
-        method: 'synonym'
-      };
-    }
-  }
-
-  // phase 3: compound synonym (no spaces)
-  const inputNoSpaces = inputLower.replace(/\s+/g, '');
-  const synonymNS = SEMANTIC_SYNONYMS[inputNoSpaces];
-  if (synonymNS) {
-    if (synonymNS.startsWith('slash:')) {
-      const parts = synonymNS.split(':');
-      const slashCmd = slashCommands?.get(parts[1]);
-      if (slashCmd) {
-        dbgFuzzy(`│ ✅ COMPOUND→SLASH: "${inputLower}" → "${parts[1]}:${parts[2]}"`);
-        dbgFuzzy(`└─── resolved in ${Date.now() - startTime}ms`);
-        return {
-          command: slashCmd,
-          name: parts[1],
-          subcommand: parts[2],
-          confidence: 0.93,
-          method: 'compound-slash',
-          isSlash: true
-        };
-      }
-    }
-    if (prefixCommands.has(synonymNS)) {
-      dbgFuzzy(`│ ✅ COMPOUND: "${inputLower}" → "${synonymNS}"`);
-      dbgFuzzy(`└─── resolved in ${Date.now() - startTime}ms`);
-      return {
-        command: prefixCommands.get(synonymNS) as any,
-        name: synonymNS,
-        confidence: 0.93,
-        method: 'compound-synonym'
-      };
-    }
-  }
-
-  // phase 4: check slash commands by name — only if prefix doesn't have it
-  if (slashCommands?.has(inputLower) && !prefixCommands.has(inputLower)) {
-    dbgFuzzy(`│ ✅ SLASH EXACT: "${inputLower}"`);
-    dbgFuzzy(`└─── resolved in ${Date.now() - startTime}ms`);
-    return {
-      command: slashCommands.get(inputLower) as any,
-      name: inputLower,
-      confidence: 0.98,
-      method: 'slash-name',
-      isSlash: true
-    };
-  }
-
-  // phase 5: full fuzzy scoring on prefix commands
-  const candidates = [];
-  for (const [name, cmd] of prefixCommands) {
-    const nameLower = name.toLowerCase();
-    const scores = {
-      levenshtein: levenshteinSimilarity(inputLower, nameLower),
-      damerau: damerauSimilarity(inputLower, nameLower),
-      jaroWinkler: jaroWinklerSimilarity(inputLower, nameLower),
-      ngram: ngramSimilarity(inputLower, nameLower, 2),
-      trigram: ngramSimilarity(inputLower, nameLower, 3),
-      subsequence: subsequenceScore(inputLower, nameLower),
-      prefix: prefixScore(inputLower, nameLower),
-      contains: containsScore(inputLower, nameLower)
-    };
-    let compositeScore = scores.levenshtein * 0.15 + scores.damerau * 0.15 + scores.jaroWinkler * 0.20 + scores.ngram * 0.10 + scores.trigram * 0.10 + scores.subsequence * 0.10 + scores.prefix * 0.10 + scores.contains * 0.10;
-    if (nameLower.startsWith(inputLower) && inputLower.length >= 2) compositeScore = Math.min(1.0, compositeScore + 0.15);
-    if ((cmd.description || '').toLowerCase().includes(inputLower) && inputLower.length >= 3) compositeScore = Math.min(1.0, compositeScore + 0.08);
-    if (Array.isArray(cmd.aliases)) {
-      for (const alias of cmd.aliases) {
-        if (alias.toLowerCase() === inputLower) {
-          compositeScore = 1.0;
-          break;
-        }
-        const aliasSim = Math.max(levenshteinSimilarity(inputLower, alias.toLowerCase()), jaroWinklerSimilarity(inputLower, alias.toLowerCase()));
-        if (aliasSim > compositeScore) compositeScore = Math.min(1.0, aliasSim + 0.05);
-      }
-    }
-    candidates.push({
-      name: nameLower,
-      command: cmd,
-      compositeScore,
-      scores
-    });
-  }
-  candidates.sort((a: any, b: any) => b.compositeScore - a.compositeScore);
-  dbgFuzzy(`│ ┌─── top 3:`);
-  for (let i = 0; i < Math.min(3, candidates.length); i++) {
-    const c = candidates[i];
-    const bar = '█'.repeat(Math.round(c.compositeScore * 20)).padEnd(20, '░');
-    dbgFuzzy(`│ │ ${i + 1}. "${c.name}" [${bar}] ${(c.compositeScore * 100).toFixed(1)}%`);
-  }
-  dbgFuzzy(`│ └───`);
-  const best = candidates[0];
-  if (!best || best.compositeScore < 0.35) {
-    dbgFuzzy(`│ ❌ no match above threshold`);
-    dbgFuzzy(`└─── resolved in ${Date.now() - startTime}ms`);
-    return null;
-  }
-  dbgFuzzy(`│ ✅ FUZZY: "${inputLower}" → "${best.name}" (${(best.compositeScore * 100).toFixed(1)}%)`);
-  dbgFuzzy(`└─── resolved in ${Date.now() - startTime}ms`);
-  return {
-    command: best.command,
-    name: best.name,
-    confidence: best.compositeScore,
-    method: best.compositeScore >= 0.8 ? 'fuzzy-high' : best.compositeScore >= 0.5 ? 'fuzzy-medium' : 'fuzzy-low',
-    autocorrected: inputLower !== best.name
-  };
+export interface ReplyPayload {
+  content?: string;
+  embeds?: ReturnType<typeof createPlainEmbed>[];
+  components?: unknown[];
+  flags?: number;
+  ephemeral?: boolean;
 }
 
-// ============================================================================
-//  FAKE INTERACTION ADAPTER — lets slash commands run from a message context
-//  translates all interaction.reply/editReply/deferReply/options to message ops
-// ============================================================================
-function createFakeInteraction(message: any, client: any, subcommand: any, options: Record<string, any> = {}) {
-  let replyMsg: any = null;
+export interface AgentMentionsHandle {
+  users?: Collection<string, User> | Map<string, User>;
+  members?: Collection<string, GuildMember> | Map<string, GuildMember>;
+  channels?: Collection<string, Channel> | Map<string, Channel>;
+  roles?: Collection<string, Role> | Map<string, Role>;
+}
+
+export interface AgentContext {
+  id: string;
+  user: User;
+  member: GuildMember | null;
+  guild: Guild | null;
+  channel: TextBasedChannel | null;
+  mentions?: AgentMentionsHandle;
+  sourceMessage?: Message;
+  sourceInteraction?: ChatInputCommandInteraction;
+  sendTyping?: () => Promise<void>;
+  reply: (payload: ReplyPayload | string) => Promise<Message | null>;
+  editReply: (payload: ReplyPayload | string) => Promise<Message | null>;
+  followUp: (payload: ReplyPayload | string) => Promise<Message | null>;
+}
+
+export interface AgentExecutionOptions {
+  interpretOptions?: InterpretOptions;
+}
+
+export interface AgentExecutionSummary {
+  handled: boolean;
+  interpretResult: InterpretResult;
+  executedCommands: string[];
+  deniedCommands: string[];
+  failedCommands: string[];
+}
+
+export interface ResolvedExecutable {
+  kind: 'prefix' | 'slash';
+  name: string;
+  subcommand: string | null;
+  subcommandGroup: string | null;
+  prefixCommand?: PrefixCommandEntry;
+  slashCommand?: SlashCommandEntry;
+  autocorrected: boolean;
+}
+
+export interface FakeInteractionOptionsAdapter {
+  getSubcommand: (required?: boolean) => string | null;
+  getSubcommandGroup: (required?: boolean) => string | null;
+  getString: (name: string, required?: boolean) => string | null;
+  getBoolean: (name: string, required?: boolean) => boolean | null;
+  getInteger: (name: string, required?: boolean) => number | null;
+  getNumber: (name: string, required?: boolean) => number | null;
+  getUser: (name: string, required?: boolean) => User | null;
+  getMember: (name: string) => GuildMember | null;
+  getChannel: (name: string, required?: boolean) => Channel | null;
+  getRole: (name: string, required?: boolean) => Role | null;
+  getMentionable: (name: string, required?: boolean) => User | GuildMember | Role | null;
+}
+
+export interface FakeInteraction {
+  id: string;
+  commandName: string;
+  user: User;
+  member: GuildMember | null;
+  guild: Guild | null;
+  guildId: string | null;
+  channel: TextBasedChannel | null;
+  channelId: string | null;
+  client: ExtendedClient;
+  memberPermissions: PermissionsBitField | null;
+  readonly deferred: boolean;
+  readonly replied: boolean;
+  options: FakeInteractionOptionsAdapter;
+  isChatInputCommand: () => boolean;
+  isCommand: () => boolean;
+  isButton: () => boolean;
+  isRepliable: () => boolean;
+  deferReply: (opts?: { ephemeral?: boolean; flags?: number }) => Promise<void>;
+  reply: (data: ReplyPayload | string) => Promise<Message | null>;
+  editReply: (data: ReplyPayload | string) => Promise<Message | null>;
+  deleteReply: () => Promise<void>;
+  followUp: (data: ReplyPayload | string) => Promise<Message | null>;
+  fetchReply: () => Promise<Message | null>;
+}
+
+interface RawOptionDef {
+  name: string;
+  type: ApplicationCommandOptionType;
+  options?: RawOptionDef[];
+}
+
+function formatErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function getDiscordErrorCode(error: unknown): number | undefined {
+  if (typeof error === 'object' && error !== null && 'code' in error) {
+    const code = (error as { code?: unknown }).code;
+    return typeof code === 'number' ? code : undefined;
+  }
+  return undefined;
+}
+
+function isBenignDiscordCode(code: number | undefined): boolean {
+  return code === 10008 || code === 10062 || code === 50001 || code === 50007 || code === 50013;
+}
+
+function normalizePayload(data: ReplyPayload | string): ReplyPayload {
+  if (typeof data === 'string') {
+    return { content: data };
+  }
+  const cloned: ReplyPayload = { ...data };
+  delete cloned.ephemeral;
+  delete cloned.flags;
+  return cloned;
+}
+
+// extracts a snowflake id from <@123>, <@!123>, <#123>, <@&123>, or raw 17-20 digit strings
+function extractSnowflakeId(raw: string): string | null {
+  const mentionMatch = /^<(?:@!?|#|@&)(\d{17,20})>$/.exec(raw.trim());
+  if (mentionMatch?.[1] !== undefined) {
+    return mentionMatch[1];
+  }
+  const rawMatch = /^(\d{17,20})$/.exec(raw.trim());
+  if (rawMatch?.[1] !== undefined) {
+    return rawMatch[1];
+  }
+  return null;
+}
+
+// checks whether an object already resembles a discord.js User instance
+function isUserLike(value: unknown): value is User {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+  const record = value as Record<string, unknown>;
+  return typeof record.id === 'string' && typeof record.username === 'string';
+}
+
+function isChannelLike(value: unknown): value is Channel {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+  const record = value as Record<string, unknown>;
+  return typeof record.id === 'string' && typeof record.isTextBased === 'function';
+}
+
+function isRoleLike(value: unknown): value is Role {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+  const record = value as Record<string, unknown>;
+  return (
+    typeof record.id === 'string' &&
+    typeof record.name === 'string' &&
+    typeof record.position === 'number'
+  );
+}
+
+// synchronously resolves a User from mentions, guild members, or client user cache
+function resolveUserSync(
+  rawValue: unknown,
+  context: {
+    guild?: Guild | null;
+    client?: ExtendedClient;
+    mentions?: AgentMentionsHandle;
+  },
+): User | null {
+  if (isUserLike(rawValue)) {
+    return rawValue;
+  }
+  if (typeof rawValue !== 'string' || rawValue.trim().length === 0) {
+    return null;
+  }
+
+  const trimmed = rawValue.trim();
+  const id = extractSnowflakeId(trimmed);
+  const botId = context.client?.user?.id;
+
+  if (id !== null) {
+    const mentioned = context.mentions?.users?.get(id);
+    if (mentioned !== undefined) return mentioned;
+
+    const partialClient: Partial<ExtendedClient> | undefined = context.client;
+    const cachedUser = partialClient?.users?.cache.get(id);
+    if (cachedUser !== undefined) return cachedUser;
+
+    const partialGuild: Partial<Guild> | undefined = context.guild ?? undefined;
+    const cachedMember = partialGuild?.members?.cache.get(id);
+    if (cachedMember !== undefined) return cachedMember.user;
+
+    return null;
+  }
+
+  const normalizedName = trimmed.replace(/^@/, '').toLowerCase();
+  if (context.mentions?.users !== undefined) {
+    for (const user of context.mentions.users.values()) {
+      if (user.id === botId) continue;
+      if (
+        user.username.toLowerCase() === normalizedName ||
+        user.tag.toLowerCase() === normalizedName ||
+        user.displayName.toLowerCase() === normalizedName
+      ) {
+        return user;
+      }
+    }
+  }
+
+  const partialClient: Partial<ExtendedClient> | undefined = context.client;
+  if (partialClient?.users !== undefined) {
+    for (const user of partialClient.users.cache.values()) {
+      if (
+        user.username.toLowerCase() === normalizedName ||
+        user.tag.toLowerCase() === normalizedName
+      ) {
+        return user;
+      }
+    }
+  }
+
+  return null;
+}
+
+// asynchronously resolves a User from mentions, cache, or client.users.fetch(id)
+export async function resolveUserOption(
+  rawValue: unknown,
+  context: {
+    guild?: Guild | null;
+    client?: ExtendedClient;
+    mentions?: AgentMentionsHandle;
+  },
+): Promise<User | null> {
+  const syncResult = resolveUserSync(rawValue, context);
+  if (syncResult !== null) {
+    return syncResult;
+  }
+
+  if (typeof rawValue !== 'string') {
+    return null;
+  }
+
+  const id = extractSnowflakeId(rawValue);
+  const partialClient: Partial<ExtendedClient> | undefined = context.client;
+  if (id === null || partialClient?.users === undefined) {
+    return null;
+  }
+
+  try {
+    return await partialClient.users.fetch(id);
+  } catch (error: unknown) {
+    logger.warn(`[AIAgent] failed to fetch user "${id}": ${formatErrorMessage(error)}`);
+    return null;
+  }
+}
+
+function resolveChannelSync(
+  rawValue: unknown,
+  context: {
+    guild?: Guild | null;
+    mentions?: AgentMentionsHandle;
+  },
+): Channel | null {
+  if (isChannelLike(rawValue)) {
+    return rawValue;
+  }
+  if (typeof rawValue !== 'string' || rawValue.trim().length === 0) {
+    return null;
+  }
+
+  const id = extractSnowflakeId(rawValue);
+  const partialGuild: Partial<Guild> | undefined = context.guild ?? undefined;
+  if (id !== null) {
+    const mentioned = context.mentions?.channels?.get(id);
+    if (mentioned !== undefined) return mentioned;
+
+    const cached = partialGuild?.channels?.cache.get(id);
+    if (cached !== undefined) return cached;
+  }
+
+  const cleanName = rawValue.trim().replace(/^#/, '').toLowerCase();
+  if (partialGuild?.channels !== undefined) {
+    for (const ch of partialGuild.channels.cache.values()) {
+      if ('name' in ch && typeof ch.name === 'string' && ch.name.toLowerCase() === cleanName) {
+        return ch;
+      }
+    }
+  }
+  return null;
+}
+
+async function resolveChannelOption(
+  rawValue: unknown,
+  context: {
+    guild?: Guild | null;
+    mentions?: AgentMentionsHandle;
+  },
+): Promise<Channel | null> {
+  const syncResult = resolveChannelSync(rawValue, context);
+  if (syncResult !== null) {
+    return syncResult;
+  }
+  if (typeof rawValue !== 'string') {
+    return null;
+  }
+  const id = extractSnowflakeId(rawValue);
+  const partialGuild: Partial<Guild> | undefined = context.guild ?? undefined;
+  if (id === null || partialGuild?.channels === undefined) {
+    return null;
+  }
+  try {
+    return await partialGuild.channels.fetch(id);
+  } catch (error: unknown) {
+    logger.warn(`[AIAgent] failed to fetch channel "${id}": ${formatErrorMessage(error)}`);
+    return null;
+  }
+}
+
+function resolveRoleSync(
+  rawValue: unknown,
+  context: {
+    guild?: Guild | null;
+    mentions?: AgentMentionsHandle;
+  },
+): Role | null {
+  if (isRoleLike(rawValue)) {
+    return rawValue;
+  }
+  if (typeof rawValue !== 'string' || rawValue.trim().length === 0) {
+    return null;
+  }
+  const id = extractSnowflakeId(rawValue);
+  const partialGuild: Partial<Guild> | undefined = context.guild ?? undefined;
+  if (id !== null) {
+    const mentioned = context.mentions?.roles?.get(id);
+    if (mentioned !== undefined) return mentioned;
+
+    const cached = partialGuild?.roles?.cache.get(id);
+    if (cached !== undefined) return cached;
+  }
+  const cleanName = rawValue.trim().replace(/^@/, '').toLowerCase();
+  if (partialGuild?.roles !== undefined) {
+    for (const role of partialGuild.roles.cache.values()) {
+      if (role.name.toLowerCase() === cleanName) {
+        return role;
+      }
+    }
+  }
+  return null;
+}
+
+async function resolveRoleOption(
+  rawValue: unknown,
+  context: {
+    guild?: Guild | null;
+    mentions?: AgentMentionsHandle;
+  },
+): Promise<Role | null> {
+  const syncResult = resolveRoleSync(rawValue, context);
+  if (syncResult !== null) {
+    return syncResult;
+  }
+  if (typeof rawValue !== 'string') {
+    return null;
+  }
+  const id = extractSnowflakeId(rawValue);
+  const partialGuild: Partial<Guild> | undefined = context.guild ?? undefined;
+  if (id === null || partialGuild?.roles === undefined) {
+    return null;
+  }
+  try {
+    return await partialGuild.roles.fetch(id);
+  } catch (error: unknown) {
+    logger.warn(`[AIAgent] failed to fetch role "${id}": ${formatErrorMessage(error)}`);
+    return null;
+  }
+}
+
+// builds a discord-compatible fake interaction for executing slash commands from natural language
+export function createFakeInteraction(
+  source: AgentContext | Message,
+  client: ExtendedClient,
+  subcommand: string | null,
+  optionsMap: Record<string, unknown> = {},
+  subcommandGroup: string | null = null,
+  commandName = '',
+): FakeInteraction {
+  const isContextObj = 'reply' in source && 'user' in source && !('author' in source);
+  const ctx: AgentContext = isContextObj
+    ? source
+    : createMessageAgentContext(source);
+
+  let replyMsg: Message | null = null;
   let deferred = false;
   let replied = false;
-  const fakeInteraction = {
-    // core properties
-    user: message.author,
-    member: message.member,
-    guild: message.guild,
-    guildId: message.guild?.id || null,
-    channel: message.channel,
-    channelId: message.channel.id,
-    client: client,
-    id: message.id,
-    memberPermissions: message.member?.permissions || null,
-    // state tracking
-    get deferred() {
+
+  const lookupContext = {
+    guild: ctx.guild,
+    client,
+    mentions: ctx.mentions,
+  };
+
+  const optionsAdapter: FakeInteractionOptionsAdapter = {
+    getSubcommand: (required?: boolean): string | null => {
+      if (subcommand === null && required === true) {
+        throw new Error('Missing required subcommand.');
+      }
+      return subcommand;
+    },
+    getSubcommandGroup: (required?: boolean): string | null => {
+      if (subcommandGroup === null && required === true) {
+        throw new Error('Missing required subcommand group.');
+      }
+      return subcommandGroup;
+    },
+    getString: (name: string, required?: boolean): string | null => {
+      const val = optionsMap[name];
+      if (val === undefined || val === null) {
+        if (required === true) {
+          throw new Error(`Missing required string option "${name}".`);
+        }
+        return null;
+      }
+      return typeof val === 'string'
+        ? val
+        : typeof val === 'number' || typeof val === 'boolean' || typeof val === 'bigint'
+          ? String(val)
+          : null;
+    },
+    getBoolean: (name: string, required?: boolean): boolean | null => {
+      const val = optionsMap[name];
+      if (val === undefined || val === null) {
+        if (required === true) {
+          throw new Error(`Missing required boolean option "${name}".`);
+        }
+        return null;
+      }
+      if (typeof val === 'boolean') return val;
+      if (typeof val === 'string') {
+        const lower = val.trim().toLowerCase();
+        if (['true', 'on', 'yes', 'enable', 'enabled', '1'].includes(lower)) return true;
+        if (['false', 'off', 'no', 'disable', 'disabled', '0'].includes(lower)) return false;
+      }
+      return Boolean(val);
+    },
+    getInteger: (name: string, required?: boolean): number | null => {
+      const val = optionsMap[name];
+      if (val === undefined || val === null) {
+        if (required === true) {
+          throw new Error(`Missing required integer option "${name}".`);
+        }
+        return null;
+      }
+      const parsed =
+        typeof val === 'number'
+          ? Math.trunc(val)
+          : typeof val === 'string'
+            ? Number.parseInt(val, 10)
+            : Number.NaN;
+      return Number.isNaN(parsed) ? null : parsed;
+    },
+    getNumber: (name: string, required?: boolean): number | null => {
+      const val = optionsMap[name];
+      if (val === undefined || val === null) {
+        if (required === true) {
+          throw new Error(`Missing required number option "${name}".`);
+        }
+        return null;
+      }
+      const parsed =
+        typeof val === 'number'
+          ? val
+          : typeof val === 'string'
+            ? Number.parseFloat(val)
+            : Number.NaN;
+      return Number.isNaN(parsed) ? null : parsed;
+    },
+    getUser: (name: string, required?: boolean): User | null => {
+      const val = optionsMap[name];
+      const user = resolveUserSync(val, lookupContext);
+      if (user === null && required === true) {
+        throw new Error(`Missing required user option "${name}".`);
+      }
+      return user;
+    },
+    getMember: (name: string): GuildMember | null => {
+      const user = resolveUserSync(optionsMap[name], lookupContext);
+      if (user === null || ctx.guild === null) {
+        return null;
+      }
+      return ctx.guild.members.cache.get(user.id) ?? null;
+    },
+    getChannel: (name: string, required?: boolean): Channel | null => {
+      const channel = resolveChannelSync(optionsMap[name], lookupContext);
+      if (channel === null && required === true) {
+        throw new Error(`Missing required channel option "${name}".`);
+      }
+      return channel;
+    },
+    getRole: (name: string, required?: boolean): Role | null => {
+      const role = resolveRoleSync(optionsMap[name], lookupContext);
+      if (role === null && required === true) {
+        throw new Error(`Missing required role option "${name}".`);
+      }
+      return role;
+    },
+    getMentionable: (name: string, required?: boolean): User | GuildMember | Role | null => {
+      const raw = optionsMap[name];
+      const role = resolveRoleSync(raw, lookupContext);
+      if (role !== null) return role;
+      const user = resolveUserSync(raw, lookupContext);
+      if (user !== null) return user;
+      if (required === true) {
+        throw new Error(`Missing required mentionable option "${name}".`);
+      }
+      return null;
+    },
+  };
+
+  return {
+    id: ctx.id,
+    commandName,
+    user: ctx.user,
+    member: ctx.member,
+    guild: ctx.guild,
+    guildId: ctx.guild?.id ?? null,
+    channel: ctx.channel,
+    channelId: ctx.channel?.id ?? null,
+    client,
+    memberPermissions: ctx.member?.permissions ?? null,
+    get deferred(): boolean {
       return deferred;
     },
-    get replied() {
+    get replied(): boolean {
       return replied;
     },
-    // options adapter — returns values from the options map
-    options: {
-      getSubcommand: () => subcommand,
-      getString: (name: any) => options[name] || null,
-      getBoolean: (name: any) => options[name] !== undefined ? options[name] : null,
-      getUser: (name: any) => options[name] || null,
-      getInteger: (name: any) => options[name] !== undefined ? parseInt(options[name]) : null,
-      getNumber: (name: any) => options[name] !== undefined ? parseFloat(options[name]) : null
-    },
-    // reply methods
-    deferReply: async (opts: any) => {
+    options: optionsAdapter,
+    isChatInputCommand: () => true,
+    isCommand: () => true,
+    isButton: () => false,
+    isRepliable: () => true,
+    deferReply: async () => {
       deferred = true;
-      dbgSlash(`deferReply called`);
-      replyMsg = await message.reply({
-        content: '⏳ Processing...'
-      }).catch(() => null);
-    },
-    reply: async (data: any) => {
-      replied = true;
-      dbgSlash(`reply called`);
-      if (typeof data === 'string') data = {
-        content: data
-      };
-      // strip ephemeral flag since we're using messages
-      delete data.ephemeral;
-      delete data.flags;
-      if (replyMsg) {
-        return await replyMsg.edit(data).catch(() => message.reply(data));
+      if (ctx.sourceInteraction !== undefined) {
+        return;
       }
-      replyMsg = await message.reply(data).catch(() => null);
+      try {
+        replyMsg = await ctx.reply({ content: 'Processing...' });
+      } catch (error: unknown) {
+        logger.warn(`[AIAgent] fakeInteraction.deferReply failed: ${formatErrorMessage(error)}`);
+      }
+    },
+    reply: async (data: ReplyPayload | string) => {
+      replied = true;
+      const normalized = normalizePayload(data);
+      if (replyMsg !== null) {
+        try {
+          return await replyMsg.edit(normalized as unknown as MessageEditOptions);
+        } catch (error: unknown) {
+          logger.warn(`[AIAgent] fakeInteraction.reply edit failed: ${formatErrorMessage(error)}`);
+        }
+      }
+      replyMsg = await ctx.reply(normalized);
       return replyMsg;
     },
-    editReply: async (data: any) => {
-      dbgSlash(`editReply called`);
-      if (typeof data === 'string') data = {
-        content: data
-      };
-      delete data.ephemeral;
-      delete data.flags;
-      if (replyMsg) {
-        return await replyMsg.edit(data).catch(() => message.channel.send(data));
+    editReply: async (data: ReplyPayload | string) => {
+      replied = true;
+      const normalized = normalizePayload(data);
+      if (replyMsg !== null) {
+        try {
+          return await replyMsg.edit(normalized as unknown as MessageEditOptions);
+        } catch (error: unknown) {
+          logger.warn(`[AIAgent] fakeInteraction.editReply edit failed: ${formatErrorMessage(error)}`);
+        }
       }
-      replyMsg = await message.reply(data).catch(() => null);
+      replyMsg = await ctx.editReply(normalized);
       return replyMsg;
     },
     deleteReply: async () => {
-      if (replyMsg) await replyMsg.delete().catch(() => {});
+      if (replyMsg === null) return;
+      try {
+        await replyMsg.delete();
+      } catch (error: unknown) {
+        const code = getDiscordErrorCode(error);
+        if (!isBenignDiscordCode(code)) {
+          logger.error(`[AIAgent] fakeInteraction.deleteReply failed: ${formatErrorMessage(error)}`);
+        } else {
+          logger.warn(`[AIAgent] fakeInteraction.deleteReply skipped (${String(code)}): ${formatErrorMessage(error)}`);
+        }
+      }
     },
-    followUp: async (data: any) => {
-      if (typeof data === 'string') data = {
-        content: data
-      };
-      delete data.ephemeral;
-      return await message.channel.send(data).catch(() => null);
+    followUp: async (data: ReplyPayload | string) => {
+      return ctx.followUp(normalizePayload(data));
     },
-    fetchReply: async () => replyMsg
-
-    // for music: voice channel resolution uses interaction.user.id
-    // and interaction.guild.members.cache.get(interaction.user.id)
+    fetchReply: () => Promise.resolve(replyMsg),
   };
-  return fakeInteraction;
 }
 
-// ============================================================================
-//  ARG AUTOCORRECTOR
-// ============================================================================
-function autocorrectArgs(commandName: any, args: any, message: any) {
-  const corrected = [...args];
-  const mentionedUsers = [...message.mentions.users.values()].filter((u: any) => u.id !== message.client.user.id);
-  dbgExec(`│ ┌─── autocorrect args for "${commandName}"`);
-  dbgExec(`│ │ raw args: [${corrected.map((a: any) => `"${a}"`).join(', ')}]`);
-  const needsUserFirst = ['ban', 'kick', 'timeout', 'untimeout', 'warn', 'purgeuser', 'pay', 'wife', 'avatar', 'ship', 'whois', 'tempban'];
-  if (needsUserFirst.includes(commandName) && corrected.length > 0) {
-    const firstArg = corrected[0];
-    const isMention = /^<@!?\d+>$/.test(firstArg);
-    if (!isMention && mentionedUsers.length > 0) {
-      const matchedUser = mentionedUsers.find(u => {
-        const lower = firstArg.toLowerCase().replace(/^@/, '');
-        return u.username.toLowerCase() === lower || u.tag?.toLowerCase() === lower || u.displayName?.toLowerCase() === lower;
-      }) as any;
-      if (matchedUser) corrected[0] = `<@${matchedUser.id}>`;else if (mentionedUsers.length === 1) corrected[0] = `<@${mentionedUsers[0].id}>`;
-    }
+// converts user display names/usernames in string arguments into <@id> mentions when unambiguous
+function resolveUserMentionsInArg(argStr: string, context: AgentContext, client: ExtendedClient): string {
+  const mentionedUsers = context.mentions?.users;
+  if (mentionedUsers === undefined || mentionedUsers.size === 0) {
+    return argStr;
   }
-  const needsNumber = ['clear', 'slots', 'cf'];
-  if (needsNumber.includes(commandName) && corrected.length > 0) {
-    for (let i = 0; i < corrected.length; i++) {
-      const numMatch = corrected[i].match(/\d+/);
-      if (numMatch && corrected[i] !== numMatch[0]) corrected[i] = numMatch[0];
-    }
-  }
-  if (commandName === 'timeout') {
-    for (let i = 0; i < corrected.length; i++) {
-      const durMatch = corrected[i].match(/^(\d+)\s*(s|sec|seconds?|m|min|minutes?|h|hr|hours?|d|day|days?)$/i);
-      if (durMatch) {
-        const unitMap = {
-          s: 's',
-          sec: 's',
-          second: 's',
-          seconds: 's',
-          m: 'm',
-          min: 'm',
-          minute: 'm',
-          minutes: 'm',
-          h: 'h',
-          hr: 'h',
-          hour: 'h',
-          hours: 'h',
-          d: 'd',
-          day: 'd',
-          days: 'd'
-        };
-        corrected[i] = `${durMatch[1]}${unitMap[durMatch[2].toLowerCase() as keyof typeof unitMap] || 'm'}`;
+
+  let updated = argStr;
+  const botId = client.user?.id;
+  for (const [id, user] of mentionedUsers.entries()) {
+    if (id === botId) continue;
+    const candidates = [user.username, user.tag, user.displayName].filter(
+      (value): value is string => typeof value === 'string' && value.length > 0,
+    );
+    for (const pattern of candidates) {
+      if (updated.toLowerCase().includes(pattern.toLowerCase())) {
+        const escaped = pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        updated = updated.replace(new RegExp(escaped, 'gi'), `<@${id}>`);
       }
     }
   }
-  dbgExec(`│ │ final args: [${corrected.map((a: any) => `"${a}"`).join(', ')}]`);
-  dbgExec(`│ └───`);
+  return updated;
+}
+
+function autocorrectPrefixArgs(
+  commandName: string,
+  args: string[],
+  context: AgentContext,
+  client: ExtendedClient,
+): string[] {
+  const corrected = [...args];
+  const botId = client.user?.id;
+  const mentionedUsers = context.mentions?.users !== undefined
+    ? [...context.mentions.users.values()].filter((user) => user.id !== botId)
+    : [];
+
+  const needsUserFirst = new Set([
+    'ban',
+    'kick',
+    'timeout',
+    'untimeout',
+    'warn',
+    'purgeuser',
+    'pay',
+    'wife',
+    'avatar',
+    'ship',
+    'whois',
+    'tempban',
+  ]);
+
+  if (needsUserFirst.has(commandName) && corrected.length > 0) {
+    const firstArg = corrected[0] ?? '';
+    if (!/^<@!?\d+>$/.test(firstArg) && mentionedUsers.length > 0) {
+      const normalized = firstArg.toLowerCase().replace(/^@/, '');
+      const matched = mentionedUsers.find(
+        (user) =>
+          user.username.toLowerCase() === normalized ||
+          user.tag.toLowerCase() === normalized ||
+          user.displayName.toLowerCase() === normalized,
+      );
+      if (matched !== undefined) {
+        corrected[0] = `<@${matched.id}>`;
+      } else if (mentionedUsers.length === 1) {
+        corrected[0] = `<@${mentionedUsers[0].id}>`;
+      }
+    }
+  }
+
+  const needsNumber = new Set(['clear', 'slots', 'cf']);
+  if (needsNumber.has(commandName)) {
+    for (let i = 0; i < corrected.length; i++) {
+      const item = corrected[i];
+      if (item.length === 0) continue;
+      const numMatch = /\d+/.exec(item);
+      if (numMatch?.[0] !== undefined && item !== numMatch[0]) {
+        corrected[i] = numMatch[0];
+      }
+    }
+  }
+
+  if (commandName === 'timeout') {
+    const unitMap: Record<string, string | undefined> = {
+      s: 's',
+      sec: 's',
+      second: 's',
+      seconds: 's',
+      m: 'm',
+      min: 'm',
+      minute: 'm',
+      minutes: 'm',
+      h: 'h',
+      hr: 'h',
+      hour: 'h',
+      hours: 'h',
+      d: 'd',
+      day: 'd',
+      days: 'd',
+    };
+    for (let i = 0; i < corrected.length; i++) {
+      const item = corrected[i];
+      if (item.length === 0) continue;
+      const durMatch = /^(\d+)\s*(s|sec|seconds?|m|min|minutes?|h|hr|hours?|d|day|days?)$/i.exec(
+        item,
+      );
+      if (durMatch !== null) {
+        const unit = unitMap[durMatch[2].toLowerCase()] ?? 'm';
+        corrected[i] = `${durMatch[1]}${unit}`;
+      }
+    }
+  }
+
   return corrected;
 }
 
-// ============================================================================
-//  LLM INTERFACE
-// ============================================================================
-function buildSystemPrompt(client: any) {
-  const seen = new Set();
-  const names = [];
-  for (const [name] of client.prefixCommands) {
-    if (seen.has(name)) continue;
-    seen.add(name);
-    names.push(name);
-  }
-  return `you are a command parser for a discord bot. return ONLY a json array. no markdown, no text, no code blocks.
-each element: {"command":"name","args":["arg1"]}
-for slash commands with subcommands use: {"command":"slash:commandname:subcommand","args":["arg1"]}
-chat: [{"chat":"response"}] | error: [{"error":"msg"}]
-pass user mentions as-is (e.g. <@123>). durations: 5m,1h,1d.
+// extracts option definitions from slash command metadata (including subcommand groups) and maps positional args
+async function buildSlashOptionsMap(
+  command: SlashCommandEntry,
+  resolvedName: string,
+  subcommand: string | null,
+  subcommandGroup: string | null,
+  args: string[],
+  context: AgentContext,
+  client: ExtendedClient,
+): Promise<Record<string, unknown>> {
+  const optionsMap: Record<string, unknown> = {};
 
-IMPORTANT: ALWAYS try to map the user's request to a command. never respond with chat or error if a command could handle the request. if someone asks about a user, use whois. if they ask about the server, use server. you are a command executor, not an assistant.
-
-prefix commands: ${names.join(',')}
-
-slash commands with subcommands:
-- music: play <query>, queue, nowplaying, skip, stop, loop [mode], clear, disconnect
-- antiraid: status, toggle <true/false>, emergency, stats
-
-note: urlscan is a prefix command. use {"command":"urlscan","args":["url"]}.
-
-examples:
-"who is <@123>"→[{"command":"whois","args":["<@123>"]}]
-"who is this <@123> guy"→[{"command":"whois","args":["<@123>"]}]
-"check <@123>'s info"→[{"command":"whois","args":["<@123>"]}]
-"tell me about <@123>"→[{"command":"whois","args":["<@123>"]}]
-"play despacito"→[{"command":"slash:music:play","args":["despacito"]}]
-"skip the song"→[{"command":"slash:music:skip","args":[]}]
-"stop music"→[{"command":"slash:music:stop","args":[]}]
-"whats playing"→[{"command":"slash:music:nowplaying","args":[]}]
-"disconnect from vc"→[{"command":"slash:music:disconnect","args":[]}]
-"loop track"→[{"command":"slash:music:loop","args":["track"]}]
-"antiraid status"→[{"command":"slash:antiraid:status","args":[]}]
-"enable antiraid"→[{"command":"slash:antiraid:toggle","args":["true"]}]
-"emergency disable"→[{"command":"slash:antiraid:emergency","args":[]}]
-"scan this url https://example.com"→[{"command":"urlscan","args":["https://example.com"]}]
-"set a timer for 5 minutes to check oven"→[{"command":"timer","args":["5","minutes","check oven"]}]
-"remind me in 1 hour about meeting"→[{"command":"timer","args":["1","hours","meeting"]}]
-"ban @user spam"→[{"command":"ban","args":["@user","spam"]}]
-"kick @a and clear 20"→[{"command":"kick","args":["@a"]},{"command":"clear","args":["20"]}]
-"server info"→[{"command":"server","args":[]}]
-"hey"→[{"chat":"hey! what command do you need?"}]`;
-}
-async function callLLM(userMessage: any, client: any) {
-  const systemPrompt = buildSystemPrompt(client);
-  const conversation = [{
-    role: 'system',
-    content: systemPrompt
-  }, {
-    role: 'user',
-    content: userMessage
-  }];
-  dbgLLM(`sending request...`);
-  dbgLLM(`user message: "${userMessage}"`);
-  const startTime = Date.now();
-  const response = await axios.post('https://api.electronhub.ai/v1/chat/completions', {
-    model: 'gpt-4.1-nano',
-    messages: conversation,
-    temperature: 0.1
-  }, {
-    headers: {
-      'Authorization': `Bearer ${API_KEY}`,
-      'Content-Type': 'application/json'
-    },
-    timeout: 15000
-  });
-  const result = response.data.choices[0]?.message?.content;
-  dbgLLM(`response (${Date.now() - startTime}ms): ${result}`);
-  dbgLLM(`tokens: prompt=${response.data.usage?.prompt_tokens || '?'}, completion=${response.data.usage?.completion_tokens || '?'}`);
-  return result;
-}
-function parseLLMResponse(raw: any) {
-  if (!raw) return null;
-  let cleaned = raw.trim();
-
-  // strip markdown code blocks
-  if (cleaned.startsWith('```')) cleaned = cleaned.replace(/^```(?:json)?\n?/, '').replace(/\n?```$/, '');
-
-  // try direct parse first (works for most responses)
-  try {
-    const parsed = JSON.parse(cleaned);
-    return Array.isArray(parsed) ? parsed : [parsed];
-  } catch {
-    // parse failed, try to extract
+  if (resolvedName === 'music') {
+    if (subcommand === 'play') {
+      optionsMap.query = args.length > 0 ? args.join(' ') : null;
+      optionsMap.source = null;
+    } else if (subcommand === 'loop') {
+      optionsMap.mode = args[0] ?? null;
+    }
+    return optionsMap;
   }
 
-  // extract the first complete json array using bracket counting
-  const arrStart = cleaned.indexOf('[');
-  if (arrStart === -1) {
-    dbgErr(`failed to parse llm response (no array found): ${cleaned}`);
-    return null;
+  if (resolvedName === 'antiraid' && subcommand === 'toggle') {
+    const val = (args[0] ?? '').toLowerCase();
+    optionsMap.enabled = ['true', 'on', 'enable', 'yes'].includes(val);
+    return optionsMap;
   }
-  let depth = 0;
-  let arrEnd = -1;
-  for (let i = arrStart; i < cleaned.length; i++) {
-    if (cleaned[i] === '[') depth++;else if (cleaned[i] === ']') {
-      depth--;
-      if (depth === 0) {
-        arrEnd = i;
+
+  const rawData =
+    typeof command.data.toJSON === 'function'
+      ? command.data.toJSON()
+      : (command.data as Record<string, unknown>);
+  const rawOptions = Array.isArray(rawData.options)
+    ? (rawData.options as RawOptionDef[])
+    : [];
+
+  let optionDefs: RawOptionDef[] = [];
+
+  if (subcommandGroup !== null && subcommand !== null) {
+    const groupDef = rawOptions.find(
+      (opt) => opt.type === ApplicationCommandOptionType.SubcommandGroup && opt.name === subcommandGroup,
+    );
+    const subDef = groupDef?.options?.find(
+      (opt) => opt.type === ApplicationCommandOptionType.Subcommand && opt.name === subcommand,
+    );
+    if (subDef?.options !== undefined) {
+      optionDefs = subDef.options;
+    }
+  } else if (subcommand !== null) {
+    const subDef = rawOptions.find(
+      (opt) => opt.type === ApplicationCommandOptionType.Subcommand && opt.name === subcommand,
+    );
+    if (subDef?.options !== undefined) {
+      optionDefs = subDef.options;
+    }
+  } else {
+    optionDefs = rawOptions.filter(
+      (opt) =>
+        opt.type !== ApplicationCommandOptionType.Subcommand &&
+        opt.type !== ApplicationCommandOptionType.SubcommandGroup,
+    );
+  }
+
+  const lookupContext = {
+    guild: context.guild,
+    client,
+    mentions: context.mentions,
+  };
+
+  for (let i = 0; i < optionDefs.length && i < args.length; i++) {
+    const opt = optionDefs[i];
+    const rawVal = args[i];
+    if (rawVal.length === 0) continue;
+
+    switch (opt.type) {
+      case ApplicationCommandOptionType.Integer: {
+        optionsMap[opt.name] = Number.parseInt(rawVal, 10);
+        break;
+      }
+      case ApplicationCommandOptionType.Number: {
+        optionsMap[opt.name] = Number.parseFloat(rawVal);
+        break;
+      }
+      case ApplicationCommandOptionType.Boolean: {
+        const lower = rawVal.trim().toLowerCase();
+        optionsMap[opt.name] = ['true', 'on', 'yes', 'enable', 'enabled', '1'].includes(lower);
+        break;
+      }
+      case ApplicationCommandOptionType.User: {
+        const resolvedUser = await resolveUserOption(rawVal, lookupContext);
+        optionsMap[opt.name] = resolvedUser ?? rawVal;
+        break;
+      }
+      case ApplicationCommandOptionType.Channel: {
+        const resolvedChannel = await resolveChannelOption(rawVal, lookupContext);
+        optionsMap[opt.name] = resolvedChannel ?? rawVal;
+        break;
+      }
+      case ApplicationCommandOptionType.Role: {
+        const resolvedRole = await resolveRoleOption(rawVal, lookupContext);
+        optionsMap[opt.name] = resolvedRole ?? rawVal;
+        break;
+      }
+      case ApplicationCommandOptionType.Mentionable: {
+        const resolvedRole = await resolveRoleOption(rawVal, lookupContext);
+        if (resolvedRole !== null) {
+          optionsMap[opt.name] = resolvedRole;
+        } else {
+          const resolvedUser = await resolveUserOption(rawVal, lookupContext);
+          optionsMap[opt.name] = resolvedUser ?? rawVal;
+        }
+        break;
+      }
+      default: {
+        if (i === optionDefs.length - 1 && args.length > optionDefs.length) {
+          optionsMap[opt.name] = args.slice(i).join(' ');
+        } else {
+          optionsMap[opt.name] = rawVal;
+        }
         break;
       }
     }
   }
-  if (arrEnd === -1) {
-    dbgErr(`failed to parse llm response (incomplete array): ${cleaned}`);
-    return null;
-  }
-  const extracted = cleaned.substring(arrStart, arrEnd + 1);
-  if (extracted !== cleaned) dbgLLM(`extracted first json array from noisy response`);
-  try {
-    const parsed = JSON.parse(extracted);
-    return Array.isArray(parsed) ? parsed : [parsed];
-  } catch {
-    dbgErr(`failed to parse llm response: ${extracted}`);
-    return null;
-  }
-}
 
-// ============================================================================
-//  USER MENTION RESOLVER
-// ============================================================================
-function resolveUserMentions(argStr: any, message: any) {
-  const mentionedUsers = message.mentions.users;
-  if (mentionedUsers.size === 0) return argStr;
-  for (const [id, user] of mentionedUsers) {
-    if (id === message.client.user.id) continue;
-    for (const pattern of [user.username, user.tag, user.displayName].filter(Boolean)) {
-      if (argStr.toLowerCase().includes(pattern.toLowerCase())) {
-        argStr = argStr.replace(new RegExp(pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), `<@${id}>`);
-      }
-    }
-  }
-  return argStr;
-}
-
-// ============================================================================
-//  GENERIC SLASH OPTIONS MAPPER
-//  reads option definitions from command.data and maps positional args
-// ============================================================================
-function buildSlashOptionsMap(command: any, resolvedName: any, subcommand: any, args: any) {
-  const optionsMap: Record<string, any> = {};
-
-  // explicit overrides for commands where we know the semantics
-  if (resolvedName === 'music') {
-    if (subcommand === 'play') {
-      optionsMap.query = args.join(' ') || null;
-      optionsMap.source = null;
-    }
-    if (subcommand === 'loop') optionsMap.mode = args[0] || null;
-    return optionsMap;
-  }
-  if (resolvedName === 'antiraid') {
-    if (subcommand === 'toggle') {
-      const val = (args[0] || '').toLowerCase();
-      optionsMap.enabled = val === 'true' || val === 'on' || val === 'enable' || val === 'yes';
-    }
-    return optionsMap;
-  }
-
-  // generic auto-mapping: read option definitions from command.data
-  try {
-    const cmdData = command.data;
-    if (!cmdData) return optionsMap;
-    let optionDefs = [];
-
-    // check if this is a subcommand-based command
-    if (subcommand && cmdData.options) {
-      // find the subcommand definition
-      // discord.js option types: 1=SUB_COMMAND, 2=SUB_COMMAND_GROUP, 3=STRING, 4=INTEGER, 5=BOOLEAN, 6=USER, 7=CHANNEL, 8=ROLE, 10=NUMBER
-      const subCmd = cmdData.options.find((o: any) => o.type === 1 && o.name === subcommand) as any;
-      if (subCmd && subCmd.options) optionDefs = subCmd.options;
-    } else if (cmdData.options) {
-      // top-level options (no subcommands)
-      optionDefs = cmdData.options.filter((o: any) => o.type !== 1 && o.type !== 2);
-    }
-    if (optionDefs.length === 0) return optionsMap;
-    dbgSlash(`auto-mapping ${args.length} arg(s) to ${optionDefs.length} option def(s): [${optionDefs.map((o: any) => o.name).join(', ')}]`);
-
-    // map positional args to option defs in order
-    for (let i = 0; i < optionDefs.length && i < args.length; i++) {
-      const opt = optionDefs[i];
-      const rawVal = args[i];
-      switch (opt.type) {
-        case 4: // INTEGER
-        case 10:
-          // NUMBER
-          optionsMap[opt.name] = parseFloat(rawVal);
-          break;
-        case 5:
-          // BOOLEAN
-          const boolVal = rawVal.toLowerCase();
-          optionsMap[opt.name] = boolVal === 'true' || boolVal === 'on' || boolVal === 'yes' || boolVal === 'enable';
-          break;
-        case 3: // STRING
-        default:
-          // if it's the last option def and there are remaining args, join them
-          if (i === optionDefs.length - 1 && args.length > optionDefs.length) {
-            optionsMap[opt.name] = args.slice(i).join(' ');
-          } else {
-            optionsMap[opt.name] = rawVal;
-          }
-          break;
-      }
-    }
-    dbgSlash(`mapped options: ${JSON.stringify(optionsMap)}`);
-  } catch (err: any) {
-    dbgErr(`options auto-map error: ${err.message}`);
-  }
   return optionsMap;
 }
 
-// ============================================================================
-//  MAIN HANDLER
-// ============================================================================
-async function handleAgentMessage(message: any, client: any) {
-  if (!AUTHORIZED_USER_IDS.includes(message.author.id)) return false;
-  const botMentionRegex = new RegExp(`<@!?${client.user.id}>`);
-  if (!botMentionRegex.test(message.content)) return false;
-  const userRequest = message.content.replace(botMentionRegex, '').trim();
-  if (!userRequest) {
-    await message.reply({
-      embeds: [new EmbedBuilder().setDescription('<a:eh:1342443037371928627> hey! tell me what you need and i\'ll run the commands for you~').setColor(0x5865f2)]
-    });
+// resolves an action command identifier to a concrete prefix or slash command in client collections
+export function resolveCommandTarget(
+  rawCommandName: string,
+  client: ExtendedClient,
+  catalog: CommandCatalogEntry[],
+): ResolvedExecutable | null {
+  const inputLower = rawCommandName.trim().toLowerCase();
+  if (inputLower.length === 0) {
+    return null;
+  }
+
+  // map interactive panel controls to their underlying slash or prefix panel handlers
+  if (inputLower === 'automod:panel' || inputLower === 'antiraid:panel') {
+    const [baseName = '', subName = ''] = inputLower.split(':');
+    const slashCmd = client.slashCommands.get(baseName);
+    if (slashCmd !== undefined) {
+      return {
+        kind: 'slash',
+        name: baseName,
+        subcommand: subName,
+        subcommandGroup: null,
+        slashCommand: slashCmd,
+        autocorrected: false,
+      };
+    }
+    const prefixCmd = client.prefixCommands.get(baseName);
+    if (prefixCmd !== undefined) {
+      return {
+        kind: 'prefix',
+        name: baseName,
+        subcommand: subName,
+        subcommandGroup: null,
+        prefixCommand: prefixCmd,
+        autocorrected: false,
+      };
+    }
+    return null;
+  }
+
+  // explicit slash:<command>(:<group>)?:<subcommand> syntax
+  if (inputLower.startsWith('slash:')) {
+    const parts = inputLower.split(':').filter((part) => part.length > 0);
+    const cmdName = parts[1] ?? '';
+    if (cmdName.length > 0) {
+      const slashCmd = client.slashCommands.get(cmdName);
+      if (slashCmd !== undefined) {
+        if (parts.length >= 4) {
+          return {
+            kind: 'slash',
+            name: cmdName,
+            subcommandGroup: parts[2] ?? null,
+            subcommand: parts[3] ?? null,
+            slashCommand: slashCmd,
+            autocorrected: false,
+          };
+        }
+        return {
+          kind: 'slash',
+          name: cmdName,
+          subcommandGroup: null,
+          subcommand: parts[2] ?? null,
+          slashCommand: slashCmd,
+          autocorrected: false,
+        };
+      }
+    }
+  }
+
+  // exact prefix command match (including aliases)
+  const exactPrefix = client.prefixCommands.get(inputLower);
+  if (exactPrefix !== undefined) {
+    return {
+      kind: 'prefix',
+      name: exactPrefix.name.toLowerCase(),
+      subcommand: null,
+      subcommandGroup: null,
+      prefixCommand: exactPrefix,
+      autocorrected: false,
+    };
+  }
+
+  // exact slash command match
+  const exactSlash = client.slashCommands.get(inputLower);
+  if (exactSlash !== undefined) {
+    return {
+      kind: 'slash',
+      name: inputLower,
+      subcommand: null,
+      subcommandGroup: null,
+      slashCommand: exactSlash,
+      autocorrected: false,
+    };
+  }
+
+  // fuzzy catalog match fallback
+  const fuzzy = fuzzyMatchCommand(inputLower, catalog);
+  if (fuzzy === null) {
+    return null;
+  }
+
+  if (fuzzy.entry.kind === 'prefix') {
+    const prefixCmd = client.prefixCommands.get(fuzzy.entry.name);
+    if (prefixCmd !== undefined) {
+      return {
+        kind: 'prefix',
+        name: prefixCmd.name.toLowerCase(),
+        subcommand: null,
+        subcommandGroup: null,
+        prefixCommand: prefixCmd,
+        autocorrected: fuzzy.entry.name !== inputLower,
+      };
+    }
+  } else {
+    const slashCmd = client.slashCommands.get(fuzzy.entry.name);
+    if (slashCmd !== undefined) {
+      return {
+        kind: 'slash',
+        name: fuzzy.entry.name,
+        subcommand: fuzzy.entry.subcommand ?? null,
+        subcommandGroup: fuzzy.entry.subcommandGroup ?? null,
+        slashCommand: slashCmd,
+        autocorrected: fuzzy.entry.id !== inputLower,
+      };
+    }
+    const prefixFallback = client.prefixCommands.get(fuzzy.entry.name);
+    if (prefixFallback !== undefined) {
+      return {
+        kind: 'prefix',
+        name: prefixFallback.name.toLowerCase(),
+        subcommand: fuzzy.entry.subcommand ?? null,
+        subcommandGroup: null,
+        prefixCommand: prefixFallback,
+        autocorrected: true,
+      };
+    }
+  }
+
+  return null;
+}
+
+function memberHasPermission(
+  member: GuildMember | null,
+  guild: Guild | null,
+  userId: string,
+  perm: PermissionResolvable,
+): boolean {
+  if (guild !== null && typeof guild.ownerId === 'string' && guild.ownerId.length > 0 && guild.ownerId === userId) {
     return true;
   }
-  const now = Date.now();
-  if (cooldowns.has(message.author.id)) {
-    if (now < (cooldowns.get(message.author.id) as any)) return true;
+  if (member === null) {
+    return false;
   }
-  cooldowns.set(message.author.id, now + COOLDOWN_MS);
-  await message.channel.sendTyping();
-  const pipelineStart = Date.now();
-  dbg(`╔══════════════════════════════════════════════════════════════`);
-  dbg(`║ 🧠 AI AGENT PIPELINE STARTED`);
-  dbg(`║ user: ${message.author.tag} (${message.author.id})`);
-  dbg(`║ guild: ${message.guild.name} | #${message.channel.name}`);
-  dbg(`║ input: "${userRequest}"`);
-  dbg(`║ mentions: [${message.mentions.users.filter((u: any) => u.id !== client.user.id).map((u: any) => u.tag).join(', ')}]`);
-  dbg(`╠══════════════════════════════════════════════════════════════`);
-  try {
-    dbg(`║ 📡 step 1: calling llm...`);
-    const rawResponse = await callLLM(userRequest, client);
-    const actions = parseLLMResponse(rawResponse);
-    if (!actions || !Array.isArray(actions) || actions.length === 0) {
-      dbg(`║ ❌ no valid actions`);
-      dbg(`╚══════════════════════════════════════════════════════════════`);
-      await message.reply({
-        embeds: [new EmbedBuilder().setDescription('❌ couldn\'t understand that.').setColor(0xff4747)]
-      });
-      return true;
+  const perms = member.permissions as unknown as {
+    has?: (permission: PermissionResolvable, checkAdmin?: boolean) => boolean;
+  } | null;
+  if (perms === null || typeof perms.has !== 'function') {
+    return false;
+  }
+  if (perms.has(PermissionFlagsBits.Administrator, true)) {
+    return true;
+  }
+  return perms.has(perm, true);
+}
+
+// enforces owner-only isolation, declared command permissions, and moderation permission mappings prior to execution
+export function validateCommandPermissions(
+  rawCommandName: string,
+  resolved: ResolvedExecutable | null,
+  context: { user: User; member: GuildMember | null; guild: Guild | null },
+): { allowed: boolean; reason?: string } {
+  const ownerId = (process.env.OWNER_ID ?? '').trim();
+  const normalizedRaw = rawCommandName.trim().toLowerCase().replace(/^slash:/, '').split(':')[0] ?? '';
+  const resolvedName = resolved?.name.toLowerCase() ?? normalizedRaw;
+
+  // 1. reject operator/owner-only commands unless userId === process.env.OWNER_ID
+  if (
+    isOperatorOnlyCommandName(normalizedRaw) ||
+    isOperatorOnlyCommandName(resolvedName) ||
+    (resolved?.prefixCommand !== undefined &&
+      isOperatorOnlyCommandName(resolved.prefixCommand.name, resolved.prefixCommand.aliases))
+  ) {
+    if (ownerId.length === 0 || context.user.id !== ownerId) {
+      return {
+        allowed: false,
+        reason: `Command "${resolvedName}" is restricted to the bot owner.`,
+      };
     }
-    dbg(`║ 📋 step 2: parsed ${actions.length} action(s)`);
-    actions.forEach((a: any, i: any) => dbg(`║   [${i}] ${JSON.stringify(a)}`));
-    if (actions.length === 1 && actions[0].chat) {
-      dbg(`║ 💬 chat response`);
-      dbg(`╚══════════════════════════════════════════════════════════════`);
-      await message.reply({
-        embeds: [new EmbedBuilder().setDescription(actions[0].chat).setColor(0x5865f2)]
-      });
-      return true;
-    }
-    if (actions.length === 1 && actions[0].error) {
-      dbg(`║ ⚠️  ai error: ${actions[0].error}`);
-      dbg(`╚══════════════════════════════════════════════════════════════`);
-      await message.reply({
-        embeds: [new EmbedBuilder().setDescription(`⚠️ ${actions[0].error}`).setColor(0xffa500)]
-      });
-      return true;
-    }
-    dbg(`║ 🔍 step 3: resolve & execute`);
-    const results = [];
-    let commandsRun = 0;
-    for (let i = 0; i < actions.length; i++) {
-      const action = actions[i];
-      if (!action.command) continue;
-      const rawName = action.command.toLowerCase();
-      dbg(`║ ─── command ${i + 1}: "${rawName}"`);
-      const resolved = fuzzyResolveCommand(rawName, client.prefixCommands, client.slashCommands);
-      if (!resolved) {
-        dbgErr(`no match for "${rawName}"`);
-        results.push(`❌ \`${rawName}\` — not found`);
-        continue;
+  }
+
+  if (resolved === null) {
+    return { allowed: true };
+  }
+
+  // 2. enforce declared command.permissions (prefix) and command.data.default_member_permissions (slash)
+  if (resolved.kind === 'prefix' && resolved.prefixCommand?.permissions !== undefined) {
+    const required = resolved.prefixCommand.permissions;
+    const permList: PermissionResolvable[] = Array.isArray(required)
+      ? (required as PermissionResolvable[])
+      : [required];
+    for (const perm of permList) {
+      if (!memberHasPermission(context.member, context.guild, context.user.id, perm)) {
+        return {
+          allowed: false,
+          reason: `You lack the required server permission to run "${resolved.name}".`,
+        };
       }
-      const {
-        command,
-        name: resolvedName,
-        subcommand,
-        confidence,
-        method,
-        autocorrected,
-        isSlash
-      } = resolved;
-      if (autocorrected) dbg(`║ ✏️  autocorrected: "${rawName}" → "${resolvedName}" (${method})`);
-      if (confidence < 0.5) dbg(`║ ⚠️  low confidence: ${(confidence * 100).toFixed(1)}%`);
-      let args = (action.args || []).map((arg: any) => resolveUserMentions(String(arg), message));
+    }
+  }
+
+  if (resolved.kind === 'slash' && resolved.slashCommand !== undefined) {
+    const rawData =
+      typeof resolved.slashCommand.data.toJSON === 'function'
+        ? resolved.slashCommand.data.toJSON()
+        : (resolved.slashCommand.data as Record<string, unknown>);
+    const defaultPerms =
+      rawData.default_member_permissions ?? resolved.slashCommand.data.default_member_permissions;
+    if (defaultPerms !== undefined && defaultPerms !== null) {
       try {
-        const execStart = Date.now();
-        if (isSlash) {
-          // ===== SLASH COMMAND EXECUTION VIA FAKE INTERACTION =====
-          dbgSlash(`executing slash "${resolvedName}" subcommand="${subcommand}" args: [${args.join(', ')}]`);
+        const permBits = BigInt(defaultPerms as string | number | bigint);
+        if (permBits !== 0n && !memberHasPermission(context.member, context.guild, context.user.id, permBits)) {
+          return {
+            allowed: false,
+            reason: `You lack the required server permission to run "/${resolved.name}".`,
+          };
+        }
+      } catch (error: unknown) {
+        logger.warn(
+          `[AIAgent] invalid default_member_permissions on "${resolved.name}": ${formatErrorMessage(error)}`,
+        );
+      }
+    }
+  }
 
-          // build options map from args based on the subcommand
-          const optionsMap = buildSlashOptionsMap(command, resolvedName, subcommand, args);
-          const fakeInteraction = createFakeInteraction(message, client, subcommand, optionsMap);
-          await command.execute(fakeInteraction);
-          commandsRun++;
-          const acLabel = autocorrected ? ` (from "${rawName}")` : '';
-          results.push(`✅ \`${resolvedName}${subcommand ? ':' + subcommand : ''}\`${acLabel} — ${Date.now() - execStart}ms`);
-          dbgSlash(`✅ completed in ${Date.now() - execStart}ms`);
-        } else {
-          // ===== PREFIX COMMAND EXECUTION =====
-          args = autocorrectArgs(resolvedName, args, message);
-          dbgExec(`executing "${resolvedName}" with args: [${args.join(', ')}]`);
-          const fakeMessage = Object.create(message);
-          const guildPrefix = client.prefixCache?.get(message.guild.id) || '!';
-          fakeMessage.content = `${guildPrefix}${resolvedName} ${args.join(' ')}`.trim();
+  // 3. enforce explicit mapped permissions for moderation/admin commands before invoking execute()
+  const mappedPerms: readonly bigint[] | undefined = MODERATED_COMMAND_PERMISSIONS[resolvedName];
+  if (mappedPerms !== undefined && mappedPerms.length > 0) {
+    const hasAnyMapped = mappedPerms.some((perm) =>
+      memberHasPermission(context.member, context.guild, context.user.id, perm),
+    );
+    if (!hasAnyMapped) {
+      return {
+        allowed: false,
+        reason: `You lack the required moderation/admin permission to run "${resolved.name}".`,
+      };
+    }
+  }
 
-          // filter bot from mentions
-          const botId = client.user.id;
-          const cleanMentions = Object.create(message.mentions);
-          const filteredUsers = new Collection([...message.mentions.users.entries()].filter(([id]) => id !== botId));
-          Object.defineProperty(cleanMentions, 'users', {
-            value: filteredUsers,
-            writable: true
-          });
-          if (message.mentions.members) {
-            const filteredMembers = new Collection([...message.mentions.members.entries()].filter(([id]) => id !== botId));
-            Object.defineProperty(cleanMentions, 'members', {
-              value: filteredMembers,
-              writable: true
+  return { allowed: true };
+}
+
+function createMessageAgentContext(message: Message): AgentContext {
+  let primaryReply: Message | null = null;
+  const channel = message.channel as TextBasedChannel & {
+    send?: (opts: MessageCreateOptions | string) => Promise<Message>;
+    sendTyping?: () => Promise<void>;
+  };
+
+  const sendToChannel = async (payload: ReplyPayload | string): Promise<Message | null> => {
+    if (typeof channel.send !== 'function') return null;
+    try {
+      const normalized = normalizePayload(payload);
+      return await channel.send(normalized as unknown as MessageCreateOptions);
+    } catch (error: unknown) {
+      logger.warn(`[AIAgent] channel.send failed: ${formatErrorMessage(error)}`);
+      return null;
+    }
+  };
+
+  return {
+    id: message.id,
+    user: message.author,
+    member: message.member,
+    guild: message.guild,
+    channel: message.channel,
+    mentions: {
+      users: message.mentions.users,
+      members: message.mentions.members ?? undefined,
+      channels: message.mentions.channels,
+      roles: message.mentions.roles,
+    },
+    sourceMessage: message,
+    sendTyping: async () => {
+      if (typeof channel.sendTyping === 'function') {
+        try {
+          await channel.sendTyping();
+        } catch (error: unknown) {
+          logger.warn(`[AIAgent] sendTyping failed: ${formatErrorMessage(error)}`);
+        }
+      }
+    },
+    reply: async (payload: ReplyPayload | string): Promise<Message | null> => {
+      try {
+        const normalized = normalizePayload(payload);
+        primaryReply = await message.reply(normalized as unknown as MessageCreateOptions);
+        return primaryReply;
+      } catch (error: unknown) {
+        logger.warn(`[AIAgent] message.reply failed, falling back to channel.send: ${formatErrorMessage(error)}`);
+        return sendToChannel(payload);
+      }
+    },
+    editReply: async (payload: ReplyPayload | string): Promise<Message | null> => {
+      const normalized = normalizePayload(payload);
+      if (primaryReply !== null) {
+        try {
+          return await primaryReply.edit(normalized as unknown as MessageEditOptions);
+        } catch (error: unknown) {
+          logger.warn(`[AIAgent] primaryReply.edit failed: ${formatErrorMessage(error)}`);
+        }
+      }
+      return sendToChannel(normalized);
+    },
+    followUp: sendToChannel,
+  };
+}
+
+function createInteractionAgentContext(interaction: ChatInputCommandInteraction): AgentContext {
+  let usedInitialResponse = interaction.replied;
+
+  const sendResponse = async (payload: ReplyPayload | string): Promise<Message | null> => {
+    const normalized = normalizePayload(payload);
+    try {
+      if (!interaction.deferred && !interaction.replied && !usedInitialResponse) {
+        usedInitialResponse = true;
+        await interaction.reply({
+          content: normalized.content,
+          embeds: normalized.embeds,
+        });
+        return null;
+      }
+      if (interaction.deferred && !usedInitialResponse) {
+        usedInitialResponse = true;
+        return await interaction.editReply({
+          content: normalized.content,
+          embeds: normalized.embeds,
+        });
+      }
+      return await interaction.followUp({
+        content: normalized.content,
+        embeds: normalized.embeds,
+      });
+    } catch (error: unknown) {
+      const code = getDiscordErrorCode(error);
+      if (isBenignDiscordCode(code)) {
+        logger.warn(`[AIAgent] interaction reply skipped (${String(code)}): ${formatErrorMessage(error)}`);
+        return null;
+      }
+      logger.error(`[AIAgent] interaction reply failed: ${formatErrorMessage(error)}`);
+      return null;
+    }
+  };
+
+  return {
+    id: interaction.id,
+    user: interaction.user,
+    member: interaction.member instanceof GuildMember ? interaction.member : null,
+    guild: interaction.guild,
+    channel: interaction.channel,
+    sourceInteraction: interaction,
+    reply: sendResponse,
+    editReply: sendResponse,
+    followUp: async (payload: ReplyPayload | string): Promise<Message | null> => {
+      const normalized = normalizePayload(payload);
+      try {
+        return await interaction.followUp({
+          content: normalized.content,
+          embeds: normalized.embeds,
+        });
+      } catch (error: unknown) {
+        logger.warn(`[AIAgent] interaction followUp failed: ${formatErrorMessage(error)}`);
+        return null;
+      }
+    },
+  };
+}
+
+function checkCooldown(userId: string): boolean {
+  const now = Date.now();
+  const expiresAt = cooldowns.get(userId);
+  if (expiresAt !== undefined && now < expiresAt) {
+    return true;
+  }
+  cooldowns.set(userId, now + COOLDOWN_MS);
+  const timer = setTimeout(() => {
+    cooldowns.delete(userId);
+  }, COOLDOWN_MS);
+  if (typeof timer.unref === 'function') {
+    timer.unref();
+  }
+  return false;
+}
+
+// shared interpretation, permission validation, and command execution pipeline used by @Aero, !ai, and /ai
+export async function executeAgentRequest(
+  context: AgentContext,
+  requestText: string,
+  client: ExtendedClient,
+  options: AgentExecutionOptions = {},
+): Promise<AgentExecutionSummary> {
+  const trimmedRequest = requestText.trim();
+  const emptyInterpret: InterpretResult = {
+    ok: false,
+    modelUsed: null,
+    usedFallbackModel: false,
+    actions: [],
+    fallbackMessage: 'Tell me what command or setting you need.',
+  };
+
+  if (trimmedRequest.length === 0) {
+    await context.reply({
+      embeds: [
+        createPlainEmbed({
+          title: 'Aero Command Interpreter',
+          description: 'Tell me what you need and I will run the matching command.',
+        }),
+      ],
+    });
+    return {
+      handled: true,
+      interpretResult: emptyInterpret,
+      executedCommands: [],
+      deniedCommands: [],
+      failedCommands: [],
+    };
+  }
+
+  // resolve full guild member when possible so permission checks always have fresh member roles
+  let resolvedMember = context.member;
+  if (resolvedMember === null && context.guild !== null) {
+    try {
+      resolvedMember = await context.guild.members.fetch(context.user.id);
+    } catch (error: unknown) {
+      logger.warn(
+        `[AIAgent] failed to resolve guild member ${context.user.id}: ${formatErrorMessage(error)}`,
+      );
+    }
+  }
+  const activeContext: AgentContext = { ...context, member: resolvedMember };
+
+  if (activeContext.sendTyping !== undefined) {
+    await activeContext.sendTyping();
+  }
+
+  const catalog = buildCommandCatalog(client);
+  const interpretResult = await interpretCommand(
+    trimmedRequest,
+    catalog,
+    options.interpretOptions,
+  );
+
+  if (!interpretResult.ok || interpretResult.actions.length === 0) {
+    await activeContext.reply({
+      embeds: [
+        createPlainEmbed({
+          title: 'Command Interpreter',
+          description:
+            interpretResult.fallbackMessage ??
+            'Unable to interpret that request. Try /help, /automod panel, or /antiraid panel.',
+        }),
+      ],
+    });
+    return {
+      handled: true,
+      interpretResult,
+      executedCommands: [],
+      deniedCommands: [],
+      failedCommands: [],
+    };
+  }
+
+  const actions: InterpretAction[] = interpretResult.actions;
+  const firstAction = actions[0];
+  if (
+    actions.length === 1 &&
+    firstAction.chat !== undefined &&
+    firstAction.command === undefined
+  ) {
+    await activeContext.reply({
+      embeds: [createPlainEmbed({ description: firstAction.chat })],
+    });
+    return {
+      handled: true,
+      interpretResult,
+      executedCommands: [],
+      deniedCommands: [],
+      failedCommands: [],
+    };
+  }
+
+  if (
+    actions.length === 1 &&
+    firstAction.error !== undefined &&
+    firstAction.command === undefined
+  ) {
+    await activeContext.reply({
+      embeds: [
+        createPlainEmbed({
+          title: 'Request Notice',
+          description: firstAction.error,
+        }),
+      ],
+    });
+    return {
+      handled: true,
+      interpretResult,
+      executedCommands: [],
+      deniedCommands: [],
+      failedCommands: [],
+    };
+  }
+
+  const executedCommands: string[] = [];
+  const deniedCommands: string[] = [];
+  const failedCommands: string[] = [];
+  const resultLines: string[] = [];
+
+  for (const action of actions) {
+    if (action.command === undefined || action.command.trim().length === 0) {
+      continue;
+    }
+
+    const rawCmdName = action.command.trim();
+    const resolved = resolveCommandTarget(rawCmdName, client, catalog);
+
+    // enforce owner-only and server permissions even if command lookup fails or before execute()
+    const permCheck = validateCommandPermissions(rawCmdName, resolved, {
+      user: activeContext.user,
+      member: activeContext.member,
+      guild: activeContext.guild,
+    });
+    if (!permCheck.allowed) {
+      const deniedLabel = resolved?.name ?? rawCmdName;
+      deniedCommands.push(deniedLabel);
+      resultLines.push(`Denied \`${deniedLabel}\`: ${permCheck.reason ?? 'Missing permissions.'}`);
+      continue;
+    }
+
+    if (resolved === null) {
+      failedCommands.push(rawCmdName);
+      resultLines.push(`Not found: \`${rawCmdName}\``);
+      continue;
+    }
+
+    const normalizedArgs = (action.args ?? []).map((arg) =>
+      resolveUserMentionsInArg(arg, activeContext, client),
+    );
+
+    try {
+      if (resolved.kind === 'slash' && resolved.slashCommand !== undefined) {
+        const optionsMap = await buildSlashOptionsMap(
+          resolved.slashCommand,
+          resolved.name,
+          resolved.subcommand,
+          resolved.subcommandGroup,
+          normalizedArgs,
+          activeContext,
+          client,
+        );
+        const fakeInteraction = createFakeInteraction(
+          activeContext,
+          client,
+          resolved.subcommand,
+          optionsMap,
+          resolved.subcommandGroup,
+          resolved.name,
+        );
+        await resolved.slashCommand.execute(
+          fakeInteraction as unknown as ChatInputCommandInteraction,
+          client,
+        );
+        const label =
+          resolved.subcommand !== null ? `${resolved.name}:${resolved.subcommand}` : resolved.name;
+        executedCommands.push(label);
+        resultLines.push(`Executed \`${label}\``);
+      } else if (resolved.kind === 'prefix' && resolved.prefixCommand !== undefined) {
+        const finalArgs =
+          resolved.subcommand !== null && normalizedArgs[0]?.toLowerCase() !== resolved.subcommand
+            ? [resolved.subcommand, ...normalizedArgs]
+            : autocorrectPrefixArgs(resolved.name, normalizedArgs, activeContext, client);
+
+        let targetMessage: Message;
+        if (activeContext.sourceMessage !== undefined) {
+          const fakeMessage = Object.create(activeContext.sourceMessage) as Message;
+          const prefixCacheMap = client.prefixCache as Map<string, string> | undefined;
+          const guildPrefix =
+            activeContext.guild !== null
+              ? (prefixCacheMap?.get(activeContext.guild.id) ?? '!')
+              : '!';
+          fakeMessage.content = `${guildPrefix}${resolved.name} ${finalArgs.join(' ')}`.trim();
+
+          const botId = client.user?.id;
+          const sourceMentions = activeContext.sourceMessage.mentions as
+            | Message['mentions']
+            | undefined;
+          if (sourceMentions !== undefined) {
+            const cleanMentions = Object.create(sourceMentions) as Message['mentions'];
+            const filteredUsers = new Collection(
+              [...activeContext.sourceMessage.mentions.users.entries()].filter(
+                ([id]) => id !== botId,
+              ),
+            );
+            Object.defineProperty(cleanMentions, 'users', {
+              value: filteredUsers,
+              writable: true,
+            });
+            if (activeContext.sourceMessage.mentions.members !== null) {
+              const filteredMembers = new Collection(
+                [...activeContext.sourceMessage.mentions.members.entries()].filter(
+                  ([id]) => id !== botId,
+                ),
+              );
+              Object.defineProperty(cleanMentions, 'members', {
+                value: filteredMembers,
+                writable: true,
+              });
+            }
+            Object.defineProperty(fakeMessage, 'mentions', {
+              value: cleanMentions,
+              writable: true,
             });
           }
-          fakeMessage.mentions = cleanMentions;
-          await command.execute(fakeMessage, args, client);
-          commandsRun++;
-          const acLabel = autocorrected ? ` (from "${rawName}")` : '';
-          results.push(`✅ \`${resolvedName}\`${acLabel} — ${Date.now() - execStart}ms`);
-          dbgExec(`✅ completed in ${Date.now() - execStart}ms`);
+          targetMessage = fakeMessage;
+        } else {
+          // synthesize a lightweight message wrapper when a prefix command is invoked from /ai
+          const replyAdapter = (payload: MessageCreateOptions | string): Promise<Message | null> =>
+            activeContext.reply(payload as unknown as ReplyPayload | string);
+          targetMessage = {
+            id: activeContext.id,
+            author: activeContext.user,
+            member: activeContext.member,
+            guild: activeContext.guild,
+            guildId: activeContext.guild?.id ?? null,
+            channel: activeContext.channel,
+            channelId: activeContext.channel?.id ?? '',
+            client,
+            content: `!${resolved.name} ${finalArgs.join(' ')}`.trim(),
+            mentions: {
+              users: new Collection<string, User>(),
+              members: new Collection<string, GuildMember>(),
+              channels: new Collection(),
+              roles: new Collection(),
+            },
+            reply: replyAdapter,
+            delete: async () => Promise.resolve(),
+          } as unknown as Message;
         }
-      } catch (error: any) {
-        dbgErr(`execution failed for "${resolvedName}":`, error.message);
-        results.push(`❌ \`${resolvedName}\` — ${error.message}`);
+
+        await resolved.prefixCommand.execute(targetMessage, finalArgs, client);
+        executedCommands.push(resolved.name);
+        resultLines.push(`Executed \`${resolved.name}\``);
       }
+    } catch (error: unknown) {
+      const errMsg = formatErrorMessage(error);
+      logger.error(`[AIAgent] command "${resolved.name}" execution failed: ${errMsg}`);
+      failedCommands.push(resolved.name);
+      resultLines.push(`Failed \`${resolved.name}\`: ${errMsg}`);
     }
-    const commandActions = actions.filter((a: any) => a.command);
-    if (commandActions.length > 1) {
-      await message.reply({
-        embeds: [new EmbedBuilder().setTitle('<a:eh:1342443037371928627> Agent Results').setDescription(results.join('\n')).setColor(commandsRun > 0 ? 0x57f287 : 0xff4747).setFooter({
-          text: `${commandsRun}/${commandActions.length} commands executed`
-        })]
-      });
-    }
-    dbg(`╠══════════════════════════════════════════════════════════════`);
-    dbg(`║ ✅ PIPELINE COMPLETE: ${commandsRun}/${commandActions.length} | ${Date.now() - pipelineStart}ms`);
-    dbg(`╚══════════════════════════════════════════════════════════════`);
-    return true;
-  } catch (error: any) {
-    dbgErr(`pipeline error:`, error.message);
-    dbg(`╚══════════════════════════════════════════════════════════════`);
-    await message.reply({
-      embeds: [new EmbedBuilder().setDescription('❌ ai agent error. try again!').setColor(0xff4747)]
+  }
+
+  // send a summary embed if commands were denied, failed, or multiple actions ran
+  const commandActionsCount = actions.filter((action) => action.command !== undefined).length;
+  if (
+    deniedCommands.length > 0 ||
+    failedCommands.length > 0 ||
+    commandActionsCount > 1
+  ) {
+    const modelNote =
+      interpretResult.modelUsed !== null
+        ? `Model: ${interpretResult.modelUsed}${interpretResult.usedFallbackModel ? ' (fallback)' : ''}`
+        : 'Resolver: local match';
+
+    await activeContext.reply({
+      embeds: [
+        createPlainEmbed({
+          title: 'Command Interpreter Summary',
+          description: resultLines.join('\n'),
+          footer: `${String(executedCommands.length)}/${String(commandActionsCount)} executed | ${modelNote}`,
+        }),
+      ],
+    });
+  }
+
+  return {
+    handled: true,
+    interpretResult,
+    executedCommands,
+    deniedCommands,
+    failedCommands,
+  };
+}
+
+// entry point for @Aero <request> mentions in messageCreate.ts
+export async function handleAgentMessage(
+  message: Message,
+  client: ExtendedClient,
+  options: AgentExecutionOptions = {},
+): Promise<boolean> {
+  if (!message.inGuild() || client.user === null) {
+    return false;
+  }
+
+  const botMentionRegex = new RegExp(`<@!?${client.user.id}>`);
+  if (!botMentionRegex.test(message.content)) {
+    return false;
+  }
+
+  const userRequest = message.content.replace(botMentionRegex, '').trim();
+  const context = createMessageAgentContext(message);
+
+  if (userRequest.length === 0) {
+    await context.reply({
+      embeds: [
+        createPlainEmbed({
+          title: 'Aero Command Interpreter',
+          description: 'Tell me what you need and I will run the matching command.',
+        }),
+      ],
     });
     return true;
   }
+
+  if (checkCooldown(message.author.id)) {
+    return true;
+  }
+
+  try {
+    await executeAgentRequest(context, userRequest, client, options);
+  } catch (error: unknown) {
+    logger.error(`[AIAgent] handleAgentMessage pipeline error: ${formatErrorMessage(error)}`);
+    await context.reply({
+      embeds: [
+        createPlainEmbed({
+          title: 'Command Interpreter Error',
+          description: 'An unexpected error occurred while interpreting your request.',
+        }),
+      ],
+    });
+  }
+  return true;
 }
-export { handleAgentMessage };
+
+// entry point for !ai <request> prefix command
+export async function handleAgentPrefixCommand(
+  message: Message,
+  requestText: string,
+  client: ExtendedClient,
+  options: AgentExecutionOptions = {},
+): Promise<AgentExecutionSummary> {
+  const context = createMessageAgentContext(message);
+  return executeAgentRequest(context, requestText, client, options);
+}
+
+// entry point for /ai <request> slash command
+export async function handleAgentInteraction(
+  interaction: ChatInputCommandInteraction,
+  client: ExtendedClient,
+  options: AgentExecutionOptions = {},
+): Promise<AgentExecutionSummary | null> {
+  if (!interaction.inGuild()) {
+    await interaction.reply({
+      embeds: [
+        createPlainEmbed({
+          title: 'Server Required',
+          description: 'The AI command interpreter can only be used inside a server.',
+        }),
+      ],
+      flags: MessageFlags.Ephemeral,
+    });
+    return null;
+  }
+
+  if (!interaction.deferred && !interaction.replied) {
+    await interaction.deferReply();
+  }
+
+  const requestText = interaction.options.getString('request', true);
+  const context = createInteractionAgentContext(interaction);
+  return executeAgentRequest(context, requestText, client, options);
+}
+
 export default {
-  handleAgentMessage
+  handleAgentMessage,
+  handleAgentPrefixCommand,
+  handleAgentInteraction,
+  executeAgentRequest,
+  createFakeInteraction,
+  resolveCommandTarget,
+  validateCommandPermissions,
 };

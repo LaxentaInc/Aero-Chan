@@ -1,7 +1,660 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845061
+    "channels": [
+      {
+        "id": "1535637891856994347",
+        "name": "⊂⊃﹒💵-✿﹒face-reveal",
+        "type": 0,
+        "position": 1,
+        "parentId": "1535637891856994345"
+      },
+      {
+        "id": "1535637891856994350",
+        "name": "﹢🐠﹑☓﹒⟡﹐chat",
+        "type": 0,
+        "position": 0,
+        "parentId": "1535637891856994349"
+      },
+      {
+        "id": "1542761449116405800",
+        "name": "copy-and-pastd",
+        "type": 0,
+        "position": 4,
+        "parentId": "1535782719877808201"
+      },
+      {
+        "id": "1535637891856994354",
+        "name": "﹢🍙﹑☓﹒⟡﹐birthday",
+        "type": 0,
+        "position": 0,
+        "parentId": "1535637891856994353"
+      },
+      {
+        "id": "1535637891680571491",
+        "name": "﹗🍭﹒⭔﹐⊹﹒staff",
+        "type": 0,
+        "position": 2,
+        "parentId": "1535637891680571488"
+      },
+      {
+        "id": "1535637891680571486",
+        "name": "⊂⊃﹒⛴﹐✿﹒rules",
+        "type": 0,
+        "position": 1,
+        "parentId": "1535637891680571484"
+      },
+      {
+        "id": "1535637891991085076",
+        "name": "⊂⊃﹒🥦﹐✿﹒music",
+        "type": 0,
+        "position": 1,
+        "parentId": "1535637891856994353"
+      },
+      {
+        "id": "1535637891856994349",
+        "name": ".                ◖░⬦﹐❦﹗OO3",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1538369497331662858",
+        "name": "transcripts-tickets",
+        "type": 0,
+        "position": 3,
+        "parentId": "1535782719877808201"
+      },
+      {
+        "id": "1535637891680571484",
+        "name": "⊹ ࣪ ﹏𓊝﹏𓂁﹏⊹ ࣪ ˖",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1543017524394856458",
+        "name": "⊂⊃﹒☠️﹐✿﹒mail-2",
+        "type": 0,
+        "position": 3,
+        "parentId": "1535637891680571484"
+      },
+      {
+        "id": "1535782719877808201",
+        "name": "Staff",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1535637891680571487",
+        "name": "﹗☀️﹒⭔﹐⊹﹒mugiwaras",
+        "type": 0,
+        "position": 2,
+        "parentId": "1535637891680571484"
+      },
+      {
+        "id": "1535782721756864533",
+        "name": "logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1535782719877808201"
+      },
+      {
+        "id": "1535782715310477372",
+        "name": "﹗🗡﹒⭔﹐⊹﹒interface",
+        "type": 0,
+        "position": 2,
+        "parentId": "1535637891856994353"
+      },
+      {
+        "id": "1535637891991085081",
+        "name": "﹢🛠﹑☓﹒⟡﹐req",
+        "type": 0,
+        "position": 0,
+        "parentId": "1535637891991085080"
+      },
+      {
+        "id": "1535851249143119872",
+        "name": "staff-general",
+        "type": 0,
+        "position": 2,
+        "parentId": "1535782719877808201"
+      },
+      {
+        "id": "1535637891856994346",
+        "name": "﹢🍊﹑☓﹒⟡﹐roles",
+        "type": 0,
+        "position": 0,
+        "parentId": "1535637891856994345"
+      },
+      {
+        "id": "1535782723057098874",
+        "name": "jail",
+        "type": 0,
+        "position": 1,
+        "parentId": "1535782719877808201"
+      },
+      {
+        "id": "1535637891856994353",
+        "name": ".                ◖░⬦﹐♰﹗OO4",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1535637891991085077",
+        "name": "➜        ・MOVIE NIGHTS",
+        "type": 2,
+        "position": 1,
+        "parentId": "1535637891856994353"
+      },
+      {
+        "id": "1543037085500313650",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1543037082463899758"
+      },
+      {
+        "id": "1535637891856994348",
+        "name": "﹗💲﹒⭔﹐⊹﹒intro",
+        "type": 0,
+        "position": 2,
+        "parentId": "1535637891856994345"
+      },
+      {
+        "id": "1535637891856994351",
+        "name": "⊂⊃﹒🍲﹐✿﹒confessions",
+        "type": 0,
+        "position": 1,
+        "parentId": "1535637891856994349"
+      },
+      {
+        "id": "1535637891856994352",
+        "name": "﹗🚬﹒⭔﹐⊹﹒bots",
+        "type": 0,
+        "position": 2,
+        "parentId": "1535637891856994349"
+      },
+      {
+        "id": "1535637891680571485",
+        "name": "﹢🌅﹑☓﹒⟡﹐mail",
+        "type": 0,
+        "position": 0,
+        "parentId": "1535637891680571484"
+      },
+      {
+        "id": "1535782717084409886",
+        "name": "Join to Create",
+        "type": 2,
+        "position": 0,
+        "parentId": "1535637891856994353"
+      },
+      {
+        "id": "1543037082463899758",
+        "name": "Aero",
+        "type": 4,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1535637891991085080",
+        "name": ".                ◖░⬦﹐✎﹗OO4",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1535637891680571482",
+        "name": "Crewmates aboard: 50 !!",
+        "type": 2,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1535637891680571488",
+        "name": ".                ◖░⬦﹐⚕﹗OO1",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1535637891856994345",
+        "name": ".                ◖░⬦﹐𓊿﹗OO2",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1543103907541286914",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1543037082463899758"
+      },
+      {
+        "id": "1535637891991085082",
+        "name": "⊂⊃﹒👺﹐✿﹒links",
+        "type": 0,
+        "position": 1,
+        "parentId": "1535637891991085080"
+      },
+      {
+        "id": "1535637891991085078",
+        "name": "➜        ・#OO1",
+        "type": 2,
+        "position": 2,
+        "parentId": "1535637891856994353"
+      },
+      {
+        "id": "1535637891991085079",
+        "name": "➜        ・#OO2",
+        "type": 2,
+        "position": 3,
+        "parentId": "1535637891856994353"
+      },
+      {
+        "id": "1535637891991085083",
+        "name": "﹗🏹﹒⭔﹐⊹﹒us",
+        "type": 0,
+        "position": 2,
+        "parentId": "1535637891991085080"
+      },
+      {
+        "id": "1535637891680571489",
+        "name": "﹢🦌﹑☓﹒⟡﹐tickets",
+        "type": 0,
+        "position": 0,
+        "parentId": "1535637891680571488"
+      },
+      {
+        "id": "1535637891680571490",
+        "name": "⊂⊃-🩹﹐✿﹒boost",
+        "type": 0,
+        "position": 1,
+        "parentId": "1535637891680571488"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1536999622482993152",
+        "name": "Partnership !! ˚₊·—̳͟͞͞♡",
+        "color": 16740721,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535782043277987880",
+        "name": "Asia !! ⋆.˚🦋༘",
+        "color": 13368575,
+        "permissions": "0",
+        "position": 25,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535781778198102057",
+        "name": "𝒮𝘪𝘮",
+        "color": 7419530,
+        "permissions": "0",
+        "position": 27,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535779676482703360",
+        "name": "🪽 #ffebeb Chopper",
+        "color": 16772075,
+        "permissions": "0",
+        "position": 52,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535843354057637998",
+        "name": "I use any pronouns !! ⋆. 𐙚 ˚",
+        "color": 15258111,
+        "permissions": "0",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535782721123786823",
+        "name": "jailed",
+        "color": 0,
+        "permissions": "0",
+        "position": 64,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1535843106685980782",
+        "name": "She / her  !! ⋆. 𐙚 ˚",
+        "color": 16769532,
+        "permissions": "0",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535843494076096553",
+        "name": "16 - 20 !! 𐚁๋࣭⭑ֶָ֢",
+        "color": 16112383,
+        "permissions": "0",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542818645426573382",
+        "name": "╰ Sunny Reps  !!",
+        "color": 15587030,
+        "permissions": "0",
+        "position": 47,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1535843146179547268",
+        "name": "He / him  !! ⋆. 𐙚 ˚",
+        "color": 13499647,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535779948587917322",
+        "name": "🪽 #ffffc2 Sanji",
+        "color": 16777154,
+        "permissions": "0",
+        "position": 51,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535782523924119674",
+        "name": "Africa  !! ⋆.˚🦋༘",
+        "color": 13368575,
+        "permissions": "0",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535639406545739879",
+        "name": "╰ Senior Staff  !!",
+        "color": 16746752,
+        "permissions": "1721807559716807",
+        "position": 57,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1535843230933844090",
+        "name": "They / them  !! ⋆. 𐙚 ˚",
+        "color": 16777176,
+        "permissions": "0",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535781876076249159",
+        "name": "𝒻𝘳𝘪𝘦𝘯𝘥4𝘭𝘪𝘧𝘦",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535638611079208990",
+        "name": "Mugirawas   !! ☀︎",
+        "color": 16646109,
+        "permissions": "1720707884502593",
+        "position": 49,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1538369495276457986",
+        "name": "Tickets Admin",
+        "color": 0,
+        "permissions": "2222085186637377",
+        "position": 44,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542834533127290880",
+        "name": "╰ Partnership Manager  !!",
+        "color": 13934847,
+        "permissions": "1721807559716807",
+        "position": 54,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542830221852540959",
+        "name": "╰ Mod  !!",
+        "color": 16770754,
+        "permissions": "1721807559716807",
+        "position": 58,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1535639666299113472",
+        "name": "╰ Vice-captain  !!",
+        "color": 13696976,
+        "permissions": "1721826618638327",
+        "position": 60,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1535782725049520231",
+        "name": "imute",
+        "color": 0,
+        "permissions": "0",
+        "position": 63,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535843725299679283",
+        "name": "Announcement !! ˚₊·—̳͟͞͞♡",
+        "color": 16515033,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1538369494601441421",
+        "name": "Tickets Support",
+        "color": 0,
+        "permissions": "2222085186637377",
+        "position": 45,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542829246680932362",
+        "name": "╰ Host  !!",
+        "color": 16777179,
+        "permissions": "1720707884371521",
+        "position": 55,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542830295932469289",
+        "name": "╰ Admin !!",
+        "color": 12576511,
+        "permissions": "1721807559716807",
+        "position": 59,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1537001229543022674",
+        "name": "I face revealed !! ˚₊·—̳͟͞͞♡",
+        "color": 11270911,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535782278695882893",
+        "name": "America  !! ⋆.˚🦋༘",
+        "color": 13368575,
+        "permissions": "0",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535843430880772157",
+        "name": "10 - 15 !! 𐚁๋࣭⭑ֶָ֢",
+        "color": 14417407,
+        "permissions": "0",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535843292225208473",
+        "name": "I use Neopronouns  !! ⋆. 𐙚 ˚",
+        "color": 14680019,
+        "permissions": "0",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535779563223785502",
+        "name": "🪽 #bfe6ff Jinbe",
+        "color": 12576511,
+        "permissions": "0",
+        "position": 53,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535782205157150841",
+        "name": "Oceania  !! ⋆.˚🦋༘",
+        "color": 13368575,
+        "permissions": "0",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535782726521593907",
+        "name": "rmute",
+        "color": 0,
+        "permissions": "0",
+        "position": 62,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535794926422589483",
+        "name": "Bots",
+        "color": 6323595,
+        "permissions": "8864262743130111",
+        "position": 46,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1535842911906828328",
+        "name": "Chat Revive ✆ !! ˚₊·—̳͟͞͞♡",
+        "color": 16711654,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535843536698871910",
+        "name": "20+ !! 𐚁๋࣭⭑ֶָ֢",
+        "color": 16767485,
+        "permissions": "0",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535784056510222427",
+        "name": "Antarctica  !! ⋆.˚🦋༘",
+        "color": 13368575,
+        "permissions": "0",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535639153985847397",
+        "name": "╰ Junior Staff  !!",
+        "color": 16735581,
+        "permissions": "1721807559716807",
+        "position": 56,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542818404845756467",
+        "name": "Partners !",
+        "color": 16638947,
+        "permissions": "0",
+        "position": 48,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535638841044631602",
+        "name": "╰ Captain  !!",
+        "color": 16768477,
+        "permissions": "1721826618638327",
+        "position": 61,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1537000461935054938",
+        "name": "My pronouns aren't on here  !! ⋆. 𐙚 ˚",
+        "color": 16768717,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535782443775426620",
+        "name": "Europe  !! ⋆.˚🦋༘",
+        "color": 13368575,
+        "permissions": "0",
+        "position": 22,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535780055450390601",
+        "name": "🪽 #b2ffbe Zoro",
+        "color": 11730878,
+        "permissions": "0",
+        "position": 50,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980335956
   }
 }

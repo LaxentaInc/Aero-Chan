@@ -1,7 +1,842 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844539
+    "channels": [
+      {
+        "id": "1541966231517528066",
+        "name": "⋮-⌗-┆-𝐁𝗂𝖾𐓣𝗏𝖾𐓣𝗂ᑯα𝗌-📩",
+        "type": 0,
+        "position": 0,
+        "parentId": "1541966231517528064"
+      },
+      {
+        "id": "1542057730699960380",
+        "name": "⋮-⌗-┆-𝚰𐓣𝗍𝗋ⱺᑯυ𝖼𝖼𝗂ó𐓣-📞",
+        "type": 0,
+        "position": 4,
+        "parentId": "1541966231517528064"
+      },
+      {
+        "id": "1542257565885268111",
+        "name": "ᝰ.ᐟ Soporte",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1542012766024499210",
+        "name": "⋮-⌗-┆-𝐑ⱺᥣ𝖾𝗌-💿",
+        "type": 0,
+        "position": 3,
+        "parentId": "1541966231517528064"
+      },
+      {
+        "id": "1541966231517528064",
+        "name": "ᝰ.ᐟ Inicio / roles",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1542681260910972928",
+        "name": "🎶#- 𝐌ú𝗌𝗂𝖼α",
+        "type": 2,
+        "position": 2,
+        "parentId": "1542679339647115274"
+      },
+      {
+        "id": "1542298679304519690",
+        "name": "𓏵‧₊-┊-𝐀𝗋𝗍𝖾-🎨",
+        "type": 0,
+        "position": 3,
+        "parentId": "1541975567245770872"
+      },
+      {
+        "id": "1542295382007222373",
+        "name": "‧˚꒰୭-˚┊𝐊ⱺ𝗒α-🎚️",
+        "type": 0,
+        "position": 0,
+        "parentId": "1542294939302494319"
+      },
+      {
+        "id": "1542682187009101915",
+        "name": "👻#- 𝐓𝖾𝗋𝗋ⱺ𝗋",
+        "type": 2,
+        "position": 3,
+        "parentId": "1542679339647115274"
+      },
+      {
+        "id": "1542679905903321239",
+        "name": "🎮#- 𝐉υ𝖾𝗀ⱺ𝗌",
+        "type": 2,
+        "position": 1,
+        "parentId": "1542679339647115274"
+      },
+      {
+        "id": "1542291247719522455",
+        "name": "⋆˙⟡-┆-𝐒υ𝗀𝖾𝗋𝖾𐓣𝖼𝗂α𝗌-𝐁ⱺ𝗍𝗌-𝐒𝗂𝗌𝗍𝖾ma-📢",
+        "type": 0,
+        "position": 2,
+        "parentId": "1542257565885268111"
+      },
+      {
+        "id": "1542058901728665610",
+        "name": "⋮-⌗-┆𝐃𝖾𝗌ρ𝖾ᑯ𝗂ᑯα𝗌-📪",
+        "type": 0,
+        "position": 1,
+        "parentId": "1541966231517528064"
+      },
+      {
+        "id": "1542290850460209242",
+        "name": "⋆˙⟡-┆-𝐀𐓣υ𐓣𝖼𝗂ⱺ-𝐒𝗍α𝖿𝖿-📢",
+        "type": 0,
+        "position": 1,
+        "parentId": "1542257565885268111"
+      },
+      {
+        "id": "1542331475326930944",
+        "name": "‧˚꒰୭-˚┊-𝐌ú𝗌𝗂𝖼α-🎶",
+        "type": 0,
+        "position": 5,
+        "parentId": "1542294939302494319"
+      },
+      {
+        "id": "1541975567245770872",
+        "name": "ᝰ.ᐟ Global",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1541976300099469453",
+        "name": "𓏵‧₊-┊-𝐆𝖾𐓣𝖾𝗋αᥣ-🎐",
+        "type": 0,
+        "position": 0,
+        "parentId": "1541975567245770872"
+      },
+      {
+        "id": "1542296696694775999",
+        "name": "‧˚꒰୭-˚┊-𝐍𝖾𝗄ⱺ𝗍𝗂𐓣α-🪷",
+        "type": 0,
+        "position": 1,
+        "parentId": "1542294939302494319"
+      },
+      {
+        "id": "1542684036927848518",
+        "name": "⋆˙⟡-┆-𝚰𐓣𝖿ⱺ-𝐑ⱺᥣ𝖾𝗌-💻",
+        "type": 0,
+        "position": 0,
+        "parentId": "1542927419336433794"
+      },
+      {
+        "id": "1541977595783028746",
+        "name": "⋮-⌗-┆-𝐑𝖾𝗀ᥣα𝗌-📜",
+        "type": 0,
+        "position": 2,
+        "parentId": "1541966231517528064"
+      },
+      {
+        "id": "1542294939302494319",
+        "name": "ᝰ.ᐟ Comandos / Entretenimiento",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1542608240599371886",
+        "name": "‧˚꒰୭-˚┊-𝐉υ𝖾𝗀ⱺ𝗌-𝐒υ𝗀𝖾𝗋𝖾𐓣𝖼𝗂α𝗌-🎮",
+        "type": 0,
+        "position": 6,
+        "parentId": "1542294939302494319"
+      },
+      {
+        "id": "1542057138346659941",
+        "name": "𓏵‧₊-┊-𝐌υᥣ𝗍𝗂m𝖾ᑯ𝗂α-📑",
+        "type": 0,
+        "position": 1,
+        "parentId": "1541975567245770872"
+      },
+      {
+        "id": "1542390355998019614",
+        "name": "╰┈➤┊-𝐁𝐋𝐀𝐂𝐊𝐋𝚰𝐒𝐓",
+        "type": 15,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1542298883500286053",
+        "name": "𓏵‧₊-┊-𝐌α𝗌𝖼ⱺ𝗍α𝗌-ᑲ𝗒-𝐂ᥣⱺυᑯ𝗒𝗌-🐾",
+        "type": 0,
+        "position": 4,
+        "parentId": "1541975567245770872"
+      },
+      {
+        "id": "1542927419336433794",
+        "name": "ᝰ.ᐟ Información",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1542057367494201404",
+        "name": "𓏵‧₊-┊-𝐒𝖾ᥣ𝖿𝗂𝖾𝗌-📸",
+        "type": 0,
+        "position": 2,
+        "parentId": "1541975567245770872"
+      },
+      {
+        "id": "1542679178539835432",
+        "name": "🎥#- 𝐍ⱺ𝖼ɦ𝖾 ᑯ𝖾 ρ𝖾ᥣí𝖼υᥣα𝗌",
+        "type": 2,
+        "position": 0,
+        "parentId": "1542679339647115274"
+      },
+      {
+        "id": "1542059275688480849",
+        "name": "⋆˙⟡-┆-𝐓𝗂𝖼𝗄𝖾𝗍𝗌-🎟️",
+        "type": 0,
+        "position": 0,
+        "parentId": "1542257565885268111"
+      },
+      {
+        "id": "1542928834989400064",
+        "name": "⋆˙⟡-┆-𝐏𝗋ⱺmⱺ𝖼𝗂ⱺ𐓣𝖾𝗌-☁️",
+        "type": 0,
+        "position": 1,
+        "parentId": "1542927419336433794"
+      },
+      {
+        "id": "1542335169254395965",
+        "name": "𖥔-݁-˖-┊-𝐏ᥣα𐓣𝗍𝗂ᥣᥣα-ᑯ𝖾-𝐀ᥣ𝗂α𐓣ƶα𝗌-🧁",
+        "type": 0,
+        "position": 1,
+        "parentId": "1542331870409130046"
+      },
+      {
+        "id": "1542679339647115274",
+        "name": "ᝰ.ᐟ VC’S",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1542331870409130046",
+        "name": "ᝰ.ᐟ Plantillas",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1542299469419253830",
+        "name": "‧˚꒰୭-˚┊𝐎υ𝗍-𝐎𝖿-𝐂ⱺ𐓣𝗍𝖾𝗑𝗍-❔",
+        "type": 0,
+        "position": 3,
+        "parentId": "1542294939302494319"
+      },
+      {
+        "id": "1542683357622706216",
+        "name": "🗣️#- 𝐂ɦα𝗋ᥣα",
+        "type": 2,
+        "position": 5,
+        "parentId": "1542679339647115274"
+      },
+      {
+        "id": "1542332345288499202",
+        "name": "𖥔-݁-˖-┊-𝐏ᥣα𐓣𝗍𝗂ᥣᥣα-ᑯ𝖾-𝐏𝗋𝖾𝗌𝖾𐓣𝗍α𝖼𝗂ó𐓣-⌨️",
+        "type": 0,
+        "position": 0,
+        "parentId": "1542331870409130046"
+      },
+      {
+        "id": "1542331324227125449",
+        "name": "‧˚꒰୭-˚┊-𝐏𝖾ᥣí𝖼υᥣα𝗌-𝐒υ𝗀𝖾𝗋𝖾𐓣𝖼𝗂α𝗌-🎥",
+        "type": 0,
+        "position": 4,
+        "parentId": "1542294939302494319"
+      },
+      {
+        "id": "1542297164682895403",
+        "name": "‧˚꒰୭-˚┊-𝐀𝖾𝗋ⱺ-𝐌υᑯα𝖾-💍",
+        "type": 0,
+        "position": 2,
+        "parentId": "1542294939302494319"
+      },
+      {
+        "id": "1542682643047518208",
+        "name": "🎤#- 𝐏ⱺᑯ𝖼α𝗌𝗍",
+        "type": 2,
+        "position": 4,
+        "parentId": "1542679339647115274"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1542013319848788018",
+        "name": "Verde",
+        "color": 65280,
+        "permissions": "2248473465835073",
+        "position": 63,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013478955520065",
+        "name": "Rojo Oscuro",
+        "color": 8390164,
+        "permissions": "2248473465835073",
+        "position": 42,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013327536824440",
+        "name": "Magenta",
+        "color": 16711935,
+        "permissions": "2248473465835073",
+        "position": 57,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013330938527754",
+        "name": "Mostaza",
+        "color": 14789889,
+        "permissions": "2248473465835073",
+        "position": 52,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013313993674754",
+        "name": "Gris",
+        "color": 7237230,
+        "permissions": "2248473465835073",
+        "position": 69,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542608986212147260",
+        "name": "Aժׁׅ݊ ꩇׁׅ݊ꪱׁׅꪀׁׅ",
+        "color": 16370402,
+        "permissions": "1721807559716807",
+        "position": 1,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542013316799397959",
+        "name": "Azul",
+        "color": 255,
+        "permissions": "2248473465835073",
+        "position": 65,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013446407725187",
+        "name": "Rosa Pastel",
+        "color": 16755166,
+        "permissions": "2248473465835073",
+        "position": 50,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542604747993911356",
+        "name": "⟡ᴺᵒ ᵖⁱⁿᵍ",
+        "color": 2123412,
+        "permissions": "1720707884502593",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542281877312905366",
+        "name": ".ᐟPTRC",
+        "color": 9110275,
+        "permissions": "1720707884502593",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542603981338185840",
+        "name": "⟡𝐀𝗏𝗂𝗌ⱺ𝗌",
+        "color": 2123412,
+        "permissions": "1720707884502593",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013329432772608",
+        "name": "Aguamarina",
+        "color": 10474961,
+        "permissions": "2248473465835073",
+        "position": 54,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542604381470326844",
+        "name": "⟡𝐕𝐂",
+        "color": 2123412,
+        "permissions": "1720707884502593",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013324399747112",
+        "name": "Naranja",
+        "color": 16753920,
+        "permissions": "2248473465835073",
+        "position": 61,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542604525159055391",
+        "name": "⟡𝐉υ𝖾𝗀ⱺ𝗌",
+        "color": 2123412,
+        "permissions": "1720707884502593",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542282329391632394",
+        "name": ".ᐟHonduras",
+        "color": 2638676,
+        "permissions": "1720707884502593",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542283780021162107",
+        "name": ".ᐟOtro país",
+        "color": 1752220,
+        "permissions": "1720707884502593",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542604119305486497",
+        "name": "⟡𝐍ⱺ𝖼ɦ𝖾 ᑯ𝖾 ρ𝖾ᥣí𝖼υᥣα𝗌",
+        "color": 2123412,
+        "permissions": "1720707884502593",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013328094793788",
+        "name": "Violeta",
+        "color": 10167990,
+        "permissions": "2248473465835073",
+        "position": 56,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542264055304294420",
+        "name": ".ᐟella/ella",
+        "color": 10181046,
+        "permissions": "1720707884502593",
+        "position": 27,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542275261482012732",
+        "name": "⟡ 𝐒ρ𝗂ᑯ𝖾𝗋 𝐌α𐓣",
+        "color": 13500416,
+        "permissions": "1720707884502593",
+        "position": 24,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542013449498796072",
+        "name": "Verde Pastel",
+        "color": 12582087,
+        "permissions": "2248473465835073",
+        "position": 46,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013327033638942",
+        "name": "Fucsia",
+        "color": 14876754,
+        "permissions": "2248473465835073",
+        "position": 58,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542269608050950245",
+        "name": ".ᐟél/él",
+        "color": 3447003,
+        "permissions": "1720707884502593",
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013451776295044",
+        "name": "Rojo Pastel",
+        "color": 16755627,
+        "permissions": "2248473465835073",
+        "position": 43,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542064746294022185",
+        "name": "Stׁׅɑׁׅ֮⨍⨍ Sᨵׁׅᝯׁꪱׁׅɑׁׅ֮ᥣׁׅ֪",
+        "color": 16766694,
+        "permissions": "1721826618638327",
+        "position": 30,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013316199751731",
+        "name": "Morado",
+        "color": 10494192,
+        "permissions": "2248473465835073",
+        "position": 66,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013317403648023",
+        "name": "Cian",
+        "color": 65535,
+        "permissions": "2248473465835073",
+        "position": 64,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013330246598656",
+        "name": "Lima",
+        "color": 12582656,
+        "permissions": "2248473465835073",
+        "position": 53,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013450165813289",
+        "name": "Amarillo Pastel",
+        "color": 16774586,
+        "permissions": "2248473465835073",
+        "position": 45,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013447439388682",
+        "name": "Morado Pastel",
+        "color": 12952575,
+        "permissions": "2248473465835073",
+        "position": 49,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013481270640731",
+        "name": "Azul Oscuro",
+        "color": 1912424,
+        "permissions": "2248473465835073",
+        "position": 39,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542282110805614644",
+        "name": ".ᐟChile",
+        "color": 10038562,
+        "permissions": "1720707884502593",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542269738477035720",
+        "name": ".ᐟotro/otros",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 25,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542280318592094258",
+        "name": ".ᐟCuba",
+        "color": 2123412,
+        "permissions": "1720707884502593",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542281978743754793",
+        "name": ".ᐟEspaña",
+        "color": 16759040,
+        "permissions": "1720707884502593",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542281641886490644",
+        "name": ".ᐟRD",
+        "color": 12745742,
+        "permissions": "1720707884502593",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013447523532922",
+        "name": "Azul Pastel",
+        "color": 11521023,
+        "permissions": "2248473465835073",
+        "position": 48,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013325855031311",
+        "name": "Rojo",
+        "color": 16711680,
+        "permissions": "2248473465835073",
+        "position": 59,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542280103743070331",
+        "name": ".ᐟMéxico",
+        "color": 2067276,
+        "permissions": "1720707884502593",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013448198824068",
+        "name": "Cian Pastel",
+        "color": 12909304,
+        "permissions": "2248473465835073",
+        "position": 47,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013328803758120",
+        "name": "Cielo",
+        "color": 8900331,
+        "permissions": "2248473465835073",
+        "position": 55,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013481849585715",
+        "name": "Cian Oscuro",
+        "color": 2390144,
+        "permissions": "2248473465835073",
+        "position": 38,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013331936776373",
+        "name": "Café",
+        "color": 9849600,
+        "permissions": "2248473465835073",
+        "position": 51,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013313758527520",
+        "name": "Negro",
+        "color": 65793,
+        "permissions": "2248473465835073",
+        "position": 70,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013483401347193",
+        "name": "Amarillo Oscuro",
+        "color": 12753425,
+        "permissions": "2248473465835073",
+        "position": 36,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013322071773285",
+        "name": "Amarillo",
+        "color": 16776960,
+        "permissions": "2248473465835073",
+        "position": 62,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542280181182636072",
+        "name": ".ᐟColombia",
+        "color": 15844367,
+        "permissions": "1720707884502593",
+        "position": 22,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013315499298886",
+        "name": "Rosa",
+        "color": 16761035,
+        "permissions": "2248473465835073",
+        "position": 67,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542281557212012625",
+        "name": ".ᐟVenezuela",
+        "color": 15728384,
+        "permissions": "1720707884502593",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013482726064158",
+        "name": "Verde Oscuro",
+        "color": 2916704,
+        "permissions": "2248473465835073",
+        "position": 37,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542288264160084098",
+        "name": "⚞^. .^⚟13-16",
+        "color": 16766695,
+        "permissions": "1720707884502593",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013484231958618",
+        "name": "Naranja Oscuro",
+        "color": 10699008,
+        "permissions": "2248473465835073",
+        "position": 35,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013324940542014",
+        "name": "Coral",
+        "color": 16744272,
+        "permissions": "2248473465835073",
+        "position": 60,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542286043234177054",
+        "name": "⪩ ⪨ ꠹ Owner pendeja",
+        "color": 16763356,
+        "permissions": "1721826618638327",
+        "position": 73,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542286719766888560",
+        "name": "Stׁׅɑׁׅ֮⨍⨍ Sᨵׁׅᝯׁꪱׁׅɑׁׅ֮ᥣׁׅ֪",
+        "color": 16768490,
+        "permissions": "1721826618638327",
+        "position": 13,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1542013479886655559",
+        "name": "Rosa Oscuro",
+        "color": 9122381,
+        "permissions": "2248473465835073",
+        "position": 41,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542603451156922410",
+        "name": "⟡𝐀ᥣ𝗂α𐓣ƶα𝗌",
+        "color": 2123412,
+        "permissions": "1720707884502593",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013480700350504",
+        "name": "Morado Oscuro",
+        "color": 5845906,
+        "permissions": "2248473465835073",
+        "position": 40,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013451017134121",
+        "name": "Naranja Pastel",
+        "color": 16757575,
+        "permissions": "2248473465835073",
+        "position": 44,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542013314928742421",
+        "name": "Blanco",
+        "color": 16777215,
+        "permissions": "2248473465835073",
+        "position": 68,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1541974723984883805",
+        "name": "Miembro.",
+        "color": 0,
+        "permissions": "1720707884502593",
+        "position": 72,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542288659146088488",
+        "name": "⚞^. .^⚟16-19",
+        "color": 16767715,
+        "permissions": "1720707884502593",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980316244
   }
 }

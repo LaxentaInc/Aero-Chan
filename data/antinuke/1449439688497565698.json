@@ -1,7 +1,71 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844976
+    "channels": [
+      {
+        "id": "1449439689722560603",
+        "name": "Text channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1449439689722560604",
+        "name": "Voice channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1449439689722560605",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1449439689722560603"
+      },
+      {
+        "id": "1449439689722560606",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1449439689722560604"
+      },
+      {
+        "id": "1449452933266673776",
+        "name": "media",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      }
+    ],
+    "roles": [
+      {
+        "id": "1449448125197713508",
+        "name": "Admin",
+        "color": 0,
+        "permissions": "1721826618638327",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1450518614926037076",
+        "name": "USER-1332000784094855231",
+        "color": 8934105,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1450519314334613674",
+        "name": "USER-334342567229652992",
+        "color": 15617989,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980332545
   }
 }

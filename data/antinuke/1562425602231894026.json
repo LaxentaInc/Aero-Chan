@@ -1,7 +1,396 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844464
+    "channels": [
+      {
+        "id": "1562425792120623245",
+        "name": "admins",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1562434752802459660",
+        "name": "🎬media",
+        "type": 0,
+        "position": 1,
+        "parentId": "1562425602844270612"
+      },
+      {
+        "id": "1562463022394380319",
+        "name": "confession",
+        "type": 0,
+        "position": 0,
+        "parentId": "1562467175246336050"
+      },
+      {
+        "id": "1562453703296950282",
+        "name": "➕ Creator Channel",
+        "type": 2,
+        "position": 0,
+        "parentId": "1562453702147579964"
+      },
+      {
+        "id": "1562428229229486100",
+        "name": "honeypot",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1562501720502837268",
+        "name": "have-you-heard-of-this-artist",
+        "type": 15,
+        "position": 8,
+        "parentId": "1562425602844270612"
+      },
+      {
+        "id": "1562453702147579964",
+        "name": "Masked Singer",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1562452357671813271",
+        "name": "🤖-dalang-robotics",
+        "type": 0,
+        "position": 2,
+        "parentId": "1562425602844270612"
+      },
+      {
+        "id": "1562425602844270612",
+        "name": "NHÀ TRẺ KAKROS",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1562425602844270615",
+        "name": "Chung",
+        "type": 2,
+        "position": 1,
+        "parentId": "1562453702147579964"
+      },
+      {
+        "id": "1562466099692306562",
+        "name": "👍-lấy-rô-le",
+        "type": 0,
+        "position": 3,
+        "parentId": "1562452692108845188"
+      },
+      {
+        "id": "1562722673606398042",
+        "name": "🏴‍☠️gpo-updates",
+        "type": 0,
+        "position": 5,
+        "parentId": "1562452692108845188"
+      },
+      {
+        "id": "1562457205976866886",
+        "name": "PVE",
+        "type": 2,
+        "position": 3,
+        "parentId": "1562453702147579964"
+      },
+      {
+        "id": "1562457814318710864",
+        "name": "gaming",
+        "type": 15,
+        "position": 7,
+        "parentId": "1562425602844270612"
+      },
+      {
+        "id": "1562432835833569374",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1562432825171513374"
+      },
+      {
+        "id": "1562463801721495562",
+        "name": "confession-authorlog",
+        "type": 0,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1562485873952563210",
+        "name": "📑-luật-làng",
+        "type": 0,
+        "position": 2,
+        "parentId": "1562452692108845188"
+      },
+      {
+        "id": "1562452692108845188",
+        "name": "entrance",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1562462860549034157",
+        "name": "trading",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1562462663722934292",
+        "name": "🔊-loa-loa-loa",
+        "type": 5,
+        "position": 1,
+        "parentId": "1562452692108845188"
+      },
+      {
+        "id": "1562494521227612160",
+        "name": "🤖-bots-101",
+        "type": 0,
+        "position": 4,
+        "parentId": "1562452692108845188"
+      },
+      {
+        "id": "1562484671319904358",
+        "name": "oooshiddings",
+        "type": 0,
+        "position": 0,
+        "parentId": "1562484601169903616"
+      },
+      {
+        "id": "1562432833681621032",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1562432825171513374"
+      },
+      {
+        "id": "1562432825171513374",
+        "name": "Aero",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1562425602844270614",
+        "name": "⛩️cong-lang",
+        "type": 0,
+        "position": 0,
+        "parentId": "1562452692108845188"
+      },
+      {
+        "id": "1562497804855673016",
+        "name": "🤯-custom-quotes",
+        "type": 0,
+        "position": 4,
+        "parentId": "1562425602844270612"
+      },
+      {
+        "id": "1562440942143934554",
+        "name": "modlog",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1562458231761010788",
+        "name": "📮-góp-ý-sơ-vơ",
+        "type": 0,
+        "position": 3,
+        "parentId": "1562425602844270612"
+      },
+      {
+        "id": "1562462923664920696",
+        "name": "gpo",
+        "type": 0,
+        "position": 0,
+        "parentId": "1562462860549034157"
+      },
+      {
+        "id": "1562457139476299918",
+        "name": "PVP",
+        "type": 2,
+        "position": 2,
+        "parentId": "1562453702147579964"
+      },
+      {
+        "id": "1562436468553551963",
+        "name": "💬trung-tâm",
+        "type": 0,
+        "position": 0,
+        "parentId": "1562425602844270612"
+      },
+      {
+        "id": "1562712406973616199",
+        "name": "🐱-cats",
+        "type": 0,
+        "position": 5,
+        "parentId": "1562425602844270612"
+      },
+      {
+        "id": "1562453705155018812",
+        "name": "✨・interface",
+        "type": 0,
+        "position": 0,
+        "parentId": "1562453702147579964"
+      },
+      {
+        "id": "1562682799553781800",
+        "name": "owo",
+        "type": 0,
+        "position": 6,
+        "parentId": "1562425602844270612"
+      },
+      {
+        "id": "1562484601169903616",
+        "name": "dalang's little gym corner",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1562467175246336050",
+        "name": "confession",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      }
+    ],
+    "roles": [
+      {
+        "id": "1562434160017277028",
+        "name": "Dân làng",
+        "color": 15844367,
+        "permissions": "673727967710721",
+        "position": 12,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1562450432918560768",
+        "name": "Hột Xoàn Đá Quý Dalang",
+        "color": 3447003,
+        "permissions": "8",
+        "position": 17,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1562441929239699537",
+        "name": "Phó Trưởng Làng",
+        "color": 15105570,
+        "permissions": "8",
+        "position": 18,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1562466373832024094",
+        "name": "phi meo (nữ)",
+        "color": 11342935,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1562466458951221319",
+        "name": "mêo (nam)",
+        "color": 1752220,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1562441551756402718",
+        "name": "Thanh Tra Làng",
+        "color": 3447003,
+        "permissions": "956405698854401",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1562444056666050613",
+        "name": "Thanh Tra Làng",
+        "color": 16007755,
+        "permissions": "0",
+        "position": 13,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1562432444597141615",
+        "name": "Trưởng Làng",
+        "color": 15158332,
+        "permissions": "8864258447638527",
+        "position": 19,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1562443931331993721",
+        "name": "Con Rùa Của Dalang",
+        "color": 3066993,
+        "permissions": "8",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1562458649975062568",
+        "name": "gamenights ping",
+        "color": 0,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1562458544983506964",
+        "name": "announcement ping",
+        "color": 0,
+        "permissions": "0",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1562458720435175434",
+        "name": "tournament ping",
+        "color": 0,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1562485158639181974",
+        "name": "Dalang Robotics",
+        "color": 9807270,
+        "permissions": "0",
+        "position": 5,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1562443797336559706",
+        "name": "Thanh Tra Làng",
+        "color": 16007755,
+        "permissions": "0",
+        "position": 15,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1562458601937965127",
+        "name": "votes ping",
+        "color": 0,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980314986
   }
 }

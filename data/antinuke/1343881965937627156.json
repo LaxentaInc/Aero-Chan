@@ -306,6 +306,7 @@
         "id": "1358393081925468365",
         "name": "Pterodactyl panel setup",
         "type": 11,
+        "position": 0,
         "parentId": "1358156767477109036"
       }
     ],
@@ -617,6 +618,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1796964844818
+    "updated": 1796980328299
   }
 }

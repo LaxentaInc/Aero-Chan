@@ -1,7 +1,858 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844685
+    "channels": [
+      {
+        "id": "1548994896382402582",
+        "name": "╰┈➤ 𓆩 𝐓𝐄𝐗𝐓 𓆪",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1548994896822800497",
+        "name": "𝙏𝙖𝙡𝙠",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1548994896822800498",
+        "name": "STEAL OR DIE VC",
+        "type": 2,
+        "position": 1,
+        "parentId": "1548994896822800497"
+      },
+      {
+        "id": "1548994896822800499",
+        "name": "𝚘𝚝𝚑𝚎𝚛 𝚕𝚊𝚗𝚐𝚞𝚊𝚐𝚎 𝚟𝚌",
+        "type": 2,
+        "position": 2,
+        "parentId": "1548994896822800497"
+      },
+      {
+        "id": "1549008367270363226",
+        "name": "𝙢𝙚𝙢𝙚𝙨",
+        "type": 0,
+        "position": 2,
+        "parentId": "1548994896382402582"
+      },
+      {
+        "id": "1549008924068413520",
+        "name": "𝐘𝐀𝐏𝐏𝐈𝐍𝐆",
+        "type": 0,
+        "position": 0,
+        "parentId": "1548994896382402582"
+      },
+      {
+        "id": "1550266526177689672",
+        "name": "𝙒𝙀𝙇𝘾𝙊𝙈𝙀",
+        "type": 0,
+        "position": 1,
+        "parentId": "1551177507573604382"
+      },
+      {
+        "id": "1551177226786181172",
+        "name": "𝙧𝙤𝙡𝙚𝙨",
+        "type": 0,
+        "position": 2,
+        "parentId": "1551177507573604382"
+      },
+      {
+        "id": "1551177507573604382",
+        "name": "╰┈➤ 𓆩 𝐍𝐄𝐖 𝐌𝐄𝐌𝐁𝐄𝐑𝐒 𓆪",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1551178159448391740",
+        "name": "𝙗𝙤𝙩𝙨",
+        "type": 0,
+        "position": 3,
+        "parentId": "1548994896382402582"
+      },
+      {
+        "id": "1551224206673576027",
+        "name": "𝐍𝐎𝐓𝐈𝐂𝐄𝐒📰",
+        "type": 0,
+        "position": 0,
+        "parentId": "1551224700368068709"
+      },
+      {
+        "id": "1551224700368068709",
+        "name": "╰┈➤ 𓆩 𝐀𝐍𝐍𝐎𝐔𝐍𝐂𝐄𝐌𝐄𝐍𝐓𝐒 𓆪",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1551225461558743060",
+        "name": "𝙜𝙞𝙫𝙚𝙖𝙬𝙖𝙮𝙨💵",
+        "type": 0,
+        "position": 1,
+        "parentId": "1551224700368068709"
+      },
+      {
+        "id": "1551226046546968588",
+        "name": "𝙨𝙚𝙡𝙛-𝙥𝙧𝙤𝙢𝙤",
+        "type": 0,
+        "position": 5,
+        "parentId": "1548994896382402582"
+      },
+      {
+        "id": "1551229645024919582",
+        "name": "𝙜𝙪𝙞𝙙𝙚𝙡𝙞𝙣𝙚𝙨📕",
+        "type": 0,
+        "position": 3,
+        "parentId": "1551177507573604382"
+      },
+      {
+        "id": "1551239772024864808",
+        "name": "𝙩𝙤𝙪𝙧𝙣𝙚𝙮𝙨",
+        "type": 0,
+        "position": 2,
+        "parentId": "1551224700368068709"
+      },
+      {
+        "id": "1552837830944891010",
+        "name": "୨୧・𝐅𝐫𝐢𝐞𝐧𝐝𝐬 𝐕𝐂",
+        "type": 2,
+        "position": 0,
+        "parentId": "1548994896822800497"
+      },
+      {
+        "id": "1552842750855086090",
+        "name": "𝐜𝐨𝐮𝐧𝐭-𝐰𝐢𝐭𝐡-𝐝𝐞𝐚",
+        "type": 0,
+        "position": 4,
+        "parentId": "1548994896382402582"
+      },
+      {
+        "id": "1552843988183294012",
+        "name": "🎨𝐀𝐑𝐓-𝐆𝐀𝐋𝐋𝐄𝐑𝐘",
+        "type": 0,
+        "position": 6,
+        "parentId": "1548994896382402582"
+      },
+      {
+        "id": "1552845167931691139",
+        "name": "✦𝐌𝐈𝐋𝐄𝐒𝐓𝐎𝐍𝐄𝐒✦",
+        "type": 0,
+        "position": 0,
+        "parentId": "1551177507573604382"
+      },
+      {
+        "id": "1556961099927130112",
+        "name": "𝐎𝐟𝐟-𝐭𝐨𝐩𝐢𝐜",
+        "type": 0,
+        "position": 7,
+        "parentId": "1548994896382402582"
+      },
+      {
+        "id": "1560328470561562665",
+        "name": "grinding",
+        "type": 0,
+        "position": 1,
+        "parentId": "1548994896382402582"
+      },
+      {
+        "id": "1566454784192684123",
+        "name": "quote-of-the-day",
+        "type": 0,
+        "position": 3,
+        "parentId": "1551224700368068709"
+      },
+      {
+        "id": "1572989976310841514",
+        "name": "𝐦𝐨𝐝𝐞𝐫𝐚𝐭𝐢𝐨𝐧",
+        "type": 0,
+        "position": 8,
+        "parentId": "1548994896382402582"
+      },
+      {
+        "id": "1572990624494395464",
+        "name": "𝐚𝐩𝐩𝐞𝐚𝐥𝐬",
+        "type": 0,
+        "position": 9,
+        "parentId": "1548994896382402582"
+      },
+      {
+        "id": "1579897582753419356",
+        "name": "hall-of-fame",
+        "type": 0,
+        "position": 10,
+        "parentId": "1548994896382402582"
+      },
+      {
+        "id": "1572988946735046686",
+        "name": "💝",
+        "type": 12,
+        "position": 0,
+        "parentId": "1551229645024919582"
+      },
+      {
+        "id": "1580071410276245666",
+        "name": "⚠",
+        "type": 12,
+        "position": 0,
+        "parentId": "1551229645024919582"
+      },
+      {
+        "id": "1580410458291310714",
+        "name": "⚠",
+        "type": 12,
+        "position": 0,
+        "parentId": "1551229645024919582"
+      },
+      {
+        "id": "1580438075560042616",
+        "name": "⚠",
+        "type": 12,
+        "position": 0,
+        "parentId": "1551229645024919582"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1551217261493092412",
+        "name": "𝑨𝒇𝒓𝒊𝒄𝒂",
+        "color": 1752220,
+        "permissions": "0",
+        "position": 68,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1558300762302455819",
+        "name": "buni headless horseman user",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 100,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1551186344590704640",
+        "name": "𝟏𝟖–𝟐𝟎",
+        "color": 13729435,
+        "permissions": "0",
+        "position": 81,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551186256766050305",
+        "name": "𝟏𝟔–𝟏𝟕",
+        "color": 10602200,
+        "permissions": "0",
+        "position": 82,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557502226459525232",
+        "name": "moderator",
+        "color": 14763711,
+        "permissions": "1099847173139",
+        "position": 110,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1551216103001292960",
+        "name": "𝑵𝒐𝒓𝒕𝒉 𝑨𝒎𝒆𝒓𝒊𝒄𝒂",
+        "color": 3066993,
+        "permissions": "1099524210688",
+        "position": 71,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552852733025849394",
+        "name": "𝓤𝓷𝓯𝓸𝓻𝓰𝓮𝓽𝓽𝓪𝓫𝓵𝓮・୨୧",
+        "color": 10831419,
+        "permissions": "0",
+        "position": 54,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552858114511085638",
+        "name": "𝐃𝐑𝐄𝐀𝐌 𝐖𝐀𝐋𝐊𝐄𝐑 𓆩🌙𓆪",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 45,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551182697634861127",
+        "name": "𝐁𝐨𝐲",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 85,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552860362905358426",
+        "name": "𝐇𝐄𝐑 𝐇𝐔𝐒𝐁𝐀𝐍𝐃 𓆩💍𓆪",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 114,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550253059706458182",
+        "name": "𝐂𝐎𝐍𝐓𝐄𝐍𝐓 𝐂𝐑𝐄𝐀𝐓𝐎𝐑 𓆪",
+        "color": 16711937,
+        "permissions": "0",
+        "position": 103,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1552860586071556198",
+        "name": "𓆩♡ 𝐌𝐀𝐑𝐑𝐈𝐄𝐃 ♡𓆪",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 112,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551188976541499442",
+        "name": "𝐖𝐢𝐧 𝐂𝐨𝐥𝐥𝐞𝐜𝐭𝐨𝐫",
+        "color": 11980511,
+        "permissions": "0",
+        "position": 76,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552857930024362044",
+        "name": "𝐄𝐕𝐄𝐍𝐓 𝐖𝐈𝐍𝐍𝐄𝐑 𓆩🏆𓆪",
+        "color": 13600158,
+        "permissions": "0",
+        "position": 48,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550964979946229921",
+        "name": "𝚡𝚘",
+        "color": 14147298,
+        "permissions": "402654234",
+        "position": 116,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1552852729377071206",
+        "name": "☾・𝑪𝒉𝒓𝒐𝒏𝒊𝒄𝒂𝒍𝒍𝒚 𝑶𝒏𝒍𝒊𝒏𝒆・☽",
+        "color": 15839092,
+        "permissions": "0",
+        "position": 57,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552851497929416765",
+        "name": "👻𝐖𝐀𝐍𝐃𝐄𝐑𝐈𝐍𝐆 𝐒𝐎𝐔𝐋",
+        "color": 8758467,
+        "permissions": "0",
+        "position": 92,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1550267080333590568",
+        "name": "𝓑𝓾𝓷𝓷𝔂 𝓗𝓸𝓹𝓹𝓮𝓻 𓆩🐇𓆪",
+        "color": 2599655,
+        "permissions": "0",
+        "position": 95,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1552857989214507120",
+        "name": "𝐂𝐇𝐀𝐓 𝐑𝐄𝐕𝐈𝐕𝐄💬𓆪",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 47,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552860224551915560",
+        "name": "𝐇𝐈𝐒 𝐖𝐈𝐅𝐄 𓆩💍𓆪",
+        "color": 13407714,
+        "permissions": "0",
+        "position": 113,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1552852721961533480",
+        "name": "𝑨𝒔𝒄𝒆𝒏𝒅𝒆𝒅 ✧",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 58,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552852733571375214",
+        "name": "𓆩⚡𓆪 𝐒𝐏𝐄𝐄𝐃𝐑𝐔𝐍𝐍𝐄𝐑𝐒 𓆩⚡𓆪",
+        "color": 3868713,
+        "permissions": "0",
+        "position": 53,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552852731012579390",
+        "name": "𓆩⌛𓆪 𝐓𝐈𝐌𝐄𝐋𝐄𝐒𝐒 𓆩⌛𓆪",
+        "color": 4484737,
+        "permissions": "0",
+        "position": 56,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552858107926024202",
+        "name": "𝐁𝐔𝐍𝐈 𝐋𝐀𝐍𝐃 🏡𓆪",
+        "color": 6323595,
+        "permissions": "0",
+        "position": 46,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1558300366355828908",
+        "name": "afk monster",
+        "color": 16138047,
+        "permissions": "0",
+        "position": 37,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1551189168019742860",
+        "name": "𝐁𝐮𝐧𝐧𝐲 𝐋𝐞𝐠𝐞𝐧𝐝",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 73,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1566663704660156506",
+        "name": "𝚍𝚎𝚙𝚛𝚎𝚜𝚜𝚎𝚍.",
+        "color": 9807270,
+        "permissions": "1720707884371521",
+        "position": 29,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1566417018532667432",
+        "name": "giveaway ping",
+        "color": 197379,
+        "permissions": "0",
+        "position": 33,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552852823278882867",
+        "name": "𝐎𝐑𝐈𝐆𝐈𝐍𝐀𝐋𝐒",
+        "color": 13077920,
+        "permissions": "0",
+        "position": 51,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551184765523202169",
+        "name": "𝐆𝐢𝐫𝐥",
+        "color": 13738468,
+        "permissions": "0",
+        "position": 84,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551217250298499172",
+        "name": "𝑨𝒔𝒊𝒂",
+        "color": 15158332,
+        "permissions": "0",
+        "position": 69,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1559636513141166201",
+        "name": "blacklisted from grinding",
+        "color": 526344,
+        "permissions": "0",
+        "position": 101,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1551189109370921070",
+        "name": "𝐁𝐮𝐧𝐧𝐲 𝐄𝐥𝐢𝐭𝐞",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 74,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551217263825125556",
+        "name": "𝑬𝒖𝒓𝒐𝒑𝒆",
+        "color": 1146986,
+        "permissions": "0",
+        "position": 67,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552856598395748503",
+        "name": "𝐇𝐀𝐋𝐋 𝐎𝐅 𝐅𝐀𝐌𝐄✩°",
+        "color": 12430966,
+        "permissions": "0",
+        "position": 49,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552858306689634365",
+        "name": "🌌𝐁𝐔𝐍𝐈 𝐕𝐄𝐑𝐒𝐄🌌",
+        "color": 0,
+        "permissions": "0",
+        "position": 43,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551188910233620661",
+        "name": "𝐕𝐢𝐜𝐭𝐨𝐫𝐲 𝐇𝐨𝐩𝐩𝐞𝐫",
+        "color": 15112335,
+        "permissions": "0",
+        "position": 77,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550272568416796692",
+        "name": "grinding ping",
+        "color": 15857658,
+        "permissions": "0",
+        "position": 96,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1558300479077752862",
+        "name": "afk furry",
+        "color": 5553407,
+        "permissions": "0",
+        "position": 102,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1552853591751131207",
+        "name": "𓆩✦𓆪 𝐆𝐎𝐋𝐃𝐄𝐍 𝐄𝐑𝐀 𓆩✦𓆪",
+        "color": 12098413,
+        "permissions": "0",
+        "position": 50,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552852672183533629",
+        "name": "𓆩◈𓆪 𝐍𝐏𝐂 𓆩◈𓆪",
+        "color": 13200110,
+        "permissions": "0",
+        "position": 59,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1566662728960053298",
+        "name": "𝚜𝚑𝚘𝚎𝚐𝚊𝚣𝚎 𝚊𝚍𝚍𝚒𝚌𝚝",
+        "color": 6323595,
+        "permissions": "1720707884371521",
+        "position": 30,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552249966641020988",
+        "name": "✧・𝐀𝐋𝐂𝐎𝐇𝐎𝐋 𝐀𝐃𝐃𝐈𝐂𝐓・✧",
+        "color": 14834009,
+        "permissions": "1720707884371521",
+        "position": 104,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1551217439608406137",
+        "name": "𝑶𝒄𝒆𝒂𝒏𝒊𝒂",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 66,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1566417231758233622",
+        "name": "new role",
+        "color": 0,
+        "permissions": "0",
+        "position": 32,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1577536329296908288",
+        "name": "Steal or DIe",
+        "color": 12605050,
+        "permissions": "0",
+        "position": 107,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1552852731771879564",
+        "name": "family",
+        "color": 7329947,
+        "permissions": "0",
+        "position": 93,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1552852734254780476",
+        "name": "𓆩♢𓆪 𝟏 𝐎𝐅 𝟏 𓆩♢𓆪",
+        "color": 15128736,
+        "permissions": "0",
+        "position": 52,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552857822377549885",
+        "name": "community guard",
+        "color": 6115622,
+        "permissions": "131072",
+        "position": 109,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1551196004135473202",
+        "name": "𝐍𝐎𝐕𝐈𝐂𝐄 𝐁𝐔𝐍𝐍𝐘",
+        "color": 8766665,
+        "permissions": "0",
+        "position": 72,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551186139140984992",
+        "name": "𝟏𝟑–𝟏𝟓",
+        "color": 2123412,
+        "permissions": "0",
+        "position": 83,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552852731939786913",
+        "name": "𝚋𝚞𝚗𝚗𝚒𝚎𝚜🐰",
+        "color": 16035007,
+        "permissions": "0",
+        "position": 55,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1551217005775028294",
+        "name": "𝑺𝒐𝒖𝒕𝒉 𝑨𝒎𝒆𝒓𝒊𝒄𝒂",
+        "color": 2067276,
+        "permissions": "0",
+        "position": 70,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1554212980592345118",
+        "name": "𝐛𝐮𝐧𝐢 𝐠𝐫𝐢𝐧𝐝𝐢𝐧𝐠 𝐭𝐞𝐚𝐦",
+        "color": 12511743,
+        "permissions": "0",
+        "position": 99,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1550255389864366150",
+        "name": "𓆩✧𓆪 𝐊𝐄𝐄𝐏𝐄𝐑 𓆩✧𓆪",
+        "color": 3367901,
+        "permissions": "1408749276178",
+        "position": 105,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1550252964957003836",
+        "name": "honorable guest",
+        "color": 8418945,
+        "permissions": "0",
+        "position": 106,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1552858239085973535",
+        "name": "𝐃𝐀𝐈𝐋𝐘 𝐆𝐑𝐈𝐍𝐃𝐄𝐑 𓆩⚡𓆪",
+        "color": 13261646,
+        "permissions": "0",
+        "position": 44,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1550268223667183786",
+        "name": "admin",
+        "color": 13854824,
+        "permissions": "1100925248658",
+        "position": 111,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1566417251215613973",
+        "name": "愛ゆで",
+        "color": 4811391,
+        "permissions": "0",
+        "position": 31,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1550267712477859960",
+        "name": "bots",
+        "color": 327680,
+        "permissions": "0",
+        "position": 90,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551186473749848064",
+        "name": "𝐔𝐧𝐝𝐞𝐫 𝟏𝟑",
+        "color": 13202919,
+        "permissions": "0",
+        "position": 79,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1554212788258472037",
+        "name": "𝐦𝐚𝐱 𝐠𝐫𝐢𝐧𝐝𝐢𝐧𝐠 𝐭𝐞𝐚𝐦",
+        "color": 14668706,
+        "permissions": "0",
+        "position": 98,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1571980279244005476",
+        "name": "sneaky the horse cracker ;3",
+        "color": 16756903,
+        "permissions": "0",
+        "position": 108,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1572994705673949214",
+        "name": "yapping ping",
+        "color": 16776958,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552858782126571580",
+        "name": "𝑨𝒓𝒕𝒊𝒔𝒕 ꒰ 🎨 ꒱",
+        "color": 15432865,
+        "permissions": "0",
+        "position": 94,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1566662438949224528",
+        "name": "⁷⁵⁴",
+        "color": 514,
+        "permissions": "0",
+        "position": 97,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1566416912701726810",
+        "name": "tourney ping",
+        "color": 197379,
+        "permissions": "0",
+        "position": 34,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551189057336512633",
+        "name": "𝐖𝐢𝐧 𝐆𝐫𝐢𝐧𝐝𝐞𝐫",
+        "color": 5533306,
+        "permissions": "0",
+        "position": 75,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552858515692060772",
+        "name": "➤ 𓆩 𝐅𝐎𝐑𝐄𝐕𝐄𝐑 𓆪",
+        "color": 8652726,
+        "permissions": "0",
+        "position": 42,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551188833213743186",
+        "name": "𝐒𝐤𝐢𝐥𝐥𝐞𝐝 𝐁𝐮𝐧𝐧𝐲",
+        "color": 15985088,
+        "permissions": "0",
+        "position": 78,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1551186400559505428",
+        "name": "𝟐𝟏+",
+        "color": 14668967,
+        "permissions": "0",
+        "position": 80,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980324034
   }
 }

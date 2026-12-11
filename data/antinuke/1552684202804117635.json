@@ -1,7 +1,134 @@
 {
   "backup": {
-    "channels": [],
+    "channels": [
+      {
+        "id": "1552684203529994290",
+        "name": "Information",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1552684203529994291",
+        "name": "📜┃selamat-datang",
+        "type": 0,
+        "position": 0,
+        "parentId": "1552684203529994290"
+      },
+      {
+        "id": "1552684203529994292",
+        "name": "📢┃pengumuman",
+        "type": 0,
+        "position": 1,
+        "parentId": "1552684203529994290"
+      },
+      {
+        "id": "1552684203529994293",
+        "name": "📚┃sumber-info",
+        "type": 0,
+        "position": 2,
+        "parentId": "1552684203529994290"
+      },
+      {
+        "id": "1552684203529994294",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1552684203529994296",
+        "name": "🗓️┃rencana-kumpul",
+        "type": 0,
+        "position": 0,
+        "parentId": "1552684203529994294"
+      },
+      {
+        "id": "1552684203529994297",
+        "name": "😂┃obrolan-bebas",
+        "type": 0,
+        "position": 1,
+        "parentId": "1552684203529994294"
+      },
+      {
+        "id": "1552684203529994298",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1552684203529994299",
+        "name": "Voice 1",
+        "type": 2,
+        "position": 0,
+        "parentId": "1552684203529994298"
+      },
+      {
+        "id": "1552684203819409470",
+        "name": "Meeting Room",
+        "type": 2,
+        "position": 3,
+        "parentId": "1552684203529994298"
+      },
+      {
+        "id": "1552860407654256670",
+        "name": "✚ Add Voice Channel",
+        "type": 2,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1552864943664144454",
+        "name": "🎵┃musik-request",
+        "type": 0,
+        "position": 2,
+        "parentId": "1552684203529994294"
+      },
+      {
+        "id": "1552865007346389012",
+        "name": "🤖┃bot-commands",
+        "type": 0,
+        "position": 3,
+        "parentId": "1552684203529994294"
+      },
+      {
+        "id": "1552865191006445718",
+        "name": "🎧 Ruang Musik",
+        "type": 2,
+        "position": 2,
+        "parentId": "1552684203529994298"
+      },
+      {
+        "id": "1552865463971749888",
+        "name": "Voice 2",
+        "type": 2,
+        "position": 1,
+        "parentId": "1552684203529994298"
+      },
+      {
+        "id": "1552867368798126206",
+        "name": "Aero",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1552950250250043402",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1552867368798126206"
+      },
+      {
+        "id": "1552950268528951296",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1552867368798126206"
+      }
+    ],
     "roles": [],
-    "updated": 1796964844753
+    "updated": 1796980326015
   }
 }

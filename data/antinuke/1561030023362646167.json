@@ -1,7 +1,85 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845137
+    "channels": [
+      {
+        "id": "1561030024147116122",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1561030024147116123",
+        "name": "hangout-spot",
+        "type": 0,
+        "position": 0,
+        "parentId": "1561030024147116122"
+      },
+      {
+        "id": "1561030024147116124",
+        "name": "members-only-section",
+        "type": 0,
+        "position": 1,
+        "parentId": "1561030024147116122"
+      },
+      {
+        "id": "1561030024147116125",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1561030024147116126",
+        "name": "Hangout Spot (VC)",
+        "type": 2,
+        "position": 0,
+        "parentId": "1561030024147116125"
+      },
+      {
+        "id": "1561030024147116127",
+        "name": "Members Only Section (VC)",
+        "type": 2,
+        "position": 1,
+        "parentId": "1561030024147116125"
+      },
+      {
+        "id": "1566157238580547705",
+        "name": "trading-plaza-roblox",
+        "type": 0,
+        "position": 2,
+        "parentId": "1561030024147116122"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1564945623474503783",
+        "name": "Newbie",
+        "color": 6548699,
+        "permissions": "2248473465835073",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1564946052967043072",
+        "name": "Beginner",
+        "color": 6323594,
+        "permissions": "2248473465835073",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1564946452176699412",
+        "name": "Gambler",
+        "color": 6550924,
+        "permissions": "2248473465835073",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980338899
   }
 }

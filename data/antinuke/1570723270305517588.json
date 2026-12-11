@@ -1,7 +1,131 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845247
+    "channels": [
+      {
+        "id": "1570723281538130011",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1570723281538130012",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1570723281538130013",
+        "name": "randomchat",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570723281538130011"
+      },
+      {
+        "id": "1570723281538130014",
+        "name": "superscaryvc",
+        "type": 2,
+        "position": 0,
+        "parentId": "1570723281538130012"
+      },
+      {
+        "id": "1570730601982599168",
+        "name": "rules-so-listen-up",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570723281538130011"
+      },
+      {
+        "id": "1570731319472816239",
+        "name": "updates",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1570732551503609936",
+        "name": "questions",
+        "type": 15,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1570737983550922774",
+        "name": "RECORDING TIME! ACTION!",
+        "type": 2,
+        "position": 1,
+        "parentId": "1570723281538130012"
+      },
+      {
+        "id": "1570738461118431302",
+        "name": "welcome-new-employee",
+        "type": 0,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1570738838777897022",
+        "name": "sctipt-talk",
+        "type": 15,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1570731540625756263",
+        "name": "WE ARE ALIVE! YESSSSS! YESSSSSSSS! YEEEAAAAAAAHSSSSSSZ!",
+        "type": 11,
+        "position": 0,
+        "parentId": "1570731319472816239"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1570733523155820564",
+        "name": "UNEMPLOYED_OWNER!",
+        "color": 8913151,
+        "permissions": "8864258447638527",
+        "position": 6,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1570734236414246922",
+        "name": "Special guest",
+        "color": 15662989,
+        "permissions": "1720707884502593",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570734460041953351",
+        "name": "Employee",
+        "color": 16714496,
+        "permissions": "1720707884502593",
+        "position": 1,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1570734675939426356",
+        "name": "Manager",
+        "color": 8955,
+        "permissions": "1792195362815991",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570873889863766228",
+        "name": "Ghost writer",
+        "color": 16777215,
+        "permissions": "1720707884502593",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980340848
   }
 }

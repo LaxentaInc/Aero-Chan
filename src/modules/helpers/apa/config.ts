@@ -1,53 +1,83 @@
+import { PermissionFlagsBits } from 'discord.js';
 
-import { PermissionFlagsBits } from "discord.js";
-/**
- * APA (Anti-Permission Abuse) Default Configuration
- */
+export interface APASettings {
+  enabled: boolean;
+  trustedUsers: string[];
+  trustedRoles: string[];
+  whitelistedUsers: string[];
+  dangerousPermissions: string[];
+  monitorRoleCreation: boolean;
+  monitorRoleUpdates: boolean;
+  monitorRoleAssignments: boolean;
+  punishment: string;
+  timeoutMinutes: number;
+  stripExecutorRoles: boolean;
+  monitorBots: boolean;
+  notifyOwner: boolean;
+  notifyOnPermissionFailure: boolean;
+  logChannelId: string | null;
+  punishmentCooldown: number;
+  auditLogCacheDuration: number;
+  auditLogTimeout: number;
+  debug: boolean;
+  [key: string]: unknown;
+}
 
-const DANGEROUS_PERMISSIONS = [PermissionFlagsBits.Administrator, PermissionFlagsBits.ManageGuild, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.BanMembers, PermissionFlagsBits.KickMembers, PermissionFlagsBits.ManageWebhooks, PermissionFlagsBits.ManageGuildExpressions];
-const DANGEROUS_PERMISSION_NAMES = ['Administrator', 'ManageGuild', 'ManageRoles', 'ManageChannels', 'BanMembers', 'KickMembers', 'ManageWebhooks', 'ManageGuildExpressions'];
-const defaultConfig = {
+const DANGEROUS_PERMISSIONS = [
+  PermissionFlagsBits.Administrator,
+  PermissionFlagsBits.ManageGuild,
+  PermissionFlagsBits.ManageRoles,
+  PermissionFlagsBits.ManageChannels,
+  PermissionFlagsBits.BanMembers,
+  PermissionFlagsBits.KickMembers,
+  PermissionFlagsBits.ManageWebhooks,
+  PermissionFlagsBits.ManageGuildExpressions,
+] as const;
+
+const DANGEROUS_PERMISSION_NAMES = [
+  'Administrator',
+  'ManageGuild',
+  'ManageRoles',
+  'ManageChannels',
+  'BanMembers',
+  'KickMembers',
+  'ManageWebhooks',
+  'ManageGuildExpressions',
+];
+
+const defaultConfig: APASettings = {
   enabled: true,
-  // Trusted users/roles (bypass APA completely)
   trustedUsers: [],
   trustedRoles: [],
-  // Dynamic whitelist (managed via buttons)
   whitelistedUsers: [],
-  // What counts as dangerous
   dangerousPermissions: DANGEROUS_PERMISSION_NAMES,
-  // Monitoring toggles
   monitorRoleCreation: true,
   monitorRoleUpdates: true,
   monitorRoleAssignments: true,
-  // Punishment configuration
   punishment: 'timeout',
-  // timeout, kick, ban
   timeoutMinutes: 30,
   stripExecutorRoles: true,
-  // Bot-specific
   monitorBots: true,
-  // Notifications
   notifyOwner: true,
   notifyOnPermissionFailure: true,
   logChannelId: null,
-  // Duplicate prevention
   punishmentCooldown: 300,
-  // 5 minutes
-
-  // Audit log settings
   auditLogCacheDuration: 2000,
-  // 2 seconds
   auditLogTimeout: 5000,
-  // Max time to wait for audit logs
-
-  debug: false
+  debug: false,
 };
-function getDefaultConfig() {
+
+function getDefaultConfig(): APASettings {
   return {
-    ...defaultConfig
+    ...defaultConfig,
+    trustedUsers: [...defaultConfig.trustedUsers],
+    trustedRoles: [...defaultConfig.trustedRoles],
+    whitelistedUsers: [...defaultConfig.whitelistedUsers],
+    dangerousPermissions: [...defaultConfig.dangerousPermissions],
   };
 }
-function getPermissionName(permBigInt: any) {
+
+function getPermissionName(permBigInt: bigint): string {
   const permMap: Record<string, string> = {
     [String(PermissionFlagsBits.Administrator)]: 'Administrator',
     [String(PermissionFlagsBits.ManageGuild)]: 'Manage Server',
@@ -56,15 +86,22 @@ function getPermissionName(permBigInt: any) {
     [String(PermissionFlagsBits.BanMembers)]: 'Ban Members',
     [String(PermissionFlagsBits.KickMembers)]: 'Kick Members',
     [String(PermissionFlagsBits.ManageWebhooks)]: 'Manage Webhooks',
-    [String(PermissionFlagsBits.ManageGuildExpressions)]: 'Manage Emojis/Stickers'
+    [String(PermissionFlagsBits.ManageGuildExpressions)]: 'Manage Emojis/Stickers',
   };
-  return permMap[String(permBigInt)] || 'Unknown Permission';
+  return permMap[String(permBigInt)] ?? 'Unknown Permission';
 }
-export { getDefaultConfig, defaultConfig, DANGEROUS_PERMISSIONS, DANGEROUS_PERMISSION_NAMES, getPermissionName };
+
+export {
+  getDefaultConfig,
+  defaultConfig,
+  DANGEROUS_PERMISSIONS,
+  DANGEROUS_PERMISSION_NAMES,
+  getPermissionName,
+};
 export default {
   getDefaultConfig,
   defaultConfig,
   DANGEROUS_PERMISSIONS,
   DANGEROUS_PERMISSION_NAMES,
-  getPermissionName
+  getPermissionName,
 };

@@ -1,43 +1,53 @@
+import fs from 'fs';
+import path from 'path';
+import { logger } from '../../utils/logger';
+import { getRedisClient } from '../../utils/redisClient';
+import { REDIS_KEYS, REDIS_TTL } from '../../cache/redisCache';
+import type { ButtonMetadata } from '../../types/client';
 
-import fs from "fs";
-import path from "path";
-/**
- * Global Button Storage
- * Generic JSON storage for persistent buttons across all modules.
- * Saves/Loads button metadata to/from data/{moduleName}/{guildId}.json
- */
-
-// Base data directory
+// base directory for per-module local json fallback storage of persistent buttons
 const BASE_DATA_DIR = path.join(process.cwd(), 'data');
 
-/**
- * Ensure module directory exists
- */
-function ensureModuleDir(moduleName: any) {
+export type StoredButtonRecord = Partial<ButtonMetadata> & {
+  type: string;
+  guildId?: string;
+  customId?: string;
+  targetId?: string;
+  memberId?: string;
+  punishmentType?: string;
+  module?: string;
+  createdAt?: number;
+  expiresAt?: number;
+};
+
+interface ModuleGuildButtonFile {
+  buttons?: Record<string, StoredButtonRecord>;
+  [key: string]: unknown;
+}
+
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+// ensures data/{moduleName} exists before reading or writing local json fallback files
+function ensureModuleDir(moduleName: string): string {
   const dir = path.join(BASE_DATA_DIR, moduleName);
   if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, {
-      recursive: true
-    });
+    fs.mkdirSync(dir, { recursive: true });
   }
   return dir;
 }
 
-/**
- * Get file path for a guild's buttons in a module
- */
-function getFilePath(moduleName: any, guildId: any) {
+// resolves the local json file path for a module and guild
+function getFilePath(moduleName: string, guildId: string): string {
   const dir = ensureModuleDir(moduleName);
   return path.join(dir, `${guildId}.json`);
 }
 
-/**
- * Load all buttons for a specific module (all guilds)
- * Used on startup to restore handlers
- */
-function loadAllButtons(moduleName: any) {
+// loads all persisted buttons for a module across guild json files (fallback helper, avoided during startup)
+function loadAllButtons(moduleName: string): Map<string, Record<string, StoredButtonRecord>> {
   const dir = ensureModuleDir(moduleName);
-  const result = new Map(); // guildId -> buttonsMap
+  const result = new Map<string, Record<string, StoredButtonRecord>>();
 
   try {
     if (!fs.existsSync(dir)) return result;
@@ -47,81 +57,167 @@ function loadAllButtons(moduleName: any) {
       const guildId = file.replace('.json', '');
       try {
         const content = fs.readFileSync(path.join(dir, file), 'utf8');
-        const data = JSON.parse(content);
-        // Data format: { buttons: { customId: meta, ... }, ...others }
-        if (data.buttons) {
+        const data = JSON.parse(content) as ModuleGuildButtonFile;
+        if (data.buttons !== undefined) {
           result.set(guildId, data.buttons);
         }
-      } catch (err: any) {
-        console.error(`[GlobalStorage] Failed to load ${moduleName}/${file}:`, err.message);
+      } catch (err: unknown) {
+        logger.error(`[GlobalStorage] failed to load ${moduleName}/${file}: ${formatError(err)}`);
       }
     }
-  } catch (err: any) {
-    console.error(`[GlobalStorage] Failed to read dir ${moduleName}:`, err.message);
+  } catch (err: unknown) {
+    logger.error(`[GlobalStorage] failed to read dir ${moduleName}: ${formatError(err)}`);
   }
   return result;
 }
 
-/**
- * Save buttons for a guild in a module
- * Merges with existing data to avoid data loss
- */
-function saveButtons(moduleName: any, guildId: any, newButtons: any) {
+// loads persisted button metadata for a single guild from local json fallback
+function loadGuildButtons(
+  moduleName: string,
+  guildId: string,
+): Record<string, StoredButtonRecord> {
   const filePath = getFilePath(moduleName, guildId);
-  let data: any = {};
+  try {
+    if (!fs.existsSync(filePath)) {
+      return {};
+    }
+    const content = fs.readFileSync(filePath, 'utf8');
+    const data = JSON.parse(content) as ModuleGuildButtonFile;
+    return data.buttons ?? {};
+  } catch (err: unknown) {
+    logger.error(
+      `[GlobalStorage] failed to load buttons for ${moduleName}/${guildId}: ${formatError(err)}`,
+    );
+    return {};
+  }
+}
+
+// resolves a single button metadata record from redis first, falling back to local json for the guild
+async function getButtonMeta(
+  moduleName: string,
+  guildId: string | null,
+  customId: string,
+): Promise<StoredButtonRecord | null> {
+  const redis = getRedisClient();
+  if (redis.isAvailable()) {
+    try {
+      const raw = await redis.get(REDIS_KEYS.button(customId));
+      if (raw !== null) {
+        const parsed = JSON.parse(raw) as StoredButtonRecord;
+        if (typeof parsed.expiresAt === 'number' && parsed.expiresAt < Date.now()) {
+          await redis.del(REDIS_KEYS.button(customId));
+          return null;
+        }
+        return parsed;
+      }
+    } catch (err: unknown) {
+      logger.error(
+        `[GlobalStorage] failed reading redis button "${customId}": ${formatError(err)}`,
+      );
+    }
+  }
+
+  if (guildId !== null && guildId.length > 0) {
+    const guildButtons = loadGuildButtons(moduleName, guildId);
+    const localMeta: StoredButtonRecord | undefined = guildButtons[customId];
+    if (localMeta !== undefined) {
+      if (typeof localMeta.expiresAt === 'number' && localMeta.expiresAt < Date.now()) {
+        return null;
+      }
+      return { ...localMeta, guildId: localMeta.guildId ?? guildId, customId };
+    }
+  }
+
+  return null;
+}
+
+// writes button metadata to redis (aero:btn:{customId}) and local json fallback for restart durability
+function saveButtons(
+  moduleName: string,
+  guildId: string,
+  newButtons: Record<string, StoredButtonRecord>,
+): boolean {
+  const filePath = getFilePath(moduleName, guildId);
+  let data: ModuleGuildButtonFile = {};
   try {
     if (fs.existsSync(filePath)) {
-      data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+      data = JSON.parse(fs.readFileSync(filePath, 'utf8')) as ModuleGuildButtonFile;
     }
-  } catch (err: any) {
-    // Ignore read error, start fresh
+  } catch (err: unknown) {
+    logger.warn(
+      `[GlobalStorage] corrupt json at ${moduleName}/${guildId}, resetting file: ${formatError(err)}`,
+    );
+    data = {};
   }
+
   data.buttons = {
-    ...(data.buttons || {}),
-    ...newButtons
+    ...(data.buttons ?? {}),
+    ...newButtons,
   };
 
-  // Filter expired
   const now = Date.now();
-  for (const id in data.buttons) {
-    if (data.buttons[id].expiresAt && data.buttons[id].expiresAt < now) {
-      delete data.buttons[id];
+  const redis = getRedisClient();
+  for (const [id, meta] of Object.entries(data.buttons)) {
+    if (typeof meta.expiresAt === 'number' && meta.expiresAt < now) {
+      Reflect.deleteProperty(data.buttons, id);
     }
   }
+
+  for (const [customId, meta] of Object.entries(newButtons)) {
+    const expiresAt = typeof meta.expiresAt === 'number' ? meta.expiresAt : now + REDIS_TTL.BUTTON_MAX * 1000;
+    const ttlSeconds = Math.max(
+      1,
+      Math.min(REDIS_TTL.BUTTON_MAX, Math.ceil((expiresAt - now) / 1000)),
+    );
+    const payload: StoredButtonRecord = {
+      ...meta,
+      customId,
+      guildId: meta.guildId ?? guildId,
+      createdAt: typeof meta.createdAt === 'number' ? meta.createdAt : now,
+      expiresAt,
+    };
+    if (redis.isAvailable()) {
+      void redis.set(REDIS_KEYS.button(customId), JSON.stringify(payload), ttlSeconds).catch((err: unknown) => {
+        logger.error(
+          `[GlobalStorage] redis write failed for button "${customId}": ${formatError(err)}`,
+        );
+      });
+    }
+  }
+
   try {
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8');
     return true;
-  } catch (err: any) {
-    console.error(`[GlobalStorage] Failed to save ${moduleName}/${guildId}:`, err.message);
+  } catch (err: unknown) {
+    logger.error(`[GlobalStorage] failed to save ${moduleName}/${guildId}: ${formatError(err)}`);
     return false;
   }
 }
 
-/**
- * Filter and format buttons for registration
- * Returns array of metas
- */
-function getValidButtons(moduleName: any) {
+// returns non-expired buttons across all guilds in local json storage
+function getValidButtons(moduleName: string): StoredButtonRecord[] {
   const all = loadAllButtons(moduleName);
-  const valid = [];
+  const valid: StoredButtonRecord[] = [];
   const now = Date.now();
   for (const [guildId, buttons] of all.entries()) {
-    for (const [customId, _meta] of Object.entries(buttons as any)) {
-      const meta = _meta as any;
-      if (!meta.expiresAt || meta.expiresAt > now) {
+    for (const [customId, meta] of Object.entries(buttons)) {
+      if (typeof meta.expiresAt !== 'number' || meta.expiresAt > now) {
         valid.push({
           ...meta,
           guildId,
-          customId
+          customId,
         });
       }
     }
   }
   return valid;
 }
-export { saveButtons, loadAllButtons, getValidButtons };
+
+export { saveButtons, loadAllButtons, loadGuildButtons, getButtonMeta, getValidButtons };
 export default {
   saveButtons,
   loadAllButtons,
-  getValidButtons
+  loadGuildButtons,
+  getButtonMeta,
+  getValidButtons,
 };

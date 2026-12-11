@@ -1,267 +1,396 @@
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from "discord.js";
-import { registerButton } from "../../../handlers/buttonHandler";
-import { saveButtons, getValidButtons } from "../GlobalButtonStorage";
-/**
- * BotProtection Button Handler
- * Handles persistent buttons for Bot Protection
- */
+import {
+  ActionRowBuilder,
+  ButtonBuilder,
+  ButtonInteraction,
+  ButtonStyle,
+  EmbedBuilder,
+  Guild,
+  MessageActionRowComponentBuilder,
+} from 'discord.js';
+import {
+  registerButtonPrefix,
+  replySafe,
+  savePersistentButton,
+} from '../../../handlers/buttonHandler';
+import type { ButtonMetadata, ExtendedClient } from '../../../types/client';
+import { logger } from '../../../utils/logger';
+import { getButtonMeta, saveButtons, StoredButtonRecord } from '../GlobalButtonStorage';
+import { BotProtectionSettings, isTrustedUser } from './config';
 
 const MODULE_NAME = 'bot-protection';
-const LOG_PREFIX = '[BotProtection Buttons]';
+const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
-/**
- * Initialize and restore buttons on startup
- */
-async function init(client: any) {
-  try {
-    const validButtons = getValidButtons(MODULE_NAME);
-    let restoredCount = 0;
-    for (const meta of validButtons) {
-      await registerButton(meta.customId, [], async (interaction: any) => {
-        await handleButtonInteraction(interaction, meta);
-      });
-      restoredCount++;
-    }
-    console.log(`${LOG_PREFIX} ✅ Restored ${restoredCount} persistent buttons`);
-  } catch (err: any) {
-    console.error(`${LOG_PREFIX} Failed to init buttons:`, err);
-  }
+interface BotProtectionInstanceLike {
+  getConfig: (guildId: string) => BotProtectionSettings;
+  updateConfig: (guildId: string, config: Partial<BotProtectionSettings>) => Promise<boolean>;
 }
 
-/**
- * Register a new button and persist it to disk
- */
-async function registerAndPersist(guildId: any, customId: any, meta: any) {
-  // 1. Register runtime handler
-  await registerButton(customId, [], async (interaction: any) => {
-    await handleButtonInteraction(interaction, meta);
+type BotProtectionButtonMeta = StoredButtonRecord & {
+  targetId?: string;
+  memberId?: string;
+  strippedPermissions?: {
+    success?: boolean;
+    strippedRoles?: { name: string; id: string; permissions: unknown; managed?: boolean; stripped?: boolean }[];
+  };
+  relatedMessages?: { channelId: string; messageId: string }[];
+};
+
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function getDiscordErrorCode(error: unknown): number | undefined {
+  if (typeof error === 'object' && error !== null && 'code' in error) {
+    const code = (error as { code?: unknown }).code;
+    return typeof code === 'number' ? code : undefined;
+  }
+  return undefined;
+}
+
+function getBotProtectionInstance(): BotProtectionInstanceLike {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const mod = require('./index') as { default?: BotProtectionInstanceLike } & BotProtectionInstanceLike;
+  return mod.default ?? mod;
+}
+
+// registers whitelist_bot_ and restore_perms_ prefix routers without boot-time directory scans
+function init(_client?: ExtendedClient): void {
+  registerButtonPrefix('whitelist_bot_', handleBotProtectionPrefixButton);
+  registerButtonPrefix('restore_perms_', handleBotProtectionPrefixButton);
+  logger.info('[BotProtection Buttons] registered 2 prefix routers');
+}
+
+async function registerAndPersist(
+  guildId: string,
+  customId: string,
+  meta: Omit<BotProtectionButtonMeta, 'type'> & { type: string },
+): Promise<void> {
+  init();
+  const now = Date.now();
+  const expiresAt = typeof meta.expiresAt === 'number' ? meta.expiresAt : now + TWENTY_FOUR_HOURS_MS;
+
+  const fullMeta: BotProtectionButtonMeta = {
+    ...meta,
+    customId,
+    guildId,
+    module: MODULE_NAME,
+    createdAt: now,
+    expiresAt,
+  };
+
+  await savePersistentButton({
+    customId,
+    type: meta.type,
+    guildId,
+    targetId: meta.targetId,
+    botId: meta.targetId,
+    relatedMessages: meta.relatedMessages,
+    createdAt: now,
+    expiresAt,
+    data: {
+      memberId: meta.memberId,
+      strippedPermissions: meta.strippedPermissions,
+    },
   });
 
-  // 2. Persist to JSON
-  // Add expiry (24 hours) if not present
-  if (!meta.expiresAt) {
-    meta.expiresAt = Date.now() + 24 * 60 * 60 * 1000; // 24h
-  }
-
-  // Ensure vital data
-  meta.createdAt = Date.now();
-  meta.module = MODULE_NAME;
-  meta.guildId = guildId;
   saveButtons(MODULE_NAME, guildId, {
-    [customId]: meta
+    [customId]: fullMeta,
   });
 }
 
-/**
- * Handle button interaction
- */
-async function handleButtonInteraction(interaction: any, meta: any) {
+function parseBotProtectionCustomId(
+  customId: string,
+  guildId: string | null,
+): BotProtectionButtonMeta | null {
+  if (guildId === null) return null;
+  const now = Date.now();
+  if (customId.startsWith('whitelist_bot_')) {
+    const targetId = customId.slice('whitelist_bot_'.length);
+    if (targetId.length > 0) {
+      return {
+        customId,
+        type: 'whitelist_bot',
+        targetId,
+        guildId,
+        createdAt: now,
+        expiresAt: now + TWENTY_FOUR_HOURS_MS,
+      };
+    }
+  }
+  if (customId.startsWith('restore_perms_')) {
+    const targetId = customId.slice('restore_perms_'.length);
+    if (targetId.length > 0) {
+      return {
+        customId,
+        type: 'restore_perms',
+        targetId,
+        memberId: targetId,
+        guildId,
+        createdAt: now,
+        expiresAt: now + TWENTY_FOUR_HOURS_MS,
+      };
+    }
+  }
+  return null;
+}
+
+async function handleBotProtectionPrefixButton(
+  interaction: ButtonInteraction,
+  redisMeta: ButtonMetadata | null,
+): Promise<void> {
+  let resolvedMeta: BotProtectionButtonMeta | null = null;
+
+  if (redisMeta !== null) {
+    const extra = redisMeta.data ?? {};
+    resolvedMeta = {
+      customId: redisMeta.customId,
+      type: redisMeta.type,
+      guildId: redisMeta.guildId,
+      targetId: redisMeta.targetId ?? redisMeta.botId,
+      memberId: typeof extra.memberId === 'string' ? extra.memberId : undefined,
+      strippedPermissions:
+        typeof extra.strippedPermissions === 'object' && extra.strippedPermissions !== null
+          ? (extra.strippedPermissions as BotProtectionButtonMeta['strippedPermissions'])
+          : undefined,
+      relatedMessages: redisMeta.relatedMessages,
+      createdAt: redisMeta.createdAt,
+      expiresAt: redisMeta.expiresAt,
+    };
+  } else {
+    const localMeta = await getButtonMeta(MODULE_NAME, interaction.guildId, interaction.customId);
+    if (localMeta !== null) {
+      resolvedMeta = localMeta as BotProtectionButtonMeta;
+    } else {
+      resolvedMeta = parseBotProtectionCustomId(interaction.customId, interaction.guildId);
+    }
+  }
+
+  if (
+    resolvedMeta === null ||
+    (typeof resolvedMeta.expiresAt === 'number' && resolvedMeta.expiresAt < Date.now())
+  ) {
+    await replySafe(interaction, 'This Bot Protection button has expired.');
+    return;
+  }
+
+  await handleButtonInteraction(interaction, resolvedMeta);
+}
+
+async function handleButtonInteraction(
+  interaction: ButtonInteraction,
+  meta: BotProtectionButtonMeta,
+): Promise<void> {
   try {
-    // lazy load the bot protection module index to avoid circular dependencies between index.ts and buttons.ts during initialization.
-    // when compiled from es module default export to commonjs, the export is wrapped in a default property.
-    // we unwrap default or fallback to the root module so handlebuttoninteraction can access class methods like getconfig and updateconfig.
-    const botProtectionModule = require('./index');
-    const botProtection = botProtectionModule.default || botProtectionModule;
-    const guildId = meta.guildId || interaction.guildId;
-    if (!guildId) {
-      return interaction.reply({
-        content: '❌ Error: Guild context missing.',
-        ephemeral: true
-      });
+    const botProtection = getBotProtectionInstance();
+    const guildId = meta.guildId ?? interaction.guildId;
+    if (guildId === null || guildId === undefined || guildId.length === 0) {
+      await replySafe(interaction, 'Error: Guild context missing.');
+      return;
     }
 
-    // Fetch guild if interaction is from DM
-    const guild = interaction.guild || (await interaction.client.guilds.fetch(guildId).catch(() => null));
-    if (!guild) {
-      return interaction.reply({
-        content: '❌ Error: Guild not found.',
-        ephemeral: true
-      });
+    const guild: Guild | null =
+      interaction.guild ??
+      (await interaction.client.guilds.fetch(guildId).catch(() => null));
+    if (guild === null) {
+      await replySafe(interaction, 'Error: Guild not found.');
+      return;
     }
+
     const currentConfig = botProtection.getConfig(guildId);
-    const {
-      isTrustedUser
-    } = require('./config');
-
-    // Verify Permission
-    // Only trusted users or owner can use this
-    // interaction.user must be trusted
     const authorized = isTrustedUser(interaction.user, guild, currentConfig);
     if (!authorized) {
-      return interaction.reply({
-        content: '⛔ You are not authorized to use this button.',
-        ephemeral: true
-      });
+      await replySafe(interaction, 'You are not authorized to use this button.');
+      return;
     }
+
+    const normalizedMeta: BotProtectionButtonMeta = {
+      ...meta,
+      guildId,
+    };
+
     if (meta.type === 'whitelist_bot') {
-      await handleWhitelist(interaction, meta, botProtection, currentConfig);
+      await handleWhitelist(interaction, normalizedMeta, botProtection, currentConfig);
     } else if (meta.type === 'restore_perms') {
-      await handleRestorePerms(interaction, meta, botProtection, currentConfig);
+      await handleRestorePerms(interaction, normalizedMeta);
     } else {
-      await interaction.reply({
-        content: '❓ Unknown button action.',
-        ephemeral: true
-      });
+      await replySafe(interaction, 'Unknown button action.');
     }
-  } catch (err: any) {
-    console.error(`${LOG_PREFIX} Interaction failed:`, err);
-    if (!interaction.replied) {
-      await interaction.reply({
-        content: '❌ processing failed.',
-        ephemeral: true
-      });
-    }
+  } catch (err: unknown) {
+    logger.error(`[BotProtection Buttons] interaction failed: ${formatError(err)}`);
+    await replySafe(interaction, 'Failed to process button action.');
   }
 }
 
-/**
- * Logic for Whitelisting a bot
- */
-async function handleWhitelist(interaction: any, meta: any, botProtection: any, currentConfig: any) {
-  const targetId = meta.targetId; // Bot ID
-
-  // 1. Check if already whitelisted
-  if (currentConfig.whitlistedBots && currentConfig.whitlistedBots.includes(targetId)) {
-    return interaction.reply({
-      content: '✅ Bot is already whitelisted.',
-      ephemeral: true
-    });
+async function handleWhitelist(
+  interaction: ButtonInteraction,
+  meta: BotProtectionButtonMeta,
+  botProtection: BotProtectionInstanceLike,
+  currentConfig: BotProtectionSettings,
+): Promise<void> {
+  const targetId = meta.targetId ?? '';
+  const guildId = meta.guildId ?? interaction.guildId ?? '';
+  if (targetId.length === 0 || guildId.length === 0) {
+    await replySafe(interaction, 'Error: Missing bot ID.');
+    return;
   }
 
-  // 2. Update Config
-  const whitelist = currentConfig.whitlistedBots || [];
-  whitelist.push(targetId);
-  await botProtection.updateConfig(meta.guildId, {
-    whitlistedBots: whitelist
-  });
+  const existingBots = Array.from(
+    new Set([
+      ...(currentConfig.whitelistedBots ?? []),
+      ...(currentConfig.whitlistedBots ?? []),
+    ]),
+  );
 
-  // 3. User Feedback
-  await interaction.reply({
-    content: `✅ **Successfully Whitelisted <@${targetId}>**.\nYou can reinvite it safely.`,
-    ephemeral: true
-  });
+  if (existingBots.includes(targetId)) {
+    await replySafe(interaction, 'Bot is already whitelisted.');
+    return;
+  }
 
-  // 4. Disable Button (Visual)
+  existingBots.push(targetId);
+  await botProtection.updateConfig(guildId, { whitelistedBots: existingBots });
+  await replySafe(
+    interaction,
+    `Successfully whitelisted <@${targetId}>. You can re-invite it safely.`,
+  );
+
   try {
     const msg = interaction.message;
-    const newRows = msg.components.map((row: any) => {
-      const newRow = new ActionRowBuilder();
-      row.components.forEach((comp: any) => {
-        const btn = ButtonBuilder.from(comp);
-        if (comp.customId === interaction.customId) {
+    const newRows = msg.components.map((row) => {
+      const newRow = new ActionRowBuilder<MessageActionRowComponentBuilder>();
+      if (!('components' in row) || !Array.isArray(row.components)) return newRow;
+      row.components.forEach((comp) => {
+        const btn = ButtonBuilder.from(
+          comp as unknown as Parameters<typeof ButtonBuilder.from>[0],
+        );
+        if ('customId' in comp && comp.customId === interaction.customId) {
           btn.setDisabled(true);
           btn.setLabel('Whitelisted');
           btn.setStyle(ButtonStyle.Success);
-          btn.setEmoji('✅');
         }
         newRow.addComponents(btn);
       });
       return newRow;
     });
-    await msg.edit({
-      components: newRows
-    });
-  } catch (e: any) {
-    // Ignore
+    await msg.edit({ components: newRows });
+  } catch (e: unknown) {
+    logger.warn(`[BotProtection Buttons] failed disabling whitelist button: ${formatError(e)}`);
   }
 }
 
-/**
- * Logic for Restoring Perms
- */
-async function handleRestorePerms(interaction: any, meta: any, botProtection: any, currentConfig: any) {
-  const targetId = meta.targetId;
-  const memberId = meta.memberId;
+async function handleRestorePerms(
+  interaction: ButtonInteraction,
+  meta: BotProtectionButtonMeta,
+): Promise<void> {
+  const memberId = meta.memberId ?? meta.targetId ?? '';
   const strippedPermissions = meta.strippedPermissions;
-  const relatedMessages = meta.relatedMessages || [];
-  if (!strippedPermissions) {
-    return interaction.reply({
-      content: '❌ Error: Missing permission data in button metadata.',
-      ephemeral: true
-    });
-  }
-  const {
-    restoreBotPermissions
-  } = require('./permissions');
-  const {
-    EmbedBuilder
-  } = require('discord.js');
-  const EMOJIS = require('./emojis');
-  const guild = interaction.guild || interaction.client.guilds.cache.get(meta.guildId) as any;
-  if (!guild) return interaction.reply({
-    content: '❌ Guild not found.',
-    ephemeral: true
-  });
-  const member = await guild.members.fetch(memberId).catch(() => null);
-  if (!member) {
-    return interaction.reply({
-      content: '❌ Bot is no longer in the server.',
-      ephemeral: true
-    });
+  const relatedMessages = [...(meta.relatedMessages ?? [])];
+  const guildId = meta.guildId ?? interaction.guildId ?? '';
+
+  if (strippedPermissions === undefined) {
+    await replySafe(interaction, 'Error: Missing permission data in button metadata.');
+    return;
   }
 
-  // 1. Restore Permissions
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { restoreBotPermissions } = require('./permissions') as typeof import('./permissions');
+
+  const guild =
+    interaction.guild ??
+    (guildId.length > 0 ? interaction.client.guilds.cache.get(guildId) ?? null : null);
+  if (guild === null) {
+    await replySafe(interaction, 'Guild not found.');
+    return;
+  }
+
+  const member = await guild.members.fetch(memberId).catch(() => null);
+  if (member === null) {
+    await replySafe(interaction, 'Bot is no longer in the server.');
+    return;
+  }
+
   const result = await restoreBotPermissions(member, strippedPermissions);
   if (result.success) {
-    // 2. Prepare Success UI
     const restorer = interaction.user;
-    const successEmbedUpdate = (oldEmbed: any) => {
+    const successEmbedUpdate = (oldEmbed: EmbedBuilder | (typeof interaction.message.embeds)[0]): EmbedBuilder => {
       const embed = EmbedBuilder.from(oldEmbed);
-      embed.setColor(0x57F287); // Green
+      // leave embed color unset per r6 plain embed convention
       embed.addFields({
-        name: `${EMOJIS.VERIFIED || '✅'} ACTION UPDATE`,
+        name: 'ACTION UPDATE',
         value: `**Permissions Restored** by ${restorer.username}`,
-        inline: false
-      } as any);
+        inline: false,
+      });
       return embed;
     };
-    const successRow = new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId('restored_done').setLabel(`Restored by ${restorer.username}`).setStyle(ButtonStyle.Success).setEmoji(EMOJIS.VERIFIED || '✅').setDisabled(true));
 
-    // 3. Update ALL related messages (Simultaneous Update)
-    const updatePromises = relatedMessages.map(async (info: any) => {
+    const successRow = new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
+      new ButtonBuilder()
+        .setCustomId('restored_done')
+        .setLabel(`Restored by ${restorer.username}`)
+        .setStyle(ButtonStyle.Success)
+        .setDisabled(true),
+    );
+
+    const updatePromises = relatedMessages.map(async (info) => {
       try {
         const channel = await interaction.client.channels.fetch(info.channelId).catch(() => null);
-        if (channel) {
+        if (channel !== null && 'messages' in channel) {
           const msg = await channel.messages.fetch(info.messageId).catch(() => null);
-          if (msg) {
+          if (msg !== null) {
+            const baseEmbed = msg.embeds[0];
             await msg.edit({
-              embeds: [successEmbedUpdate(msg.embeds[0])],
-              components: [successRow]
+              embeds: baseEmbed !== undefined ? [successEmbedUpdate(baseEmbed)] : [],
+              components: [successRow],
             });
           }
         }
-      } catch (err: any) {
-        if (err.code === 50001 || err.code === 10008) {
-          // Missing Access or Unknown Message
-          console.log(`${LOG_PREFIX} Could not update related message ${info.messageId} (likely DM closed/deleted): ${err.message}`);
+      } catch (err: unknown) {
+        const code = getDiscordErrorCode(err);
+        if (code === 50001 || code === 10008) {
+          logger.warn(
+            `[BotProtection Buttons] skipped updating related message ${info.messageId} (code ${String(code)}): ${formatError(err)}`,
+          );
         } else {
-          console.error(`${LOG_PREFIX} Failed to update related message ${info.messageId}:`, err.message);
+          logger.error(
+            `[BotProtection Buttons] failed updating related message ${info.messageId}: ${formatError(err)}`,
+          );
         }
       }
     });
 
-    // Also update the interaction message itself ensure it's covered
-    // (It should be in relatedMessages, but just in case)
-    if (!relatedMessages.some((m: any) => m.messageId === interaction.message.id)) {
-      updatePromises.push(interaction.message.edit({
-        embeds: [successEmbedUpdate(interaction.message.embeds[0])],
-        components: [successRow]
-      }).catch((err: any) => console.log(`${LOG_PREFIX} Failed to update interaction message: ${err.message}`)));
+    if (!relatedMessages.some((m) => m.messageId === interaction.message.id)) {
+      const baseEmbed = interaction.message.embeds[0];
+      updatePromises.push(
+        interaction.message
+          .edit({
+            embeds: baseEmbed !== undefined ? [successEmbedUpdate(baseEmbed)] : [],
+            components: [successRow],
+          })
+          .then(() => undefined)
+          .catch((err: unknown) => {
+            logger.warn(
+              `[BotProtection Buttons] failed updating interaction message: ${formatError(err)}`,
+            );
+          }),
+      );
     }
+
     await Promise.all(updatePromises);
-    await interaction.reply({
-      content: `✅ **Permissions Restored!**\nSynced across ${relatedMessages.length} notifications.`,
-      ephemeral: true
-    });
+    await replySafe(
+      interaction,
+      `Permissions restored. Synced across ${String(relatedMessages.length)} notification(s).`,
+    );
   } else {
-    await interaction.followUp({
-      content: `❌ **Failed to restore permissions:**\n${result.errors.join('\n')}`,
-      ephemeral: true
-    });
+    // use replySafe instead of unguarded followUp so first reply never crashes
+    await replySafe(
+      interaction,
+      `Failed to restore permissions:\n${result.errors.join('\n')}`,
+    );
   }
 }
-export { init, registerAndPersist };
+
+export { init, registerAndPersist, handleBotProtectionPrefixButton };
 export default {
   init,
-  registerAndPersist
+  registerAndPersist,
+  handleBotProtectionPrefixButton,
 };

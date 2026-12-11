@@ -1,7 +1,220 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844603
+    "channels": [
+      {
+        "id": "1562938159036243978",
+        "name": "nekotina",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1562938159036243979",
+        "name": "Canales de voz",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1562938159036243981",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1562938159036243978"
+      },
+      {
+        "id": "1562938159036243982",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1562938159036243979"
+      },
+      {
+        "id": "1565514688253395044",
+        "name": "si",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1565514729328353431",
+        "name": "oi",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1565516281040474242",
+        "name": "si",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      }
+    ],
+    "roles": [
+      {
+        "id": "1568732213543960746",
+        "name": "Admins",
+        "color": 10181046,
+        "permissions": "1721826618638327",
+        "position": 20,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1568732607506682008",
+        "name": "Emperatriz/Reina",
+        "color": 15844367,
+        "permissions": "1721826618638327",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220208858468402",
+        "name": "Rojo Oscuro",
+        "color": 8390164,
+        "permissions": "2248473465835073",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220209798258799",
+        "name": "Rosa Oscuro",
+        "color": 9122381,
+        "permissions": "2248473465835073",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220210389516450",
+        "name": "Morado Oscuro",
+        "color": 5845906,
+        "permissions": "2248473465835073",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220211190759496",
+        "name": "Azul Oscuro",
+        "color": 1912424,
+        "permissions": "2248473465835073",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220211903529050",
+        "name": "Cian Oscuro",
+        "color": 2390144,
+        "permissions": "2248473465835073",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220212515905587",
+        "name": "Verde Oscuro",
+        "color": 2916704,
+        "permissions": "2248473465835073",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220213451493437",
+        "name": "Amarillo Oscuro",
+        "color": 12753425,
+        "permissions": "2248473465835073",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220214265192498",
+        "name": "Naranja Oscuro",
+        "color": 10699008,
+        "permissions": "2248473465835073",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220826784440340",
+        "name": "Rosa Pastel",
+        "color": 16755166,
+        "permissions": "2248473465835073",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220827728027659",
+        "name": "Morado Pastel",
+        "color": 12952575,
+        "permissions": "2248473465835073",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220828428730489",
+        "name": "Azul Pastel",
+        "color": 11521023,
+        "permissions": "2248473465835073",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220829108076554",
+        "name": "Cian Pastel",
+        "color": 12909304,
+        "permissions": "2248473465835073",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220829657403403",
+        "name": "Verde Pastel",
+        "color": 12582087,
+        "permissions": "2248473465835073",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220830378958854",
+        "name": "Amarillo Pastel",
+        "color": 0,
+        "permissions": "2248473465835073",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220831012167770",
+        "name": "Naranja Pastel",
+        "color": 16757575,
+        "permissions": "2248473465835073",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574220831452700835",
+        "name": "Rojo Pastel",
+        "color": 16755627,
+        "permissions": "2248473465835073",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980319255
   }
 }

@@ -1,7 +1,947 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845303
+    "channels": [
+      {
+        "id": "1570006826689232963",
+        "name": "─MAIN",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1580582522406961353",
+        "name": "┆game-announcements",
+        "type": 0,
+        "position": 1,
+        "parentId": "1580582118734434354"
+      },
+      {
+        "id": "1570006826689232960",
+        "name": "┆bot-cmds🤖",
+        "type": 0,
+        "position": 2,
+        "parentId": "1570104706775261214"
+      },
+      {
+        "id": "1576501495522664538",
+        "name": "┆𝐚𝐟𝐤",
+        "type": 2,
+        "position": 4,
+        "parentId": "1570006826848620602"
+      },
+      {
+        "id": "1570523402471608523",
+        "name": "─#40",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1570006826848620604",
+        "name": "┆𝐥𝐨𝐮𝐧𝐠𝐞 𝟏",
+        "type": 2,
+        "position": 0,
+        "parentId": "1570006826848620602"
+      },
+      {
+        "id": "1570006826689232957",
+        "name": "┆announcement-❗",
+        "type": 5,
+        "position": 0,
+        "parentId": "1570451955820527667"
+      },
+      {
+        "id": "1572324276122685490",
+        "name": "┆𝐦𝐮𝐬𝐢𝐜",
+        "type": 2,
+        "position": 2,
+        "parentId": "1570006826848620602"
+      },
+      {
+        "id": "1570006826689232964",
+        "name": "┆chat",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570006826689232963"
+      },
+      {
+        "id": "1570006826848620597",
+        "name": "┆selfies📷",
+        "type": 0,
+        "position": 0,
+        "parentId": "1572507171495616594"
+      },
+      {
+        "id": "1580582118734434354",
+        "name": "─GAMES / EVENTS",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1570372294465814668",
+        "name": "message-logs",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570179658379436212"
+      },
+      {
+        "id": "1572535272858452018",
+        "name": "┆edits",
+        "type": 0,
+        "position": 1,
+        "parentId": "1572507171495616594"
+      },
+      {
+        "id": "1570379198743314472",
+        "name": "┆jail",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570104706775261214"
+      },
+      {
+        "id": "1578471861778518137",
+        "name": "┆owners vc",
+        "type": 2,
+        "position": 1,
+        "parentId": "1570104706775261214"
+      },
+      {
+        "id": "1570006826848620598",
+        "name": "┆cmds",
+        "type": 0,
+        "position": 2,
+        "parentId": "1570006826689232963"
+      },
+      {
+        "id": "1570104706775261214",
+        "name": "─STAFF",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1570372558048464976",
+        "name": "server-logs",
+        "type": 0,
+        "position": 2,
+        "parentId": "1570179658379436212"
+      },
+      {
+        "id": "1570372804174413896",
+        "name": "command-logs",
+        "type": 0,
+        "position": 4,
+        "parentId": "1570179658379436212"
+      },
+      {
+        "id": "1573768357583257752",
+        "name": "┆us",
+        "type": 5,
+        "position": 4,
+        "parentId": "1570451955820527667"
+      },
+      {
+        "id": "1570397986570113146",
+        "name": "┆roles",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570523402471608523"
+      },
+      {
+        "id": "1570451955820527667",
+        "name": "─INFO",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1570006826848620596",
+        "name": "┆media",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570006826689232963"
+      },
+      {
+        "id": "1573691478767833128",
+        "name": "┆boosts",
+        "type": 0,
+        "position": 3,
+        "parentId": "1570451955820527667"
+      },
+      {
+        "id": "1571108426002735154",
+        "name": "┆giveaways",
+        "type": 0,
+        "position": 2,
+        "parentId": "1570523402471608523"
+      },
+      {
+        "id": "1572507171495616594",
+        "name": "─MEDIA",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1570179658379436212",
+        "name": "─LOGS",
+        "type": 4,
+        "position": 9,
+        "parentId": null
+      },
+      {
+        "id": "1570087627334352988",
+        "name": "┆𝐣𝐨𝐢𝐧 𝐭𝐨 𝐜𝐫𝐞𝐚𝐭𝐞",
+        "type": 2,
+        "position": 3,
+        "parentId": "1570006826848620602"
+      },
+      {
+        "id": "1570453053360832554",
+        "name": "┆𝟎𝟎:𝟎𝟐",
+        "type": 2,
+        "position": 1,
+        "parentId": "1570006826848620602"
+      },
+      {
+        "id": "1577005731360546888",
+        "name": "┆staff-chat",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570104706775261214"
+      },
+      {
+        "id": "1570096148277100564",
+        "name": "┆rules",
+        "type": 0,
+        "position": 1,
+        "parentId": "1570451955820527667"
+      },
+      {
+        "id": "1570006826689232965",
+        "name": "┆hall-of-shame",
+        "type": 0,
+        "position": 2,
+        "parentId": "1572507171495616594"
+      },
+      {
+        "id": "1570006826689232956",
+        "name": "┆tickets📜",
+        "type": 0,
+        "position": 4,
+        "parentId": "1570523402471608523"
+      },
+      {
+        "id": "1570511877354553486",
+        "name": "─ANTI RAID",
+        "type": 4,
+        "position": 8,
+        "parentId": null
+      },
+      {
+        "id": "1570019541650640966",
+        "name": "┆levels",
+        "type": 0,
+        "position": 3,
+        "parentId": "1572507171495616594"
+      },
+      {
+        "id": "1570379197107536007",
+        "name": "modlogs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570179658379436212"
+      },
+      {
+        "id": "1578471575693303950",
+        "name": "┆staff vc",
+        "type": 2,
+        "position": 0,
+        "parentId": "1570104706775261214"
+      },
+      {
+        "id": "1570043615194124330",
+        "name": "─TICKETS",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1570179942912888912",
+        "name": "┆verify",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570523402471608523"
+      },
+      {
+        "id": "1580582347928113283",
+        "name": "┆games",
+        "type": 0,
+        "position": 0,
+        "parentId": "1580582118734434354"
+      },
+      {
+        "id": "1573707931453624330",
+        "name": "┆partners",
+        "type": 0,
+        "position": 3,
+        "parentId": "1570523402471608523"
+      },
+      {
+        "id": "1570372759081590915",
+        "name": "member-logs",
+        "type": 0,
+        "position": 3,
+        "parentId": "1570179658379436212"
+      },
+      {
+        "id": "1570557737270779975",
+        "name": "┆interchat",
+        "type": 0,
+        "position": 3,
+        "parentId": "1570006826689232963"
+      },
+      {
+        "id": "1570006826848620602",
+        "name": "─VC",
+        "type": 4,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1570360412250312796",
+        "name": "┆do-not-chat",
+        "type": 0,
+        "position": 0,
+        "parentId": "1570511877354553486"
+      },
+      {
+        "id": "1570006826689232959",
+        "name": "┆welc",
+        "type": 0,
+        "position": 2,
+        "parentId": "1570451955820527667"
+      },
+      {
+        "id": "1570136016986177639",
+        "name": "raidprotect-logs",
+        "type": 0,
+        "position": 5,
+        "parentId": "1570179658379436212"
+      },
+      {
+        "id": "1570137668719874182",
+        "name": "Hi",
+        "type": 11,
+        "position": 0,
+        "parentId": "1570006826689232964"
+      },
+      {
+        "id": "1570138946560725013",
+        "name": "Bullet king 👑",
+        "type": 11,
+        "position": 0,
+        "parentId": "1570006826689232964"
+      },
+      {
+        "id": "1570139746074632212",
+        "name": "If someone Spam here also he will be gandu",
+        "type": 11,
+        "position": 0,
+        "parentId": "1570006826689232964"
+      },
+      {
+        "id": "1570907750047948981",
+        "name": "H",
+        "type": 11,
+        "position": 0,
+        "parentId": "1570179942912888912"
+      },
+      {
+        "id": "1580590854878531655",
+        "name": "Ok fuck qyou",
+        "type": 11,
+        "position": 0,
+        "parentId": "1580582522406961353"
+      },
+      {
+        "id": "1580590977087840318",
+        "name": "Ok fuck you dont ping",
+        "type": 11,
+        "position": 0,
+        "parentId": "1580582522406961353"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1580591095300227102",
+        "name": "Games ping",
+        "color": 0,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570510293182709852",
+        "name": "Co-Owner",
+        "color": 10382335,
+        "permissions": "8864262743130111",
+        "position": 85,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1570023718980157581",
+        "name": "Level 15",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570443830979727360",
+        "name": "- - - AGE AND NATIONALITY - - -",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570041347274969088",
+        "name": "Ticket Handler",
+        "color": 10382335,
+        "permissions": "0",
+        "position": 33,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570487064577712168",
+        "name": "she/her",
+        "color": 0,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570022982263242853",
+        "name": "Level 20",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 25,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1577035407952978081",
+        "name": "77",
+        "color": 657673,
+        "permissions": "111022861307457",
+        "position": 38,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570023200832749699",
+        "name": "Level 75",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 30,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570006826207019104",
+        "name": "Owner",
+        "color": 16777215,
+        "permissions": "8864262742605823",
+        "position": 86,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1570417821740040273",
+        "name": "- - - REACTION ROLES - - -",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 40,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578468466984353843",
+        "name": "Senior mod",
+        "color": 0,
+        "permissions": "7438730076748227",
+        "position": 80,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1570379202996342824",
+        "name": "rmute",
+        "color": 0,
+        "permissions": "2222085186637377",
+        "position": 68,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570418201362178068",
+        "name": "Red",
+        "color": 16030362,
+        "permissions": "0",
+        "position": 41,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570173237172772864",
+        "name": "Unverified",
+        "color": 0,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570418894991270038",
+        "name": "Dark purple",
+        "color": 12228349,
+        "permissions": "0",
+        "position": 49,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570420319800533103",
+        "name": "19+",
+        "color": 0,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1580591138543243408",
+        "name": "Giveaway ping",
+        "color": 0,
+        "permissions": "0",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570022379676241980",
+        "name": "Level 5",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 22,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1573698312664780892",
+        "name": "Level 60",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 29,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570487267942731846",
+        "name": "he/him",
+        "color": 0,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1577034212400308368",
+        "name": "- - - BOOSTER ROLE - - -",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 34,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570418436553838692",
+        "name": "Yellow",
+        "color": 16773573,
+        "permissions": "0",
+        "position": 43,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570418682335592569",
+        "name": "Blue",
+        "color": 10867953,
+        "permissions": "0",
+        "position": 46,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570418820848423002",
+        "name": "Purple",
+        "color": 15715327,
+        "permissions": "0",
+        "position": 48,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570418510000300062",
+        "name": "Green",
+        "color": 15203297,
+        "permissions": "0",
+        "position": 44,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570023271993180191",
+        "name": "Level 100",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 32,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570153043310289187",
+        "name": "Pickle",
+        "color": 15709435,
+        "permissions": "0",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578490807571189922",
+        "name": "Trial mod",
+        "color": 0,
+        "permissions": "1099511635968",
+        "position": 78,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1570008705448149023",
+        "name": ".",
+        "color": 0,
+        "permissions": "8864262743130111",
+        "position": 87,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578487115002421348",
+        "name": "faggot",
+        "color": 4259840,
+        "permissions": "0",
+        "position": 37,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570022681729040404",
+        "name": "Level 10",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570419186008723530",
+        "name": "Dark pink",
+        "color": 15625215,
+        "permissions": "0",
+        "position": 51,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570418366299242668",
+        "name": "Orange",
+        "color": 16042924,
+        "permissions": "0",
+        "position": 42,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570419068937437314",
+        "name": "Pink",
+        "color": 15711224,
+        "permissions": "0",
+        "position": 50,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578483674536747098",
+        "name": "new role",
+        "color": 0,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570101683827249162",
+        "name": "Moderator",
+        "color": 0,
+        "permissions": "638816486498433",
+        "position": 79,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1572182407681933383",
+        "name": "Staff",
+        "color": 0,
+        "permissions": "0",
+        "position": 77,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1570416067375792188",
+        "name": "- - - CUSTOM ROLES - - -",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578469278376661123",
+        "name": "Head staff",
+        "color": 5832957,
+        "permissions": "7738358538173895",
+        "position": 82,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570006826198638707",
+        "name": "Member",
+        "color": 11579568,
+        "permissions": "110468709797440",
+        "position": 18,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1570418728527732739",
+        "name": "Dark blue",
+        "color": 11055355,
+        "permissions": "0",
+        "position": 47,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570023557793194104",
+        "name": "Level 30",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570442222565073000",
+        "name": "- - - AGE AND NATIONALITY - - -",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570423781867126838",
+        "name": "Black",
+        "color": 986638,
+        "permissions": "0",
+        "position": 53,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570379201268424765",
+        "name": "imute",
+        "color": 0,
+        "permissions": "2222085186637377",
+        "position": 69,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570023957007040606",
+        "name": "Level 90",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 31,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570510724818534472",
+        "name": "Admin",
+        "color": 16025332,
+        "permissions": "6612462929444855",
+        "position": 83,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1570420231019569263",
+        "name": "13-15",
+        "color": 0,
+        "permissions": "0",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570006826198638709",
+        "name": "BOTS",
+        "color": 9672703,
+        "permissions": "6542085594808311",
+        "position": 17,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1570419274986688552",
+        "name": "Brown",
+        "color": 15190951,
+        "permissions": "0",
+        "position": 52,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570023365169651733",
+        "name": "Level 50",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 28,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570420169174417408",
+        "name": "<13",
+        "color": 0,
+        "permissions": "0",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570418575863455774",
+        "name": "Dark green",
+        "color": 9677680,
+        "permissions": "0",
+        "position": 45,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1580591042959245375",
+        "name": "Chat revive",
+        "color": 0,
+        "permissions": "0",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1573699387581014031",
+        "name": "- - - REACTION ROLES - - -",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 54,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570023114279231508",
+        "name": "Level 40",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 27,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570379195144478761",
+        "name": "jailed",
+        "color": 0,
+        "permissions": "2222085186637377",
+        "position": 70,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570487357705158757",
+        "name": "other",
+        "color": 0,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1579901235690082394",
+        "name": "alif",
+        "color": 3026478,
+        "permissions": "111022861307457",
+        "position": 36,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1577034365240615074",
+        "name": "- - - BOOSTER ROLES - - -",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 39,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570420262199890020",
+        "name": "16-18",
+        "color": 0,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570443707038171206",
+        "name": "- - - CUSTOM ROLES - - -",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980342629
   }
 }

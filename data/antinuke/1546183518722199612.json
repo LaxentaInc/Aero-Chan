@@ -1,7 +1,293 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845391
+    "channels": [
+      {
+        "id": "1546183520400048138",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1546183520400048139",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1546183520400048140",
+        "name": "happy-place",
+        "type": 0,
+        "position": 0,
+        "parentId": "1546183520400048138"
+      },
+      {
+        "id": "1546183520400048141",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1546183520400048139"
+      },
+      {
+        "id": "1546352113880408174",
+        "name": "happier-place",
+        "type": 0,
+        "position": 1,
+        "parentId": "1546183520400048138"
+      },
+      {
+        "id": "1546532076117954580",
+        "name": "Tests",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1546532168312954981",
+        "name": "test",
+        "type": 0,
+        "position": 0,
+        "parentId": "1546532076117954580"
+      },
+      {
+        "id": "1546632670077915307",
+        "name": "Aero",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1546632673194147894",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1546632670077915307"
+      },
+      {
+        "id": "1546632677199839254",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1546632670077915307"
+      },
+      {
+        "id": "1547006251613954059",
+        "name": "___hidden___",
+        "type": 0,
+        "position": 1,
+        "parentId": "1546532076117954580"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1546335180761866311",
+        "name": "My darling",
+        "color": 1752220,
+        "permissions": "8477226059694079",
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546336694398230558",
+        "name": "Dom",
+        "color": 15109814,
+        "permissions": "1721826618638327",
+        "position": 22,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1546339217402232862",
+        "name": "Byproduct",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 5,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1546347067746549830",
+        "name": "Submissive",
+        "color": 16077811,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546352233350697032",
+        "name": "Emperor",
+        "color": 596290,
+        "permissions": "8864249857703927",
+        "position": 25,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1546362776681840640",
+        "name": "Cutie pie",
+        "color": 16735704,
+        "permissions": "0",
+        "position": 11,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546562460679667894",
+        "name": "Lab Rat",
+        "color": 11655661,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546566128728539197",
+        "name": "Love Of My Hour",
+        "color": 16711680,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546621814476906577",
+        "name": "Side Darling",
+        "color": 3066993,
+        "permissions": "1720707884502593",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546632923292373032",
+        "name": "Bug",
+        "color": 0,
+        "permissions": "1721826618638335",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546633951928389743",
+        "name": "Twink",
+        "color": 13550695,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546655139044139058",
+        "name": "Gamble queen",
+        "color": 10158080,
+        "permissions": "0",
+        "position": 16,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546658475529211914",
+        "name": "Dominator",
+        "color": 1052431,
+        "permissions": "1721807559716807",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546676631903666217",
+        "name": "Tsundere",
+        "color": 15277667,
+        "permissions": "1720707884502593",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546677202848841749",
+        "name": "Demoness",
+        "color": 14442698,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546677460136108082",
+        "name": "Original creator",
+        "color": 15002351,
+        "permissions": "0",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546677612728946728",
+        "name": "All in one pillar",
+        "color": 1645083,
+        "permissions": "3951631879630578",
+        "position": 20,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546677743595556904",
+        "name": "All in one goo",
+        "color": 662784,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546681503637831700",
+        "name": "Ultimate purity",
+        "color": 15584000,
+        "permissions": "1720707884502593",
+        "position": 19,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1547013534720983051",
+        "name": "Mother",
+        "color": 2067276,
+        "permissions": "0",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1547014602448183397",
+        "name": "Scrooge",
+        "color": 11342935,
+        "permissions": "1720707884502593",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1553126649296593008",
+        "name": "Tester",
+        "color": 1579292,
+        "permissions": "0",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1553700719725510706",
+        "name": "Yandere",
+        "color": 11342935,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980346625
   }
 }

@@ -1,659 +1,589 @@
+import {
+  APIEmbedField,
+  BaseMessageOptions,
+  CategoryChannel,
+  ChannelType,
+  EmbedBuilder,
+  Guild,
+  Message,
+  PermissionFlagsBits,
+  TextChannel,
+  User,
+} from 'discord.js';
+import { logger } from '../../utils/logger';
+import { createPlainEmbed } from '../../utils/plainEmbed';
 
-import { ChannelType, PermissionFlagsBits, EmbedBuilder, Guild, CategoryChannel, User, TextChannel, Message } from "discord.js";
-/**
- * LogManager - Centralized Logging System for Anti-Raid Modules
- * 
- * FEATURES:
- * - Auto-regenerating log channel (recreates if deleted)
- * - Queue-based logging (prevents rate limits)
- * - Scalable event type system (add new types without code changes)
- * - Consistent embed formatting
- * - Race condition prevention
- * 
- * USAGE:
- * const logManager = require('./logManager');
- * await logManager.log(guild, 'CHANNEL_DELETE', { channel, executor, ... });
- */
+export interface LogEventTypeConfig {
+  title: string;
+  module: string;
+}
 
-// =============================================
-// EVENT TYPE REGISTRY (Scalable - just add new types here)
-// =============================================
-const EVENT_TYPES: Record<string, any> = {
-  // AntiNuke Events
-  CHANNEL_CREATE: {
-    color: 0x2ECC71,
-    emoji: '<:mod:1437818267489013960>',
-    title: 'Channel Created',
-    module: 'AntiNuke'
-  },
-  CHANNEL_DELETE: {
-    color: 0xE74C3C,
-    emoji: '<:warning:1422451081224392816>',
-    title: 'Channel Deleted',
-    module: 'AntiNuke'
-  },
-  CHANNEL_UPDATE: {
-    color: 0xF39C12,
-    emoji: '',
-    title: 'Channel Updated',
-    module: 'AntiNuke'
-  },
-  ROLE_CREATE: {
-    color: 0x2ECC71,
-    emoji: '<:mod:1437818267489013960>',
-    title: 'Role Created',
-    module: 'AntiNuke'
-  },
-  ROLE_DELETE: {
-    color: 0xE74C3C,
-    emoji: '<:warning:1422451081224392816>',
-    title: 'Role Deleted',
-    module: 'AntiNuke'
-  },
-  ROLE_UPDATE: {
-    color: 0xF39C12,
-    emoji: '',
-    title: 'Role Updated',
-    module: 'AntiNuke'
-  },
-  EMOJI_DELETE: {
-    color: 0xE74C3C,
-    emoji: '<:warning:1422451081224392816>',
-    title: 'Emoji Deleted',
-    module: 'AntiNuke'
-  },
-  STICKER_DELETE: {
-    color: 0xE74C3C,
-    emoji: '<:warning:1422451081224392816>',
-    title: 'Sticker Deleted',
-    module: 'AntiNuke'
-  },
-  WEBHOOK_CREATE: {
-    color: 0x9B59B6,
-    emoji: '<:mod:1437818267489013960>',
-    title: 'Webhook Created',
-    module: 'AntiNuke'
-  },
-  WEBHOOK_UPDATE: {
-    color: 0x9B59B6,
-    emoji: '',
-    title: 'Webhook Updated',
-    module: 'AntiNuke'
-  },
-  // APA Events
-  DANGEROUS_ROLE_CREATE: {
-    color: 0xFF6B6B,
-    emoji: '<:warning:1422451081224392816>',
-    title: 'Dangerous Role Created',
-    module: 'APA'
-  },
-  DANGEROUS_ROLE_UPDATE: {
-    color: 0xFF6B6B,
-    emoji: '<:warning:1422451081224392816>',
-    title: 'Dangerous Permissions Added',
-    module: 'APA'
-  },
-  ROLE_NEUTRALIZED: {
-    color: 0x3498DB,
-    emoji: '<:helppppp:1437818267489013960>',
-    title: 'Role Neutralized',
-    module: 'APA'
-  },
-  TRUSTED_USER_WARNING: {
-    color: 0x3498DB,
-    emoji: '<:mod:1437818267489013960>',
-    title: 'Trusted User Action',
-    module: 'APA'
-  },
-  // AMA Events
-  KICK_TRACKED: {
-    color: 0xF39C12,
-    emoji: '',
-    title: 'Kick Tracked',
-    module: 'AMA'
-  },
-  BAN_TRACKED: {
-    color: 0xE74C3C,
-    emoji: '',
-    title: 'Ban Tracked',
-    module: 'AMA'
-  },
-  MASS_ACTION_DETECTED: {
-    color: 0xFF0000,
-    emoji: '<:warning:1422451081224392816>',
-    title: 'Mass Action Detected',
-    module: 'AMA'
-  },
-  // AntiSpam Events
-  SPAM_DETECTED: {
-    color: 0xE67E22,
-    emoji: '<:warning:1422451081224392816>',
-    title: 'Spam Detected',
-    module: 'AntiSpam'
-  },
-  MESSAGES_DELETED: {
-    color: 0xE67E22,
-    emoji: '',
-    title: 'Messages Deleted',
-    module: 'AntiSpam'
-  },
-  // BotProtection Events
-  SUSPICIOUS_BOT: {
-    color: 0x9B59B6,
-    emoji: '<:warning:1422451081224392816>',
-    title: 'Suspicious Bot Joined',
-    module: 'BotProtection'
-  },
-  BOT_KICKED: {
-    color: 0xE74C3C,
-    emoji: '<:warning:1422451081224392816>',
-    title: 'Bot Kicked',
-    module: 'BotProtection'
-  },
-  // AgeVerify Events
-  YOUNG_ACCOUNT: {
-    color: 0xF1C40F,
-    emoji: '<:warning:1422451081224392816>',
-    title: 'Young Account Detected',
-    module: 'AgeVerify'
-  },
-  ACCOUNT_ACTION: {
-    color: 0xE74C3C,
-    emoji: '<:timeout:1422451090259181568>',
-    title: 'Account Age Action',
-    module: 'AgeVerify'
-  },
-  // Universal Punishment Events
-  USER_PUNISHED: {
-    color: 0xE74C3C,
-    emoji: '<:timeout:1422451090259181568>',
-    title: 'User Punished',
-    module: 'System'
-  },
-  ROLES_STRIPPED: {
-    color: 0xFF6B6B,
-    emoji: '<:timeout:1422451090259181568>',
-    title: 'Roles Stripped',
-    module: 'System'
-  },
-  USER_TIMEOUT: {
-    color: 0xF39C12,
-    emoji: '<:timeout:1422451090259181568>',
-    title: 'User Timed Out',
-    module: 'System'
-  },
-  USER_KICKED: {
-    color: 0xE74C3C,
-    emoji: '<:timeout:1422451090259181568>',
-    title: 'User Kicked',
-    module: 'System'
-  },
-  USER_BANNED: {
-    color: 0x992D22,
-    emoji: '<:timeout:1422451090259181568>',
-    title: 'User Banned',
-    module: 'System'
-  },
-  // System Events
-  LOG_CHANNEL_CREATED: {
-    color: 0x2ECC71,
-    emoji: '<:mod:1437818267489013960>',
-    title: 'Log Channel Created',
-    module: 'System'
-  },
-  MODULE_ERROR: {
-    color: 0xE74C3C,
-    emoji: '<:warning:1422451081224392816>',
-    title: 'Module Error',
-    module: 'System'
+export interface LogSubjectLike {
+  id?: string;
+  name?: string;
+  username?: string;
+  bot?: boolean;
+  user?: {
+    id?: string;
+    username?: string;
+    bot?: boolean;
+  };
+}
+
+export interface LogEventData {
+  description?: string;
+  executor?: LogSubjectLike;
+  target?: LogSubjectLike;
+  fields?: APIEmbedField[];
+  reason?: string;
+}
+
+interface QueuedLogEntry {
+  eventType: string;
+  data: LogEventData;
+  timestamp: number;
+}
+
+type MessageComponents = NonNullable<BaseMessageOptions['components']>;
+
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function getDiscordErrorCode(error: unknown): number | undefined {
+  if (typeof error === 'object' && error !== null && 'code' in error) {
+    const code = (error as { code?: unknown }).code;
+    return typeof code === 'number' ? code : undefined;
   }
+  return undefined;
+}
+
+// registry of standardized event types without color bars or decorative emojis per r6
+const EVENT_TYPES: Record<string, LogEventTypeConfig> = {
+  CHANNEL_CREATE: { title: 'Channel Created', module: 'AntiNuke' },
+  CHANNEL_DELETE: { title: 'Channel Deleted', module: 'AntiNuke' },
+  CHANNEL_UPDATE: { title: 'Channel Updated', module: 'AntiNuke' },
+  ROLE_CREATE: { title: 'Role Created', module: 'AntiNuke' },
+  ROLE_DELETE: { title: 'Role Deleted', module: 'AntiNuke' },
+  ROLE_UPDATE: { title: 'Role Updated', module: 'AntiNuke' },
+  EMOJI_DELETE: { title: 'Emoji Deleted', module: 'AntiNuke' },
+  STICKER_DELETE: { title: 'Sticker Deleted', module: 'AntiNuke' },
+  WEBHOOK_CREATE: { title: 'Webhook Created', module: 'AntiNuke' },
+  WEBHOOK_UPDATE: { title: 'Webhook Updated', module: 'AntiNuke' },
+
+  DANGEROUS_ROLE_CREATE: { title: 'Dangerous Role Created', module: 'APA' },
+  DANGEROUS_ROLE_UPDATE: { title: 'Dangerous Permissions Added', module: 'APA' },
+  ROLE_NEUTRALIZED: { title: 'Role Neutralized', module: 'APA' },
+  TRUSTED_USER_WARNING: { title: 'Trusted User Action', module: 'APA' },
+
+  KICK_TRACKED: { title: 'Kick Tracked', module: 'AMA' },
+  BAN_TRACKED: { title: 'Ban Tracked', module: 'AMA' },
+  MASS_ACTION_DETECTED: { title: 'Mass Action Detected', module: 'AMA' },
+
+  SPAM_DETECTED: { title: 'Spam Detected', module: 'AntiSpam' },
+  MESSAGES_DELETED: { title: 'Messages Deleted', module: 'AntiSpam' },
+
+  SUSPICIOUS_BOT: { title: 'Suspicious Bot Joined', module: 'BotProtection' },
+  BOT_KICKED: { title: 'Bot Kicked', module: 'BotProtection' },
+
+  YOUNG_ACCOUNT: { title: 'Young Account Detected', module: 'AgeVerify' },
+  ACCOUNT_ACTION: { title: 'Account Age Action', module: 'AgeVerify' },
+
+  MASS_JOIN_DETECTED: { title: 'Mass Join Detected', module: 'MassJoin' },
+
+  USER_PUNISHED: { title: 'User Punished', module: 'System' },
+  ROLES_STRIPPED: { title: 'Roles Stripped', module: 'System' },
+  USER_TIMEOUT: { title: 'User Timed Out', module: 'System' },
+  USER_KICKED: { title: 'User Kicked', module: 'System' },
+  USER_BANNED: { title: 'User Banned', module: 'System' },
+
+  LOG_CHANNEL_CREATED: { title: 'Log Channel Created', module: 'System' },
+  MODULE_ERROR: { title: 'Module Error', module: 'System' },
 };
 
-// =============================================
-// LOG MANAGER CLASS
-// =============================================
+// centralized logging and alert delivery manager shared across all antiraid protection modules
 class LogManager {
-  channelCache: Map<string, string>;
-  alertChannelCache: Map<string, string>;
-  logQueue: Map<string, any[]>;
-  alertQueue: Map<string, any[]>;
-  processing: Set<string>;
-  alertProcessing: Set<string>;
-  channelCreating: Set<string>;
-  alertChannelCreating: Set<string>;
-  submissionSuspended: Set<string>;
-  categoryLock: Map<string, Promise<CategoryChannel | null>>;
-  LOG_CHANNEL_NAME: string;
-  ALERT_CHANNEL_NAME: string;
-  CATEGORY_NAME: string;
-  MAX_BATCH_SIZE: number;
-  QUEUE_DELAY: number;
+  public channelCache: Map<string, string>;
+  public alertChannelCache: Map<string, string>;
+  public logQueue: Map<string, QueuedLogEntry[]>;
+  public alertQueue: Map<string, QueuedLogEntry[]>;
+  public processing: Set<string>;
+  public alertProcessing: Set<string>;
+  public channelCreating: Set<string>;
+  public alertChannelCreating: Set<string>;
+  public submissionSuspended: Set<string>;
+  public categoryLock: Map<string, Promise<CategoryChannel | null>>;
+  public LOG_CHANNEL_NAME: string;
+  public ALERT_CHANNEL_NAME: string;
+  public CATEGORY_NAME: string;
+  public MAX_BATCH_SIZE: number;
+  public QUEUE_DELAY: number;
+
   constructor() {
-    this.channelCache = new Map(); // guildId -> channelId
-    this.alertChannelCache = new Map(); // guildId -> alertChannelId
-    this.logQueue = new Map(); // guildId -> [pending logs]
-    this.alertQueue = new Map(); // guildId -> [pending alerts]
-    this.processing = new Set(); // guildIds currently being processed
-    this.alertProcessing = new Set(); // guildIds currently being processed for alerts
-    this.channelCreating = new Set(); // guildIds where channel is being created
-    this.alertChannelCreating = new Set(); // guildIds where alert channel is being created
-    this.submissionSuspended = new Set(); // guildIds where recreation is suspended
-    this.categoryLock = new Map(); // guildId -> Promise (for category creation)
+    this.channelCache = new Map<string, string>();
+    this.alertChannelCache = new Map<string, string>();
+    this.logQueue = new Map<string, QueuedLogEntry[]>();
+    this.alertQueue = new Map<string, QueuedLogEntry[]>();
+    this.processing = new Set<string>();
+    this.alertProcessing = new Set<string>();
+    this.channelCreating = new Set<string>();
+    this.alertChannelCreating = new Set<string>();
+    this.submissionSuspended = new Set<string>();
+    this.categoryLock = new Map<string, Promise<CategoryChannel | null>>();
 
     this.LOG_CHANNEL_NAME = 'aero-logs';
-    this.ALERT_CHANNEL_NAME = 'aero-alerts'; // Dedicated channel for threshold/punishment events
-
+    this.ALERT_CHANNEL_NAME = 'aero-alerts';
     this.CATEGORY_NAME = 'Aero';
-    this.MAX_BATCH_SIZE = 10; // Max embeds per message
-    this.QUEUE_DELAY = 500; // ms between queue processing
-
-    console.log('[LogManager] Centralized logging system initialized');
+    this.MAX_BATCH_SIZE = 10;
+    this.QUEUE_DELAY = 500;
   }
 
-  /**
-   * Register a new event type dynamically (for future modules)
-   */
-  registerEventType(type: string, config: any) {
-    if (EVENT_TYPES[type]) {
-      console.warn(`[LogManager] Event type ${type} already exists, overwriting`);
-    }
+  // registers a new event type dynamically for module extensibility
+  public registerEventType(type: string, config: LogEventTypeConfig): void {
+    logger.info(`[LogManager] registering event type "${type}"`);
     EVENT_TYPES[type] = config;
-    console.log(`[LogManager] Registered new event type: ${type}`);
   }
 
-  /**
-   * Get or create the log channel for a guild
-   * Auto-regenerates if deleted
-   */
-  async getLogChannel(guild: Guild): Promise<TextChannel | null> {
-    return this._getOrCreateChannel(guild, this.LOG_CHANNEL_NAME, this.channelCache, this.channelCreating);
+  // resolves or recreates the per-guild aero-logs channel
+  public async getLogChannel(guild: Guild): Promise<TextChannel | null> {
+    return this._getOrCreateChannel(
+      guild,
+      this.LOG_CHANNEL_NAME,
+      this.channelCache,
+      this.channelCreating,
+    );
   }
 
-  /**
-   * Get or create the ALERT channel for a guild (for threshold/punishment events)
-   */
-  async getAlertChannel(guild: Guild): Promise<TextChannel | null> {
-    return this._getOrCreateChannel(guild, this.ALERT_CHANNEL_NAME, this.alertChannelCache, this.alertChannelCreating);
+  // resolves or recreates the per-guild aero-alerts channel for interactive alerts
+  public async getAlertChannel(guild: Guild): Promise<TextChannel | null> {
+    return this._getOrCreateChannel(
+      guild,
+      this.ALERT_CHANNEL_NAME,
+      this.alertChannelCache,
+      this.alertChannelCreating,
+    );
   }
 
-  /**
-   * Ensure the Aero category exists, with locking to prevent duplicates
-   */
-  async ensureCategory(guild: Guild): Promise<CategoryChannel | null> {
-    const CategoryName = this.CATEGORY_NAME;
-
-    // 1. Check cache/API first (fast path)
-    let category = guild.channels.cache.find(c => c.type === ChannelType.GuildCategory && c.name === CategoryName) as CategoryChannel | undefined;
-    if (category) return category;
-
-    // 2. Check overlap lock
-    if (this.categoryLock.has(guild.id)) {
-      return this.categoryLock.get(guild.id) as any;
+  // ensures the private Aero category exists, serialized per guild via categoryLock
+  public async ensureCategory(guild: Guild): Promise<CategoryChannel | null> {
+    const categoryName = this.CATEGORY_NAME;
+    const existing = guild.channels.cache.find(
+      (c): c is CategoryChannel => c.type === ChannelType.GuildCategory && c.name === categoryName,
+    );
+    if (existing !== undefined) {
+      return existing;
     }
 
-    // 3. Create lock
-    const creationPromise = (async () => {
+    const pending = this.categoryLock.get(guild.id);
+    if (pending !== undefined) {
+      return pending;
+    }
+
+    const creationPromise = (async (): Promise<CategoryChannel | null> => {
       try {
-        // Double check after acquiring lock
-        let cat = guild.channels.cache.find(c => c.type === ChannelType.GuildCategory && c.name === CategoryName) as CategoryChannel | undefined;
-        if (cat) return cat;
-        cat = await guild.channels.create({
-          name: CategoryName,
+        const rechecked = guild.channels.cache.find(
+          (c): c is CategoryChannel =>
+            c.type === ChannelType.GuildCategory && c.name === categoryName,
+        );
+        if (rechecked !== undefined) {
+          return rechecked;
+        }
+
+        const created = await guild.channels.create({
+          name: categoryName,
           type: ChannelType.GuildCategory,
-          permissionOverwrites: [{
-            // Hide category by default to keep clean
-            id: guild.id,
-            deny: [PermissionFlagsBits.ViewChannel]
-          }]
+          permissionOverwrites: [
+            {
+              id: guild.id,
+              deny: [PermissionFlagsBits.ViewChannel],
+            },
+          ],
         });
 
-        // Move to bottom
         try {
-          await cat.setPosition(guild.channels.cache.size + 1);
-        } catch (e: any) {}
-        return cat;
-      } catch (err: any) {
-        console.error(`[LogManager] Failed to create category in ${guild.name}:`, err.message);
+          await created.setPosition(guild.channels.cache.size + 1);
+        } catch (posError: unknown) {
+          logger.warn(
+            `[LogManager] could not reposition category in guild ${guild.id}: ${formatError(posError)}`,
+          );
+        }
+        return created;
+      } catch (err: unknown) {
+        logger.error(
+          `[LogManager] failed to create category in ${guild.name} (${guild.id}): ${formatError(err)}`,
+        );
         return null;
       } finally {
         this.categoryLock.delete(guild.id);
       }
     })();
+
     this.categoryLock.set(guild.id, creationPromise);
     return creationPromise;
   }
 
-  /**
-   * Internal helper to specific channel type
-   */
-  async _getOrCreateChannel(guild: Guild, channelName: string, cacheMap: Map<string, string>, creationSet: Set<string>): Promise<TextChannel | null> {
+  // internal helper to resolve or create aero-logs / aero-alerts without race conditions
+  public async _getOrCreateChannel(
+    guild: Guild,
+    channelName: string,
+    cacheMap: Map<string, string>,
+    creationSet: Set<string>,
+  ): Promise<TextChannel | null> {
     const guildId = guild.id;
 
-    // Check cache first
     const cachedId = cacheMap.get(guildId);
-    if (cachedId) {
-      const channel = guild.channels.cache.get(cachedId) as TextChannel | undefined;
-      if (channel) return channel;
+    if (cachedId !== undefined) {
+      const cachedChannel = guild.channels.cache.get(cachedId);
+      if (cachedChannel?.type === ChannelType.GuildText) {
+        return cachedChannel;
+      }
       cacheMap.delete(guildId);
     }
 
-    // Search for existing channel
-    let channel = guild.channels.cache.find(c => c.name === channelName) as TextChannel | undefined;
-    if (channel) {
-      cacheMap.set(guildId, channel.id);
-
-      // Ensure category alignment (lazy fix)
+    const foundChannel = guild.channels.cache.find(
+      (c): c is TextChannel => c.name === channelName && c.type === ChannelType.GuildText,
+    );
+    if (foundChannel !== undefined) {
+      cacheMap.set(guildId, foundChannel.id);
       const category = await this.ensureCategory(guild);
-      if (category && channel.parentId !== category.id) {
+      if (category !== null && foundChannel.parentId !== category.id) {
         try {
-          await channel.setParent(category.id, {
-            lockPermissions: false
-          });
-          console.log(`[LogManager] Moved existing ${channelName} to category`);
-        } catch (err: any) {}
+          await foundChannel.setParent(category.id, { lockPermissions: false });
+        } catch (moveErr: unknown) {
+          logger.warn(
+            `[LogManager] failed to move ${channelName} into category in ${guildId}: ${formatError(moveErr)}`,
+          );
+        }
       }
-      return channel;
+      return foundChannel;
     }
-    if (this.submissionSuspended.has(guildId)) return null;
+
+    if (this.submissionSuspended.has(guildId)) {
+      return null;
+    }
+
     if (creationSet.has(guildId)) {
-      // Wait for existing creation to finish
-      await new Promise((r: any) => setTimeout(r, 2000));
-      return (guild.channels.cache.find(c => c.name === channelName) as TextChannel | undefined) || null;
+      await new Promise<void>((resolve) => setTimeout(resolve, 2000));
+      return (
+        guild.channels.cache.find(
+          (c): c is TextChannel => c.name === channelName && c.type === ChannelType.GuildText,
+        ) ?? null
+      );
     }
+
     creationSet.add(guildId);
     try {
-      if (!guild.members.me?.permissions.has(PermissionFlagsBits.ManageChannels)) {
+      const me = guild.members.me;
+      if (me?.permissions.has(PermissionFlagsBits.ManageChannels) !== true) {
         return null;
       }
+
       const category = await this.ensureCategory(guild);
-      channel = await guild.channels.create({
+      const created = await guild.channels.create({
         name: channelName,
         type: ChannelType.GuildText,
-        parent: category ? category.id : undefined,
-        permissionOverwrites: [{
-          id: guild.id,
-          deny: [PermissionFlagsBits.ViewChannel]
-        }, {
-          id: guild.members.me.id,
-          allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.EmbedLinks]
-        }],
-        reason: 'Aero LogManager: Auto-regenerated channel'
+        parent: category !== null ? category.id : undefined,
+        permissionOverwrites: [
+          {
+            id: guild.id,
+            deny: [PermissionFlagsBits.ViewChannel],
+          },
+          {
+            id: me.id,
+            allow: [
+              PermissionFlagsBits.ViewChannel,
+              PermissionFlagsBits.SendMessages,
+              PermissionFlagsBits.EmbedLinks,
+            ],
+          },
+        ],
+        reason: 'Aero LogManager: Auto-regenerated channel',
       });
 
-      // Double Ensure Parent (sometimes create option fails if perms are weird)
-      if (category && channel.parentId !== category.id) {
-        await channel.setParent(category.id, {
-          lockPermissions: false
-        }).catch(() => {});
+      if (category !== null && created.parentId !== category.id) {
+        try {
+          await created.setParent(category.id, { lockPermissions: false });
+        } catch (parentErr: unknown) {
+          logger.warn(
+            `[LogManager] failed to ensure parent category for ${channelName} in ${guildId}: ${formatError(parentErr)}`,
+          );
+        }
       }
-      cacheMap.set(guildId, channel.id);
-      console.log(`[LogManager] Created ${channelName} in ${guild.name}`);
+
+      cacheMap.set(guildId, created.id);
       if (channelName === this.LOG_CHANNEL_NAME) {
-        await this.sendEmbed(channel, this.buildEmbed('LOG_CHANNEL_CREATED', {
-          description: 'Log channel was auto-regenerated'
-        }));
+        await this.sendEmbed(
+          created,
+          this.buildEmbed('LOG_CHANNEL_CREATED', {
+            description: 'Log channel was auto-regenerated.',
+          }),
+        );
       }
-      return channel;
-    } catch (error: any) {
-      console.error(`[LogManager] Failed to create ${channelName}:`, error.message);
+      return created;
+    } catch (error: unknown) {
+      logger.error(
+        `[LogManager] failed to create ${channelName} in guild ${guildId}: ${formatError(error)}`,
+      );
       return null;
     } finally {
       creationSet.delete(guildId);
     }
   }
 
-  /**
-   * Build an embed from event type and data
-   */
-  buildEmbed(eventType: string, data: Record<string, any> = {}) {
-    const config = EVENT_TYPES[eventType] || {
-      color: 0x95A5A6,
-      emoji: '<:mod:1437818267489013960>',
+  // constructs a monochrome plain embed with color left unset and no decorative emojis
+  public buildEmbed(eventType: string, data: LogEventData = {}): EmbedBuilder {
+    const config = EVENT_TYPES[eventType] ?? {
       title: eventType,
-      module: 'Unknown'
+      module: 'System',
     };
-    const embed = new EmbedBuilder().setColor(config.color).setTitle(config.emoji ? `${config.emoji} ${config.title}` : config.title).setFooter({
-      text: `${config.module} | Aero Anti-Raid`
-    });
 
-    // Add description if provided
-    if (data.description) {
-      embed.setDescription(data.description);
-    }
+    const fields: APIEmbedField[] = [];
 
-    // Add executor info (auto-added)
-    if (data.executor) {
+    if (data.executor !== undefined) {
       const exec = data.executor;
-      embed.addFields({
-        name: '<:timeout:1422451090259181568> Executor',
-        value: `**${exec.username || exec.user?.username || 'Unknown'}** ${exec.bot ? '🤖' : ''}\n<@${exec.id || exec.user?.id}>`,
-        inline: true
-      } as any);
+      const execName = exec.username ?? exec.user?.username ?? 'Unknown';
+      const execId = exec.id ?? exec.user?.id ?? 'N/A';
+      const isBot = exec.bot ?? exec.user?.bot ?? false;
+      fields.push({
+        name: 'Executor',
+        value: `**${execName}**${isBot ? ' [BOT]' : ''}\n<@${execId}>`,
+        inline: true,
+      });
     }
 
-    // Add target info (auto-added)
-    if (data.target) {
-      const targetName = data.target.name || data.target.username || data.target.user?.username || 'Unknown';
-      embed.addFields({
-        name: '<a:marker_1326464173361856524:1342443432240746577> Target',
-        value: `**${targetName}**\nID: ${data.target.id || data.target.user?.id || 'N/A'}`,
-        inline: true
-      } as any);
+    if (data.target !== undefined) {
+      const target = data.target;
+      const targetName = target.name ?? target.username ?? target.user?.username ?? 'Unknown';
+      const targetId = target.id ?? target.user?.id ?? 'N/A';
+      fields.push({
+        name: 'Target',
+        value: `**${targetName}**\nID: ${targetId}`,
+        inline: true,
+      });
     }
 
-    // Add custom fields (modules control all fields)
-    if (data.fields && Array.isArray(data.fields)) {
+    if (Array.isArray(data.fields)) {
       for (const field of data.fields) {
-        embed.addFields({
+        fields.push({
           name: field.name,
-          value: String(field.value).slice(0, 1024),
-          inline: field.inline ?? false
-        } as any);
+          value: field.value.slice(0, 1024),
+          inline: field.inline ?? false,
+        });
       }
     }
 
-    // Add reason if provided
-    if (data.reason) {
-      embed.addFields({
-        name: '<:warning:1422451081224392816> Reason',
-        value: data.reason,
-        inline: false
-      } as any);
+    if (typeof data.reason === 'string' && data.reason.trim().length > 0) {
+      fields.push({
+        name: 'Reason',
+        value: data.reason.slice(0, 1024),
+        inline: false,
+      });
     }
-    return embed;
+
+    return createPlainEmbed({
+      title: config.title,
+      description: data.description,
+      fields,
+      footer: `${config.module} | Aero Anti-Raid`,
+      timestamp: true,
+    });
   }
 
-  /**
-   * Send embed to channel (with error handling)
-   */
-  async sendEmbed(channel: TextChannel, embed: EmbedBuilder) {
+  // sends a single embed to a log channel with explicit error logging
+  public async sendEmbed(channel: TextChannel, embed: EmbedBuilder): Promise<boolean> {
     try {
-      await channel.send({
-        embeds: [embed]
-      });
+      await channel.send({ embeds: [embed] });
       return true;
-    } catch (error: any) {
-      console.error(`[LogManager] Failed to send log:`, error.message);
+    } catch (error: unknown) {
+      logger.error(`[LogManager] failed to send log embed: ${formatError(error)}`);
       return false;
     }
   }
 
-  /**
-   * Main logging method - queues logs and processes them
-   */
-  async log(guild: Guild, eventType: string, data: Record<string, any> = {}) {
-    if (!guild) return false;
-    const guildId = guild.id;
-
-    // Add to queue
-    if (!this.logQueue.has(guildId)) {
-      this.logQueue.set(guildId, []);
+  // queues a log entry for batched delivery to aero-logs
+  public log(guild: Guild | null | undefined, eventType: string, data: LogEventData = {}): Promise<boolean> {
+    if (guild === null || guild === undefined) {
+      return Promise.resolve(false);
     }
-    this.logQueue.get(guildId)!.push({
+    const guildId = guild.id;
+    let queue = this.logQueue.get(guildId);
+    if (queue === undefined) {
+      queue = [];
+      this.logQueue.set(guildId, queue);
+    }
+
+    queue.push({
       eventType,
       data,
-      timestamp: Date.now()
+      timestamp: Date.now(),
     });
 
-    // Process queue if not already processing
     if (!this.processing.has(guildId)) {
-      this.processQueue(guildId, guild);
+      void this.processQueue(guildId, guild);
     }
-    return true;
+    return Promise.resolve(true);
   }
 
-  /**
-   * Process queued logs for a guild
-   */
-  async processQueue(guildId: string, guild: Guild) {
+  // flushes queued log entries in batches up to MAX_BATCH_SIZE per discord message
+  public async processQueue(guildId: string, guild: Guild): Promise<void> {
     if (this.processing.has(guildId)) return;
     this.processing.add(guildId);
     try {
       const channel = await this.getLogChannel(guild);
-      if (!channel) {
-        console.warn(`[LogManager] No log channel for ${guild.name}, clearing queue`);
+      if (channel === null) {
+        logger.warn(`[LogManager] no log channel for ${guild.name} (${guildId}), clearing queue`);
         this.logQueue.delete(guildId);
         return;
       }
-      while (this.logQueue.has(guildId) && this.logQueue.get(guildId)!.length > 0) {
-        const queue = this.logQueue.get(guildId)!;
+
+      let queue = this.logQueue.get(guildId);
+      while (queue !== undefined && queue.length > 0) {
         const batch = queue.splice(0, this.MAX_BATCH_SIZE);
-        const embeds = batch.map((item: any) => this.buildEmbed(item.eventType, item.data));
+        const embeds = batch.map((item) => this.buildEmbed(item.eventType, item.data));
         try {
-          await channel.send({
-            embeds
-          });
-        } catch (error: any) {
-          if (error.code === 10003) {
-            // Unknown Channel
-            // Channel was deleted, clear cache and retry
+          await channel.send({ embeds });
+        } catch (error: unknown) {
+          if (getDiscordErrorCode(error) === 10003) {
             this.channelCache.delete(guildId);
             const newChannel = await this.getLogChannel(guild);
-            if (newChannel) {
-              await newChannel.send({
-                embeds
-              });
+            if (newChannel !== null) {
+              await newChannel.send({ embeds });
             }
           } else {
-            console.error(`[LogManager] Queue processing error:`, error.message);
+            logger.error(
+              `[LogManager] queue processing error in guild ${guildId}: ${formatError(error)}`,
+            );
           }
         }
 
-        // Small delay between batches to prevent rate limits
         if (queue.length > 0) {
-          await new Promise((r: any) => setTimeout(r, this.QUEUE_DELAY));
+          await new Promise<void>((resolve) => setTimeout(resolve, this.QUEUE_DELAY));
         }
+        queue = this.logQueue.get(guildId);
       }
+    } catch (error: unknown) {
+      logger.error(`[LogManager] unexpected processQueue failure: ${formatError(error)}`);
     } finally {
       this.processing.delete(guildId);
     }
   }
 
-  /**
-   * Log a CRITICAL ALERT to the separate aero-alerts channel
-   * Supports raw embeds and buttons (components)
-   * Sends IMMEDIATELY (no queue) to ensure it syncs with DMs
-   */
-  async logAlert(guild: Guild, {
-    embed,
-    components = []
-  }: { embed: EmbedBuilder, components?: any[] }) {
-    if (!guild) return false;
+  // delivers an immediate interactive alert embed to aero-alerts
+  public async logAlert(
+    guild: Guild | null | undefined,
+    payload: { embed: EmbedBuilder; components?: MessageComponents },
+  ): Promise<Message | false | null> {
+    if (guild === null || guild === undefined) {
+      return false;
+    }
+
+    const components = payload.components ?? [];
     try {
       const channel = await this.getAlertChannel(guild);
-      if (!channel) return false;
-      try {
-        const message = await channel.send({
-          embeds: [embed],
-          components
-        });
-        return message;
-      } catch (error: any) {
-        console.error('Failed to send alert:', error);
-        return null;
-      }
-    } catch (error: any) {
-      if (error.code === 10003) {
-        // Unknown Channel
-        // Channel was deleted, clear cache and retry
+      if (channel === null) return false;
+      const message = await channel.send({
+        embeds: [payload.embed],
+        components,
+      });
+      return message;
+    } catch (error: unknown) {
+      if (getDiscordErrorCode(error) === 10003) {
         this.alertChannelCache.delete(guild.id);
-        const newChannel = await this.getAlertChannel(guild);
-        if (newChannel) {
-          await newChannel.send({
-            embeds: [embed],
-            components
-          }).catch((e: any) => console.error('Failed retry alert:', e.message));
+        try {
+          const newChannel = await this.getAlertChannel(guild);
+          if (newChannel !== null) {
+            return await newChannel.send({
+              embeds: [payload.embed],
+              components,
+            });
+          }
+        } catch (retryError: unknown) {
+          logger.error(
+            `[LogManager] failed alert retry in guild ${guild.id}: ${formatError(retryError)}`,
+          );
         }
       } else {
-        console.error(`[LogManager] Failed to send alert:`, error.message);
+        logger.error(
+          `[LogManager] failed to send alert in guild ${guild.id}: ${formatError(error)}`,
+        );
       }
-      return false;
+      return null;
     }
   }
 
-  /**
-   * Quick log methods for common events
-   */
-  async logChannelChange(guild: Guild, action: string, channel: any, executor: User) {
+  public async logChannelChange(
+    guild: Guild,
+    action: string,
+    channel: { id?: string; name?: string; type?: number },
+    executor: User,
+  ): Promise<boolean> {
     const eventType = `CHANNEL_${action.toUpperCase()}`;
     return this.log(guild, eventType, {
       target: channel,
       executor,
-      fields: [{
-        name: '📁 Channel Type',
-        value: channel.type?.toString() || 'Text',
-        inline: true
-      }]
+      fields: [
+        {
+          name: 'Channel Type',
+          value: channel.type !== undefined ? String(channel.type) : 'Text',
+          inline: true,
+        },
+      ],
     });
   }
-  async logRoleChange(guild: Guild, action: string, role: any, executor: User, extraFields: any[] = []) {
+
+  public async logRoleChange(
+    guild: Guild,
+    action: string,
+    role: LogSubjectLike,
+    executor: User,
+    extraFields: APIEmbedField[] = [],
+  ): Promise<boolean> {
     const eventType = `ROLE_${action.toUpperCase()}`;
     return this.log(guild, eventType, {
       target: role,
       executor,
-      fields: extraFields
+      fields: extraFields,
     });
   }
-  async logPunishment(guild: Guild, action: string, target: any, executor: User, reason: string) {
+
+  public async logPunishment(
+    guild: Guild,
+    action: string,
+    target: LogSubjectLike,
+    executor: User,
+    reason: string,
+  ): Promise<boolean> {
     const actionMap: Record<string, string> = {
-      'timeout': 'USER_TIMEOUT',
-      'kick': 'USER_KICKED',
-      'ban': 'USER_BANNED',
-      'strip': 'ROLES_STRIPPED'
+      timeout: 'USER_TIMEOUT',
+      kick: 'USER_KICKED',
+      ban: 'USER_BANNED',
+      strip: 'ROLES_STRIPPED',
     };
-    return this.log(guild, actionMap[action] || 'USER_PUNISHED', {
+    return this.log(guild, actionMap[action] ?? 'USER_PUNISHED', {
       target,
       executor,
-      reason
+      reason,
     });
   }
 
-  /**
-   * Invalidate cache for a guild (call when channel is deleted)
-   */
-  invalidateCache(guildId: string) {
+  public invalidateCache(guildId: string): void {
     this.channelCache.delete(guildId);
+    this.alertChannelCache.delete(guildId);
   }
 
-  /**
-   * Suspend recreation for a specific time (e.g. after deletion)
-   */
-  suspendRecreation(guildId: string, duration: number = 60000) {
+  public suspendRecreation(guildId: string, duration = 60_000): void {
     this.submissionSuspended.add(guildId);
-    console.log(`[LogManager] Suspended recreation for ${guildId} for ${duration}ms`);
-    setTimeout(() => {
+    logger.info(`[LogManager] suspended channel recreation for ${guildId} for ${String(duration)}ms`);
+    const timer = setTimeout(() => {
       this.submissionSuspended.delete(guildId);
     }, duration);
+    timer.unref();
   }
 
-  /**
-   * Get available event types (for debugging/docs)
-   */
-  getEventTypes() {
+  public getEventTypes(): string[] {
     return Object.keys(EVENT_TYPES);
   }
 }
 
-// Export singleton instance
 export default new LogManager();
 export { EVENT_TYPES };

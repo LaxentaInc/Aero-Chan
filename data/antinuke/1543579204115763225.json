@@ -1,7 +1,998 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844542
+    "channels": [
+      {
+        "id": "1543698344172326922",
+        "name": "👨‍💻・developer-problem-chat",
+        "type": 0,
+        "position": 3,
+        "parentId": "1543579206242275442"
+      },
+      {
+        "id": "1543579207722999854",
+        "name": "🔊 Public VC",
+        "type": 2,
+        "position": 0,
+        "parentId": "1544769981290512384"
+      },
+      {
+        "id": "1544770345217564673",
+        "name": "──── ୨ GAMING CHANNEL`S ୧ ────",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1544772073832841236",
+        "name": "──── ୨ ADDA ERA ୧ ────",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1544771897009504417",
+        "name": "❍──────GENERAL───➤",
+        "type": 4,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1543579206502318082",
+        "name": "├・🌨・giveaway-proof",
+        "type": 0,
+        "position": 1,
+        "parentId": "1543579206242275447"
+      },
+      {
+        "id": "1544769026058879099",
+        "name": "────୨ MAIN ৎ────",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1544771902344790150",
+        "name": "├・🎄・paid-promotion",
+        "type": 0,
+        "position": 3,
+        "parentId": "1544771897009504417"
+      },
+      {
+        "id": "1543579206242275447",
+        "name": "──── ୨ IMPORTANT ୧ ────",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1543579207722999858",
+        "name": "🎵・Music Room",
+        "type": 2,
+        "position": 0,
+        "parentId": "1544772073832841236"
+      },
+      {
+        "id": "1544771899530281163",
+        "name": "├・🎄・bot-commands",
+        "type": 0,
+        "position": 1,
+        "parentId": "1544771897009504417"
+      },
+      {
+        "id": "1544769981290512384",
+        "name": "──── ୨ VOICE CHANNEL`S ୧ ────",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1543579207722999857",
+        "name": "🎮・Gaming Zone",
+        "type": 2,
+        "position": 0,
+        "parentId": "1544770345217564673"
+      },
+      {
+        "id": "1544772893190389852",
+        "name": "🅾・media",
+        "type": 0,
+        "position": 3,
+        "parentId": "1544769026058879099"
+      },
+      {
+        "id": "1543579206502318081",
+        "name": "╭・🌨・giveaways",
+        "type": 0,
+        "position": 0,
+        "parentId": "1543579206242275447"
+      },
+      {
+        "id": "1543579206502318085",
+        "name": "╭・🍁・invite-rewards",
+        "type": 0,
+        "position": 0,
+        "parentId": "1543579206502318084"
+      },
+      {
+        "id": "1544771901472243862",
+        "name": "├・🎄・media",
+        "type": 0,
+        "position": 2,
+        "parentId": "1544771897009504417"
+      },
+      {
+        "id": "1543579208171921537",
+        "name": "🧿・Aura Room",
+        "type": 2,
+        "position": 3,
+        "parentId": "1544769981290512384"
+      },
+      {
+        "id": "1543579208171921533",
+        "name": "🌸・Adda Lounge",
+        "type": 2,
+        "position": 1,
+        "parentId": "1544772073832841236"
+      },
+      {
+        "id": "1544805105549975693",
+        "name": "╭・🎄・chat",
+        "type": 0,
+        "position": 0,
+        "parentId": "1544771897009504417"
+      },
+      {
+        "id": "1543579208171921535",
+        "name": "💫・Friend Zone",
+        "type": 2,
+        "position": 5,
+        "parentId": "1544769981290512384"
+      },
+      {
+        "id": "1544771897986912318",
+        "name": "🕸️๋࣭-⭑-welcome",
+        "type": 0,
+        "position": 0,
+        "parentId": "1544769026058879099"
+      },
+      {
+        "id": "1543579206242275444",
+        "name": "🎁・free-panel",
+        "type": 0,
+        "position": 1,
+        "parentId": "1543579206242275442"
+      },
+      {
+        "id": "1543579206502318084",
+        "name": "──── ୨ REWARDS ୧ ────",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1544752706118492242",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1544752704050696192"
+      },
+      {
+        "id": "1543579206242275443",
+        "name": "🎁・free-code",
+        "type": 0,
+        "position": 0,
+        "parentId": "1543579206242275442"
+      },
+      {
+        "id": "1543579208171921532",
+        "name": "🎮・Gaming VC",
+        "type": 2,
+        "position": 1,
+        "parentId": "1544770345217564673"
+      },
+      {
+        "id": "1544771903875715135",
+        "name": "╰・🎄・partners",
+        "type": 0,
+        "position": 4,
+        "parentId": "1544771897009504417"
+      },
+      {
+        "id": "1543579208171921536",
+        "name": "🌙・Sleeping Room😴",
+        "type": 2,
+        "position": 2,
+        "parentId": "1544769981290512384"
+      },
+      {
+        "id": "1543675875927531711",
+        "name": "💬・public-chat",
+        "type": 0,
+        "position": 2,
+        "parentId": "1544769026058879099"
+      },
+      {
+        "id": "1543579207722999859",
+        "name": "👥・Duo VC",
+        "type": 2,
+        "position": 4,
+        "parentId": "1544769981290512384"
+      },
+      {
+        "id": "1544773253996871754",
+        "name": "♛・owner-chat",
+        "type": 0,
+        "position": 4,
+        "parentId": "1544769026058879099"
+      },
+      {
+        "id": "1543579206242275440",
+        "name": "🔊 Owner VC",
+        "type": 2,
+        "position": 1,
+        "parentId": "1544769981290512384"
+      },
+      {
+        "id": "1543579206502318083",
+        "name": "╰・🌨・booster",
+        "type": 0,
+        "position": 2,
+        "parentId": "1543579206242275447"
+      },
+      {
+        "id": "1544752704050696192",
+        "name": "Aero",
+        "type": 4,
+        "position": 8,
+        "parentId": null
+      },
+      {
+        "id": "1543579206242275442",
+        "name": "──── ୨ FREE ENJOY ୧ ────",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1544772380612632696",
+        "name": "🕷-music-command",
+        "type": 0,
+        "position": 0,
+        "parentId": "1544772073832841236"
+      },
+      {
+        "id": "1544752707867246693",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1544752704050696192"
+      },
+      {
+        "id": "1543579206502318086",
+        "name": "╰・🍁・proof",
+        "type": 0,
+        "position": 1,
+        "parentId": "1543579206502318084"
+      },
+      {
+        "id": "1543579206242275445",
+        "name": "💻・free-source-code",
+        "type": 0,
+        "position": 2,
+        "parentId": "1543579206242275442"
+      },
+      {
+        "id": "1544769331072602173",
+        "name": "📢・announcements",
+        "type": 0,
+        "position": 1,
+        "parentId": "1544769026058879099"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1543579204115763227",
+        "name": "╭───𒌋𒀖 「🜲・GIVEAWAY PINGS」",
+        "color": 4762367,
+        "permissions": "6546771521",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204115763230",
+        "name": "╭───𒌋𒀖 「🜲・TALKATIVE」",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204518543430",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 70丨SHINGAMI」",
+        "color": 4194222,
+        "permissions": "6546771521",
+        "position": 49,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204485124182",
+        "name": "╭───𒌋𒀖 「🜲・FEMALE」",
+        "color": 15943813,
+        "permissions": "6546771521",
+        "position": 29,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204585656437",
+        "name": "╭───𒌋𒀖 「🜲・Ꮯ Ꮢ Σ Λ Ƭ Ω Ꮢ」",
+        "color": 16711935,
+        "permissions": "8560049919",
+        "position": 90,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204485124184",
+        "name": "╭───𒌋𒀖 「🜲・MEMBERS」",
+        "color": 63743,
+        "permissions": "6546591297",
+        "position": 84,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204485124177",
+        "name": "╭───𒌋𒀖 「🜲・BELOW 18」",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204548042830",
+        "name": "╭───𒌋𒀖 「🜲・HΣΛD MΩDΣᏒΛƬΩᏒ」",
+        "color": 16774656,
+        "permissions": "8023166531",
+        "position": 67,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204548042826",
+        "name": "╭───𒌋𒀖 「🜲・GIRL MODERATOR」",
+        "color": 16735221,
+        "permissions": "6815206995",
+        "position": 63,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204539523198",
+        "name": "╭────────⎝ ・ L E V E L  ・ ⎠───────➤",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 56,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204505837708",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 20丨SUPERB」",
+        "color": 16742777,
+        "permissions": "6546640449",
+        "position": 39,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204539523196",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 95丨LEGEND」",
+        "color": 16732240,
+        "permissions": "6546771521",
+        "position": 54,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204585656432",
+        "name": "╭───𒌋𒀖 「🜲・DIᏒΣᏟƬΩᏒ」",
+        "color": 5024511,
+        "permissions": "8560041727",
+        "position": 85,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204518543421",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 25丨EXTREME」",
+        "color": 16734296,
+        "permissions": "6546771521",
+        "position": 40,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204573204513",
+        "name": "╭───𒌋𒀖 「🜲・MANAGE CHANNELS PERMS」",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 73,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204539523195",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 90丨MEGA X 」",
+        "color": 1638655,
+        "permissions": "6546771521",
+        "position": 53,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204548042824",
+        "name": "╭────────⎝ ・STAFF POWERS ・ ⎠───────➤",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 61,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204485124181",
+        "name": "╭───𒌋𒀖 「🜲・ANDROID」",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 28,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204505837706",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 10丨NICE」",
+        "color": 16560304,
+        "permissions": "6546640449",
+        "position": 37,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204505837700",
+        "name": "╭───𒌋𒀖 「🜲・CLOSΣ  OПΣS」",
+        "color": 16740084,
+        "permissions": "6546771521",
+        "position": 31,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204485124185",
+        "name": "╭───𒌋𒀖 「🜲・ BOTS」",
+        "color": 12517120,
+        "permissions": "7956057841",
+        "position": 82,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204485124179",
+        "name": "╭───𒌋𒀖 「🜲・EMULATOR」",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204505837699",
+        "name": "c",
+        "color": 6253932,
+        "permissions": "6546591233",
+        "position": 83,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204485124176",
+        "name": "╭───𒌋𒀖 「🜲・SINGLE」",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204115763228",
+        "name": "╭───𒌋𒀖 「🜲・YOUTUBE PINGS」",
+        "color": 4762367,
+        "permissions": "6546771521",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204585656436",
+        "name": "╭───𒌋𒀖 「🜲・CΣØ/FØUПDΣR」",
+        "color": 16252672,
+        "permissions": "6844567291",
+        "position": 89,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204518543428",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 60丨GREAT」",
+        "color": 8716205,
+        "permissions": "6546771521",
+        "position": 47,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204115763232",
+        "name": "╭───𒌋𒀖 「🜲・MINGLE」",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 22,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204573204516",
+        "name": "╭───𒌋𒀖 「🜲・AUDITLOG PERMS」",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 76,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204585656438",
+        "name": "╭───𒌋𒀖 「🜲・ F Ω U П D Σ R」",
+        "color": 16715520,
+        "permissions": "8589410047",
+        "position": 91,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204585656430",
+        "name": "╭───𒌋𒀖 「🜲・MOST ACTIVE [CHAT]」",
+        "color": 526344,
+        "permissions": "6546771521",
+        "position": 80,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204539523199",
+        "name": "╭───𒌋𒀖 「🜲・GIVEAWAY MANAGER」",
+        "color": 10071295,
+        "permissions": "6546771521",
+        "position": 57,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204548042831",
+        "name": "╭───𒌋𒀖 「🜲・SUPPORT TEAM 」",
+        "color": 9603071,
+        "permissions": "6815207159",
+        "position": 68,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204539523194",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 85丨MEGA Y 」",
+        "color": 8155635,
+        "permissions": "6546771521",
+        "position": 52,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204485124183",
+        "name": "╭───𒌋𒀖 「🜲・MALE」",
+        "color": 4300016,
+        "permissions": "6546771521",
+        "position": 30,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204573204511",
+        "name": "╭───𒌋𒀖 「🜲・HΣΛD MΛNΛGΣMΣNƬ 」",
+        "color": 458537,
+        "permissions": "8560037631",
+        "position": 71,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204548042832",
+        "name": "╭───𒌋𒀖 「🜲・MΛNΛGEMENƬ DIᏒΣᏟƬΩᏒ」",
+        "color": 15941887,
+        "permissions": "8589410039",
+        "position": 69,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204548042827",
+        "name": "╭───𒌋𒀖 「🜲・ⱮΩDΣᏒΛƬΩᏒ」",
+        "color": 6684590,
+        "permissions": "6949244419",
+        "position": 64,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204598366318",
+        "name": "╭───𒌋𒀖 「🜲・ 👑」",
+        "color": 0,
+        "permissions": "8589410047",
+        "position": 95,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204115763231",
+        "name": "╭───𒌋𒀖 「🜲・SONG LOVER」",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204485124178",
+        "name": "╭───𒌋𒀖 「🜲・ABOVE 18」",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 25,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204573204514",
+        "name": "╭───𒌋𒀖 「🜲・MANAGE SERVER PERMS」",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 74,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204518543424",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 40丨PROFESSIONAL」",
+        "color": 16741120,
+        "permissions": "6546771521",
+        "position": 43,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204485124180",
+        "name": "╭───𒌋𒀖 「🜲・IOS」",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 27,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204505837705",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 5丨BEGINNER」",
+        "color": 16764108,
+        "permissions": "6546640449",
+        "position": 36,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204573204510",
+        "name": "╭───𒌋𒀖 「🜲・ΛDMIN」",
+        "color": 855567,
+        "permissions": "8560041719",
+        "position": 70,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204548042823",
+        "name": "╭───𒌋𒀖 「🜲・TRAIL MODERATOR」",
+        "color": 8173055,
+        "permissions": "6546591297",
+        "position": 60,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204585656433",
+        "name": "╭───𒌋𒀖 「🜲・ΣXΣᏟUƬIVΣ」",
+        "color": 4915079,
+        "permissions": "8572632829",
+        "position": 86,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204548042829",
+        "name": "╭───𒌋𒀖 「🜲・SΣПIΩᏒ MΩDΣᏒΛƬΩᏒ」",
+        "color": 16759685,
+        "permissions": "6815075923",
+        "position": 66,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204518543423",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 35丨MASTER」",
+        "color": 15372346,
+        "permissions": "6546771521",
+        "position": 42,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204573204512",
+        "name": "╭────────⎝ ・ SUPREME POWERS ・ ⎠───────➤",
+        "color": 0,
+        "permissions": "8589410047",
+        "position": 72,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204573204518",
+        "name": "╭───𒌋𒀖 「🜲・KICK-BAN PERMS」",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 78,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204573204519",
+        "name": "╭────────⎝ ・  PERMS ACCESS  ・ ⎠───────➤",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 79,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204505837704",
+        "name": "╭────────⎝ ・SECURITY ROLES   ・ ⎠───────➤",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 35,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204505837702",
+        "name": "╭───𒌋𒀖 「🜲・FRIENDS」",
+        "color": 5046177,
+        "permissions": "6546591233",
+        "position": 33,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204573204515",
+        "name": "╭───𒌋𒀖 「🜲・MANAGE ROLES PERMS」",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 75,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204585656435",
+        "name": "╭────────⎝ ・  FULL POWER  ・ ⎠───────➤",
+        "color": 0,
+        "permissions": "6815207167",
+        "position": 88,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204518543422",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 30丨INSANE」",
+        "color": 16754014,
+        "permissions": "6546771521",
+        "position": 41,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204585656439",
+        "name": "╭────────⎝ ・  S Σ Ꮯ U R Σ D  ・ ⎠───────➤",
+        "color": 0,
+        "permissions": "8560037631",
+        "position": 92,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204505837703",
+        "name": "╭───𒌋𒀖 「🜲・PARTNERS」",
+        "color": 9961402,
+        "permissions": "6546591297",
+        "position": 34,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204548042825",
+        "name": "╭───𒌋𒀖 「🜲・HΣLPΣRS」",
+        "color": 16744825,
+        "permissions": "6546640467",
+        "position": 62,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204585656431",
+        "name": "╭───𒌋𒀖 「🜲・ПAME IS ENOUGH」",
+        "color": 16777215,
+        "permissions": "6546771521",
+        "position": 81,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204518543427",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 55丨GRAND MASTER」",
+        "color": 2474073,
+        "permissions": "6546771521",
+        "position": 46,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204548042828",
+        "name": "╭───𒌋𒀖 「🜲・ᏟHΛƬ MΩDΣᏒΛƬΩᏒ」",
+        "color": 10092505,
+        "permissions": "6815206995",
+        "position": 65,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204518543426",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 50丨CHAMPION」",
+        "color": 3129384,
+        "permissions": "6546771521",
+        "position": 45,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204505837701",
+        "name": "╭───𒌋𒀖 「🜲・ΩP GΛMΣRS」",
+        "color": 1052945,
+        "permissions": "6546771521",
+        "position": 32,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204539523193",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 80丨KIRA 」",
+        "color": 3251199,
+        "permissions": "6546771521",
+        "position": 51,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204115763229",
+        "name": "╭────────⎝ ・  P I N G S  ・ ⎠───────➤",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204115763226",
+        "name": "╭───𒌋𒀖 「🜲・PARTNERHIP PINGS」",
+        "color": 4762367,
+        "permissions": "6546771521",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204539523200",
+        "name": "╭───𒌋𒀖 「🜲・OFFICIALS」",
+        "color": 16580500,
+        "permissions": "6546591297",
+        "position": 58,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204539523192",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 75丨LAWLIET L」",
+        "color": 2156031,
+        "permissions": "6546771521",
+        "position": 50,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204539523201",
+        "name": "╭───𒌋𒀖 「🜲・STAFF」",
+        "color": 53759,
+        "permissions": "6546591297",
+        "position": 59,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204518543429",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 65丨ACE」",
+        "color": 4652939,
+        "permissions": "6546771521",
+        "position": 48,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204585656434",
+        "name": "╭───𒌋𒀖 「🜲・ᏟØ-FΩUNDΣᏒ」",
+        "color": 2807551,
+        "permissions": "8023166719",
+        "position": 87,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204539523197",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 100丨GOD」",
+        "color": 16711680,
+        "permissions": "6546771521",
+        "position": 55,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204573204517",
+        "name": "╭───𒌋𒀖 「🜲・MANAGE EMOJI PERMS」",
+        "color": 0,
+        "permissions": "6546771521",
+        "position": 77,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204518543425",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 45丨HACKER」",
+        "color": 14612270,
+        "permissions": "6546771521",
+        "position": 44,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543579204505837707",
+        "name": "╭───𒌋𒀖 「🜲・LEVEL 15丨COOL」",
+        "color": 16746375,
+        "permissions": "6546640449",
+        "position": 38,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980317524
   }
 }

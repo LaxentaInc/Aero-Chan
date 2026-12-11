@@ -1,7 +1,115 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844838
+    "channels": [
+      {
+        "id": "1561582050446807140",
+        "name": "Canales de texto",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1561582050446807141",
+        "name": "ｇｅｎｅｒａｌ",
+        "type": 0,
+        "position": 0,
+        "parentId": "1561582050446807140"
+      },
+      {
+        "id": "1561582050446807143",
+        "name": "𝕚𝕕𝕖𝕒𝕤-𝕕𝕖-𝕡𝕖𝕝𝕚𝕔𝕦𝕝𝕒𝕤",
+        "type": 0,
+        "position": 1,
+        "parentId": "1561582050446807140"
+      },
+      {
+        "id": "1561582050446807144",
+        "name": "Canales de voz",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1561582050446807145",
+        "name": "ｐｅｌｉｃｕａｌｓ",
+        "type": 2,
+        "position": 0,
+        "parentId": "1561582050446807144"
+      },
+      {
+        "id": "1561582050446807146",
+        "name": "ᦋꪖꪑꫀక",
+        "type": 2,
+        "position": 1,
+        "parentId": "1561582050446807144"
+      },
+      {
+        "id": "1561906579622858862",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1561906582231580672",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1561906579622858862"
+      },
+      {
+        "id": "1561906584387461265",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1561906579622858862"
+      },
+      {
+        "id": "1563007429715951636",
+        "name": "𝕔𝕙𝕚𝕤𝕞𝕖𝕤𝕚𝕥𝕠𝕤",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      }
+    ],
+    "roles": [
+      {
+        "id": "1561585801953939506",
+        "name": "Admin supremo",
+        "color": 16711680,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1561587257742336101",
+        "name": "Moderador",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1561587717928779847",
+        "name": "Admin",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1561817153060077598",
+        "name": "Miembros",
+        "color": 39935,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980328790
   }
 }

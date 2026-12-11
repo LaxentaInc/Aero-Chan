@@ -1,7 +1,111 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844459
+    "channels": [
+      {
+        "id": "1485577483666325566",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1485577483666325567",
+        "name": "skizo🫂",
+        "type": 0,
+        "position": 0,
+        "parentId": "1485577483666325566"
+      },
+      {
+        "id": "1485577483666325568",
+        "name": "memes☝️🤓",
+        "type": 0,
+        "position": 1,
+        "parentId": "1485577483666325566"
+      },
+      {
+        "id": "1485577483666325569",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1485577483666325570",
+        "name": "Talks",
+        "type": 2,
+        "position": 0,
+        "parentId": "1485577483666325569"
+      },
+      {
+        "id": "1485577484102537308",
+        "name": "Gaming",
+        "type": 2,
+        "position": 1,
+        "parentId": "1485577483666325569"
+      },
+      {
+        "id": "1551054083891138661",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1551054086642864148",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1551054083891138661"
+      },
+      {
+        "id": "1551054088412733450",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1551054083891138661"
+      },
+      {
+        "id": "1551055741664890901",
+        "name": "greeting🌟",
+        "type": 0,
+        "position": 2,
+        "parentId": "1485577483666325566"
+      },
+      {
+        "id": "1551057780264271953",
+        "name": "battle🕵️‍♂️",
+        "type": 0,
+        "position": 3,
+        "parentId": "1485577483666325566"
+      },
+      {
+        "id": "1551060715215913120",
+        "name": "koya🌊",
+        "type": 0,
+        "position": 4,
+        "parentId": "1485577483666325566"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1551048441126199356",
+        "name": "MinAdmin",
+        "color": 3066993,
+        "permissions": "8864258447638527",
+        "position": 10,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1551085076413161472",
+        "name": "new role",
+        "color": 0,
+        "permissions": "0",
+        "position": 1,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980314984
   }
 }

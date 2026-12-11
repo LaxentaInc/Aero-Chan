@@ -1,121 +1,249 @@
-// @ts-nocheck
-import { logger } from "../utils/logger";
-import { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits } from "discord.js";
-import spamProtection from "../modules/AntiSpam";
-/*
-=== GUILD CREATE EVENT ===
-src/events/guildCreate.js
-Sets up spam protection when bot joins a new guild.
-*/
+import {
+  ActionRowBuilder,
+  ButtonBuilder,
+  ButtonStyle,
+  ChannelType,
+  Client,
+  Guild,
+  GuildBasedChannel,
+  PermissionFlagsBits,
+  TextChannel,
+} from 'discord.js';
+import { logger } from '../utils/logger';
+import { createPlainEmbed } from '../utils/plainEmbed';
+
+const MIGRATION_URL =
+  'https://discord.com/oauth2/authorize?client_id=1467464381771288766&permissions=8866461766385143&integration_type=0&scope=bot';
+const PRODUCT_WEBSITE = 'https://colorwall.xyz';
+const SUPPORT_SERVER = 'https://discord.gg/C9t8dQABgY';
+
+interface LogManagerModule {
+  getLogChannel?: (guild: Guild) => Promise<TextChannel | null>;
+  getAlertChannel?: (guild: Guild) => Promise<TextChannel | null>;
+}
+
+interface ConfigUpdatableModule {
+  updateConfig?: (
+    guildId: string,
+    update: { logChannelId: string },
+  ) => Promise<unknown>;
+}
+
+function formatErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function getDiscordErrorCode(error: unknown): number | undefined {
+  if (typeof error === 'object' && error !== null && 'code' in error) {
+    const code = (error as { code?: unknown }).code;
+    return typeof code === 'number' ? code : undefined;
+  }
+  return undefined;
+}
+
+function unwrapModule(raw: unknown): unknown {
+  if (typeof raw === 'object' && raw !== null && 'default' in raw) {
+    return raw.default;
+  }
+  return raw;
+}
+
+function canSendEmbedsToChannel(
+  channel: GuildBasedChannel | null | undefined,
+  guild: Guild,
+): channel is TextChannel {
+  if (channel === null || channel === undefined) {
+    return false;
+  }
+  if (channel.type !== ChannelType.GuildText) {
+    return false;
+  }
+  const me = guild.members.me;
+  if (me === null) {
+    return false;
+  }
+  const perms = channel.permissionsFor(me);
+  return (
+    perms.has(PermissionFlagsBits.ViewChannel) &&
+    perms.has(PermissionFlagsBits.SendMessages) &&
+    perms.has(PermissionFlagsBits.EmbedLinks)
+  );
+}
+
+// handles guild join welcome + migration notice and default protection log channel setup
 export default {
   name: 'guildCreate',
-  async execute(guild: any, client: any) {
+  async execute(guild: Guild, client: Client): Promise<void> {
     try {
-      logger.info(`🆕 Joined new guild: ${guild.name} (${guild.id})`);
+      logger.info(`[GuildCreate] joined new guild: ${guild.name} (${guild.id})`);
 
-      // Wait a bit for the guild to be fully loaded
-      await new Promise((resolve: any) => setTimeout(resolve, 1000));
-      // welcome
+      // allow discord guild caches to settle before inspecting channels and member permissions
+      await new Promise<void>((resolve) => {
+        setTimeout(resolve, 1000);
+      });
+
       try {
-        // Find a suitable channel to send the welcome message
-        let channel = guild.systemChannel;
-        if (!channel) {
-          // Fallback: look for the first viewable text channel
-          channel = guild.channels.cache.find(c => c.type === 0 &&
-          // GuildText
-          c.permissionsFor(guild.members.me).has(PermissionFlagsBits.SendMessages) && c.permissionsFor(guild.members.me).has(PermissionFlagsBits.ViewChannel)) as any;
-        }
-        if (channel) {
-          const DASHBOARD_URL = 'https://colorwall.xyz';
-          const SUPPORT_SERVER = 'https://discord.gg/C9t8dQABgY';
-          const embed = new EmbedBuilder()
-          // .setColor('#5865F2')
-          .setTitle('<a:welcome_1310498060950044712:1342444099449520188> Let\'s Welcome Aero. One that does Everything, From File conv. Antiraid to music! **/help**').setDescription(`Thanks for inviting **${client.user.username}**! He's here to keep your server safe and entertained, keep them safe and always on top of ALL other roles of admins or people you want to moderate or do not trust.\n\nConfigure the AntiRaid, AntiNuke, AntiBot, AntiSpam, AntiPermission, AgeVerification etc. modules at [Laxenta Inc Dashboard](${DASHBOARD_URL})`).addFields({
-            name: '<a:ehe:1376058398403199060> Core Protection Modules',
-            value: '• **Anti-Nuke** - Protects against unauthorized server changes, and admin abuses like kicking/banning members\n• **Anti-Raid** - Prevents mass joins and raids, etc.\n• **Bot Protection** - Blocks unauthorized or unverified bots + punish the adder/strip thier roles etc.\n• **Spam Protection** - Advanced chat filters\n• **Anti-Permission** - Prevents dangerous permission updates\n• **Age Verification** - Prevents underage users, Music and so ON do /help',
-            inline: false
-          } as any, {
-            name: '<a:kittycat:1333358006720794624> Commands & Utilities',
-            value: '• **/help** - View all available commands\n• **/music** - High quality music playback\n• **/** - Detailed event logs',
-            inline: false
-          } as any, {
-            name: '<a:check:1422451073825902684> Important Setup!',
-            value: '> <a:kill94:1333357926202474526> **EXTREMELY IMPORTANT TO READ**: For Safety/Antiraid/PreventionPlease ENSURE Aero has **HIGHEST ROLE** and Permissions **ABOVE** the ROLES of Users you want to moderate or prevent admin abuse!',
-            inline: false
-          } as any).setThumbnail(client.user.displayAvatarURL({
-            size: 256
-          })).setImage('https://media.discordapp.net/attachments/1422947616899207280/1439268419298918490/laxenta.jpg').setFooter({
-            text: 'Made with 💙 by @laxenta',
-            iconURL: guild.members.me.displayAvatarURL()
-          }).setTimestamp();
-          const row = new ActionRowBuilder().addComponents(new ButtonBuilder().setLabel('Configure Modules').setStyle(ButtonStyle.Link).setURL(DASHBOARD_URL).setEmoji('<a:zzapinkheartexclam_1327982490144:1342442561297711175>'), new ButtonBuilder().setLabel('Support Server').setStyle(ButtonStyle.Link).setURL(SUPPORT_SERVER).setEmoji('<a:pats_1327965154998095973:1332327251253133383>'), new ButtonBuilder().setLabel('Read Guide').setStyle(ButtonStyle.Link).setURL(`${DASHBOARD_URL}/guide`).setEmoji('📖'));
-          await channel.send({
-            embeds: [embed],
-            components: [row]
-          });
-          logger.info(`✅ Sent welcome guide to ${guild.name}`);
-        }
-      } catch (welcomeError: any) {
-        logger.warn(`Failed to send welcome message to ${guild.name}:`, welcomeError.message);
-      }
-
-      // --- EXISTING SPAM PROTECTION SETUP ---
-      // Check if spam protection should be enabled for this guild
-      if (spamProtection && typeof spamProtection.getConfig === 'function') {
-        const config = await spamProtection.getConfig(guild.id);
-        if (config.enabled) {
-          if (typeof spamProtection._syncAutoModRules === 'function') {
-            await spamProtection._syncAutoModRules(guild.id, config);
-            logger.info(`Set up spam protection for new guild: ${guild.name}`);
+        const me = guild.members.me;
+        if (me === null) {
+          logger.warn(
+            `[GuildCreate] guild.members.me is null for ${guild.name} (${guild.id}); skipping welcome message`,
+          );
+        } else {
+          let targetChannel: TextChannel | null = null;
+          if (canSendEmbedsToChannel(guild.systemChannel, guild)) {
+            targetChannel = guild.systemChannel;
+          } else {
+            const fallback = guild.channels.cache.find((ch) =>
+              canSendEmbedsToChannel(ch, guild),
+            );
+            targetChannel = fallback !== undefined && canSendEmbedsToChannel(fallback, guild)
+              ? fallback
+              : null;
           }
 
-          // Note: Removed the old "Spam Protection Active" welcome message in favor of the global guide.
-        } else {
-          logger.info(`⏭Spam protection not enabled for new guild: ${guild.name}`);
+          if (targetChannel !== null) {
+            const botName = client.user?.username ?? 'Aero';
+            const avatarUrl = client.user?.displayAvatarURL({ size: 256 });
+
+            const embed = createPlainEmbed({
+              title: `Welcome ${botName} - Important Migration Notice`,
+              description: [
+                `Thanks for adding **${botName}** to **${guild.name}**.`,
+                '',
+                '[Notice] **This bot will be shut down once it reaches 1,000 servers.** Please migrate your server to the new bot instance as soon as possible:',
+                `Migration Invite: ${MIGRATION_URL}`,
+                '',
+                `Main Product Website: ${PRODUCT_WEBSITE}`,
+                'Note: The bot itself has no website or web dashboard for now and is controlled only inside Discord (`/automod panel`, `/antiraid panel`, `/help`, or mentioning `@Aero`).',
+              ].join('\n'),
+              fields: [
+                {
+                  name: 'Core Protection & Controls',
+                  value:
+                    '- `/antiraid panel` - Manage AntiNuke, AntiSpam, APA, AMA, BotProtection, AgeVerify, and MassJoin\n' +
+                    '- `/automod panel` - Configure local in-Discord chat filters and moderation actions\n' +
+                    '- `/help` - View available commands and utilities',
+                  inline: false,
+                },
+                {
+                  name: 'Important Setup Note',
+                  value:
+                    'Ensure Aero has a role positioned above the roles of members and moderators you want protection modules to manage.',
+                  inline: false,
+                },
+              ],
+              footer: {
+                text: 'Aero Security & Utilities | Controlled in Discord only',
+                iconURL: me.displayAvatarURL(),
+              },
+              timestamp: true,
+            });
+
+            if (avatarUrl !== undefined) {
+              embed.setThumbnail(avatarUrl);
+            }
+
+            const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
+              new ButtonBuilder()
+                .setLabel('Migrate to New Bot')
+                .setStyle(ButtonStyle.Link)
+                .setURL(MIGRATION_URL),
+              new ButtonBuilder()
+                .setLabel('ColorWall Website')
+                .setStyle(ButtonStyle.Link)
+                .setURL(PRODUCT_WEBSITE),
+              new ButtonBuilder()
+                .setLabel('Support Server')
+                .setStyle(ButtonStyle.Link)
+                .setURL(SUPPORT_SERVER),
+            );
+
+            await targetChannel.send({
+              embeds: [embed],
+              components: [row],
+            });
+            logger.info(`[GuildCreate] sent welcome and migration notice to ${guild.name}`);
+          } else {
+            logger.warn(
+              `[GuildCreate] no writable text channel with embed permissions found in ${guild.name} (${guild.id})`,
+            );
+          }
         }
+      } catch (welcomeError: unknown) {
+        logger.warn(
+          `[GuildCreate] failed to send welcome message to ${guild.name} (${guild.id}): ${formatErrorMessage(welcomeError)}`,
+        );
       }
-    } catch (error: any) {
-      logger.error(`Failed to set up spam protection for new guild ${guild.name}:`, {
-        message: error.message,
+    } catch (error: unknown) {
+      logger.error(`[GuildCreate] unexpected error handling join for ${guild.name} (${guild.id}):`, {
+        message: formatErrorMessage(error),
         guildId: guild.id,
-        stack: error.stack
+        stack: error instanceof Error ? error.stack : undefined,
       });
     }
 
-    // --- NEW: AUTO-CREATE LOG CHANNEL & UPDATE MODULES ---
+    // auto-create default protection log/alert channels and bind logChannelId across active protection modules
     try {
-      const {
-        ChannelType
-      } = require('discord.js');
-      const logManager = require('../modules/helpers/logManager');
-      const apa = require('../modules/APA');
-      const antiNuke = require('../modules/AntiNuke');
-      const antiSpam = require('../modules/AntiSpam');
-      const botProtection = require('../modules/helpers/bot-protection');
-      const ageVerify = require('../modules/ageVerify');
-      const ama = require('../modules/AMA');
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const logManager = unwrapModule(require('../modules/helpers/logManager')) as LogManagerModule;
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const apa = unwrapModule(require('../modules/APA')) as ConfigUpdatableModule;
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const antiNuke = unwrapModule(require('../modules/AntiNuke')) as ConfigUpdatableModule;
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const antiSpam = unwrapModule(require('../modules/AntiSpam')) as ConfigUpdatableModule;
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const botProtection = unwrapModule(require('../modules/helpers/bot-protection')) as ConfigUpdatableModule;
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const ageVerify = unwrapModule(require('../modules/ageVerify')) as ConfigUpdatableModule;
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const ama = unwrapModule(require('../modules/AMA')) as ConfigUpdatableModule;
 
-      // Use LogManager to create channels (handles Category placement automatically)
-      logger.info(`Creating default channels for ${guild.name}...`);
-      const logChannel = await logManager.getLogChannel(guild);
-      const alertChannel = await logManager.getAlertChannel(guild); // Also ensure alert channel exists
-
-      if (logChannel) {
-        // Update all module configs
-        const configUpdate = {
-          logChannelId: logChannel.id
-        };
-        await Promise.all([apa.updateConfig(guild.id, configUpdate), antiNuke.updateConfig(guild.id, configUpdate), antiSpam.updateConfig(guild.id, configUpdate), botProtection.updateConfig(guild.id, configUpdate), ageVerify.updateConfig(guild.id, configUpdate), ama.updateConfig(guild.id, configUpdate)]);
-        logger.info(`✅ Updated all module configs with log channel for ${guild.name}`);
-
-        // Send confirmation
-        const logEmbed = new EmbedBuilder().setTitle('📝 Log Channel Configured').setDescription('This channel has been automatically configured as the default log channel for **Anti-Nuke, Anti-Spam, APA, and Bot Protection** modules.').setColor('#00FF00').setTimestamp();
-        await logChannel.send({
-          embeds: [logEmbed]
-        }).catch(() => {});
+      if (typeof logManager.getLogChannel !== 'function') {
+        return;
       }
-    } catch (logError: any) {
-      logger.error(`Failed to setup log channel for ${guild.name}:`, logError.message);
+
+      logger.info(`[GuildCreate] creating default log channels for ${guild.name}...`);
+      const logChannel = await logManager.getLogChannel(guild);
+      if (typeof logManager.getAlertChannel === 'function') {
+        await logManager.getAlertChannel(guild);
+      }
+
+      if (logChannel !== null) {
+        const configUpdate = { logChannelId: logChannel.id };
+        const updaters = [apa, antiNuke, antiSpam, botProtection, ageVerify, ama]
+          .map((mod) => (typeof mod.updateConfig === 'function' ? mod.updateConfig(guild.id, configUpdate) : null))
+          .filter((p): p is Promise<unknown> => p !== null);
+
+        await Promise.all(updaters);
+        logger.info(`[GuildCreate] updated module configs with log channel for ${guild.name}`);
+
+        const logEmbed = createPlainEmbed({
+          title: 'Log Channel Configured',
+          description:
+            'This channel has been automatically configured as the default log channel for Anti-Nuke, Anti-Spam, APA, AMA, AgeVerify, and Bot Protection modules.',
+          timestamp: true,
+        });
+
+        try {
+          await logChannel.send({ embeds: [logEmbed] });
+        } catch (sendError: unknown) {
+          const code = getDiscordErrorCode(sendError);
+          if (code === 50001 || code === 50013) {
+            logger.warn(
+              `[GuildCreate] missing permission to confirm log channel in ${guild.name} (${String(code)})`,
+            );
+          } else {
+            logger.error(
+              `[GuildCreate] failed sending log channel confirmation in ${guild.name}: ${formatErrorMessage(sendError)}`,
+            );
+          }
+        }
+      }
+    } catch (logError: unknown) {
+      logger.error(
+        `[GuildCreate] failed to setup log channel for ${guild.name} (${guild.id}): ${formatErrorMessage(logError)}`,
+      );
     }
-  }
+  },
 };

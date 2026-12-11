@@ -61,6 +61,7 @@
         "id": "1577908858829938700",
         "name": "Blast",
         "type": 11,
+        "position": 0,
         "parentId": "1577900520935395349"
       }
     ],
@@ -75,6 +76,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1796964844489
+    "updated": 1796980315709
   }
 }

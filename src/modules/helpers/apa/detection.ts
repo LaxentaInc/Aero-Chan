@@ -1,185 +1,182 @@
+import {
+  AuditLogEvent,
+  Guild,
+  GuildMember,
+  PermissionFlagsBits,
+  Role,
+  User,
+} from 'discord.js';
+import { ActionType } from '../../../types/antiraid';
+import { logger } from '../../../utils/logger';
+import { APASettings, DANGEROUS_PERMISSIONS } from './config';
 
-import { AuditLogEvent } from "discord.js";
-import { DANGEROUS_PERMISSIONS } from "./config";
-/**
- * APA (Anti-Permission Abuse) Detection
- * Executor finding and trusted user checks
- */
-
-/**
- * Get audit log type for action
- */
-function getAuditLogType(actionType: any) {
-  const mapping: Record<string, any> = {
-    'ROLE_CREATE': AuditLogEvent.RoleCreate,
-    'ROLE_UPDATE': AuditLogEvent.RoleUpdate,
-    'ROLE_ASSIGN': AuditLogEvent.MemberRoleUpdate
-  };
-  return mapping[actionType as string] || null;
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
 }
 
-/**
- * Find who performed the action via audit logs
- */
-async function findExecutor(guild: any, actionType: any, role: any, eventData: any, auditLogTimeout: number = 5000) {
+function getAuditLogType(actionType: ActionType): AuditLogEvent | null {
+  const mapping: Record<string, AuditLogEvent> = {
+    ROLE_CREATE: AuditLogEvent.RoleCreate,
+    ROLE_UPDATE: AuditLogEvent.RoleUpdate,
+    ROLE_ASSIGN: AuditLogEvent.MemberRoleUpdate,
+  };
+  return mapping[actionType] ?? null;
+}
+
+// resolves the executor from guild audit logs with bounded timeout
+async function findExecutor(
+  guild: Guild,
+  actionType: ActionType,
+  role: Role,
+  eventData: { member?: GuildMember } | Role,
+  auditLogTimeout = 5000,
+): Promise<User | null> {
   try {
     const auditLogType = getAuditLogType(actionType);
-    if (!auditLogType) return null;
-    const auditLogs = await Promise.race([guild.fetchAuditLogs({
-      type: auditLogType,
-      limit: 5
-    }), new Promise((_: any, reject: any) => setTimeout(() => reject(new Error('Timeout')), auditLogTimeout))]);
-    if (!auditLogs) return null;
-    let relevantEntry = null;
-    if (actionType === 'ROLE_CREATE' || actionType === 'ROLE_UPDATE') {
-      // For role create/update, target is the role
-      relevantEntry = auditLogs.entries.find((entry: any) => entry.target && entry.target.id === role.id && Date.now() - entry.createdTimestamp < 10000) as any;
-    } else if (actionType === 'ROLE_ASSIGN') {
-      // For role assignment, target is the member
-      relevantEntry = auditLogs.entries.find((entry: any) => entry.target && entry.target.id === eventData.member.id && Date.now() - entry.createdTimestamp < 10000) as any;
-    }
-    return relevantEntry ? relevantEntry.executor : null;
-  } catch (error: any) {
-    if (error.message !== 'Timeout') {
-      console.error(`[APA] ❌ Error fetching audit logs:`, error.message);
+    if (auditLogType === null) return null;
+
+    const auditLogs = await Promise.race([
+      guild.fetchAuditLogs({
+        type: auditLogType,
+        limit: 5,
+      }),
+      new Promise<never>((_resolve, reject) => {
+        const timer = setTimeout(() => {
+          reject(new Error('Timeout'));
+        }, auditLogTimeout);
+        timer.unref();
+      }),
+    ]);
+
+    const relevantEntry = auditLogs.entries.find((entry) => {
+      const targetObj = entry.target as { id?: string } | null;
+      const isRecent = Date.now() - entry.createdTimestamp < 10_000;
+      if (!isRecent || targetObj === null) return false;
+      if (actionType === 'ROLE_CREATE' || actionType === 'ROLE_UPDATE') {
+        return targetObj.id === role.id;
+      }
+      if (actionType === 'ROLE_ASSIGN' && 'member' in eventData && eventData.member !== undefined) {
+        return targetObj.id === eventData.member.id;
+      }
+      return false;
+    });
+
+    const executor = relevantEntry?.executor;
+    return executor instanceof User ? executor : null;
+  } catch (error: unknown) {
+    const msg = formatError(error);
+    if (msg !== 'Timeout') {
+      logger.error(`[APA] error fetching audit logs in ${guild.id}: ${msg}`);
     }
     return null;
   }
 }
 
-/**
- * Check if user is owner/trusted/whitelisted
- */
-function isTrusted(user: any, guild: any, config: any) {
-  // Owner is always trusted
+function isTrusted(user: User, guild: Guild, config: Partial<APASettings>): boolean {
   if (user.id === guild.ownerId) return true;
+  if (Array.isArray(config.trustedUsers) && config.trustedUsers.includes(user.id)) return true;
+  if (Array.isArray(config.whitelistedUsers) && config.whitelistedUsers.includes(user.id)) {
+    return true;
+  }
 
-  // Check trusted users
-  if (config.trustedUsers && config.trustedUsers.includes(user.id)) return true;
-
-  // Check whitelisted users (dynamic via buttons)
-  if (config.whitelistedUsers && config.whitelistedUsers.includes(user.id)) return true;
-
-  // Check trusted roles
-  const member = guild.members.cache.get(user.id) as any;
-  if (member && config.trustedRoles) {
-    if (config.trustedRoles.some((roleId: any) => member.roles.cache.has(roleId))) {
-      return true;
-    }
+  const member = guild.members.cache.get(user.id);
+  if (member !== undefined && Array.isArray(config.trustedRoles)) {
+    return config.trustedRoles.some((roleId) => member.roles.cache.has(roleId));
   }
   return false;
 }
 
-/**
- * Check if role has any dangerous permissions
- */
-function hasDangerousPermissions(role: any) {
-  return DANGEROUS_PERMISSIONS.some((perm: any) => role.permissions.has(perm));
+function hasDangerousPermissions(role: Role): boolean {
+  return DANGEROUS_PERMISSIONS.some((perm) => role.permissions.has(perm));
 }
 
-/**
- * Get list of dangerous permissions on a role
- */
-function getDangerousPermissions(role: any) {
-  return DANGEROUS_PERMISSIONS.filter((perm: any) => role.permissions.has(perm));
+function getDangerousPermissions(role: Role): bigint[] {
+  return DANGEROUS_PERMISSIONS.filter((perm) => role.permissions.has(perm));
 }
 
-/**
- * Get permissions that were ADDED between old and new role
- */
-function getAddedDangerousPermissions(oldRole: any, newRole: any) {
+function getAddedDangerousPermissions(oldRole: Role, newRole: Role): bigint[] {
   const oldDangerousPerms = getDangerousPermissions(oldRole);
   const newDangerousPerms = getDangerousPermissions(newRole);
-  return newDangerousPerms.filter((perm: any) => !oldDangerousPerms.includes(perm));
+  return newDangerousPerms.filter((perm) => !oldDangerousPerms.includes(perm));
 }
 
-/**
- * Check if this is a self-assignment (member assigning role to themselves)
- */
-function isSelfAssignment(executor: any, eventData: any) {
-  if (!eventData || !eventData.member) return false;
+function isSelfAssignment(
+  executor: User,
+  eventData: { member?: GuildMember } | Role,
+): boolean {
+  if (!('member' in eventData) || eventData.member === undefined) return false;
   return executor.id === eventData.member.id;
 }
 
-/**
- * Check if we can punish a member (hierarchy check)
- */
-function canPunish(guild: any, targetMember: any) {
+function canPunish(
+  guild: Guild,
+  targetMember: GuildMember,
+): { success: boolean; reason?: string } {
   const botMember = guild.members.me;
-  if (!botMember) return {
-    success: false,
-    reason: 'Cannot fetch bot member'
-  };
-
-  // Cannot punish server owner
+  if (botMember === null) {
+    return { success: false, reason: 'Cannot fetch bot member' };
+  }
   if (targetMember.id === guild.ownerId) {
-    return {
-      success: false,
-      reason: 'Cannot punish server owner'
-    };
+    return { success: false, reason: 'Cannot punish server owner' };
   }
-
-  // Check role hierarchy
   if (botMember.roles.highest.position <= targetMember.roles.highest.position) {
-    return {
-      success: false,
-      reason: 'Target has equal or higher role than bot'
-    };
+    return { success: false, reason: 'Target has equal or higher role than bot' };
   }
-  return {
-    success: true
-  };
+  return { success: true };
 }
 
-/**
- * Validate bot has essential permissions for APA
- */
-function validateBotPermissions(guild: any) {
-  const {
-    PermissionFlagsBits
-  } = require('discord.js');
+// validates bot permissions in the guild, safely handling null guild.members.me
+function validateBotPermissions(guild: Guild): {
+  hasEssentialPerms: boolean;
+  missingPermissions: { name: string; critical: boolean }[];
+  rolePosition: number;
+} {
   const botMember = guild.members.me;
-  const missingPermissions = [];
-  const requiredPerms = [{
-    perm: PermissionFlagsBits.ManageRoles,
-    name: 'Manage Roles',
-    critical: true
-  }, {
-    perm: PermissionFlagsBits.ViewAuditLog,
-    name: 'View Audit Log',
-    critical: true
-  }, {
-    perm: PermissionFlagsBits.ModerateMembers,
-    name: 'Moderate Members (Timeout)',
-    critical: false
-  }, {
-    perm: PermissionFlagsBits.KickMembers,
-    name: 'Kick Members',
-    critical: false
-  }, {
-    perm: PermissionFlagsBits.BanMembers,
-    name: 'Ban Members',
-    critical: false
-  }];
-  for (const {
-    perm,
-    name,
-    critical
-  } of requiredPerms) {
+  const requiredPerms = [
+    { perm: PermissionFlagsBits.ManageRoles, name: 'Manage Roles', critical: true },
+    { perm: PermissionFlagsBits.ViewAuditLog, name: 'View Audit Log', critical: true },
+    {
+      perm: PermissionFlagsBits.ModerateMembers,
+      name: 'Moderate Members (Timeout)',
+      critical: false,
+    },
+    { perm: PermissionFlagsBits.KickMembers, name: 'Kick Members', critical: false },
+    { perm: PermissionFlagsBits.BanMembers, name: 'Ban Members', critical: false },
+  ];
+
+  if (botMember === null) {
+    return {
+      hasEssentialPerms: false,
+      missingPermissions: requiredPerms.map(({ name, critical }) => ({ name, critical })),
+      rolePosition: 0,
+    };
+  }
+
+  const missingPermissions: { name: string; critical: boolean }[] = [];
+  for (const { perm, name, critical } of requiredPerms) {
     if (!botMember.permissions.has(perm)) {
-      missingPermissions.push({
-        name,
-        critical
-      });
+      missingPermissions.push({ name, critical });
     }
   }
+
   return {
-    hasEssentialPerms: !missingPermissions.some((p: any) => p.critical),
+    hasEssentialPerms: !missingPermissions.some((p) => p.critical),
     missingPermissions,
-    rolePosition: botMember.roles.highest.position
+    rolePosition: botMember.roles.highest.position,
   };
 }
-export { getAuditLogType, findExecutor, isTrusted, hasDangerousPermissions, getDangerousPermissions, getAddedDangerousPermissions, isSelfAssignment, canPunish, validateBotPermissions };
+
+export {
+  getAuditLogType,
+  findExecutor,
+  isTrusted,
+  hasDangerousPermissions,
+  getDangerousPermissions,
+  getAddedDangerousPermissions,
+  isSelfAssignment,
+  canPunish,
+  validateBotPermissions,
+};
 export default {
   getAuditLogType,
   findExecutor,
@@ -189,5 +186,5 @@ export default {
   getAddedDangerousPermissions,
   isSelfAssignment,
   canPunish,
-  validateBotPermissions
+  validateBotPermissions,
 };

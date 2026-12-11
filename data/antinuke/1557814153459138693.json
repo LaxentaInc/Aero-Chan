@@ -1,7 +1,449 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844778
+    "channels": [
+      {
+        "id": "1557816488050692106",
+        "name": "⚔️・arena",
+        "type": 0,
+        "position": 0,
+        "parentId": "1557815893759631400"
+      },
+      {
+        "id": "1557815924202012784",
+        "name": "💤・STATUS",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1557816847993278617",
+        "name": "📸・clips-e-fotos",
+        "type": 0,
+        "position": 2,
+        "parentId": "1557815862491349123"
+      },
+      {
+        "id": "1557816414616817744",
+        "name": "🟢・online",
+        "type": 0,
+        "position": 1,
+        "parentId": "1557815924202012784"
+      },
+      {
+        "id": "1557816763918450698",
+        "name": "🎯・1v1",
+        "type": 0,
+        "position": 4,
+        "parentId": "1557815893759631400"
+      },
+      {
+        "id": "1557817129649184898",
+        "name": "📊・enquetes",
+        "type": 0,
+        "position": 4,
+        "parentId": "1557815823559557243"
+      },
+      {
+        "id": "1557816230662901862",
+        "name": "📋・logs",
+        "type": 0,
+        "position": 1,
+        "parentId": "1557815954321313875"
+      },
+      {
+        "id": "1557816440978145420",
+        "name": "🔴・ausente",
+        "type": 0,
+        "position": 2,
+        "parentId": "1557815924202012784"
+      },
+      {
+        "id": "1557816462180094035",
+        "name": "📅・agenda",
+        "type": 0,
+        "position": 3,
+        "parentId": "1557815924202012784"
+      },
+      {
+        "id": "1557816719140065510",
+        "name": "🏆・torneios",
+        "type": 0,
+        "position": 2,
+        "parentId": "1557815893759631400"
+      },
+      {
+        "id": "1557816819450904676",
+        "name": "🎮・chat-games",
+        "type": 0,
+        "position": 1,
+        "parentId": "1557815862491349123"
+      },
+      {
+        "id": "1557816054384820326",
+        "name": "⚔️・call",
+        "type": 2,
+        "position": 2,
+        "parentId": "1557815985401241713"
+      },
+      {
+        "id": "1557816984337391706",
+        "name": "📢・anúncios",
+        "type": 0,
+        "position": 1,
+        "parentId": "1557815823559557243"
+      },
+      {
+        "id": "1557815893759631400",
+        "name": "⚔️・1v1 ou 2v2 ou 3v3 ou 4v4",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1572338019640541304",
+        "name": "𝕆𝕤-𝕡𝕣𝕠𓏲-๋࣭-࣪-˖🎐",
+        "type": 2,
+        "position": 5,
+        "parentId": "1557815985401241713"
+      },
+      {
+        "id": "1572338493470806016",
+        "name": "CALL 2",
+        "type": 2,
+        "position": 6,
+        "parentId": "1557815985401241713"
+      },
+      {
+        "id": "1557816953115254924",
+        "name": "📜・regras",
+        "type": 0,
+        "position": 0,
+        "parentId": "1557815823559557243"
+      },
+      {
+        "id": "1574218550233534594",
+        "name": "💬・chat-geral",
+        "type": 0,
+        "position": 5,
+        "parentId": "1557815862491349123"
+      },
+      {
+        "id": "1575300815290368150",
+        "name": "___hidden___",
+        "type": 2,
+        "position": 0,
+        "parentId": "1557820506969743405"
+      },
+      {
+        "id": "1557815862491349123",
+        "name": "💬・COMUNIDADE",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1557815985401241713",
+        "name": "🔊・CANAIS DE VOZ",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1557817087223795847",
+        "name": "👋・boas-vindas",
+        "type": 0,
+        "position": 3,
+        "parentId": "1557815823559557243"
+      },
+      {
+        "id": "1557816883179299066",
+        "name": "🏆・conquistas",
+        "type": 0,
+        "position": 3,
+        "parentId": "1557815862491349123"
+      },
+      {
+        "id": "1557816261537308752",
+        "name": "🚨・denúncias",
+        "type": 0,
+        "position": 2,
+        "parentId": "1557815954321313875"
+      },
+      {
+        "id": "1557816154234298492",
+        "name": "🎮・Jogando",
+        "type": 2,
+        "position": 1,
+        "parentId": "1557815985401241713"
+      },
+      {
+        "id": "1557816292021375027",
+        "name": "📝・recrutamento",
+        "type": 0,
+        "position": 3,
+        "parentId": "1557815954321313875"
+      },
+      {
+        "id": "1575300853043175635",
+        "name": "___hidden___",
+        "type": 0,
+        "position": 0,
+        "parentId": "1557820506969743405"
+      },
+      {
+        "id": "1557816013930897469",
+        "name": "🔊・Sala Principal",
+        "type": 2,
+        "position": 0,
+        "parentId": "1557815985401241713"
+      },
+      {
+        "id": "1557816387190263918",
+        "name": "💤・afk",
+        "type": 0,
+        "position": 0,
+        "parentId": "1557815924202012784"
+      },
+      {
+        "id": "1557814154323042449",
+        "name": "💤・AFK",
+        "type": 2,
+        "position": 3,
+        "parentId": "1557815985401241713"
+      },
+      {
+        "id": "1557817057133854750",
+        "name": "📋・informações",
+        "type": 0,
+        "position": 2,
+        "parentId": "1557815823559557243"
+      },
+      {
+        "id": "1557816517352095744",
+        "name": "🥊・4v4",
+        "type": 0,
+        "position": 1,
+        "parentId": "1557815893759631400"
+      },
+      {
+        "id": "1557816320148635668",
+        "name": "⚙️・comandos",
+        "type": 0,
+        "position": 4,
+        "parentId": "1557815954321313875"
+      },
+      {
+        "id": "1557820506969743405",
+        "name": "___hidden___",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1557816907086962739",
+        "name": "🤝・parcerias",
+        "type": 0,
+        "position": 4,
+        "parentId": "1557815862491349123"
+      },
+      {
+        "id": "1557815954321313875",
+        "name": "🔒・STAFF",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1557816201239855114",
+        "name": "👑・chat-staff",
+        "type": 0,
+        "position": 0,
+        "parentId": "1557815954321313875"
+      },
+      {
+        "id": "1572330434249883739",
+        "name": "🎮ℝ𝕒𝕜۫ م",
+        "type": 2,
+        "position": 4,
+        "parentId": "1557815985401241713"
+      },
+      {
+        "id": "1557816791428763709",
+        "name": "💬・chat-musica",
+        "type": 0,
+        "position": 0,
+        "parentId": "1557815862491349123"
+      },
+      {
+        "id": "1557815823559557243",
+        "name": "🏠・INFORMAÇÕES",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1557816740639936653",
+        "name": "📋・resultados",
+        "type": 0,
+        "position": 3,
+        "parentId": "1557815893759631400"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1557815170183594127",
+        "name": "🛡️ ADMINISTRADOR",
+        "color": 15277667,
+        "permissions": "1721826618638327",
+        "position": 25,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557820251834548374",
+        "name": "Subi líder",
+        "color": 0,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557820361268002857",
+        "name": "🛡️ ADMINISTRADOR",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557820476691058708",
+        "name": "⚜️・DONO D̶Z̶",
+        "color": 3447003,
+        "permissions": "2073670340050935",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557820728165011566",
+        "name": "macaco",
+        "color": 7419530,
+        "permissions": "0",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1572332214308569148",
+        "name": "FΣMBӨY",
+        "color": 15277667,
+        "permissions": "1720707884371521",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1572332568081072240",
+        "name": "MAMA ᴊᴘɢ",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1572341970443960360",
+        "name": "Membro𓏲⍨",
+        "color": 15158332,
+        "permissions": "1720707884371521",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1572342083228799017",
+        "name": "Lɪɴʜᴀ ᴅᴇ ꜰᴇɴᴛᴇ ᴅᴏ CV",
+        "color": 10181046,
+        "permissions": "1721807559716807",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1572342227215192177",
+        "name": "𝕆 𝕡𝕣𝕠",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1572342537824379052",
+        "name": "Quem dá mais de 80 de dano",
+        "color": 11027200,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1573004846775271435",
+        "name": "Div3",
+        "color": 3447003,
+        "permissions": "1720707884371521",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1573004940165521529",
+        "name": "Div 2",
+        "color": 1752220,
+        "permissions": "1720707884371521",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1573005024353714299",
+        "name": "Div 1",
+        "color": 2123412,
+        "permissions": "1720707884371521",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1573005257737379990",
+        "name": "🇧🇷Brasil",
+        "color": 3066993,
+        "permissions": "1720707884371521",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1573005715306582016",
+        "name": "⚜️competitivo",
+        "color": 15844367,
+        "permissions": "1720707884371521",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1573007469649600602",
+        "name": "Cone na box",
+        "color": 15277667,
+        "permissions": "1720707884371521",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980327024
   }
 }

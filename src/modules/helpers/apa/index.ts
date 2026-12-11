@@ -1,424 +1,368 @@
-import { getDefaultConfig, DANGEROUS_PERMISSIONS, getPermissionName } from "./config";
-import { ExtendedClient } from "../../../types/client";
-import { GuildId, UserId, ActionType } from "../../../types/antiraid";
-import { Guild, Role, GuildMember, User } from "discord.js";
-import { findExecutor, isTrusted, hasDangerousPermissions, getDangerousPermissions, getAddedDangerousPermissions, isSelfAssignment, validateBotPermissions, canPunish } from "./detection";
-import { stripDangerousRoles, executePunishment } from "./punishment";
-import { neutralizeRole } from "./neutralize";
-import { notifyAndLog, notifyPermissionFailure, notifyIgnoredAction } from "./notification";
-import { registerStoredButtons } from "./buttons";
-import db from "./database";
-import logManager from "../logManager";
-import NodeCache from "node-cache";
-/**
- * APA (Anti-Permission Abuse) Module - Main Orchestrator
- * 
- * ARCHITECTURE:
- * - ROLE_CREATE: Neutralize role + punish untrusted creator
- * - ROLE_UPDATE: Neutralize added perms + punish untrusted editor
- * - ROLE_ASSIGN: ONLY punish untrusted assigner (don't touch the pre-existing role!)
- */
+import { Guild, GuildMember, Role } from 'discord.js';
+import NodeCache from 'node-cache';
+import { ActionType, GuildId } from '../../../types/antiraid';
+import { ExtendedClient } from '../../../types/client';
+import { logger } from '../../../utils/logger';
+import logManager from '../logManager';
+import { registerStoredButtons } from './buttons';
+import {
+  APASettings,
+  DANGEROUS_PERMISSIONS,
+  getDefaultConfig,
+  getPermissionName,
+} from './config';
+import db from './database';
+import {
+  canPunish,
+  findExecutor,
+  getAddedDangerousPermissions,
+  getDangerousPermissions,
+  hasDangerousPermissions,
+  isSelfAssignment,
+  isTrusted,
+  validateBotPermissions,
+} from './detection';
+import {
+  notifyAndLog,
+  notifyIgnoredAction,
+  notifyPermissionFailure,
+} from './notification';
+import { neutralizeRole } from './neutralize';
+import {
+  APAPunishmentResult,
+  APAStripResult,
+  executePunishment,
+  stripDangerousRoles,
+} from './punishment';
 
-require('dotenv').config();
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+// anti-permission abuse (apa) orchestrator: neutralizes newly granted dangerous role perms and punishes untrusted actors
 class AntiPermissionAbuse {
-  moduleName: string;
-  client: ExtendedClient | null;
-  configs: NodeCache;
-  punishedUsers: NodeCache;
-  metrics: Record<string, number>;
-  
+  public moduleName = 'APA';
+  public client: ExtendedClient | null;
+  public configs: NodeCache;
+  public punishedUsers: NodeCache;
+  public metrics: Record<string, number>;
+
   constructor(client: ExtendedClient | null = null) {
     this.moduleName = 'APA';
     this.client = client;
     this.configs = new NodeCache({ stdTTL: 1800, checkperiod: 300 });
-
-    // Duplicate punishment prevention: guildId-userId -> timestamp
     this.punishedUsers = new NodeCache({ stdTTL: 60, checkperiod: 15 });
-
-    // Performance metrics
     this.metrics = {
       eventsProcessed: 0,
       rolesNeutralized: 0,
       punishmentsExecuted: 0,
       duplicatesPrevented: 0,
-      permissionFailures: 0
+      permissionFailures: 0,
     };
 
-    this.init();
-  }
-  async init() {
-    // Initialize DB connection
-    await db.connect();
-    // Buttons are now registered in setClient to ensure DB/Client readiness
-
-    // Buttons are now registered in setClient to ensure DB/Client readiness
-
-    console.log(`[${this.moduleName}] Anti-Permission Abuse Protection initialized`);
-  }
-  setClient(client: ExtendedClient) {
-    this.client = client;
-    console.log(`[${this.moduleName}] Discord client reference set`);
-
-    // Register stored buttons
-    registerStoredButtons(client).catch((err: any) => console.error(`[${this.moduleName}] Failed to register stored buttons:`, err));
+    if (process.env.AERO_SKIP_AUTOINIT !== '1') {
+      void this.init();
+    }
   }
 
-  // ==========================================
-  // CONFIG MANAGEMENT
-  // ==========================================
-
-  async syncConfigs() {
+  public async init(): Promise<void> {
     try {
+      await db.connect();
+      await this.syncConfigs();
+    } catch (err: unknown) {
+      logger.error(`[${this.moduleName}] init failed cleanly: ${formatError(err)}`);
+    }
+  }
+
+  public setClient(client: ExtendedClient): void {
+    this.client = client;
+    registerStoredButtons().catch((err: unknown) => {
+      logger.error(`[${this.moduleName}] failed registering stored buttons: ${formatError(err)}`);
+    });
+  }
+
+  public async syncConfigs(): Promise<void> {
+    try {
+      const defaults = getDefaultConfig();
       const dbConfigs = await db.getAllConfigs();
       for (const dbConfig of dbConfigs) {
         const guildId = dbConfig.guildId;
-        const cachedConfig = this.configs.get(guildId) as any;
-
-        // Only update cache if different to avoid unnecessary operations
-        if (!cachedConfig || JSON.stringify(cachedConfig) !== JSON.stringify(dbConfig.config)) {
-          this.configs.set(guildId, dbConfig.config);
+        const merged: APASettings = { ...defaults, ...dbConfig.config };
+        const cachedConfig = this.configs.get<APASettings>(guildId);
+        if (cachedConfig === undefined || JSON.stringify(cachedConfig) !== JSON.stringify(merged)) {
+          this.configs.set(guildId, merged);
         }
       }
-    } catch (error: any) {
-      console.error(`[${this.moduleName}] ❌ Config sync loop failed:`, error.message);
+    } catch (error: unknown) {
+      logger.error(`[${this.moduleName}] config sync loop failed: ${formatError(error)}`);
     }
   }
-  getConfig(guildId: GuildId) {
-    let cached = this.configs.get(guildId) as any;
+
+  public getConfig(guildId: GuildId): APASettings {
+    const cached = this.configs.get<Partial<APASettings>>(guildId);
     const defaults = getDefaultConfig();
 
-    if (!cached) {
-      cached = defaults;
-      this.configs.set(guildId, cached);
-      
-      if (db.collection) {
-        db.collection.findOne({ guildId }).then((doc: any) => {
-          if (doc && doc.config) {
-             this.configs.set(guildId, { ...defaults, ...doc.config });
-          }
-        }).catch(() => {});
-      }
+    if (cached === undefined) {
+      this.configs.set(guildId, defaults);
+      void this.getConfigAsync(guildId).catch((err: unknown) => {
+        logger.warn(
+          `[${this.moduleName}] background config hydration failed for ${guildId}: ${formatError(err)}`,
+        );
+      });
+      return defaults;
     }
 
     return { ...defaults, ...cached };
   }
-  async updateConfig(guildId: GuildId, newConfig: any) {
-    const success = await db.updateConfig(guildId, newConfig);
-    if (success) {
-      this.configs.set(guildId, newConfig);
-      console.log(`[${this.moduleName}] ✅ Config updated for guild ${guildId}`);
-      return true;
-    }
-    return false;
+
+  public async getConfigAsync(guildId: GuildId): Promise<APASettings> {
+    return db.getConfigAsync(guildId, this.configs);
   }
 
-  // ==========================================
-  // EVENT HANDLERS (called from main bot)
-  // ==========================================
+  // merges partial updates with current config before writing through to l1, redis, and mongodb
+  public async updateConfig(
+    guildId: GuildId,
+    newConfig: Partial<APASettings>,
+  ): Promise<boolean> {
+    const current = this.getConfig(guildId);
+    const merged: APASettings = {
+      ...getDefaultConfig(),
+      ...current,
+      ...newConfig,
+    };
+    this.configs.set(guildId, merged);
+    return db.updateConfig(guildId, merged);
+  }
 
-  async handleRoleCreate(role: Role) {
+  public async toggleModule(guildId: GuildId, enabled: boolean): Promise<boolean> {
+    return this.updateConfig(guildId, { enabled });
+  }
+
+  public async disable(guildId: GuildId): Promise<boolean> {
+    return this.toggleModule(guildId, false);
+  }
+
+  public async handleRoleCreate(role: Role): Promise<void> {
     await this.processEvent(role.guild, 'ROLE_CREATE', role, null, role);
   }
-  async handleRoleUpdate(oldRole: Role, newRole: Role) {
+
+  public async handleRoleUpdate(oldRole: Role, newRole: Role): Promise<void> {
     await this.processEvent(newRole.guild, 'ROLE_UPDATE', newRole, oldRole, newRole);
   }
-  async handleMemberRoleAdd(member: GuildMember, role: Role) {
-    await this.processEvent(member.guild, 'ROLE_ASSIGN', role, null, {
-      member,
-      role
-    });
+
+  public async handleMemberRoleAdd(member: GuildMember, role: Role): Promise<void> {
+    await this.processEvent(member.guild, 'ROLE_ASSIGN', role, null, { member, role });
   }
 
-  // ==========================================
-  // MAIN PROCESSING LOGIC
-  // ==========================================
-
-  async processEvent(guild: Guild, actionType: ActionType, role: Role, oldRole: Role | null, eventData: any) {
+  public async processEvent(
+    guild: Guild,
+    actionType: ActionType,
+    role: Role,
+    oldRole: Role | null,
+    eventData: { member?: GuildMember; role?: Role } | Role,
+  ): Promise<void> {
     const guildId = guild.id;
     const config = this.getConfig(guildId);
 
-    // Check if module is enabled
-    if (!config.enabled) {
-      return;
-    }
-
-    // Check monitoring toggles
+    if (!config.enabled) return;
     if (actionType === 'ROLE_CREATE' && !config.monitorRoleCreation) return;
     if (actionType === 'ROLE_UPDATE' && !config.monitorRoleUpdates) return;
     if (actionType === 'ROLE_ASSIGN' && !config.monitorRoleAssignments) return;
+    if (role.managed) return;
 
-    // Skip managed roles (Integration roles cannot be modified by bots)
-    if (role.managed) {
-      if (config.debug) console.log(`[${this.moduleName}] Skipping managed role: ${role.name}`);
-      return;
-    }
-    this.metrics.eventsProcessed++;
+    this.metrics.eventsProcessed += 1;
+
     try {
-      // =============================================
-      // STEP 1: Check if role has dangerous permissions
       let isDangerous = false;
       let dangerousPerms: bigint[] = [];
+
       if (actionType === 'ROLE_CREATE') {
         isDangerous = hasDangerousPermissions(role);
-        if (isDangerous) {
-          dangerousPerms = getDangerousPermissions(role);
-        }
-      } else if (actionType === 'ROLE_UPDATE') {
-        // Check if dangerous perms were ADDED
+        if (isDangerous) dangerousPerms = getDangerousPermissions(role);
+      } else if (actionType === 'ROLE_UPDATE' && oldRole !== null) {
         dangerousPerms = getAddedDangerousPermissions(oldRole, role);
         isDangerous = dangerousPerms.length > 0;
       } else if (actionType === 'ROLE_ASSIGN') {
-        // For assignment, check if the assigned role has dangerous perms
         isDangerous = hasDangerousPermissions(role);
-        if (isDangerous) {
-          dangerousPerms = getDangerousPermissions(role);
-        }
+        if (isDangerous) dangerousPerms = getDangerousPermissions(role);
       }
+
       if (!isDangerous) return;
 
-      // =============================================
-      // STEP 2: Find executor from audit logs
-      // =============================================
       const executor = await findExecutor(guild, actionType, role, eventData, config.auditLogTimeout);
-      if (!executor) {
-        console.log(`[${this.moduleName}] ⚠️ Could not identify executor from audit logs - skipping`);
-        return;
-      }
-      const targetInfo = actionType === 'ROLE_ASSIGN' ? `-> Assigned to: ${eventData.member.user.username} (${eventData.member.id})` : '';
+      if (executor === null) return;
 
-      // =============================================
-      // LOG TO CENTRALIZED LOG CHANNEL
-      // =============================================
-      const eventTypeMap = {
-        'ROLE_CREATE': 'DANGEROUS_ROLE_CREATE',
-        'ROLE_UPDATE': 'DANGEROUS_ROLE_UPDATE',
-        'ROLE_ASSIGN': 'DANGEROUS_ROLE_UPDATE'
+      const assignedMember = 'member' in eventData ? eventData.member : undefined;
+      const targetInfo =
+        actionType === 'ROLE_ASSIGN' && assignedMember !== undefined
+          ? `Assigned to: ${assignedMember.user.username} (${assignedMember.id})`
+          : '';
+
+      const eventTypeMap: Record<string, string> = {
+        ROLE_CREATE: 'DANGEROUS_ROLE_CREATE',
+        ROLE_UPDATE: 'DANGEROUS_ROLE_UPDATE',
+        ROLE_ASSIGN: 'DANGEROUS_ROLE_UPDATE',
       };
-      logManager.log(guild, eventTypeMap[actionType as keyof typeof eventTypeMap] || actionType, {
+
+      const logFields = [
+        { name: 'Role', value: `${role.name} (${role.id})`, inline: true },
+        {
+          name: 'Dangerous Permissions',
+          value: dangerousPerms.map((p) => getPermissionName(p)).join(', ') || 'N/A',
+          inline: false,
+        },
+      ];
+      if (targetInfo.length > 0) {
+        logFields.push({ name: 'Assigned To', value: targetInfo, inline: true });
+      }
+
+      await logManager.log(guild, eventTypeMap[actionType] ?? actionType, {
         target: role,
         executor,
-        fields: [{
-          name: '🎭 Role',
-          value: `${role.name} (${role.id})`,
-          inline: true
-        }, {
-          name: '⚠️ Dangerous Permissions',
-          value: dangerousPerms.map((p: any) => getPermissionName(p)).join(', ') || 'N/A',
-          inline: false
-        }, targetInfo ? {
-          name: '🎯 Assigned To',
-          value: targetInfo,
-          inline: true
-        } : null].filter(Boolean)
+        fields: logFields,
       });
-      console.log(`\n[${this.moduleName}] 🚨 APA EVENT DETECTED: ${actionType}`);
-      console.log(`[${this.moduleName}] 👤 Executor: ${executor.username} (${executor.id}) ${executor.bot ? '[BOT]' : '[USER]'}`);
-      if (targetInfo) console.log(`[${this.moduleName}] 🎯 Target: ${targetInfo}`);
-      console.log(`[${this.moduleName}] 🎭 Role: ${role.name} (${role.id})`);
-      console.log(`[${this.moduleName}] ⚡ Dangerous Perms: [${dangerousPerms.map((p: any) => getPermissionName(p)).join(', ')}]`);
 
-      // =============================================
-      // STEP 3: Check skip conditions
-      // =============================================
+      if (executor.id === this.client?.user?.id) return;
 
-      // Skip bot's own actions
-      const isSelfBot = executor.id === this.client?.user?.id;
-      if (isSelfBot) {
-        console.log(`[${this.moduleName}] Skipping self-bot action`);
-        return;
-      }
-
-      // =============================================
-      // STEP 3: Fetch Member Early for Hierarchy Checks
-      // =============================================
       const member = await guild.members.fetch(executor.id).catch(() => null);
-      if (!member) {
-        console.log(`[${this.moduleName}] ⚠️ Executor left server or not found`);
-        return;
-      }
+      if (member === null) return;
 
-      // =============================================
-      // STEP 4: Check Trust & Hierarchy (Ignore but Notify)
-      // =============================================
-
-      // 1. Check if user is trusted/owner/whitelisted
       if (isTrusted(executor, guild, config)) {
-        // Special case: If whitelisted, we still notify (as per original logic, but now cleaner)
-        if (config.whitelistedUsers?.includes(executor.id)) {
-          await notifyIgnoredAction(guild, executor, actionType, role, dangerousPerms, {
-            roleNeutralized: false,
-            stripResult: {
-              success: false,
-              count: 0
-            },
-            punishmentResult: {
-              success: false,
-              reason: 'User is whitelisted'
-            }
-          }, config);
-        } else {
-          // For Owner/Trusted Roles: Just warn nicely
-          await notifyIgnoredAction(guild, executor, actionType, role, dangerousPerms, 'User is Owner or Trusted', config);
-        }
-        console.log(`[${this.moduleName}] Skipping trusted user: ${executor.username}`);
+        const reasonText =
+          config.whitelistedUsers.includes(executor.id)
+            ? 'User is whitelisted'
+            : 'User is Owner or Trusted';
+        await notifyIgnoredAction(guild, executor, actionType, role, dangerousPerms, reasonText, config);
         return;
       }
 
-      // 2. Check Hierarchy (If user > bot, we CANNOT punish/act)
       const punishCheck = canPunish(guild, member);
       if (!punishCheck.success) {
-        console.log(`[${this.moduleName}] Skipping due to hierarchy/manageable check: ${punishCheck.reason}`);
-
-        // Notify Owner/Log about this (User request: "warn about it simply in log and dms")
-        await notifyIgnoredAction(guild, executor, actionType, role, dangerousPerms, `Hierarchy: ${punishCheck.reason}`, config);
+        await notifyIgnoredAction(
+          guild,
+          executor,
+          actionType,
+          role,
+          dangerousPerms,
+          `Hierarchy: ${punishCheck.reason ?? 'Unavailable'}`,
+          config,
+        );
         return;
       }
 
-      // Skip self-assignment (edge case)
       if (actionType === 'ROLE_ASSIGN' && isSelfAssignment(executor, eventData)) {
-        console.log(`[${this.moduleName}] Skipping self-assignment`);
         return;
       }
 
-      // =============================================
-      // STEP 5: Validate bot permissions
-      // =============================================
       const permCheck = validateBotPermissions(guild);
       if (!permCheck.hasEssentialPerms) {
-        console.error(`[${this.moduleName}] ❌ CRITICAL: Bot lacks essential permissions!`);
-        this.metrics.permissionFailures++;
+        this.metrics.permissionFailures += 1;
         if (config.notifyOwner && config.notifyOnPermissionFailure) {
-          await notifyPermissionFailure(guild, executor, actionType, role, dangerousPerms, permCheck, config);
+          await notifyPermissionFailure(
+            guild,
+            executor,
+            actionType,
+            role,
+            dangerousPerms,
+            permCheck,
+            config,
+          );
         }
         return;
       }
 
-      // =============================================
-      // STEP 6: NEUTRALIZATION (ROLE_CREATE/UPDATE only!)
-      //For ROLE_ASSIGN: We DON'T touch the pre-existing role!
-      // =============================================
       let roleNeutralized = false;
-      let neutralizeResult = {
-        success: true
-      };
       if (actionType === 'ROLE_CREATE' || actionType === 'ROLE_UPDATE') {
-        neutralizeResult = await neutralizeRole(role, dangerousPerms);
+        const neutralizeResult = await neutralizeRole(role, dangerousPerms);
         roleNeutralized = neutralizeResult.success;
         if (roleNeutralized) {
-          this.metrics.rolesNeutralized++;
+          this.metrics.rolesNeutralized += 1;
         } else {
-          console.error(`[${this.moduleName}] ❌ FAILED to neutralize role`);
-          this.metrics.permissionFailures++;
+          this.metrics.permissionFailures += 1;
           if (config.notifyOwner && config.notifyOnPermissionFailure) {
-            await notifyPermissionFailure(guild, executor, actionType, role, dangerousPerms, permCheck, config);
+            await notifyPermissionFailure(
+              guild,
+              executor,
+              actionType,
+              role,
+              dangerousPerms,
+              permCheck,
+              config,
+            );
           }
-          // Continue to punishment even if neutralization failed
         }
-      } else if (actionType === 'ROLE_ASSIGN') {
-        // For ROLE_ASSIGN: We DON'T neutralize the role!
-        // The role is pre-existing and legitimate.
-        // We only punish the untrusted user who assigned it.
-        console.log(`[${this.moduleName}] ℹ️ ROLE_ASSIGN - Not neutralizing pre-existing role, only punishing assigner`);
       }
 
-      // =============================================
-      // STEP 7: Check duplicate punishment
-      // =============================================
-      const isDuplicate = this.isAlreadyPunished(guildId, executor.id);
-      if (isDuplicate) {
-        this.metrics.duplicatesPrevented++;
-        console.log(`[${this.moduleName}] User ${executor.username} already punished recently, skipping`);
+      if (this.isAlreadyPunished(guildId, executor.id)) {
+        this.metrics.duplicatesPrevented += 1;
         return;
       }
 
-      // =============================================
-      // STEP 8: Fetch member and punish executor
-      // =============================================
-      // Note: Member was already fetched in Step 3!
-
-      let stripResult: any = {
-        success: false,
-        count: 0
-      };
-      let punishmentResult: any = {
-        success: false,
-        reason: 'Member not found'
-      };
-      if (member) {
-        // Strip dangerous roles from executor
-        if (config.stripExecutorRoles) {
-          stripResult = await stripDangerousRoles(guild, executor);
-          if (stripResult.success && stripResult.count > 0) {
-            this.metrics.punishmentsExecuted++;
-          }
-        }
-
-        // Execute configured punishment (timeout/kick/ban)
-        punishmentResult = await executePunishment(member, guild, config);
-        if (punishmentResult.success) {
-          this.metrics.punishmentsExecuted++;
+      let stripResult: APAStripResult = { success: false, count: 0 };
+      if (config.stripExecutorRoles) {
+        stripResult = await stripDangerousRoles(guild, executor);
+        if (stripResult.success && stripResult.count > 0) {
+          this.metrics.punishmentsExecuted += 1;
         }
       }
 
-      // Mark as punished
+      const punishmentResult: APAPunishmentResult = await executePunishment(member, guild, config);
+      if (punishmentResult.success) {
+        this.metrics.punishmentsExecuted += 1;
+      }
+
       this.markAsPunished(guildId, executor.id);
 
-      // =============================================
-      // STEP 9: Notify owner and log
-      // =============================================
-      const results = {
-        roleNeutralized,
-        stripResult,
-        punishmentResult
-      };
-
-      // Unified notification + logging (Simultaneous Button Updates)
-      await notifyAndLog(guild, executor, actionType, role, dangerousPerms, results, config);
-      console.log(`[${this.moduleName}] ✅ Event processed successfully`);
-    } catch (error: any) {
-      console.error(`[${this.moduleName}] ❌ Error processing ${actionType}:`, error.message);
+      await notifyAndLog(
+        guild,
+        executor,
+        actionType,
+        role,
+        dangerousPerms,
+        { roleNeutralized, stripResult, punishmentResult },
+        config,
+      );
+    } catch (error: unknown) {
+      logger.error(`[${this.moduleName}] error processing ${actionType}: ${formatError(error)}`);
     }
   }
 
-  // ==========================================
-  // DUPLICATE PUNISHMENT PREVENTION
-  // ==========================================
-
-  isAlreadyPunished(guildId: any, userId: any) {
+  public isAlreadyPunished(guildId: string, userId: string): boolean {
     return this.punishedUsers.has(`${guildId}-${userId}`);
   }
-  markAsPunished(guildId: any, userId: any) {
+
+  public markAsPunished(guildId: string, userId: string): void {
     const config = this.getConfig(guildId);
-    const cooldownMs = (config.punishmentCooldown || 300);
-    this.punishedUsers.set(`${guildId}-${userId}`, Date.now(), cooldownMs);
+    const cooldownSec = config.punishmentCooldown || 300;
+    this.punishedUsers.set(`${guildId}-${userId}`, Date.now(), cooldownSec);
   }
 
-  // ==========================================
-  // STATUS & CLEANUP
-  // ==========================================
-
-  getStatus(guildId: any) {
+  public getStatus(guildId: string): Record<string, unknown> {
     const config = this.getConfig(guildId);
-    const punishedCount = (this.punishedUsers.get(guildId) as any)?.size || 0;
+    const punishedCount = this.punishedUsers
+      .keys()
+      .filter((k) => k.startsWith(`${guildId}-`)).length;
+
     return {
       moduleName: this.moduleName,
       enabled: config.enabled,
       config,
       stats: {
         currentlyPunishedUsers: punishedCount,
-        punishmentCooldownSeconds: config.punishmentCooldown
+        punishmentCooldownSeconds: config.punishmentCooldown,
       },
       metrics: this.metrics,
-      dangerousPermissions: DANGEROUS_PERMISSIONS.map((p: any) => getPermissionName(p)),
-      isConnectedToMongoDB: db.collection !== null,
-      hasDiscordClient: this.client !== null
+      dangerousPermissions: DANGEROUS_PERMISSIONS.map((p) => getPermissionName(p)),
+      isConnectedToMongoDB: db.isConnected(),
+      hasDiscordClient: this.client !== null,
     };
   }
-  async shutdown() {
-    console.log(`[${this.moduleName}] 🛑 Shutting down...`);
+
+  public async shutdown(): Promise<void> {
     this.configs.close();
     this.punishedUsers.close();
     await db.close();
   }
 }
+
 export default AntiPermissionAbuse;

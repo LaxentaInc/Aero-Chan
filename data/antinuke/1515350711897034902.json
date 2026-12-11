@@ -1,7 +1,340 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845314
+    "channels": [
+      {
+        "id": "1515350712836690050",
+        "name": "★ Important ⃔",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1515350712836690051",
+        "name": "★ Voice Channels ⃔",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1515350712836690053",
+        "name": "🗣️¦ → Voice chat 1 ⚟",
+        "type": 2,
+        "position": 0,
+        "parentId": "1515350712836690051"
+      },
+      {
+        "id": "1515351273606746143",
+        "name": "🔔¦→welcome⚟",
+        "type": 0,
+        "position": 0,
+        "parentId": "1515350712836690050"
+      },
+      {
+        "id": "1515354540273041481",
+        "name": "💬¦→chat⚟",
+        "type": 0,
+        "position": 0,
+        "parentId": "1515443948573818982"
+      },
+      {
+        "id": "1515360188037726250",
+        "name": "⚠️¦→rules⚟",
+        "type": 0,
+        "position": 1,
+        "parentId": "1515350712836690050"
+      },
+      {
+        "id": "1515363642323898541",
+        "name": "📃¦→intros⚟",
+        "type": 0,
+        "position": 2,
+        "parentId": "1515350712836690050"
+      },
+      {
+        "id": "1515442722767503380",
+        "name": "🗣️¦ → Voice Chat 2 ⚟",
+        "type": 2,
+        "position": 1,
+        "parentId": "1515350712836690051"
+      },
+      {
+        "id": "1515442864409018388",
+        "name": "🗣️¦ → Voice Chat 3 ⚟",
+        "type": 2,
+        "position": 2,
+        "parentId": "1515350712836690051"
+      },
+      {
+        "id": "1515443948573818982",
+        "name": "★ Conversations ⃔",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1515625513933213796",
+        "name": "✏️¦→art⚟",
+        "type": 0,
+        "position": 1,
+        "parentId": "1515443948573818982"
+      },
+      {
+        "id": "1515627417719537675",
+        "name": "🤖¦→bots⚟",
+        "type": 0,
+        "position": 2,
+        "parentId": "1515443948573818982"
+      },
+      {
+        "id": "1515628393000075274",
+        "name": "★ Announcements ⃔",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1515628606951526460",
+        "name": "🔊¦→announcements⚟",
+        "type": 15,
+        "position": 0,
+        "parentId": "1515628393000075274"
+      },
+      {
+        "id": "1518202353839374429",
+        "name": "‼️¦→updates⚟",
+        "type": 0,
+        "position": 3,
+        "parentId": "1515350712836690050"
+      },
+      {
+        "id": "1529762806566752276",
+        "name": "📫¦→votings⚟",
+        "type": 0,
+        "position": 3,
+        "parentId": "1515443948573818982"
+      },
+      {
+        "id": "1529775656630747216",
+        "name": "★ Staff discussions ⃔",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1529776043357900931",
+        "name": "⚙️¦→staff-chat⚟",
+        "type": 0,
+        "position": 0,
+        "parentId": "1529775656630747216"
+      },
+      {
+        "id": "1529784145008398428",
+        "name": "🎞️¦ → Movies ⚟",
+        "type": 2,
+        "position": 3,
+        "parentId": "1515350712836690051"
+      },
+      {
+        "id": "1529811255945068665",
+        "name": "📝¦→ranting⚟",
+        "type": 0,
+        "position": 4,
+        "parentId": "1515443948573818982"
+      },
+      {
+        "id": "1531219490300362803",
+        "name": "★ Selfies ⃔",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1531220162521600001",
+        "name": "💤¦→face-reveals⚟",
+        "type": 0,
+        "position": 0,
+        "parentId": "1531219490300362803"
+      },
+      {
+        "id": "1531220910281851021",
+        "name": "📸¦→media⚟",
+        "type": 0,
+        "position": 2,
+        "parentId": "1531219490300362803"
+      },
+      {
+        "id": "1531221200427024516",
+        "name": "🐶¦→pets⚟",
+        "type": 0,
+        "position": 3,
+        "parentId": "1531219490300362803"
+      },
+      {
+        "id": "1531221495508897883",
+        "name": "📱¦→irl-photos⚟",
+        "type": 0,
+        "position": 1,
+        "parentId": "1531219490300362803"
+      },
+      {
+        "id": "1531385293989613771",
+        "name": "★ Aero ⃔",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1531385297726734407",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1531385293989613771"
+      },
+      {
+        "id": "1531385300016828608",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1531385293989613771"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1515366365085696070",
+        "name": "best tsundere anime girl",
+        "color": 16746928,
+        "permissions": "0",
+        "position": 21,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1515366848864976996",
+        "name": "admin",
+        "color": 15844367,
+        "permissions": "3771224085171999",
+        "position": 24,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1515367236628648028",
+        "name": "OWNER",
+        "color": 11545630,
+        "permissions": "8864258447638527",
+        "position": 26,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1515624721860005939",
+        "name": "friends",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 22,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1515626966299185192",
+        "name": "Bots",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 19,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1518218788078747688",
+        "name": "13-15",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1518219349297598594",
+        "name": "16-17",
+        "color": 2067276,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1518219543640674334",
+        "name": "+18",
+        "color": 1146986,
+        "permissions": "0",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1529752088371007622",
+        "name": "member",
+        "color": 0,
+        "permissions": "1518019720680000",
+        "position": 6,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1529752228171350137",
+        "name": "CO-OWNER",
+        "color": 15105570,
+        "permissions": "8855461281398783",
+        "position": 25,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1529757831140479086",
+        "name": "Male",
+        "color": 2123412,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1529757881619058759",
+        "name": "Female",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1529758352001990666",
+        "name": "They/Them",
+        "color": 16771996,
+        "permissions": "0",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1529795447173021786",
+        "name": "Femboy kawaii",
+        "color": 16039101,
+        "permissions": "0",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1531233699130118285",
+        "name": "staff",
+        "color": 16772270,
+        "permissions": "8",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980343358
   }
 }

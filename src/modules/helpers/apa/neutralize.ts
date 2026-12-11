@@ -1,155 +1,127 @@
+import { Guild, Role } from 'discord.js';
+import { logger } from '../../../utils/logger';
+import { getPermissionName } from './config';
+import {
+  clearRoleNeutralizationAsync,
+  loadRoleNeutralizationAsync,
+  saveRoleNeutralizationAsync,
+} from './storage';
 
-import { Role, Guild } from "discord.js";
-import { DANGEROUS_PERMISSIONS, getPermissionName } from "./config";
-import { saveRoleNeutralization, loadRoleNeutralization, clearRoleNeutralization } from "./storage";
-/**
- * APA (Anti-Permission Abuse) Role Neutralization
- * Role permission modification (separate from user punishment)
- */
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
 
-/**
- * Remove dangerous permissions from a role
- * Only used for ROLE_CREATE and ROLE_UPDATE, NOT ROLE_ASSIGN
- * 
- * @param {Role} role - The role to neutralize
- * @param {BigInt[]} dangerousPerms - Array of dangerous permission flags to remove
- */
-async function neutralizeRole(role: Role, dangerousPerms: bigint[]) {
+// strips dangerous permissions from a created or edited role and stores snapshot in redis and json
+async function neutralizeRole(
+  role: Role,
+  dangerousPerms: bigint[],
+): Promise<{
+  success: boolean;
+  reason?: string;
+  hierarchyIssue?: boolean;
+  removedPerms?: string[];
+}> {
   try {
     const guild = role.guild;
     const botMember = guild.members.me;
 
-    if (!botMember) {
-      console.error(`[APA] ❌ Cannot neutralize role ${role.name} - bot member not found`);
-      return {
-        success: false,
-        reason: 'Bot member not found'
-      };
+    if (botMember === null) {
+      return { success: false, reason: 'Bot member not found' };
     }
 
-    // Check if bot can manage this role (hierarchy)
     if (botMember.roles.highest.position <= role.position) {
-      console.error(`[APA] ❌ Cannot neutralize role ${role.name} - role hierarchy prevents action`);
       return {
         success: false,
         reason: 'Role hierarchy issue',
-        hierarchyIssue: true
+        hierarchyIssue: true,
       };
     }
 
-    // Store original permissions BEFORE modifying
     const originalPerms = role.permissions.bitfield.toString();
-
-    // Calculate new permissions by removing all dangerous ones
     let newPermissions = role.permissions;
     for (const perm of dangerousPerms) {
       newPermissions = newPermissions.remove(perm);
     }
 
-    // Apply new permissions
     await role.setPermissions(newPermissions, 'APA: Dangerous permissions removed');
-    console.log(`[APA] ✅ Neutralized role: ${role.name}`);
-    console.log(`[APA] Removed permissions: ${dangerousPerms.map((p: any) => getPermissionName(p)).join(', ')}`);
 
-    // Save for restoration via button
-    saveRoleNeutralization(guild.id, role.id, {
+    await saveRoleNeutralizationAsync(guild.id, role.id, {
       originalPerms,
-      removedPerms: dangerousPerms.map((p: any) => p.toString()),
-      roleName: role.name
+      removedPerms: dangerousPerms.map((p) => p.toString()),
+      roleName: role.name,
     });
+
     return {
       success: true,
-      removedPerms: dangerousPerms.map((p: any) => getPermissionName(p))
+      removedPerms: dangerousPerms.map((p) => getPermissionName(p)),
     };
-  } catch (err: any) {
-    console.error(`[APA] ❌ Failed to neutralize role ${role.name}:`, err.message);
+  } catch (err: unknown) {
+    logger.error(`[APA] failed to neutralize role ${role.name}: ${formatError(err)}`);
     return {
       success: false,
-      reason: err.message
+      reason: formatError(err),
     };
   }
 }
 
-/**
- * Restore role to original permissions (button action)
- * 
- * @param {Guild} guild - Discord guild
- * @param {string} roleId - ID of the role to restore
- */
-async function restoreRolePermissions(guild: Guild, roleId: string) {
+// restores neutralized role permissions lazily from redis first, falling back to local json
+async function restoreRolePermissions(
+  guild: Guild,
+  roleId: string,
+): Promise<{ success: boolean; reason?: string; roleName?: string }> {
   try {
-    const role = guild.roles.cache.get(roleId) as any;
-    if (!role) {
-      return {
-        success: false,
-        reason: 'Role no longer exists'
-      };
+    const role = guild.roles.cache.get(roleId);
+    if (role === undefined) {
+      return { success: false, reason: 'Role no longer exists' };
     }
-    const snapshot = loadRoleNeutralization(guild.id, roleId);
-    if (!snapshot || !snapshot.originalPerms) {
-      return {
-        success: false,
-        reason: 'No stored neutralization data for this role'
-      };
+
+    const snapshot = await loadRoleNeutralizationAsync(guild.id, roleId);
+    if (snapshot === null || snapshot.originalPerms.length === 0) {
+      return { success: false, reason: 'No stored neutralization data for this role' };
     }
+
     const botMember = guild.members.me;
-
-    if (!botMember) {
-      return {
-        success: false,
-        reason: 'Bot member not found'
-      };
+    if (botMember === null) {
+      return { success: false, reason: 'Bot member not found' };
     }
 
-    // Check hierarchy again
     if (botMember.roles.highest.position <= role.position) {
-      return {
-        success: false,
-        reason: 'Role hierarchy prevents restoration'
-      };
+      return { success: false, reason: 'Role hierarchy prevents restoration' };
     }
 
-    // Restore original permissions
     await role.setPermissions(BigInt(snapshot.originalPerms), 'APA: Permissions restored by owner');
-    console.log(`[APA] ✅ Restored permissions for role: ${role.name}`);
+    await clearRoleNeutralizationAsync(guild.id, roleId);
 
-    // Clear the snapshot after restoration
-    clearRoleNeutralization(guild.id, roleId);
     return {
       success: true,
-      roleName: role.name
+      roleName: role.name,
     };
-  } catch (err: any) {
-    console.error('[APA] Failed to restore role permissions:', err);
+  } catch (err: unknown) {
+    logger.error(`[APA] failed to restore role permissions: ${formatError(err)}`);
     return {
       success: false,
-      reason: err.message
+      reason: formatError(err),
     };
   }
 }
 
-/**
- * Check if we can neutralize a role (hierarchy check)
- */
-function canNeutralizeRole(guild: any, role: any) {
+function canNeutralizeRole(guild: Guild, role: Role): { success: boolean; reason?: string } {
   const botMember = guild.members.me;
-  if (!botMember) return {
-    success: false,
-    reason: 'Cannot fetch bot member'
-  };
+  if (botMember === null) {
+    return { success: false, reason: 'Cannot fetch bot member' };
+  }
   if (botMember.roles.highest.position <= role.position) {
     return {
       success: false,
-      reason: `Bot's role (position ${botMember.roles.highest.position}) is not above target role (position ${role.position})`
+      reason: `Bot's role (position ${String(botMember.roles.highest.position)}) is not above target role (position ${String(role.position)})`,
     };
   }
-  return {
-    success: true
-  };
+  return { success: true };
 }
+
 export { neutralizeRole, restoreRolePermissions, canNeutralizeRole };
 export default {
   neutralizeRole,
   restoreRolePermissions,
-  canNeutralizeRole
+  canNeutralizeRole,
 };

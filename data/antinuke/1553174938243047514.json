@@ -1,7 +1,310 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845263
+    "channels": [
+      {
+        "id": "1553174939627036713",
+        "name": "─── ⋆⋅☆⋅⋆ ──⊹ ࣪ ˖",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1553174939627036714",
+        "name": "┆-𝙩𝙭𝙩-∘",
+        "type": 0,
+        "position": 0,
+        "parentId": "1553174939627036713"
+      },
+      {
+        "id": "1553174939627036715",
+        "name": "┆-𝙢𝙚𝙙𝙞𝙖-∘",
+        "type": 0,
+        "position": 1,
+        "parentId": "1553174939627036713"
+      },
+      {
+        "id": "1553174939627036716",
+        "name": "┆-𝙘𝙡𝙞𝙥𝙨-∘",
+        "type": 0,
+        "position": 2,
+        "parentId": "1553174939627036713"
+      },
+      {
+        "id": "1553174939627036717",
+        "name": "─── ⋆⋅☆⋅⋆ ──⊹ ࣪ ˖",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1553174939627036718",
+        "name": "001",
+        "type": 2,
+        "position": 0,
+        "parentId": "1553174939627036717"
+      },
+      {
+        "id": "1553174939627036719",
+        "name": "002",
+        "type": 2,
+        "position": 1,
+        "parentId": "1553174939627036717"
+      },
+      {
+        "id": "1556163870865760387",
+        "name": "┆-𝙨𝙥𝙖𝙢-∘",
+        "type": 0,
+        "position": 3,
+        "parentId": "1553174939627036713"
+      },
+      {
+        "id": "1556164407451586590",
+        "name": "┆-𝙙𝙪𝙢𝙥-∘",
+        "type": 0,
+        "position": 4,
+        "parentId": "1553174939627036713"
+      },
+      {
+        "id": "1556165153647628318",
+        "name": "─── ⋆⋅☆⋅⋆ ──⊹ ࣪ ˖",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1556165596461400177",
+        "name": "┆-𝙧𝙤𝙡𝙚𝙨-∘",
+        "type": 0,
+        "position": 2,
+        "parentId": "1556165153647628318"
+      },
+      {
+        "id": "1556165920202817596",
+        "name": "┆-𝙞𝙣𝙩𝙧𝙤𝙨-∘",
+        "type": 0,
+        "position": 3,
+        "parentId": "1556165153647628318"
+      },
+      {
+        "id": "1556170227295719495",
+        "name": "┆-𝙧𝙪𝙡𝙚𝙨-∘",
+        "type": 0,
+        "position": 0,
+        "parentId": "1556165153647628318"
+      },
+      {
+        "id": "1556170709175242762",
+        "name": "┆-𝙖𝙣𝙣𝙘-∘",
+        "type": 0,
+        "position": 1,
+        "parentId": "1556165153647628318"
+      },
+      {
+        "id": "1556172162392530945",
+        "name": "003",
+        "type": 2,
+        "position": 2,
+        "parentId": "1553174939627036717"
+      },
+      {
+        "id": "1556172300049711194",
+        "name": "─── ⋆⋅☆⋅⋆ ──⊹ ࣪ ˖",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1556172651263823984",
+        "name": "┆-𝙨𝙩𝙖𝙛𝙛𝙘𝙝𝙖𝙩-∘",
+        "type": 0,
+        "position": 1,
+        "parentId": "1556172300049711194"
+      },
+      {
+        "id": "1556173262877360178",
+        "name": "┆-𝙡𝙤𝙜𝙨-∘",
+        "type": 0,
+        "position": 3,
+        "parentId": "1556172300049711194"
+      },
+      {
+        "id": "1556173675307470878",
+        "name": "┆-𝙗𝙤𝙩𝙨-∘",
+        "type": 0,
+        "position": 2,
+        "parentId": "1556172300049711194"
+      },
+      {
+        "id": "1556174274249621524",
+        "name": "┆-𝙖𝙣𝙣𝙘-∘",
+        "type": 0,
+        "position": 0,
+        "parentId": "1556172300049711194"
+      },
+      {
+        "id": "1556175289183244400",
+        "name": "┆-𝙗𝙤𝙩𝙨-∘",
+        "type": 0,
+        "position": 5,
+        "parentId": "1553174939627036713"
+      },
+      {
+        "id": "1556307104522834020",
+        "name": "Aero",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1556307106544750704",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1556307104522834020"
+      },
+      {
+        "id": "1556307108444770397",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1556307104522834020"
+      },
+      {
+        "id": "1556837362372313168",
+        "name": "┆-𝙣𝙤-𝙢𝙞𝙘-∘",
+        "type": 0,
+        "position": 0,
+        "parentId": "1553174939627036717"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1553501014819078346",
+        "name": "ᛝ﹒OG﹕",
+        "color": 10038562,
+        "permissions": "0",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1556158621941895289",
+        "name": "ᛝ﹒Mod﹕",
+        "color": 5963776,
+        "permissions": "2108863301550079",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1556159435972550686",
+        "name": "ᛝ﹒Member﹕",
+        "color": 7798784,
+        "permissions": "1720707884502593",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1556159824071364608",
+        "name": "ᛝ﹒Owner﹕",
+        "color": 4784128,
+        "permissions": "1721826618638327",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1556831471593848925",
+        "name": "ᛝ﹒@ annc﹕",
+        "color": 4390912,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1556831844287385681",
+        "name": "ᛝ﹒@ chat revive﹕",
+        "color": 4390912,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1556832758054260746",
+        "name": "ᛝ﹒@ giveaways﹕",
+        "color": 4390912,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1556833170731835412",
+        "name": "ᛝ﹒@ random ping﹕",
+        "color": 4390912,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1556834411620860004",
+        "name": "ᛝ﹒@ partner﹕",
+        "color": 4390912,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1556834819697025074",
+        "name": "ᛝ﹒@ She/Her﹕",
+        "color": 3080192,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1556834917596528650",
+        "name": "ᛝ﹒@ They/Them﹕",
+        "color": 3080192,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1556835142151180318",
+        "name": "ᛝ﹒@ He/Him﹕",
+        "color": 3080192,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1556835349408383056",
+        "name": "ᛝ﹒@ Other﹕",
+        "color": 3080192,
+        "permissions": "0",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1556836795038302220",
+        "name": "ᛝ﹒@ Voice Chat﹕",
+        "color": 3080192,
+        "permissions": "0",
+        "position": 1,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980341356
   }
 }

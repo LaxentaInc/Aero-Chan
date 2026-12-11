@@ -1,202 +1,431 @@
-// @ts-nocheck
-import { EmbedBuilder, StringSelectMenuBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } from "discord.js";
-import fs from "fs";
-import path from "path";
-import { registerButton } from "../../../handlers/buttonHandler.js";
-import { v4 as uuidv4 } from "uuid";
-const helpState = {};
+import fs from 'fs';
+import path from 'path';
+import {
+  ActionRowBuilder,
+  ButtonBuilder,
+  ButtonInteraction,
+  ButtonStyle,
+  Client,
+  ComponentType,
+  EmbedBuilder,
+  Message,
+  MessageFlags,
+  StringSelectMenuBuilder,
+  TextChannel,
+} from 'discord.js';
+import { registerButton } from '../../../handlers/buttonHandler';
+import { createPlainEmbed } from '../../../utils/plainEmbed';
+import { logger } from '../../../utils/logger';
 
-// Helper functions, similar to your ban command.
-async function deferSafe(interaction: any) {
+interface HelpCommandEntry {
+  name: string;
+  description: string;
+}
+
+interface HelpMenuState {
+  currentCategory: string | null;
+  commandPage: number;
+  categories: Record<string, HelpCommandEntry[]>;
+  dropdownOptions: { label: string; description: string; value: string }[];
+  commandsPerPage: number;
+}
+
+interface LoadedPrefixCommandModule {
+  name?: string;
+  description?: string;
+  default?: LoadedPrefixCommandModule;
+}
+
+const helpState = new Map<string, HelpMenuState>();
+
+function formatErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function getDiscordErrorCode(error: unknown): number | undefined {
+  if (typeof error === 'object' && error !== null && 'code' in error) {
+    const code = (error as { code?: unknown }).code;
+    return typeof code === 'number' ? code : undefined;
+  }
+  return undefined;
+}
+
+async function deferSafe(interaction: ButtonInteraction): Promise<void> {
   if (!interaction.deferred && !interaction.replied) {
-    await interaction.deferUpdate().catch(() => {
-      console.warn("Interaction already deferred or expired.");
-    });
+    try {
+      await interaction.deferUpdate();
+    } catch (error: unknown) {
+      const code = getDiscordErrorCode(error);
+      if (code === 10062 || code === 10008) {
+        logger.warn(`[Prefix:help] deferUpdate skipped (code ${String(code)})`);
+        return;
+      }
+      logger.error(`[Prefix:help] deferUpdate failed: ${formatErrorMessage(error)}`);
+    }
   }
 }
-async function editSafe(interaction: any, options: any) {
+
+async function editSafe(
+  interaction: ButtonInteraction,
+  options: { embeds: EmbedBuilder[]; components: ActionRowBuilder<ButtonBuilder | StringSelectMenuBuilder>[] },
+): Promise<void> {
   try {
     await interaction.editReply(options);
-  } catch (error: any) {
-    console.warn("Failed to edit interaction reply. Interaction may have expired or already been handled.");
+  } catch (error: unknown) {
+    const code = getDiscordErrorCode(error);
+    if (code === 10062 || code === 10008) {
+      logger.warn(`[Prefix:help] editReply skipped (code ${String(code)})`);
+      return;
+    }
+    logger.error(`[Prefix:help] editReply failed: ${formatErrorMessage(error)}`);
   }
 }
-function getCategoryDropdown(dropdownOptions: any, page: any, categoriesPerPage: number = 25) {
-  const options = dropdownOptions.slice(page * categoriesPerPage, (page + 1) * categoriesPerPage);
-  const select = new StringSelectMenuBuilder().setCustomId("help-category-select").setPlaceholder("Select a category...").addOptions(options);
-  return new ActionRowBuilder().addComponents(select);
-}
-function getCategoryCommandEmbed(categoryName: any, cmds: any, commandPage: any, commandsPerPage: any, client: any) {
-  const totalPages = Math.ceil(cmds.length / commandsPerPage);
-  const embed = new EmbedBuilder().setColor("#0099ff").setTitle(`Help - ${categoryName.charAt(0).toUpperCase() + categoryName.slice(1)} Commands`).setTimestamp().setFooter({
-    text: `Page ${commandPage + 1} of ${totalPages} • do /help to view slash cmds`,
-    iconURL: client.user.displayAvatarURL()
-  });
-  const pageCommands = cmds.slice(commandPage * commandsPerPage, (commandPage + 1) * commandsPerPage);
-  for (const cmd of pageCommands) {
-    embed.addFields({
-      name: `**${cmd.name}**`,
-      value: cmd.description,
-      inline: false
-    } as any);
-  }
-  return embed;
-}
-async function createCommandPaginationRow(messageId: any, commandPage: any, totalPages: any, userId: any) {
-  const components = [];
-  if (commandPage > 0) {
-    const prevId = `help-${messageId}-prev-${commandPage}`;
-    await registerButton(prevId, [userId], async (interaction: any) => {
-      await deferSafe(interaction);
-      const state = helpState[messageId];
-      if (!state) return;
-      state.commandPage--;
-      const cmds = state.categories[state.currentCategory];
-      const newTotalPages = Math.ceil(cmds.length / state.commandsPerPage);
-      const commandEmbed = getCategoryCommandEmbed(state.currentCategory, cmds, state.commandPage, state.commandsPerPage, interaction.client);
-      const newRow = await createCommandPaginationRow(messageId, state.commandPage, newTotalPages, userId);
-      await editSafe(interaction, {
-        embeds: [commandEmbed],
-        components: newRow ? [newRow] : []
-      });
-    }, {
-      type: 'custom'
-    });
-    components.push(new ButtonBuilder().setCustomId(prevId).setLabel("Previous").setStyle(ButtonStyle.Primary));
-  }
-  if (commandPage < totalPages - 1) {
-    const nextId = `help-${messageId}-next-${commandPage}`;
-    await registerButton(nextId, [userId], async (interaction: any) => {
-      await deferSafe(interaction);
-      const state = helpState[messageId];
-      if (!state) return;
-      state.commandPage++;
-      const cmds = state.categories[state.currentCategory];
-      const newTotalPages = Math.ceil(cmds.length / state.commandsPerPage);
-      const commandEmbed = getCategoryCommandEmbed(state.currentCategory, cmds, state.commandPage, state.commandsPerPage, interaction.client);
-      const newRow = await createCommandPaginationRow(messageId, state.commandPage, newTotalPages, userId);
-      await editSafe(interaction, {
-        embeds: [commandEmbed],
-        components: newRow ? [newRow] : []
-      });
-    }, {
-      type: 'custom'
-    });
-    components.push(new ButtonBuilder().setCustomId(nextId).setLabel("Next").setStyle(ButtonStyle.Primary));
-  }
-  const backId = `help-${messageId}-back`;
-  await registerButton(backId, [userId], async (interaction: any) => {
-    await deferSafe(interaction);
-    const state = helpState[messageId];
-    if (!state) return;
-    state.currentCategory = null;
-    state.commandPage = 0;
-    const mainEmbed = new EmbedBuilder().setColor("#0099ff").setTitle("Help Menu").setDescription("Select a category from the dropdown to view its commands.").setTimestamp().setFooter({
-      text: "do /help to view slash cmds",
-      iconURL: interaction.client.user.displayAvatarURL()
-    });
-    const dropdownRow = getCategoryDropdown(state.dropdownOptions, 0);
-    await editSafe(interaction, {
-      embeds: [mainEmbed],
-      components: [dropdownRow]
-    });
-  }, {
-    type: 'custom'
-  });
-  components.push(new ButtonBuilder().setCustomId(backId).setLabel("Back").setStyle(ButtonStyle.Secondary));
-  return components.length > 0 ? new ActionRowBuilder().addComponents(components) : null;
-}
-export default {
-  name: "help",
-  cooldown: 30,
-  description: "Lists all available prefix commands by category.",
-  async execute(message: any) {
-    try {
-      // Determine the prefix commands folder path
-      const prefixFolderPath = path.join(__dirname, "../../prefix");
-      // Automatically get all subdirectories in the prefix folder as categories.
-      const commandFolders = fs.readdirSync(prefixFolderPath).filter((file: any) => fs.statSync(path.join(prefixFolderPath, file)).isDirectory());
 
-      // Build the categories object based solely on prefix folders
-      const categories = {};
-      for (const folder of commandFolders) {
-        const commandFiles = fs.readdirSync(path.join(prefixFolderPath, folder)).filter((file: any) => file.endsWith(".js") || file.endsWith(".ts"));
-        const cmds = commandFiles.map((file: any) => {
-          try {
-            const rawCommand = require(path.join(prefixFolderPath, folder, file));
-            const command = rawCommand.default || rawCommand;
-            return {
-              name: command.name,
-              description: command.description
-            };
-          } catch (error: any) {
-            console.error(`Error loading command file ${file} in folder ${folder}:`, error);
-            return null;
+function getCategoryDropdown(
+  dropdownOptions: { label: string; description: string; value: string }[],
+  page: number,
+  categoriesPerPage = 25,
+): ActionRowBuilder<StringSelectMenuBuilder> {
+  const options = dropdownOptions.slice(
+    page * categoriesPerPage,
+    (page + 1) * categoriesPerPage,
+  );
+  const select = new StringSelectMenuBuilder()
+    .setCustomId('help-category-select')
+    .setPlaceholder('Select a category...')
+    .addOptions(options);
+  return new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(select);
+}
+
+function buildMainHelpEmbed(client: Client): EmbedBuilder {
+  const iconUrl = client.user?.displayAvatarURL();
+  return createPlainEmbed({
+    title: 'Help Menu',
+    description:
+      'Select a category from the dropdown to view prefix commands.\n' +
+      'For interactive controls inside Discord, use `/automod panel`, `/antiraid panel`, `/help`, or mention `@Aero`.\n' +
+      'Product website: https://colorwall.xyz (no bot website/dashboard for now).',
+    footer:
+      iconUrl !== undefined
+        ? { text: 'Use /help to view slash commands', iconURL: iconUrl }
+        : 'Use /help to view slash commands',
+    timestamp: true,
+  });
+}
+
+function getCategoryCommandEmbed(
+  categoryName: string,
+  cmds: HelpCommandEntry[],
+  commandPage: number,
+  commandsPerPage: number,
+  client: Client,
+): EmbedBuilder {
+  const totalPages = Math.max(1, Math.ceil(cmds.length / commandsPerPage));
+  const iconUrl = client.user?.displayAvatarURL();
+  const pageCommands = cmds.slice(
+    commandPage * commandsPerPage,
+    (commandPage + 1) * commandsPerPage,
+  );
+
+  return createPlainEmbed({
+    title: `Help - ${categoryName.charAt(0).toUpperCase()}${categoryName.slice(1)} Commands`,
+    fields: pageCommands.map((cmd) => ({
+      name: cmd.name,
+      value: cmd.description,
+      inline: false,
+    })),
+    footer:
+      iconUrl !== undefined
+        ? {
+            text: `Page ${String(commandPage + 1)} of ${String(totalPages)} | Use /help to view slash commands`,
+            iconURL: iconUrl,
           }
-        }).filter((cmd: any) => cmd && cmd.name && cmd.description);
-        if (cmds.length) categories[folder] = cmds;
+        : `Page ${String(commandPage + 1)} of ${String(totalPages)} | Use /help to view slash commands`,
+    timestamp: true,
+  });
+}
+
+async function createCommandPaginationRow(
+  messageId: string,
+  commandPage: number,
+  totalPages: number,
+  userId: string,
+): Promise<ActionRowBuilder<ButtonBuilder> | null> {
+  const components: ButtonBuilder[] = [];
+
+  if (commandPage > 0) {
+    const prevId = `help-${messageId}-prev-${String(commandPage)}`;
+    await registerButton(
+      prevId,
+      [userId],
+      async (interaction) => {
+        await deferSafe(interaction);
+        const state = helpState.get(messageId);
+        const currentCategory = state?.currentCategory ?? null;
+        if (state === undefined || currentCategory === null) {
+          return;
+        }
+        state.commandPage -= 1;
+        const cmds = state.categories[currentCategory] ?? [];
+        const newTotalPages = Math.max(1, Math.ceil(cmds.length / state.commandsPerPage));
+        const commandEmbed = getCategoryCommandEmbed(
+          currentCategory,
+          cmds,
+          state.commandPage,
+          state.commandsPerPage,
+          interaction.client,
+        );
+        const newRow = await createCommandPaginationRow(
+          messageId,
+          state.commandPage,
+          newTotalPages,
+          userId,
+        );
+        await editSafe(interaction, {
+          embeds: [commandEmbed],
+          components: newRow !== null ? [newRow] : [],
+        });
+      },
+      { type: 'custom' },
+    );
+    components.push(
+      new ButtonBuilder()
+        .setCustomId(prevId)
+        .setLabel('Previous')
+        .setStyle(ButtonStyle.Primary),
+    );
+  }
+
+  if (commandPage < totalPages - 1) {
+    const nextId = `help-${messageId}-next-${String(commandPage)}`;
+    await registerButton(
+      nextId,
+      [userId],
+      async (interaction) => {
+        await deferSafe(interaction);
+        const state = helpState.get(messageId);
+        const currentCategory = state?.currentCategory ?? null;
+        if (state === undefined || currentCategory === null) {
+          return;
+        }
+        state.commandPage += 1;
+        const cmds = state.categories[currentCategory] ?? [];
+        const newTotalPages = Math.max(1, Math.ceil(cmds.length / state.commandsPerPage));
+        const commandEmbed = getCategoryCommandEmbed(
+          currentCategory,
+          cmds,
+          state.commandPage,
+          state.commandsPerPage,
+          interaction.client,
+        );
+        const newRow = await createCommandPaginationRow(
+          messageId,
+          state.commandPage,
+          newTotalPages,
+          userId,
+        );
+        await editSafe(interaction, {
+          embeds: [commandEmbed],
+          components: newRow !== null ? [newRow] : [],
+        });
+      },
+      { type: 'custom' },
+    );
+    components.push(
+      new ButtonBuilder()
+        .setCustomId(nextId)
+        .setLabel('Next')
+        .setStyle(ButtonStyle.Primary),
+    );
+  }
+
+  const backId = `help-${messageId}-back`;
+  await registerButton(
+    backId,
+    [userId],
+    async (interaction) => {
+      await deferSafe(interaction);
+      const state = helpState.get(messageId);
+      if (state === undefined) {
+        return;
       }
-      const dropdownOptions = Object.keys(categories).map((cat: any) => ({
+      state.currentCategory = null;
+      state.commandPage = 0;
+      const mainEmbed = buildMainHelpEmbed(interaction.client);
+      const dropdownRow = getCategoryDropdown(state.dropdownOptions, 0);
+      await editSafe(interaction, {
+        embeds: [mainEmbed],
+        components: [dropdownRow],
+      });
+    },
+    { type: 'custom' },
+  );
+
+  components.push(
+    new ButtonBuilder()
+      .setCustomId(backId)
+      .setLabel('Back')
+      .setStyle(ButtonStyle.Secondary),
+  );
+
+  return components.length > 0
+    ? new ActionRowBuilder<ButtonBuilder>().addComponents(components)
+    : null;
+}
+
+// interactive category-based prefix help menu using plain embeds and safe collector cleanup
+export default {
+  name: 'help',
+  cooldown: 30,
+  description: 'Lists all available prefix commands by category.',
+  async execute(message: Message): Promise<void> {
+    try {
+      const prefixFolderPath = path.join(__dirname, '../../prefix');
+      const commandFolders = fs
+        .readdirSync(prefixFolderPath)
+        .filter((file) => fs.statSync(path.join(prefixFolderPath, file)).isDirectory());
+
+      const categories: Record<string, HelpCommandEntry[]> = {};
+      for (const folder of commandFolders) {
+        const commandFiles = fs
+          .readdirSync(path.join(prefixFolderPath, folder))
+          .filter((file) => file.endsWith('.js') || file.endsWith('.ts'));
+
+        const cmds: HelpCommandEntry[] = [];
+        for (const file of commandFiles) {
+          try {
+            // eslint-disable-next-line @typescript-eslint/no-require-imports
+            const rawModule = require(path.join(prefixFolderPath, folder, file)) as LoadedPrefixCommandModule;
+            const command = rawModule.default ?? rawModule;
+            if (
+              typeof command.name === 'string' &&
+              command.name.length > 0 &&
+              typeof command.description === 'string' &&
+              command.description.length > 0
+            ) {
+              cmds.push({
+                name: command.name,
+                description: command.description,
+              });
+            }
+          } catch (error: unknown) {
+            logger.error(
+              `[Prefix:help] error loading command file ${file} in folder ${folder}: ${formatErrorMessage(error)}`,
+            );
+          }
+        }
+        if (cmds.length > 0) {
+          categories[folder] = cmds;
+        }
+      }
+
+      const dropdownOptions = Object.keys(categories).map((cat) => ({
         label: cat.charAt(0).toUpperCase() + cat.slice(1),
         description: `View commands in the ${cat} category.`,
-        value: cat
+        value: cat,
       }));
+
       if (dropdownOptions.length === 0) {
-        return message.reply("No commands available.");
+        await message.reply('No commands available.');
+        return;
       }
-      const mainEmbed = new EmbedBuilder().setColor("#0099ff").setTitle("Help Menu").setDescription("Select a category from the dropdown to view its commands.").setTimestamp().setFooter({
-        text: "do /help to view slash cmds",
-        iconURL: message.client.user.displayAvatarURL()
-      });
+
+      const mainEmbed = buildMainHelpEmbed(message.client);
       const dropdownRow = getCategoryDropdown(dropdownOptions, 0);
-      const helpMessage = await message.channel.send({
-        embeds: [mainEmbed],
-        components: [dropdownRow]
-      });
-      helpState[helpMessage.id] = {
+
+      const helpMessage: Message =
+        message.channel.isTextBased() && !message.channel.isDMBased()
+          ? await (message.channel as TextChannel).send({
+              embeds: [mainEmbed],
+              components: [dropdownRow],
+            })
+          : await message.reply({
+              embeds: [mainEmbed],
+              components: [dropdownRow],
+            });
+
+      helpState.set(helpMessage.id, {
         currentCategory: null,
         commandPage: 0,
         categories,
         dropdownOptions,
-        commandsPerPage: 20
-      };
-      const collector = helpMessage.createMessageComponentCollector({
-        time: 300000
+        commandsPerPage: 20,
       });
-      collector.on("collect", async (interaction: any) => {
-        if (interaction.user.id !== message.author.id) {
-          await interaction.reply({
-            content: "You cannot use this.",
-            ephemeral: true
-          });
-          return;
-        }
-        if (interaction.isStringSelectMenu() && interaction.customId === "help-category-select") {
-          const state = helpState[helpMessage.id];
-          const chosenCategory = interaction.values[0];
-          state.currentCategory = chosenCategory;
-          state.commandPage = 0;
-          const cmds = state.categories[chosenCategory];
-          const totalPages = Math.ceil(cmds.length / state.commandsPerPage);
-          const commandEmbed = getCategoryCommandEmbed(chosenCategory, cmds, state.commandPage, state.commandsPerPage, message.client);
-          const paginationRow = await createCommandPaginationRow(helpMessage.id, state.commandPage, totalPages, message.author.id);
 
-          // Update the message with the category commands
-          await interaction.update({
-            embeds: [commandEmbed],
-            components: paginationRow ? [paginationRow] : []
-          });
-        }
+      const collector = helpMessage.createMessageComponentCollector({
+        componentType: ComponentType.StringSelect,
+        time: 300_000,
       });
-      collector.on("end", async () => {
-        await helpMessage.edit({
-          components: []
-        });
-        delete helpState[helpMessage.id];
+
+      collector.on('collect', (interaction) => {
+        void (async () => {
+          try {
+            if (interaction.user.id !== message.author.id) {
+              await interaction.reply({
+                content: 'You cannot use this help menu.',
+                flags: MessageFlags.Ephemeral,
+              });
+              return;
+            }
+
+            if (interaction.customId === 'help-category-select') {
+              const state = helpState.get(helpMessage.id);
+              if (state === undefined) {
+                return;
+              }
+              const chosenCategory = interaction.values[0];
+              state.currentCategory = chosenCategory;
+              state.commandPage = 0;
+              const cmds = Object.prototype.hasOwnProperty.call(state.categories, chosenCategory)
+                ? state.categories[chosenCategory]
+                : [];
+              const totalPages = Math.max(1, Math.ceil(cmds.length / state.commandsPerPage));
+              const commandEmbed = getCategoryCommandEmbed(
+                chosenCategory,
+                cmds,
+                state.commandPage,
+                state.commandsPerPage,
+                message.client,
+              );
+              const paginationRow = await createCommandPaginationRow(
+                helpMessage.id,
+                state.commandPage,
+                totalPages,
+                message.author.id,
+              );
+
+              await interaction.update({
+                embeds: [commandEmbed],
+                components: paginationRow !== null ? [paginationRow] : [],
+              });
+            }
+          } catch (collectErr: unknown) {
+            logger.error(
+              `[Prefix:help] collector interaction error: ${formatErrorMessage(collectErr)}`,
+            );
+          }
+        })();
       });
-    } catch (error: any) {
-      console.error("Error executing help command:", error);
-      message.reply("Something went wrong while executing the help command.");
+
+      collector.on('end', () => {
+        void (async () => {
+          try {
+            await helpMessage.edit({ components: [] });
+          } catch (endErr: unknown) {
+            const code = getDiscordErrorCode(endErr);
+            if (code !== 10008 && code !== 50001 && code !== 50013) {
+              logger.error(
+                `[Prefix:help] failed clearing components on collector end: ${formatErrorMessage(endErr)}`,
+              );
+            }
+          } finally {
+            helpState.delete(helpMessage.id);
+          }
+        })();
+      });
+    } catch (error: unknown) {
+      logger.error(`[Prefix:help] error executing help command: ${formatErrorMessage(error)}`);
+      await message.reply('Something went wrong while executing the help command.');
     }
-  }
+  },
 };

@@ -1,7 +1,709 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844909
+    "channels": [
+      {
+        "id": "1574383313215557733",
+        "name": "📦・stock-blox-fruits",
+        "type": 0,
+        "position": 4,
+        "parentId": "1574381604082548826"
+      },
+      {
+        "id": "1574379193880412180",
+        "name": "🚫・scammer",
+        "type": 0,
+        "position": 7,
+        "parentId": "1574376607567581285"
+      },
+      {
+        "id": "1574403708861677588",
+        "name": "🤝・parceria",
+        "type": 0,
+        "position": 2,
+        "parentId": "1574402716753727508"
+      },
+      {
+        "id": "1574379581874634802",
+        "name": "🔮・booster",
+        "type": 0,
+        "position": 8,
+        "parentId": "1574376607567581285"
+      },
+      {
+        "id": "1574377969248636968",
+        "name": "🚪・entrada",
+        "type": 0,
+        "position": 1,
+        "parentId": "1574376607567581285"
+      },
+      {
+        "id": "1574388573317238864",
+        "name": "🏆・resultados-de-sorteios",
+        "type": 0,
+        "position": 5,
+        "parentId": "1574387069030105088"
+      },
+      {
+        "id": "1574398670848262174",
+        "name": "📋・cargo-personalizado-requisito",
+        "type": 0,
+        "position": 5,
+        "parentId": "1574395922761384106"
+      },
+      {
+        "id": "1574387069030105088",
+        "name": "========|💰negócios|========",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1574380665376346112",
+        "name": "💰・doações",
+        "type": 0,
+        "position": 2,
+        "parentId": "1574379966676729886"
+      },
+      {
+        "id": "1574380780921032814",
+        "name": "📸・midia-meme",
+        "type": 0,
+        "position": 3,
+        "parentId": "1574379966676729886"
+      },
+      {
+        "id": "1574389724708077608",
+        "name": "🛒・vendas-contas-dinheiro",
+        "type": 0,
+        "position": 6,
+        "parentId": "1574387069030105088"
+      },
+      {
+        "id": "1574388434951479409",
+        "name": "🎉・sorteio-membros",
+        "type": 0,
+        "position": 4,
+        "parentId": "1574387069030105088"
+      },
+      {
+        "id": "1574398890483122356",
+        "name": "📋・cargo-personalizado",
+        "type": 0,
+        "position": 6,
+        "parentId": "1574395922761384106"
+      },
+      {
+        "id": "1574403197072576644",
+        "name": "🚸・perdi-parceria",
+        "type": 0,
+        "position": 1,
+        "parentId": "1574402716753727508"
+      },
+      {
+        "id": "1574378944030052382",
+        "name": "🚨・denúncias",
+        "type": 0,
+        "position": 5,
+        "parentId": "1574376607567581285"
+      },
+      {
+        "id": "1574389830610059376",
+        "name": "🛒・vendas-frutas-robux",
+        "type": 0,
+        "position": 8,
+        "parentId": "1574387069030105088"
+      },
+      {
+        "id": "1574381604082548826",
+        "name": "========|🍎 blox-fruits|========",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1574400030951866378",
+        "name": "🛒・stock-de-contas",
+        "type": 0,
+        "position": 0,
+        "parentId": "1574399546870595677"
+      },
+      {
+        "id": "1574384658714460230",
+        "name": "🤖・invites",
+        "type": 0,
+        "position": 1,
+        "parentId": "1574383735527444560"
+      },
+      {
+        "id": "1574387501848731728",
+        "name": "🎁・drop",
+        "type": 0,
+        "position": 0,
+        "parentId": "1574387069030105088"
+      },
+      {
+        "id": "1574394285581668463",
+        "name": "🛡️・avaliação-staff",
+        "type": 0,
+        "position": 1,
+        "parentId": "1574393660034785461"
+      },
+      {
+        "id": "1574394772183973938",
+        "name": "📝・teste-de-figurinhas",
+        "type": 0,
+        "position": 2,
+        "parentId": "1574393660034785461"
+      },
+      {
+        "id": "1574374058194243704",
+        "name": "📃・regras",
+        "type": 0,
+        "position": 0,
+        "parentId": "1574376607567581285"
+      },
+      {
+        "id": "1574387719419863102",
+        "name": "🎉・sorteio-dono",
+        "type": 0,
+        "position": 2,
+        "parentId": "1574387069030105088"
+      },
+      {
+        "id": "1574381075734597632",
+        "name": "🗳️・votação",
+        "type": 0,
+        "position": 4,
+        "parentId": "1574379966676729886"
+      },
+      {
+        "id": "1574395922761384106",
+        "name": "========|📄cargo📄|========",
+        "type": 4,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1574402716753727508",
+        "name": "========|🎗️parcerias🎗️|========",
+        "type": 4,
+        "position": 9,
+        "parentId": null
+      },
+      {
+        "id": "1574392825196318801",
+        "name": "📨・como-convidar",
+        "type": 0,
+        "position": 4,
+        "parentId": "1574390252154527824"
+      },
+      {
+        "id": "1574383735527444560",
+        "name": "========|🤖comandos|========",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1574379966676729886",
+        "name": "========|⭐principal|========",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1574382453500674189",
+        "name": "🍎・trade-blox-fruits",
+        "type": 0,
+        "position": 1,
+        "parentId": "1574381604082548826"
+      },
+      {
+        "id": "1574390986682146927",
+        "name": "🍎・frutas-grátis",
+        "type": 0,
+        "position": 2,
+        "parentId": "1574390252154527824"
+      },
+      {
+        "id": "1574390744024621138",
+        "name": "✨・contas-grátis",
+        "type": 0,
+        "position": 1,
+        "parentId": "1574390252154527824"
+      },
+      {
+        "id": "1574380439320272896",
+        "name": "🎉・chat-de-sorteio",
+        "type": 0,
+        "position": 1,
+        "parentId": "1574379966676729886"
+      },
+      {
+        "id": "1574382962915541002",
+        "name": "🙏・ajuda-blox-fruits",
+        "type": 0,
+        "position": 2,
+        "parentId": "1574381604082548826"
+      },
+      {
+        "id": "1574398358141796383",
+        "name": "📝・retirada-de-cargo",
+        "type": 0,
+        "position": 4,
+        "parentId": "1574395922761384106"
+      },
+      {
+        "id": "1574383263122726992",
+        "name": "🗼・trial-blox-fruits",
+        "type": 0,
+        "position": 3,
+        "parentId": "1574381604082548826"
+      },
+      {
+        "id": "1574380316087549992",
+        "name": "💬・chat-geral",
+        "type": 0,
+        "position": 0,
+        "parentId": "1574379966676729886"
+      },
+      {
+        "id": "1574402890355843082",
+        "name": "⚠️・requisito-parcerias",
+        "type": 0,
+        "position": 0,
+        "parentId": "1574402716753727508"
+      },
+      {
+        "id": "1574394965860163656",
+        "name": "📝・autorização",
+        "type": 0,
+        "position": 3,
+        "parentId": "1574393660034785461"
+      },
+      {
+        "id": "1574396034912878764",
+        "name": "📈・rebaixamento",
+        "type": 0,
+        "position": 0,
+        "parentId": "1574395922761384106"
+      },
+      {
+        "id": "1574403917729505340",
+        "name": "========👑parcerias divinas👑========",
+        "type": 4,
+        "position": 10,
+        "parentId": null
+      },
+      {
+        "id": "1574390364566065222",
+        "name": "🚚・entregas",
+        "type": 0,
+        "position": 0,
+        "parentId": "1574390252154527824"
+      },
+      {
+        "id": "1574381229778800691",
+        "name": "🎮・outros-jogos",
+        "type": 0,
+        "position": 5,
+        "parentId": "1574379966676729886"
+      },
+      {
+        "id": "1574378756473225308",
+        "name": "⛔・banimentos-mutes-expulsões",
+        "type": 0,
+        "position": 3,
+        "parentId": "1574376607567581285"
+      },
+      {
+        "id": "1574389783998763089",
+        "name": "🛒・vendas-contas-robux",
+        "type": 0,
+        "position": 7,
+        "parentId": "1574387069030105088"
+      },
+      {
+        "id": "1574394050776408085",
+        "name": "💡・sugestões",
+        "type": 0,
+        "position": 0,
+        "parentId": "1574393660034785461"
+      },
+      {
+        "id": "1574390252154527824",
+        "name": "========|🚚 entregas|========",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1574387570861678703",
+        "name": "🎁・querem-drop",
+        "type": 0,
+        "position": 1,
+        "parentId": "1574387069030105088"
+      },
+      {
+        "id": "1574398085310971964",
+        "name": "🛠️・seja-staff",
+        "type": 0,
+        "position": 2,
+        "parentId": "1574395922761384106"
+      },
+      {
+        "id": "1574378921829474394",
+        "name": "🚨・avisos",
+        "type": 0,
+        "position": 4,
+        "parentId": "1574376607567581285"
+      },
+      {
+        "id": "1574382225644978278",
+        "name": "💬・chat-blox-fruits",
+        "type": 0,
+        "position": 0,
+        "parentId": "1574381604082548826"
+      },
+      {
+        "id": "1574376607567581285",
+        "name": "========|🔔MPORTANTES|========",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1574396182120108103",
+        "name": "📉・aumento",
+        "type": 0,
+        "position": 1,
+        "parentId": "1574395922761384106"
+      },
+      {
+        "id": "1574399546870595677",
+        "name": "========|🤑lojinha🤑|========",
+        "type": 4,
+        "position": 8,
+        "parentId": null
+      },
+      {
+        "id": "1574393660034785461",
+        "name": "========|📞Suporte📞|========",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1574391162012176416",
+        "name": "🤨・real-ou-fake",
+        "type": 0,
+        "position": 3,
+        "parentId": "1574390252154527824"
+      },
+      {
+        "id": "1574384594638344203",
+        "name": "🤖・comandos",
+        "type": 0,
+        "position": 0,
+        "parentId": "1574383735527444560"
+      },
+      {
+        "id": "1574388269930774628",
+        "name": "🎉🎁・drop-and-sorteio",
+        "type": 0,
+        "position": 3,
+        "parentId": "1574387069030105088"
+      },
+      {
+        "id": "1574395049851092992",
+        "name": "🎟️・ticket",
+        "type": 0,
+        "position": 4,
+        "parentId": "1574393660034785461"
+      },
+      {
+        "id": "1574379148183605419",
+        "name": "🚫・grupos-scam",
+        "type": 0,
+        "position": 6,
+        "parentId": "1574376607567581285"
+      },
+      {
+        "id": "1574404277609431080",
+        "name": "👑・ancestral-blox👑",
+        "type": 0,
+        "position": 0,
+        "parentId": "1574403917729505340"
+      },
+      {
+        "id": "1574378313936408626",
+        "name": "✅・avaliação-real-ou-fake",
+        "type": 0,
+        "position": 2,
+        "parentId": "1574376607567581285"
+      },
+      {
+        "id": "1574398225337557002",
+        "name": "✅・staff-aprovado",
+        "type": 0,
+        "position": 3,
+        "parentId": "1574395922761384106"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1574463280603463761",
+        "name": "[ANC] ! HOMEM ARANHA",
+        "color": 16515072,
+        "permissions": "0",
+        "position": 56,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574438535459512331",
+        "name": "[ANC] Membro",
+        "color": 2123412,
+        "permissions": "0",
+        "position": 44,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574440159909249137",
+        "name": "🗿aura",
+        "color": 1146986,
+        "permissions": "0",
+        "position": 42,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574447441904799887",
+        "name": "[ANC] MISTEIROSO",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 34,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574436764754382848",
+        "name": "Ping evento",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 50,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574443267133669547",
+        "name": "[ANC] staff lider",
+        "color": 2067276,
+        "permissions": "0",
+        "position": 39,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574443643677319443",
+        "name": "[ANC] Staff",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 38,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574444700088275045",
+        "name": "[ANC] Staff Aprendiz",
+        "color": 1302400,
+        "permissions": "0",
+        "position": 35,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574436942613970974",
+        "name": "reviver chat",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 48,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574437552168108062",
+        "name": "📦STOCK",
+        "color": 10038562,
+        "permissions": "0",
+        "position": 46,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574439145890119750",
+        "name": "👑[ANC] ANCESTRAL DONO👑",
+        "color": 14942480,
+        "permissions": "0",
+        "position": 60,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574436872107729026",
+        "name": "Ping avisos",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 49,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574442884302635028",
+        "name": "[ANC] administrador",
+        "color": 6323595,
+        "permissions": "0",
+        "position": 41,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574437052009807902",
+        "name": "votação",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 47,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574443110430277714",
+        "name": "[ANC] adm",
+        "color": 5533306,
+        "permissions": "0",
+        "position": 40,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574425458936778762",
+        "name": "DN owner",
+        "color": 1535,
+        "permissions": "8864258447638527",
+        "position": 61,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574444420344971264",
+        "name": "Server Booster",
+        "color": 16540671,
+        "permissions": "0",
+        "position": 36,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574438749633249413",
+        "name": "[ANC] MEMBRO antigo",
+        "color": 10038562,
+        "permissions": "0",
+        "position": 43,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574436084962693241",
+        "name": "🔴Ping aviso",
+        "color": 14483456,
+        "permissions": "0",
+        "position": 55,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574436330534862918",
+        "name": "🔵Ping votação",
+        "color": 721075,
+        "permissions": "0",
+        "position": 53,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574443946745143316",
+        "name": "[ANC] Equipe Staff",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 37,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574429485598515423",
+        "name": "🎫・Staff",
+        "color": 58071,
+        "permissions": "1721807559716807",
+        "position": 57,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574436666767183942",
+        "name": "Ping sorteio",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 51,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574436233650901172",
+        "name": "Ping drop",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 54,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574436593194766336",
+        "name": "Ping corridas",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 52,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574437643041640488",
+        "name": "votação",
+        "color": 2123412,
+        "permissions": "0",
+        "position": 45,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574428635040063650",
+        "name": "👑・SUB| Owner",
+        "color": 1146986,
+        "permissions": "1721826618638327",
+        "position": 58,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574440218646548500",
+        "name": "💎dono💎",
+        "color": 15738406,
+        "permissions": "0",
+        "position": 59,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980331465
   }
 }

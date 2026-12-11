@@ -1,249 +1,246 @@
-import { getDefaultConfig } from "./config";
-import { ExtendedClient } from "../../../types/client";
-import { GuildId, UserId } from "../../../types/antiraid";
-import { Guild, GuildMember, GuildBan, User } from "discord.js";
-import { initMongoDB, syncConfigs, createDefaultConfig, updateConfig } from "./database";
-import { cleanupOldActions } from "./tracking";
-import { handleModeratorAction, trackAction, handleMassActionViolation, isTrustedUser } from "./detection";
-import { executePunishment, stripDangerousRoles } from "./punishment";
-import { notifyAndLog } from "./notification";
-import logManager from "../logManager";
-import NodeCache from "node-cache";
-/**
- * Mass Action Protection Module (AMA)
- * Modularized version
- */
+import { Guild, GuildBan, GuildMember, User } from 'discord.js';
+import type { Collection } from 'mongodb';
+import NodeCache from 'node-cache';
+import { GuildId, UserId } from '../../../types/antiraid';
+import { ExtendedClient } from '../../../types/client';
+import { logger } from '../../../utils/logger';
+import { init as initButtons } from './buttons';
+import { AMASettings, getDefaultConfig } from './config';
+import {
+  AMAConfigDoc,
+  createDefaultConfig as createDbDefaultConfig,
+  getConfigAsync as fetchConfigAsync,
+  initMongoDB,
+  syncConfigs as syncDbConfigs,
+  updateConfig as updateDbConfig,
+} from './database';
+import {
+  AMATrackedAction,
+  AMAViolationData,
+  handleMassActionViolation,
+  handleModeratorAction,
+  isTrustedUser,
+  trackAction,
+} from './detection';
+import { notifyAndLog } from './notification';
+import { executePunishment, stripDangerousRoles } from './punishment';
+import { cleanupOldActions as runCleanup } from './tracking';
 
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+// anti-mass-action (ama) orchestrator: detects mass kicks and bans by moderators or compromised bots
 class MassActionProtectionModule {
-  moduleName: string;
-  configs: NodeCache;
-  actionTracking: NodeCache;
-  processingViolations: Set<string>;
-  mongoClient: any;
-  db: any;
-  collection: any;
-  client: ExtendedClient | null;
-  
+  public moduleName = 'mass-action-protection';
+  public configs: NodeCache;
+  public actionTracking: NodeCache;
+  public processingViolations: Set<string>;
+  public collection: Collection<AMAConfigDoc> | null = null;
+  public client: ExtendedClient | null;
+
   constructor(discordClient: ExtendedClient | null = null) {
-    this.moduleName = 'mass-action-protection';
     this.configs = new NodeCache({ stdTTL: 1800, checkperiod: 300 });
-    this.actionTracking = new NodeCache({ stdTTL: 300, checkperiod: 60 }); // 5 min
-    this.processingViolations = new Set(); // Globally track users being punished to prevent spam (Debounce)
-    this.mongoClient = null;
-    this.db = null;
-    this.collection = null;
+    this.actionTracking = new NodeCache({ stdTTL: 300, checkperiod: 60 });
+    this.processingViolations = new Set();
     this.client = discordClient;
 
-    // Initialize MongoDB connection
-    this.initMongoDB();
-    console.log(`[${this.moduleName}] Module initialized`);
-  }
-  setClient(client: ExtendedClient) {
-    this.client = client;
-    console.log(`[${this.moduleName}] Discord client reference set`);
-
-    // Initialize persistent buttons
-    try {
-      const buttons = require('./buttons');
-      buttons.init(client);
-    } catch (err: any) {
-      console.error(`[${this.moduleName}] Failed to initialize buttons:`, err);
+    if (process.env.AERO_SKIP_AUTOINIT !== '1') {
+      void this.initMongoDB();
     }
   }
 
-  /**
-   * Init MongoDB connection
-   */
-  async initMongoDB() {
-    const {
-      collection
-    } = await initMongoDB();
-    this.collection = collection;
-
-    // Initial config sync
-    await this.syncConfigs();
+  public setClient(client: ExtendedClient): void {
+    this.client = client;
+    try {
+      initButtons();
+    } catch (err: unknown) {
+      logger.error(`[${this.moduleName}] failed to initialize buttons: ${formatError(err)}`);
+    }
   }
 
-  /**
-   * Sync configurations from MongoDB
-   */
-  async syncConfigs() {
-    await syncConfigs(this.collection, this.configs);
+  public async initMongoDB(): Promise<void> {
+    try {
+      const { collection } = await initMongoDB();
+      this.collection = collection;
+      await this.syncConfigs();
+    } catch (err: unknown) {
+      logger.error(`[${this.moduleName}] initMongoDB failed cleanly: ${formatError(err)}`);
+    }
   }
 
-  /**
-   * Get configuration for a guild (with defaults)
-   */
-  getConfig(guildId: GuildId) {
-    let cached = this.configs.get(guildId) as any;
+  public async syncConfigs(): Promise<void> {
+    await syncDbConfigs(this.collection, this.configs);
+  }
+
+  public getConfig(guildId: GuildId): AMASettings {
+    const cached = this.configs.get<Partial<AMASettings>>(guildId);
     const defaults = getDefaultConfig();
 
-    if (!cached) {
-      cached = defaults;
-      this.configs.set(guildId, cached);
-      
-      if (this.collection) {
-        this.collection.findOne({ guildId }).then((doc: any) => {
-          if (doc && doc.config) {
-             this.configs.set(guildId, { ...defaults, ...doc.config });
-          }
-        }).catch(() => {});
-      }
+    if (cached === undefined) {
+      this.configs.set(guildId, defaults);
+      void this.getConfigAsync(guildId).catch((err: unknown) => {
+        logger.warn(
+          `[${this.moduleName}] background config hydration failed for ${guildId}: ${formatError(err)}`,
+        );
+      });
+      return defaults;
     }
 
     return { ...defaults, ...cached };
   }
 
-  /**
-   * Handle member removal (kick detection)
-   */
-  async handleMemberRemove(member: GuildMember) {
+  public async getConfigAsync(guildId: GuildId): Promise<AMASettings> {
+    return fetchConfigAsync(this.collection, this.configs, guildId);
+  }
+
+  public async handleMemberRemove(member: GuildMember): Promise<void> {
     await this.handleModeratorAction(member.guild, 'MEMBER_KICK', member.user);
   }
 
-  /**
-   * Handle ban addition
-   */
-  async handleBanAdd(ban: GuildBan) {
+  public async handleBanAdd(ban: GuildBan): Promise<void> {
     await this.handleModeratorAction(ban.guild, 'MEMBER_BAN_ADD', ban.user);
   }
 
-  /**
-   * Handle moderator actions (kick/ban)
-   */
-  async handleModeratorAction(guild: Guild, actionType: string, targetUser: User) {
-    const context = {
+  public async handleModeratorAction(
+    guild: Guild,
+    actionType: string,
+    targetUser: User,
+  ): Promise<void> {
+    await handleModeratorAction(guild, actionType, targetUser, {
       getConfig: (gid: GuildId) => this.getConfig(gid),
-      trackAction: (gid: GuildId, eid: UserId, at: string, tu: User, cfg: any) => this.trackAction(gid, eid, at, tu, cfg),
-      moduleName: this.moduleName
-    };
-    await handleModeratorAction(guild, actionType, targetUser, context);
+      trackAction: (
+        gid: GuildId,
+        eid: UserId,
+        at: string,
+        tu: User,
+        cfg: AMASettings,
+        executor?: User,
+      ) => this.trackAction(gid, eid, at, tu, cfg, executor),
+      moduleName: this.moduleName,
+    });
   }
 
-  /**
-   * Track and analyze moderator actions
-   */
-  /**
-   * Track and analyze moderator actions
-   */
-  async trackAction(guildId: GuildId, executorId: UserId, actionType: string, targetUser: User, config: any) {
-    const context = {
+  // passes getGuildById into trackAction context so KICK_TRACKED, BAN_TRACKED, and MASS_ACTION_DETECTED log to logManager
+  public async trackAction(
+    guildId: GuildId,
+    executorId: UserId,
+    actionType: string,
+    targetUser: User,
+    config: AMASettings,
+    executor?: User,
+  ): Promise<void> {
+    await trackAction(guildId, executorId, actionType, targetUser, config, {
       actionTracking: this.actionTracking,
       processingViolations: this.processingViolations,
-      handleMassActionViolation: (gid: GuildId, eid: UserId, vd: any, cfg: any) => this.handleMassActionViolation(gid, eid, vd, cfg),
-      moduleName: this.moduleName
-    };
-    await trackAction(guildId, executorId, actionType, targetUser, config, context);
+      getGuildById: (gid: GuildId) => this.getGuildById(gid),
+      handleMassActionViolation: (
+        gid: GuildId,
+        eid: UserId,
+        vd: AMAViolationData,
+        cfg: AMASettings,
+      ) => this.handleMassActionViolation(gid, eid, vd, cfg),
+      moduleName: this.moduleName,
+      executor,
+    });
   }
 
-  /**
-   * Handle mass action violation
-   */
-  async handleMassActionViolation(guildId: GuildId, executorId: UserId, violationData: any, config: any) {
-    const context = {
+  public async handleMassActionViolation(
+    guildId: GuildId,
+    executorId: UserId,
+    violationData: AMAViolationData,
+    config: AMASettings,
+  ): Promise<void> {
+    await handleMassActionViolation(guildId, executorId, violationData, config, {
       getGuildById: (gid: GuildId) => this.getGuildById(gid),
       actionTracking: this.actionTracking,
       processingViolations: this.processingViolations,
       moduleName: this.moduleName,
-      stripDangerousRoles: (m: GuildMember, g: Guild) => stripDangerousRoles(m, g) // Pass strip function
-    };
-    await handleMassActionViolation(guildId, executorId, violationData, config, context);
+      stripDangerousRoles: (m: GuildMember, g: Guild) => stripDangerousRoles(m, g),
+    });
   }
 
-  /**
-   * Execute punishment action on violator
-   */
-  async executePunishment(member: GuildMember, guild: Guild, action: string, config: any) {
-    return await executePunishment(member, guild, action, config);
+  public async executePunishment(
+    member: GuildMember,
+    guild: Guild,
+    action: string,
+    config: AMASettings,
+  ): Promise<{ success: boolean; action: string }> {
+    return executePunishment(member, guild, action, config);
   }
 
-  /**
-   * Notify server owner about violation
-   */
-  /**
-   * Unified notification
-   */
-  async notifyAndLog(guild: Guild, violator: User, violationData: any, actionsPerformed: any, config: any) {
+  public async notifyAndLog(
+    guild: Guild,
+    violator: GuildMember,
+    violationData: AMAViolationData,
+    actionsPerformed: string[],
+    config: AMASettings,
+  ): Promise<void> {
     await notifyAndLog(guild, violator, violationData, actionsPerformed, config);
   }
 
-  /**
-   * Check if user is trusted (owner or in trusted list)
-   */
-  isTrustedUser(user: User, guild: Guild, config: any) {
+  public isTrustedUser(user: User, guild: Guild, config: Partial<AMASettings>): boolean {
     return isTrustedUser(user, guild, config);
   }
 
-  cleanupOldActions() {
-    // Left empty as NodeCache handles cleanup via TTL
+  public cleanupOldActions(): void {
+    runCleanup(this.actionTracking, (gid) => this.getConfig(gid));
   }
 
-  /**
-   * Get guild by ID (helper method)
-   */
-  async getGuildById(guildId: GuildId) {
-    if (!this.client) {
-      console.error(`[${this.moduleName}] ❌ Discord client not set! Call setClient(client) first.`);
+  public async getGuildById(guildId: GuildId): Promise<Guild | null> {
+    if (this.client === null) {
       return null;
     }
     try {
-      return await this.client.guilds.fetch(guildId);
-    } catch (error: any) {
-      console.error(`[${this.moduleName}] ❌ Failed to fetch guild ${guildId}:`, error.message);
+      return (
+        this.client.guilds.cache.get(guildId) ?? (await this.client.guilds.fetch(guildId))
+      );
+    } catch (error: unknown) {
+      logger.error(`[${this.moduleName}] failed to fetch guild ${guildId}: ${formatError(error)}`);
       return null;
     }
   }
 
-  /**
-   * Create default config for a guild in MongoDB
-   */
-  async createDefaultConfig(guildId: any) {
-    return await createDefaultConfig(this.collection, this.configs, guildId, getDefaultConfig());
+  public async createDefaultConfig(guildId: GuildId): Promise<AMASettings | null> {
+    return createDbDefaultConfig(this.collection, this.configs, guildId, getDefaultConfig());
   }
 
-  /**
-   * Update config in MongoDB (called from frontend API)
-   */
-  async updateConfig(guildId: any, newConfig: any) {
-    return await updateConfig(this.collection, this.configs, guildId, newConfig);
+  public async updateConfig(
+    guildId: GuildId,
+    newConfig: Partial<AMASettings>,
+  ): Promise<boolean> {
+    return updateDbConfig(this.collection, this.configs, guildId, newConfig);
   }
 
-  /**
-   * Get current action tracking stats for a guild
-   */
-  getTrackingStats(guildId: any) {
+  public getTrackingStats(guildId: GuildId): Record<string, unknown> {
     const prefix = `${guildId}-`;
-    const keys = this.actionTracking.keys().filter(k => k.startsWith(prefix));
-    
-    if (keys.length === 0) return {
-      activeUsers: 0,
-      totalActions: 0
-    };
-    
+    const keys = this.actionTracking.keys().filter((k) => k.startsWith(prefix));
+
+    if (keys.length === 0) {
+      return { activeUsers: 0, totalActions: 0 };
+    }
+
     let totalActions = 0;
-    const userBreakdown = keys.map(key => {
-      const actions = (this.actionTracking.get(key) as any[]) || [];
+    const userBreakdown = keys.map((key) => {
+      const actions = this.actionTracking.get<AMATrackedAction[]>(key) ?? [];
       const userId = key.replace(prefix, '');
       totalActions += actions.length;
       return {
         userId,
         actionCount: actions.length,
-        kicks: actions.filter((a: any) => a.type === 'MEMBER_KICK').length,
-        bans: actions.filter((a: any) => a.type === 'MEMBER_BAN_ADD').length
+        kicks: actions.filter((a) => a.type === 'MEMBER_KICK').length,
+        bans: actions.filter((a) => a.type === 'MEMBER_BAN_ADD').length,
       };
     });
 
     return {
       activeUsers: keys.length,
       totalActions,
-      userBreakdown
+      userBreakdown,
     };
   }
 
-  /**
-   * Get module status for a guild
-   */
-  getStatus(guildId: any) {
+  public getStatus(guildId: GuildId): Record<string, unknown> {
     const config = this.getConfig(guildId);
     const trackingStats = this.getTrackingStats(guildId);
     return {
@@ -253,74 +250,60 @@ class MassActionProtectionModule {
       trackingStats,
       isConnectedToMongoDB: this.collection !== null,
       hasDiscordClient: this.client !== null,
-      lastSync: new Date().toISOString()
+      lastSync: new Date().toISOString(),
     };
   }
 
-  /**
-   * Manual enable/disable for testing
-   */
-  async toggleModule(guildId: any, enabled: any) {
-    const currentConfig = this.getConfig(guildId);
-    const newConfig = {
-      ...currentConfig,
-      enabled
-    };
-    return await this.updateConfig(guildId, newConfig);
+  public async toggleModule(guildId: GuildId, enabled: boolean): Promise<boolean> {
+    return this.updateConfig(guildId, { enabled });
   }
 
-  /**
-   * Reset tracking for a specific user (admin command)
-   */
-  resetUserTracking(guildId: any, userId: any) {
-    const guildTracking = this.actionTracking.get(guildId) as any;
-    if (guildTracking && guildTracking.has(userId)) {
-      guildTracking.delete(userId);
-      console.log(`[${this.moduleName}] 🔄 Reset tracking for user ${userId} in guild ${guildId}`);
+  public async disable(guildId: GuildId): Promise<boolean> {
+    return this.toggleModule(guildId, false);
+  }
+
+  // clears tracked action history using `${guildId}-${userId}` keys matching detection.ts
+  public resetUserTracking(guildId: GuildId, userId: UserId): boolean {
+    const key = `${guildId}-${userId}`;
+    if (this.actionTracking.has(key)) {
+      this.actionTracking.del(key);
       return true;
     }
     return false;
   }
 
-  /**
-   * Get detailed action history for debugging
-   */
-  getActionHistory(guildId: any, userId = null) {
-    const guildTracking = this.actionTracking.get(guildId) as any;
-    if (!guildTracking) return [];
-    if (userId) {
-      return guildTracking.get(userId) as any || [];
-    } else {
-      const allActions: any[] = [];
-      guildTracking.forEach((userActions: any, uid: any) => {
-        userActions.forEach((action: any) => {
-          allActions.push({
-            ...action,
-            executorId: uid
-          });
-        });
-      });
-      return allActions.sort((a: any, b: any) => b.timestamp - a.timestamp);
+  // retrieves tracked action history using `${guildId}-${userId}` keys matching detection.ts
+  public getActionHistory(
+    guildId: GuildId,
+    userId: UserId | null = null,
+  ): (AMATrackedAction & { executorId?: string })[] {
+    if (userId !== null) {
+      return this.actionTracking.get<AMATrackedAction[]>(`${guildId}-${userId}`) ?? [];
     }
+    const prefix = `${guildId}-`;
+    const keys = this.actionTracking.keys().filter((k) => k.startsWith(prefix));
+    const allActions: (AMATrackedAction & { executorId: string })[] = [];
+    for (const key of keys) {
+      const executorId = key.slice(prefix.length);
+      const userActions = this.actionTracking.get<AMATrackedAction[]>(key) ?? [];
+      for (const action of userActions) {
+        allActions.push({
+          ...action,
+          executorId,
+        });
+      }
+    }
+    return allActions.sort((a, b) => b.timestamp - a.timestamp);
   }
 
-  /**
-   * Graceful shutdown
-   */
-  async shutdown() {
-    console.log(`[${this.moduleName}] 🛑 Shutting down...`);
+  public shutdown(): Promise<void> {
     this.configs.close();
     this.actionTracking.close();
-    if (this.mongoClient) {
-      await this.mongoClient.close();
-      console.log(`[${this.moduleName}] ✅ MongoDB connection closed`);
-    }
+    this.processingViolations.clear();
+    return Promise.resolve();
   }
 }
 
-// Create and export singleton instance
 const instance = new MassActionProtectionModule();
-
-// Export both class and singleton instance for flexibility
-export default instance; // Default export is the instance
-export { instance }; // Explicit instance export
+export default instance;
+export { instance, MassActionProtectionModule };

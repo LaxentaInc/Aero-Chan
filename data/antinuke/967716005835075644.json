@@ -285,6 +285,7 @@
         "id": "1570718472684445757",
         "name": "lol niggas",
         "type": 11,
+        "position": 0,
         "parentId": "1112092417093541979"
       }
     ],
@@ -686,6 +687,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1796964845041
+    "updated": 1796980335327
   }
 }

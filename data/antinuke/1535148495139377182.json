@@ -1,7 +1,109 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844843
+    "channels": [
+      {
+        "id": "1535148495864995920",
+        "name": "Canales de texto",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1535148495864995921",
+        "name": "Canales de voz",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1535148495864995922",
+        "name": "𓏧-𝙶𝚎𝚗𝚎𝚛𝚊𝚕-𝙲𝚑𝚊𝚝-˚⋆",
+        "type": 0,
+        "position": 0,
+        "parentId": "1535148495864995920"
+      },
+      {
+        "id": "1535148495864995923",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1535148495864995921"
+      },
+      {
+        "id": "1535154462937849926",
+        "name": "˚⋆-espanol-𝙎𝙥𝙖𝙣𝙞𝙨𝙝-⁹𓍢。",
+        "type": 0,
+        "position": 1,
+        "parentId": "1535148495864995920"
+      },
+      {
+        "id": "1535379604447957093",
+        "name": "˚˖𓍢˚-𝚘𝚌𝚜-𝐋𝐨𝐫𝐞-‧₊˚⋆",
+        "type": 0,
+        "position": 2,
+        "parentId": "1535148495864995920"
+      },
+      {
+        "id": "1535381492199325706",
+        "name": "˖𖦆-˓-𝙼𝚞𝚕𝚝𝚒𝚖𝚎𝚍𝚒𝚊-art-𖦹-ִ",
+        "type": 0,
+        "position": 3,
+        "parentId": "1535148495864995920"
+      },
+      {
+        "id": "1535382254841495612",
+        "name": "ִ-۫-𝙂𝙖𝙢𝙚𝙨-𖦆-ֺ-ָ-֙⋆",
+        "type": 0,
+        "position": 4,
+        "parentId": "1535148495864995920"
+      },
+      {
+        "id": "1538280363435233411",
+        "name": "⭑ֶָ֢-drawing-ideas⸝꙳˖",
+        "type": 0,
+        "position": 5,
+        "parentId": "1535148495864995920"
+      },
+      {
+        "id": "1539354209768706078",
+        "name": "spam-bots",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1539529967568822283",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1539529972526358548",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539529967568822283"
+      },
+      {
+        "id": "1543739479741694002",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1539529967568822283"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1535420788059152535",
+        "name": "Moderador/Admin",
+        "color": 0,
+        "permissions": "1721826618638327",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980328795
   }
 }

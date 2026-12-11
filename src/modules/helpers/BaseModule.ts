@@ -1,70 +1,65 @@
 export interface ModuleConfig {
-    enabled: boolean;
-    [key: string]: any;
+  enabled: boolean;
+  [key: string]: unknown;
 }
 
 export interface ModuleStatus {
-    moduleName: string;
-    enabled: boolean;
-    config: ModuleConfig;
-    [key: string]: any;
+  moduleName: string;
+  enabled: boolean;
+  config: ModuleConfig;
+  [key: string]: unknown;
 }
 
+// base contract shared by ageverify and massjoin modules for uniform antiraid orchestration
 export abstract class BaseModule<T extends ModuleConfig = ModuleConfig> {
-    public moduleName: string;
-    protected configs: Map<string, T> = new Map();
+  public moduleName: string;
+  protected configs: Map<string, T> = new Map<string, T>();
 
-    constructor(moduleName: string) {
-        this.moduleName = moduleName;
-    }
+  constructor(moduleName: string) {
+    this.moduleName = moduleName;
+  }
 
-    /**
-     * Get the current configuration for a guild.
-     */
-    public abstract getConfig(guildId: string): T;
+  // returns the synchronous cached or default guild configuration
+  public abstract getConfig(guildId: string): T;
 
-    /**
-     * Update the configuration for a guild.
-     */
-    public abstract updateConfig(guildId: string, newConfig: Partial<T>): Promise<boolean>;
+  // asynchronously hydrates guild configuration from redis or backing storage; subclasses override for remote lookup
+  public async getConfigAsync(guildId: string): Promise<T> {
+    return Promise.resolve(this.getConfig(guildId));
+  }
 
-    /**
-     * Sync configurations from the database.
-     * Called periodically by the AntiRaidManager.
-     */
-    public abstract syncConfigs(): Promise<void>;
+  // merges and persists partial configuration updates for a guild
+  public abstract updateConfig(guildId: string, newConfig: Partial<T>): Promise<boolean>;
 
-    /**
-     * Get the status of the module for a guild.
-     */
-    public getStatus(guildId: string): ModuleStatus {
-        const config = this.getConfig(guildId);
-        return {
-            moduleName: this.moduleName,
-            enabled: config.enabled,
-            config
-        };
-    }
+  // synchronizes configurations from backing storage; called periodically by AntiRaidManager
+  public abstract syncConfigs(): Promise<void>;
 
-    /**
-     * Set a configuration directly into the cache. 
-     * Usually called by the AntiRaidManager when syncing from DB.
-     */
-    public setCache(guildId: string, config: T): void {
-        this.configs.set(guildId, config);
-    }
-    
-    /**
-     * Delete a configuration from the cache (e.g. when bot leaves a guild).
-     */
-    public clearCache(guildId: string): void {
-        this.configs.delete(guildId);
-    }
+  // returns normalized module status for commands and interactive panels
+  public getStatus(guildId: string): ModuleStatus {
+    const config = this.getConfig(guildId);
+    return {
+      moduleName: this.moduleName,
+      enabled: config.enabled,
+      config,
+    };
+  }
 
-    /**
-     * Enable or disable the module for testing/emergencies.
-     */
-    public async toggleModule(guildId: string, enabled: boolean): Promise<boolean> {
-        return this.updateConfig(guildId, { enabled } as Partial<T>);
-    }
+  // writes a configuration directly into the l1 memory cache
+  public setCache(guildId: string, config: T): void {
+    this.configs.set(guildId, config);
+  }
+
+  // removes a guild configuration from the l1 memory cache
+  public clearCache(guildId: string): void {
+    this.configs.delete(guildId);
+  }
+
+  // enables or disables the module for a guild
+  public async toggleModule(guildId: string, enabled: boolean): Promise<boolean> {
+    return this.updateConfig(guildId, { enabled } as Partial<T>);
+  }
+
+  // disables the module for a guild during guild leave or emergency shutdown
+  public async disable(guildId: string): Promise<boolean> {
+    return this.toggleModule(guildId, false);
+  }
 }

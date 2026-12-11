@@ -1,51 +1,81 @@
-/**
- * AntiNuke Default Configuration
- */
+// default configuration for antinuke protection including sticker deletion thresholds
+export interface AntiNukeSettings {
+  enabled: boolean;
+  botChannelDelete: number;
+  botChannelCreate: number;
+  botRoleDelete: number;
+  botEmojiDelete: number;
+  botStickerDelete: number;
+  botWebhookCreate: number;
+  botWebhookUpdate: number;
+  channelDelete: number;
+  channelCreate: number;
+  emojiDelete: number;
+  stickerDelete: number;
+  roleDelete: number;
+  webhookCreate: number;
+  webhookUpdate: number;
+  botAction: string;
+  userAction: string;
+  timeoutMinutes: number;
+  trustedUsers: string[];
+  trustedRoles: string[];
+  whitelistedUsers: string[];
+  whitelistedBots: string[];
+  tryRestore: boolean;
+  notifyOwner: boolean;
+  logChannel: string | null;
+  logChannelId?: string | null;
+  timeWindow?: number;
+  [key: string]: unknown;
+}
 
-const defaultConfig = {
+const defaultConfig: AntiNukeSettings = {
   enabled: true,
-  // BOT thresholds - super strict (bots are FAST)
+  // bot thresholds (strict because bots execute rapidly)
   botChannelDelete: 2,
-  // Bots can delete 30 channels/sec
   botChannelCreate: 3,
-  // Bots spam-create fast
   botRoleDelete: 2,
   botEmojiDelete: 2,
+  botStickerDelete: 2,
   botWebhookCreate: 2,
-  // Webhook spam is common raid tactic
   botWebhookUpdate: 3,
-  // USER thresholds - more lenient (humans are slow)
+  // user thresholds
   channelDelete: 5,
-  // Users are slower
   channelCreate: 8,
   emojiDelete: 5,
+  stickerDelete: 5,
   roleDelete: 5,
   webhookCreate: 3,
   webhookUpdate: 5,
-  // Punishments
+  // punishments
   botAction: 'strip',
-  // bots get stripped FAST (ban is slower)
   userAction: 'timeout',
-  // timeout, kick, or ban
   timeoutMinutes: 30,
-  // Whitelist / Trusted
+  // whitelist and trusted lists
   trustedUsers: [],
   trustedRoles: [],
-  // Dynamic whitelist managed by buttons
   whitelistedUsers: [],
   whitelistedBots: [],
-  // Features
+  // features
   tryRestore: true,
   notifyOwner: true,
-  logChannel: null
+  logChannel: null,
+  logChannelId: null,
 };
-function getDefaultConfig() {
+
+function getDefaultConfig(): AntiNukeSettings {
   return {
-    ...defaultConfig
+    ...defaultConfig,
+    trustedUsers: [...defaultConfig.trustedUsers],
+    trustedRoles: [...defaultConfig.trustedRoles],
+    whitelistedUsers: [...defaultConfig.whitelistedUsers],
+    whitelistedBots: [...defaultConfig.whitelistedBots],
   };
 }
+
 export { getDefaultConfig, defaultConfig };
 export default {
   getDefaultConfig,
-  defaultConfig
+  defaultConfig,
 };

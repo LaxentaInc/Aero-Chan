@@ -1,320 +1,452 @@
-import { getCollection } from "../../../utils/CloudDB";
-import { EmbedBuilder, PermissionFlagsBits, Guild, GuildMember, User } from "discord.js";
-import logManager from "../logManager";
-import { BaseModule, ModuleConfig } from "../BaseModule";
+import {
+  EmbedBuilder,
+  Guild,
+  GuildMember,
+  PermissionFlagsBits,
+  User,
+} from 'discord.js';
+import type { Collection, Document } from 'mongodb';
+import { getOrHydrate, REDIS_KEYS, REDIS_TTL, writeThrough } from '../../../cache/redisCache';
+import { getCollection } from '../../../utils/CloudDB';
+import { logger } from '../../../utils/logger';
+import { createPlainEmbed } from '../../../utils/plainEmbed';
+import { BaseModule, ModuleConfig } from '../BaseModule';
+import logManager from '../logManager';
 
 export interface AgeVerifyConfig extends ModuleConfig {
-    minAccountAge: number;
-    action: 'kick' | 'ban' | 'timeout' | 'none';
-    timeoutDuration: number;
-    logChannelId: string | null;
-    trustedUsers: string[];
-    trustedRoles: string[];
-    bypassTrusted: boolean;
-    logActions: boolean;
-    debug: boolean;
+  minAccountAge: number;
+  action: 'kick' | 'ban' | 'timeout' | 'none';
+  timeoutDuration: number;
+  logChannelId: string | null;
+  trustedUsers: string[];
+  trustedRoles: string[];
+  bypassTrusted: boolean;
+  logActions: boolean;
+  debug: boolean;
 }
 
+interface AgeVerifyDoc extends Document {
+  guildId: string;
+  config: Partial<AgeVerifyConfig>;
+  lastUpdated?: Date;
+}
+
+interface YoungAccountActionData {
+  takeAction: boolean;
+  reason?: string;
+  reasons?: string[];
+  accountAgeDays: number;
+  action?: string;
+  analysis?: {
+    accountAgeDays: number;
+    minRequired: number;
+    hasAvatar: boolean;
+    isTrusted: boolean;
+  };
+}
+
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+// account age verification module: flags or moderates newly created accounts on guild join
 class AgeVerifyModule extends BaseModule<AgeVerifyConfig> {
-    private collection: any = null;
+  public collection: Collection<AgeVerifyDoc> | null = null;
 
-    constructor() {
-        super('account-age-protection');
-        void this.initMongoDB();
-        console.log(`[${this.moduleName}] Module initialized`);
+  constructor() {
+    super('account-age-protection');
+    if (process.env.AERO_SKIP_AUTOINIT !== '1') {
+      void this.initMongoDB();
     }
+  }
 
-    private async initMongoDB() {
+  public async initMongoDB(): Promise<void> {
+    try {
+      this.collection = await getCollection<AgeVerifyDoc>('account_age_configs', 'antiraid');
+      logger.info(`[${this.moduleName}] connected to MongoDB (shared pool)`);
+      await this.syncConfigs();
+    } catch (error: unknown) {
+      logger.error(`[${this.moduleName}] mongodb connection failed: ${formatError(error)}`);
+    }
+  }
+
+  public async syncConfigs(): Promise<void> {
+    if (this.collection === null) return;
+    try {
+      const defaults = this.getDefaultConfig();
+      const dbConfigs = await this.collection.find({}).toArray();
+      for (const dbConfig of dbConfigs) {
+        const guildId = dbConfig.guildId;
+        const merged = this.validateConfig({ ...defaults, ...dbConfig.config });
+        const cachedConfig = this.configs.get(guildId);
+        if (cachedConfig === undefined || JSON.stringify(cachedConfig) !== JSON.stringify(merged)) {
+          this.setCache(guildId, merged);
+        }
+      }
+    } catch (error: unknown) {
+      logger.error(`[${this.moduleName}] config sync failed: ${formatError(error)}`);
+    }
+  }
+
+  private getDefaultConfig(): AgeVerifyConfig {
+    return {
+      enabled: true,
+      minAccountAge: 7,
+      action: 'none',
+      timeoutDuration: 600,
+      logChannelId: null,
+      trustedUsers: [],
+      trustedRoles: [],
+      bypassTrusted: true,
+      logActions: true,
+      debug: false,
+    };
+  }
+
+  public getConfig(guildId: string): AgeVerifyConfig {
+    const cached = this.configs.get(guildId);
+    const defaults = this.getDefaultConfig();
+    if (cached === undefined) {
+      this.setCache(guildId, defaults);
+      void this.getConfigAsync(guildId).catch((err: unknown) => {
+        logger.warn(
+          `[${this.moduleName}] background config hydration failed for ${guildId}: ${formatError(err)}`,
+        );
+      });
+      return defaults;
+    }
+    return { ...defaults, ...cached };
+  }
+
+  public override async getConfigAsync(guildId: string): Promise<AgeVerifyConfig> {
+    const defaults = this.getDefaultConfig();
+    const key = REDIS_KEYS.cfg('ageverify', guildId);
+
+    const resolved = await getOrHydrate<AgeVerifyConfig>(
+      key,
+      REDIS_TTL.CONFIG,
+      async () => {
+        if (this.collection !== null) {
+          try {
+            const doc = await this.collection.findOne({ guildId });
+            if (doc !== null) {
+              return this.validateConfig({ ...defaults, ...doc.config });
+            }
+          } catch (error: unknown) {
+            logger.error(
+              `[${this.moduleName}] mongodb findOne failed for ${guildId}: ${formatError(error)}`,
+            );
+          }
+        }
+        return defaults;
+      },
+      {
+        get: () => this.configs.get(guildId),
+        set: (_k: string, val: AgeVerifyConfig) => {
+          this.setCache(guildId, val);
+        },
+      },
+    );
+
+    const validated = this.validateConfig({ ...defaults, ...(resolved ?? {}) });
+    this.setCache(guildId, validated);
+    return validated;
+  }
+
+  // merges and persists config to l1, redis (aero:cfg:ageverify:{guildId}), and mongodb (account_age_configs)
+  public async updateConfig(
+    guildId: string,
+    newConfig: Partial<AgeVerifyConfig>,
+  ): Promise<boolean> {
+    const current = this.getConfig(guildId);
+    const validated = this.validateConfig({ ...current, ...newConfig });
+    this.setCache(guildId, validated);
+
+    const key = REDIS_KEYS.cfg('ageverify', guildId);
+    return writeThrough<AgeVerifyConfig>(
+      key,
+      REDIS_TTL.CONFIG,
+      validated,
+      async (val) => {
+        if (this.collection === null) {
+          return true;
+        }
         try {
-            this.collection = await getCollection('account_age_configs', 'antiraid');
-            console.log(`[${this.moduleName}] ✅ connected to MongoDB (shared pool)`);
-            await this.syncConfigs();
-        } catch (error: any) {
-            console.error(`[${this.moduleName}] ❌ MongoDB connection failed:`, error.message);
+          await this.collection.updateOne(
+            { guildId },
+            {
+              $set: {
+                guildId,
+                config: val,
+                lastUpdated: new Date(),
+              },
+            },
+            { upsert: true },
+          );
+          return true;
+        } catch (error: unknown) {
+          logger.error(
+            `[${this.moduleName}] failed updating config in mongodb for ${guildId}: ${formatError(error)}`,
+          );
+          return false;
         }
+      },
+    );
+  }
+
+  private validateConfig(config: Partial<AgeVerifyConfig>): AgeVerifyConfig {
+    const defaults = this.getDefaultConfig();
+    const validated: AgeVerifyConfig = {
+      ...defaults,
+      ...config,
+    };
+
+    if (validated.minAccountAge < 1) validated.minAccountAge = 1;
+    if (validated.minAccountAge > 365) validated.minAccountAge = 365;
+
+    const validActions: AgeVerifyConfig['action'][] = ['none', 'kick', 'ban', 'timeout'];
+    if (!validActions.includes(validated.action)) {
+      validated.action = 'none';
     }
 
-    public async syncConfigs(): Promise<void> {
-        if (!this.collection) return;
-        try {
-            const dbConfigs = await this.collection.find({}).toArray();
-            for (const dbConfig of dbConfigs) {
-                const guildId = dbConfig.guildId;
-                const cachedConfig = this.configs.get(guildId);
-                
-                if (!cachedConfig || JSON.stringify(cachedConfig) !== JSON.stringify(dbConfig.config)) {
-                    this.setCache(guildId, dbConfig.config);
-                    console.log(`[${this.moduleName}] 🔄 Config updated for guild ${guildId}`);
-                }
-            }
-        } catch (error: any) {
-            console.error(`[${this.moduleName}] ❌ Config sync failed:`, error.message);
-        }
+    if (validated.timeoutDuration < 60) validated.timeoutDuration = 60;
+    if (validated.timeoutDuration > 2_419_200) validated.timeoutDuration = 2_419_200;
+
+    if (!Array.isArray(validated.trustedUsers)) validated.trustedUsers = [];
+    if (!Array.isArray(validated.trustedRoles)) validated.trustedRoles = [];
+
+    return validated;
+  }
+
+  public async handleMemberJoin(member: GuildMember): Promise<void> {
+    if (member.user.bot) return;
+    const guildId = member.guild.id;
+    const config = this.getConfig(guildId);
+
+    if (!config.enabled) return;
+
+    const accountAgeMs = Date.now() - member.user.createdTimestamp;
+    const shouldTakeAction = this.shouldTakeAction(member, accountAgeMs, config);
+
+    if (shouldTakeAction.takeAction) {
+      await this.handleYoungAccount(member, shouldTakeAction, config);
+    }
+  }
+
+  private shouldTakeAction(
+    member: GuildMember,
+    accountAgeMs: number,
+    config: AgeVerifyConfig,
+  ): YoungAccountActionData {
+    const accountAgeDays = accountAgeMs / (1000 * 60 * 60 * 24);
+    const trusted = this.isTrustedUser(member, member.guild, config);
+
+    if (config.bypassTrusted && trusted) {
+      return {
+        takeAction: false,
+        reason: 'Trusted user bypass',
+        accountAgeDays: Math.round(accountAgeDays),
+      };
     }
 
-    /**
-     * Get configuration for a guild (with defaults)
-     */
-    public getConfig(guildId: string): AgeVerifyConfig {
-        const cached = this.configs.get(guildId);
-
-        // Default configuration
-        const defaults: AgeVerifyConfig = {
-            enabled: true,
-            minAccountAge: 7,
-            action: 'none',
-            timeoutDuration: 600,
-            logChannelId: null,
-            trustedUsers: [],
-            trustedRoles: [],
-            bypassTrusted: true,
-            logActions: true,
-            debug: true
-        };
-
-        return cached ? { ...defaults, ...cached } : defaults;
+    if (accountAgeDays < config.minAccountAge) {
+      return {
+        takeAction: true,
+        reasons: [
+          `Account too young (${String(Math.round(accountAgeDays))}d < ${String(config.minAccountAge)}d)`,
+        ],
+        accountAgeDays: Math.round(accountAgeDays),
+        action: config.action,
+        analysis: {
+          accountAgeDays: Math.round(accountAgeDays),
+          minRequired: config.minAccountAge,
+          hasAvatar: member.user.avatar !== null,
+          isTrusted: trusted,
+        },
+      };
     }
 
-    /**
-     * Update config in cache (Database updating is handled by AntiRaidManager)
-     */
-    public async updateConfig(guildId: string, newConfig: Partial<AgeVerifyConfig>): Promise<boolean> {
-        const current = this.getConfig(guildId);
-        const validated = this.validateConfig({ ...current, ...newConfig });
-        this.setCache(guildId, validated);
-        console.log(`[${this.moduleName}] ✅ Config updated in cache for guild ${guildId}`);
-        // Note: The master AntiRaidManager is responsible for pushing this to MongoDB if called via API.
-        return true;
-    }
+    return {
+      takeAction: false,
+      reason: 'Account age acceptable',
+      accountAgeDays: Math.round(accountAgeDays),
+    };
+  }
 
-    /**
-     * Validate configuration values
-     */
-    private validateConfig(config: any): AgeVerifyConfig {
-        const validated = { ...config } as AgeVerifyConfig;
+  private async handleYoungAccount(
+    member: GuildMember,
+    actionData: YoungAccountActionData,
+    config: AgeVerifyConfig,
+  ): Promise<void> {
+    const guild = member.guild;
+    const user = member.user;
 
-        if (validated.minAccountAge < 1) validated.minAccountAge = 1;
-        if (validated.minAccountAge > 365) validated.minAccountAge = 365;
+    try {
+      let actionTaken = false;
+      let actionResult = 'No action taken';
 
-        const validActions = ['none', 'kick', 'ban', 'timeout'];
-        if (!validActions.includes(validated.action)) {
-            validated.action = 'none';
-        }
-
-        if (validated.timeoutDuration < 60) validated.timeoutDuration = 60;
-        if (validated.timeoutDuration > 2419200) validated.timeoutDuration = 2419200; // 28 days max
-
-        if (!Array.isArray(validated.trustedUsers)) validated.trustedUsers = [];
-        if (!Array.isArray(validated.trustedRoles)) validated.trustedRoles = [];
-        
-        return validated;
-    }
-
-    /**
-     * Handle new member join
-     */
-    public async handleMemberJoin(member: GuildMember) {
-        if (member.user.bot) return;
-        const guildId = member.guild.id;
-        const config = this.getConfig(guildId);
-
-        if (!config.enabled) {
-            if (config.debug) console.log(`[${this.moduleName}] Skipping - module disabled for guild ${guildId}`);
-            return;
-        }
-
-        const userData = {
-            userId: member.user.id,
-            username: member.user.username,
-            userTag: member.user.tag,
-            accountCreatedAt: member.user.createdTimestamp,
-            accountAge: Date.now() - member.user.createdTimestamp,
-            joinedAt: member.joinedTimestamp || Date.now(),
-            hasAvatar: member.user.avatar !== null,
-            guildId: guildId,
-            guildName: member.guild.name
-        };
-
-        const shouldTakeAction = await this.shouldTakeAction(member, userData, config);
-        
-        if (shouldTakeAction.takeAction) {
-            await this.handleYoungAccount(member, shouldTakeAction, config);
-        } else {
-            if (config.debug) {
-                console.log(`[${this.moduleName}] ✅ User ${member.user.username} passed age check or is trusted`);
-            }
-        }
-    }
-
-    /**
-     * Determine if action should be taken against the user
-     */
-    private async shouldTakeAction(member: GuildMember, userData: any, config: AgeVerifyConfig) {
-        const accountAgeDays = userData.accountAge / (1000 * 60 * 60 * 24);
-        const reasons: string[] = [];
-
-        if (config.bypassTrusted && this.isTrustedUser(member.user, member.guild, config)) {
-            return {
-                takeAction: false,
-                reason: 'Trusted user bypass',
-                accountAgeDays: Math.round(accountAgeDays)
-            };
-        }
-
-        if (accountAgeDays < config.minAccountAge) {
-            reasons.push(`Account too young (${Math.round(accountAgeDays)}d < ${config.minAccountAge}d)`);
-            return {
-                takeAction: true,
-                reasons,
-                accountAgeDays: Math.round(accountAgeDays),
-                action: config.action,
-                analysis: {
-                    accountAgeDays: Math.round(accountAgeDays),
-                    minRequired: config.minAccountAge,
-                    hasAvatar: userData.hasAvatar,
-                    isTrusted: this.isTrustedUser(member.user, member.guild, config)
-                }
-            };
-        }
-        
-        return {
-            takeAction: false,
-            reason: 'Account age acceptable',
-            accountAgeDays: Math.round(accountAgeDays)
-        };
-    }
-
-    /**
-     * Handle young account detection
-     */
-    private async handleYoungAccount(member: GuildMember, actionData: any, config: AgeVerifyConfig) {
-        const guild = member.guild;
-        const user = member.user;
-        try {
-            let actionTaken = false;
-            let actionResult = 'No action taken';
-
-            if (config.action !== 'none') {
-                switch (config.action) {
-                    case 'kick':
-                        await member.kick(`Account too young (${actionData.accountAgeDays}d < ${config.minAccountAge}d)`);
-                        actionTaken = true;
-                        actionResult = 'User kicked';
-                        break;
-                    case 'ban':
-                        await member.ban({
-                            reason: `Account too young (${actionData.accountAgeDays}d < ${config.minAccountAge}d)`,
-                            deleteMessageSeconds: 0
-                        });
-                        actionTaken = true;
-                        actionResult = 'User banned';
-                        break;
-                    case 'timeout':
-                        await member.timeout(config.timeoutDuration * 1000, `Account too young (${actionData.accountAgeDays}d < ${config.minAccountAge}d)`);
-                        actionTaken = true;
-                        actionResult = `User timed out for ${config.timeoutDuration}s`;
-                        break;
-                    default:
-                        actionResult = 'Unknown action - no action taken';
-                }
-            }
-
-            const actionColors: Record<string, number> = {
-                'none': 0xF1C40F,
-                'kick': 0xE74C3C,
-                'ban': 0x8B0000,
-                'timeout': 0xFF8800
-            };
-            
-            const alertEmbed = new EmbedBuilder()
-                .setColor(actionColors[config.action] || 0xF1C40F)
-                .setTitle(`<:warning:1422451081224392816> Young Account Detected`)
-                .setThumbnail(user.displayAvatarURL({ forceStatic: false, size: 256 }))
-                .setDescription(`**${user.username}** joined with a suspiciously young account.`)
-                .addFields(
-                    { name: '<:timeout:1422451090259181568> User', value: `${user} (\`${user.id}\`)`, inline: true },
-                    { name: '📅 Account Age', value: `**${actionData.accountAgeDays}** days (min: ${config.minAccountAge})`, inline: true },
-                    { name: '📆 Created', value: `<t:${Math.floor(user.createdTimestamp / 1000)}:R>`, inline: true },
-                    { name: '⚡ Action Taken', value: actionResult, inline: true },
-                    { name: '🖼️ Avatar', value: actionData.analysis?.hasAvatar ? 'Yes' : 'No', inline: true },
-                    ...(config.action === 'timeout' ? [{ name: '⏰ Timeout Duration', value: `${config.timeoutDuration}s`, inline: true }] : [])
-                )
-                .setFooter({ text: 'Account Age Verification | /dashboard to configure' })
-                .setTimestamp();
-
-            if (actionData.reasons?.length > 0) {
-                alertEmbed.addFields({ name: '⚠️ Reason', value: actionData.reasons.join('\n'), inline: false });
-            }
-
-            await logManager.log(guild, actionTaken ? 'ACCOUNT_ACTION' : 'YOUNG_ACCOUNT', {
-                target: user,
-                description: `Young account detected: **${user.username}** (${actionData.accountAgeDays}d old)`,
-                fields: [
-                    { name: '📅 Account Age', value: `${actionData.accountAgeDays} days (min: ${config.minAccountAge})`, inline: true },
-                    { name: '📆 Created', value: `<t:${Math.floor(user.createdTimestamp / 1000)}:R>`, inline: true },
-                    { name: '⚡ Action', value: actionResult, inline: false }
-                ]
+      if (config.action !== 'none') {
+        switch (config.action) {
+          case 'kick':
+            await member.kick(
+              `Account too young (${String(actionData.accountAgeDays)}d < ${String(config.minAccountAge)}d)`,
+            );
+            actionTaken = true;
+            actionResult = 'User kicked';
+            break;
+          case 'ban':
+            await member.ban({
+              reason: `Account too young (${String(actionData.accountAgeDays)}d < ${String(config.minAccountAge)}d)`,
+              deleteMessageSeconds: 0,
             });
-
-            await this.notifyAdmins(guild, alertEmbed);
-            await this.notifyOwner(guild, user, actionData, config, actionResult, alertEmbed);
-            
-        } catch (error: any) {
-            console.error(`[${this.moduleName}] error handling young account:`, error.message);
+            actionTaken = true;
+            actionResult = 'User banned';
+            break;
+          case 'timeout':
+            await member.timeout(
+              config.timeoutDuration * 1000,
+              `Account too young (${String(actionData.accountAgeDays)}d < ${String(config.minAccountAge)}d)`,
+            );
+            actionTaken = true;
+            actionResult = `User timed out for ${String(config.timeoutDuration)}s`;
+            break;
         }
+      }
+
+      const fields = [
+        { name: 'User', value: `${user.username} (\`${user.id}\`)`, inline: true },
+        {
+          name: 'Account Age',
+          value: `**${String(actionData.accountAgeDays)}** days (min: ${String(config.minAccountAge)})`,
+          inline: true,
+        },
+        {
+          name: 'Created',
+          value: `<t:${String(Math.floor(user.createdTimestamp / 1000))}:R>`,
+          inline: true,
+        },
+        { name: 'Action Taken', value: actionResult, inline: true },
+        { name: 'Avatar', value: actionData.analysis?.hasAvatar === true ? 'Yes' : 'No', inline: true },
+      ];
+
+      if (config.action === 'timeout') {
+        fields.push({
+          name: 'Timeout Duration',
+          value: `${String(config.timeoutDuration)}s`,
+          inline: true,
+        });
+      }
+
+      if (actionData.reasons !== undefined && actionData.reasons.length > 0) {
+        fields.push({
+          name: 'Reason',
+          value: actionData.reasons.join('\n'),
+          inline: false,
+        });
+      }
+
+      const alertEmbed = createPlainEmbed({
+        title: 'Young Account Detected',
+        description: `**${user.username}** joined with a newly created account. Configure via \`/antiraid panel\` (info: https://colorwall.xyz).`,
+        fields,
+        footer: 'Account Age Verification | Use /antiraid panel',
+        timestamp: true,
+      }).setThumbnail(user.displayAvatarURL({ forceStatic: false, size: 256 }));
+
+      await logManager.log(guild, actionTaken ? 'ACCOUNT_ACTION' : 'YOUNG_ACCOUNT', {
+        target: user,
+        description: `Young account detected: **${user.username}** (${String(actionData.accountAgeDays)}d old)`,
+        fields: [
+          {
+            name: 'Account Age',
+            value: `${String(actionData.accountAgeDays)} days (min: ${String(config.minAccountAge)})`,
+            inline: true,
+          },
+          {
+            name: 'Created',
+            value: `<t:${String(Math.floor(user.createdTimestamp / 1000))}:R>`,
+            inline: true,
+          },
+          { name: 'Action', value: actionResult, inline: false },
+        ],
+      });
+
+      await this.notifyAdmins(guild, alertEmbed);
+      await this.notifyOwner(guild, alertEmbed);
+    } catch (error: unknown) {
+      logger.error(
+        `[${this.moduleName}] error handling young account in ${guild.id}: ${formatError(error)}`,
+      );
     }
+  }
 
-    /**
-     * Check if user is trusted (owner or in trusted list)
-     */
-    private isTrustedUser(user: User, guild: Guild, config: AgeVerifyConfig) {
-        if (user.id === guild.ownerId) return true;
-        if (config.trustedUsers.includes(user.id)) return true;
+  // checks passed member's roles.cache directly so uncached guild.members.cache entries never bypass trusted roles
+  public isTrustedUser(
+    memberOrUser: GuildMember | User,
+    guild: Guild,
+    config: AgeVerifyConfig,
+  ): boolean {
+    const userId = memberOrUser.id;
+    if (userId === guild.ownerId) return true;
+    if (config.trustedUsers.includes(userId)) return true;
 
-        const member = guild.members.cache.get(user.id);
-        if (member && config.trustedRoles.some((roleId) => member.roles.cache.has(roleId))) {
-            return true;
-        }
-        return false;
+    const member =
+      'roles' in memberOrUser ? memberOrUser : guild.members.cache.get(userId);
+    if (
+      member !== undefined &&
+      config.trustedRoles.some((roleId) => member.roles.cache.has(roleId))
+    ) {
+      return true;
     }
+    return false;
+  }
 
-    /**
-     * notify server admins about the young account in the log channel
-     */
-    private async notifyAdmins(guild: Guild, alertEmbed: EmbedBuilder) {
-        try {
-            const alertChannel = await logManager.getAlertChannel(guild);
-            if (!alertChannel) return;
+  private async notifyAdmins(guild: Guild, alertEmbed: EmbedBuilder): Promise<void> {
+    try {
+      const alertChannel = await logManager.getAlertChannel(guild);
+      if (alertChannel === null) return;
 
-            const adminMentions: string[] = [];
-            try {
-                const members = guild.members.cache.filter((m) => !m.user.bot && m.permissions.has(PermissionFlagsBits.Administrator) && m.id !== guild.ownerId);
-                members.forEach((m) => adminMentions.push(`<@${m.id}>`));
-            } catch (e: any) {}
-            
-            const pingText = adminMentions.length > 0 ? `**Server admins:** ${adminMentions.slice(0, 5).join(', ')}` : null;
-            await alertChannel.send({ content: pingText || undefined, embeds: [alertEmbed] });
-        } catch (error: any) {
-            console.error(`[${this.moduleName}] failed to notify admins:`, error.message);
-        }
+      const adminMentions: string[] = [];
+      try {
+        const members = guild.members.cache.filter(
+          (m) =>
+            !m.user.bot &&
+            m.permissions.has(PermissionFlagsBits.Administrator) &&
+            m.id !== guild.ownerId,
+        );
+        members.forEach((m) => adminMentions.push(`<@${m.id}>`));
+      } catch (err: unknown) {
+        logger.warn(`[${this.moduleName}] failed gathering admin mentions: ${formatError(err)}`);
+      }
+
+      const pingText =
+        adminMentions.length > 0
+          ? `**Server admins:** ${adminMentions.slice(0, 5).join(', ')}`
+          : undefined;
+      await alertChannel.send({ content: pingText, embeds: [alertEmbed] });
+    } catch (error: unknown) {
+      logger.error(`[${this.moduleName}] failed to notify admins: ${formatError(error)}`);
     }
+  }
 
-    /**
-     * notify server owner via dm
-     */
-    private async notifyOwner(guild: Guild, user: User, actionData: any, config: AgeVerifyConfig, actionResult: string, alertEmbed: EmbedBuilder) {
-        try {
-            const owner = await guild.fetchOwner();
-            if (!owner) return;
+  private async notifyOwner(guild: Guild, alertEmbed: EmbedBuilder): Promise<void> {
+    try {
+      const owner = await guild.fetchOwner();
+      const dmEmbed = new EmbedBuilder(alertEmbed.data)
+        .setTitle(`Young Account Alert - ${guild.name}`)
+        .setDescription(
+          `A young account was detected in **${guild.name}**. Use \`/antiraid panel\` inside Discord to configure.`,
+        )
+        .setFooter({ text: 'Account Age Verification | /antiraid panel' });
 
-            const dmEmbed = new EmbedBuilder(alertEmbed.data)
-                .setTitle(`<:warning:1422451081224392816> Young Account Alert — ${guild.name}`)
-                .setDescription(`A young account was detected in **${guild.name}**.`)
-                .setFooter({ text: 'Account Age Verification | Configure via /dashboard' });
-                
-            await owner.send({ embeds: [dmEmbed] }).catch(() => {});
-        } catch (error: any) {}
+      await owner.send({ embeds: [dmEmbed] }).catch((err: unknown) => {
+        logger.warn(`[${this.moduleName}] could not dm owner of ${guild.id}: ${formatError(err)}`);
+      });
+    } catch (error: unknown) {
+      logger.warn(`[${this.moduleName}] notifyOwner failed for ${guild.id}: ${formatError(error)}`);
     }
+  }
 }
 
 export default new AgeVerifyModule();
+export { AgeVerifyModule };

@@ -1,375 +1,427 @@
-import { getDefaultConfig } from "./config";
-import { initMongoDB, syncConfigs, updateConfig } from "./database";
-import { findExecutor, isTrusted, getThreshold, canPunish } from "./detection";
-import { trackDeletion, trackAction, getActionCount, clearDeletions, trackRoleDeletion } from "./tracking";
-import { stripDangerousRoles, executePunishment } from "./punishment";
-import { batchRestoreChannels, backupGuild, backupAllGuilds } from "./restoration";
-import { notifyOwner, logToChannel } from "./notification";
-import { registerStoredButtons } from "./buttons";
-import logManager from "../logManager";
-import NodeCache from "node-cache";
-import { ExtendedClient } from "../../../types/client";
-import { ActionType, GuildId, UserId } from "../../../types/antiraid";
-import { Guild, GuildMember, User, Channel, Role, Emoji, Webhook } from "discord.js";
-/**
- * AntiNuke Module - Main Orchestrator
- * 
- * FIXED ARCHITECTURE:
- * 1. ALWAYS TRACK FIRST - Never skip tracking, even if responding
- * 2. GUILD-LEVEL LOCK - Prevents duplicate punishment, NOT duplicate tracking
- * 3. BATCH PROCESSING - Wait for raid to finish, then restore all
- */
+import {
+  Channel,
+  Emoji,
+  Guild,
+  Role,
+  Sticker,
+  User,
+  Webhook,
+} from 'discord.js';
+import type { Collection } from 'mongodb';
+import NodeCache from 'node-cache';
+import { ActionType, GuildId, UserId } from '../../../types/antiraid';
+import { ExtendedClient } from '../../../types/client';
+import { logger } from '../../../utils/logger';
+import logManager from '../logManager';
+import { registerStoredButtons } from './buttons';
+import { AntiNukeSettings, getDefaultConfig } from './config';
+import {
+  AntiNukeConfigDoc,
+  getConfigAsync as fetchConfigAsync,
+  initMongoDB,
+  syncConfigs as syncDbConfigs,
+  updateConfig as updateDbConfig,
+} from './database';
+import { findExecutor, getThreshold, isTrusted } from './detection';
+import { logToChannel, notifyOwner } from './notification';
+import { executePunishment, stripDangerousRoles } from './punishment';
+import {
+  backupAllGuilds,
+  backupGuild,
+  batchRestoreChannels,
+  DeletedChannelRecord,
+  DeletedRoleRecord,
+} from './restoration';
+import type { GuildBackupSnapshot } from './storage';
+import {
+  getActionCount,
+  trackAction,
+  trackDeletion,
+  trackRoleDeletion,
+} from './tracking';
 
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+// antinuke orchestrator: tracks destructive events first, locks guild punishment, strips and punishes, then batch restores
 class AntiNuke {
-  client: ExtendedClient | null;
-  db: any;
-  collection: any;
-  configs: NodeCache;
-  recentActions: NodeCache;
-  deletedChannels: Map<GuildId, any[]>;
-  deletedRoles: Map<GuildId, any[]>;
-  guildUnderAttack: Set<GuildId>;
-  auditLogRequests: Map<GuildId, any>;
-  executorCache: NodeCache;
-  backups: Map<GuildId, { channels: any[], roles: any[] }>;
-  restoreTimers: Map<string, NodeJS.Timeout>;
-  notifiedAttacks: NodeCache;
-  stats: Record<string, number>;
+  public moduleName = 'AntiNuke';
+  public client: ExtendedClient | null;
+  public db: unknown = null;
+  public collection: Collection<AntiNukeConfigDoc> | null = null;
+  public configs: NodeCache;
+  public recentActions: NodeCache;
+  public deletedChannels: Map<GuildId, DeletedChannelRecord[]>;
+  public deletedRoles: Map<GuildId, DeletedRoleRecord[]>;
+  public guildUnderAttack: Set<GuildId>;
+  public auditLogRequests: Map<GuildId, Promise<User | null>>;
+  public executorCache: NodeCache;
+  public backups: Map<GuildId, GuildBackupSnapshot>;
+  public restoreTimers: Map<string, NodeJS.Timeout>;
+  public notifiedAttacks: NodeCache;
+  public stats: Record<string, number>;
+  private cleanupTimer: NodeJS.Timeout | null = null;
+  private backupTimeout: NodeJS.Timeout | null = null;
+  private backupInterval: NodeJS.Timeout | null = null;
+
   constructor(client: ExtendedClient | null = null) {
     this.client = client;
-    this.db = null;
-    this.collection = null;
     this.configs = new NodeCache({ stdTTL: 1800, checkperiod: 300 });
-
-    // Track recent actions: guildId-userId -> [{ type, timestamp }]
     this.recentActions = new NodeCache({ stdTTL: 300, checkperiod: 60 });
-
-    // Track deleted channels for batch restoration: guildId -> [channel data]
     this.deletedChannels = new Map();
-
-    // Track deleted roles for batch restoration: guildId -> [role data]
     this.deletedRoles = new Map();
-
-    // FIXED: Guild-level lock (NOT per-user debounce)
-    // This prevents duplicate punishment, but ALLOWS tracking to continue
     this.guildUnderAttack = new Set();
-
-    // Performance: Coalesce audit log requests
     this.auditLogRequests = new Map();
-
-    // Performance: Cache recent executors
     this.executorCache = new NodeCache({ stdTTL: 60, checkperiod: 15 });
-
-    // Simple backups: guildId -> { channels: [], roles: [] }
     this.backups = new Map();
-
-    // Restore timers: guildId -> setTimeout ID
     this.restoreTimers = new Map();
-
-    // FIXED: Track notified attacks to prevent owner DM spam
-    // guildId-executorId -> timestamp of last notification
     this.notifiedAttacks = new NodeCache({ stdTTL: 300, checkperiod: 60 });
-
-    // Stats
     this.stats = {
       bans: 0,
       punishments: 0,
-      restorations: 0
+      restorations: 0,
     };
-    this.init();
-  }
-  async init() {
-    const {
-      collection
-    } = await initMongoDB();
-    this.collection = collection;
-    if (collection) {
-      await syncConfigs(collection, this.configs);
+
+    if (process.env.AERO_SKIP_AUTOINIT !== '1') {
+      void this.init();
     }
-    this.startCleanupTimer();
-    this.startBackupTimer();
-
-    // Buttons are registered in setClient
   }
 
-  // ========================================
-  // CONFIG MANAGEMENT
-  // ========================================
+  public async init(): Promise<void> {
+    try {
+      const { collection } = await initMongoDB();
+      this.collection = collection;
+      if (collection !== null) {
+        await syncDbConfigs(collection, this.configs);
+      }
+      this.startCleanupTimer();
+      this.startBackupTimer();
+    } catch (error: unknown) {
+      logger.error(`[AntiNuke] init failed cleanly: ${formatError(error)}`);
+    }
+  }
 
-  getConfig(guildId: GuildId) {
-    let cached = this.configs.get(guildId) as any;
+  // synchronous config getter backed by l1 cache with lazy background redis/mongo hydration
+  public getConfig(guildId: GuildId): AntiNukeSettings {
+    const cached = this.configs.get<Partial<AntiNukeSettings>>(guildId);
     const defaults = getDefaultConfig();
 
-    if (!cached) {
-      cached = defaults;
-      this.configs.set(guildId, cached);
-      
-      if (this.collection) {
-        this.collection.findOne({ guildId }).then((doc: any) => {
-          if (doc && doc.config) {
-             this.configs.set(guildId, { ...defaults, ...doc.config });
-          }
-        }).catch(() => {});
-      }
+    if (cached === undefined) {
+      this.configs.set(guildId, defaults);
+      void this.getConfigAsync(guildId).catch((err: unknown) => {
+        logger.warn(`[AntiNuke] background config hydration failed for ${guildId}: ${formatError(err)}`);
+      });
+      return defaults;
     }
 
     return { ...defaults, ...cached };
   }
-  async updateConfig(guildId: GuildId, newConfig: any) {
-    return await updateConfig(this.collection, this.configs, guildId, newConfig);
+
+  // async config getter hydrating l1 -> redis -> mongodb -> local json -> defaults
+  public async getConfigAsync(guildId: GuildId): Promise<AntiNukeSettings> {
+    return fetchConfigAsync(this.collection, this.configs, guildId);
   }
 
-  // ========================================
-  // EVENT HANDLERS
-  // ========================================
+  public async updateConfig(
+    guildId: GuildId,
+    newConfig: Partial<AntiNukeSettings>,
+  ): Promise<boolean> {
+    return updateDbConfig(this.collection, this.configs, guildId, newConfig);
+  }
 
-  handleChannelDelete(channel: Channel & { guild: Guild }) {
-    if (!channel.guild) return;
+  public async toggleModule(guildId: GuildId, enabled: boolean): Promise<boolean> {
+    return this.updateConfig(guildId, { enabled });
+  }
+
+  public async disable(guildId: GuildId): Promise<boolean> {
+    return this.toggleModule(guildId, false);
+  }
+
+  public async syncConfigs(): Promise<void> {
+    await syncDbConfigs(this.collection, this.configs);
+  }
+
+  public handleChannelDelete(channel: Channel & { guild?: Guild }): void {
+    if (channel.guild === undefined) return;
     void this.processEvent(channel.guild, 'CHANNEL_DELETE', channel);
   }
-  handleChannelCreate(channel: Channel & { guild: Guild }) {
-    if (!channel.guild) return;
+
+  public handleChannelCreate(channel: Channel & { guild?: Guild }): void {
+    if (channel.guild === undefined) return;
     void this.processEvent(channel.guild, 'CHANNEL_CREATE', channel);
     this.scheduleBackup(channel.guild);
   }
-  handleChannelUpdate(oldCh: Channel, newCh: Channel & { guild: Guild }) {
-    if (!newCh.guild) return;
+
+  public handleChannelUpdate(_oldCh: Channel, newCh: Channel & { guild?: Guild }): void {
+    if (newCh.guild === undefined) return;
     this.scheduleBackup(newCh.guild);
   }
-  handleRoleDelete(role: Role) {
+
+  public handleRoleDelete(role: Role): void {
     void this.processEvent(role.guild, 'ROLE_DELETE', role);
   }
-  handleEmojiDelete(emoji: Emoji & { guild: Guild }) {
+
+  public handleEmojiDelete(emoji: Emoji & { guild?: Guild }): void {
+    if (emoji.guild === undefined) return;
     void this.processEvent(emoji.guild, 'EMOJI_DELETE', emoji);
   }
-  handleWebhookCreate(webhook: Webhook & { guild?: Guild }) {
-    if (!webhook.guild) return;
+
+  public handleStickerDelete(sticker: Sticker & { guild?: Guild | null }): void {
+    if (sticker.guild === undefined || sticker.guild === null) return;
+    void this.processEvent(sticker.guild, 'STICKER_DELETE', sticker);
+  }
+
+  public handleWebhookCreate(webhook: Webhook & { guild?: Guild }): void {
+    if (webhook.guild === undefined) return;
     void this.processEvent(webhook.guild, 'WEBHOOK_CREATE', webhook);
   }
-  handleWebhookUpdate(webhookOrChannel: (Webhook | Channel) & { guild?: Guild }) {
+
+  public handleWebhookUpdate(webhookOrChannel: (Webhook | Channel) & { guild?: Guild }): void {
     const guild = webhookOrChannel.guild;
-    if (!guild) return;
-    // FIXED: Only process once, not twice
+    if (guild === undefined) return;
     void this.processEvent(guild, 'WEBHOOK_UPDATE', webhookOrChannel);
   }
 
-  // ========================================
-  // MAIN EVENT PROCESSING (FIXED FLOW)
-  // ========================================
-
-  async processEvent(guild: Guild, eventType: ActionType, target: any) {
+  public async processEvent(
+    guild: Guild,
+    eventType: ActionType,
+    target: { id?: string | null; name?: string | null; user?: { id?: string | null } | null },
+  ): Promise<void> {
     const config = this.getConfig(guild.id);
     if (!config.enabled) return;
 
-    // =============================================
-    // STEP 1: ALWAYS TRACK DELETION QUEUE (NEVER SKIP!)
-    // This saves data for batch restoration
-    // =============================================
     if (eventType === 'CHANNEL_DELETE') {
-      trackDeletion(this.deletedChannels, guild.id, target);
+      trackDeletion(this.deletedChannels, guild.id, {
+        id: target.id ?? undefined,
+        name: target.name ?? undefined,
+      });
     } else if (eventType === 'ROLE_DELETE') {
-      trackRoleDeletion(this.deletedRoles, guild.id, target);
+      trackRoleDeletion(this.deletedRoles, guild.id, {
+        id: target.id ?? undefined,
+        name: target.name ?? undefined,
+      });
     }
 
-    // =============================================
-    // STEP 2: FIND EXECUTOR (Before lock check!)
-    // We need to know WHO did this to count their actions
-    // =============================================
-    let executor = await findExecutor(guild, eventType, target, this);
+    let executor = await findExecutor(
+      guild,
+      eventType,
+      { id: target.id ?? undefined, user: target.user ? { id: target.user.id ?? undefined } : undefined },
+      this,
+    );
+    const deletedCount =
+      (this.deletedChannels.get(guild.id)?.length ?? 0) +
+      (this.deletedRoles.get(guild.id)?.length ?? 0);
 
-    // Retry on audit log lag during mass deletions
-    const deletedCount = ((this.deletedChannels.get(guild.id) as any)?.length || 0) + ((this.deletedRoles.get(guild.id) as any)?.length || 0);
-    if (!executor && deletedCount > 1) {
-      await new Promise((r: any) => setTimeout(r, 1500));
-      executor = await findExecutor(guild, eventType, target, this);
+    if (executor === null && deletedCount > 1) {
+      await new Promise<void>((resolve) => setTimeout(resolve, 1500));
+      executor = await findExecutor(
+        guild,
+        eventType,
+        { id: target.id ?? undefined, user: target.user ? { id: target.user.id ?? undefined } : undefined },
+        this,
+      );
     }
-    if (!executor) return;
+    if (executor === null) return;
 
-    // =============================================
-    // STEP 2.5: LOG ALL EVENTS TO CENTRALIZED LOG CHANNEL
-    // This logs EVERY event before any skips/checks
-    // =============================================
-    logManager.log(guild, eventType, {
-      target,
+    await logManager.log(guild, eventType, {
+      target: {
+        id: target.id ?? undefined,
+        name: target.name ?? undefined,
+        user: target.user ? { id: target.user.id ?? undefined } : undefined,
+      },
       executor,
-      fields: [{
-        name: '📊 Event Type',
-        value: eventType.replace('_', ' '),
-        inline: true
-      }, {
-        name: '🎯 Target',
-        value: target.name || target.id || 'Unknown',
-        inline: true
-      }]
+      fields: [
+        {
+          name: 'Event Type',
+          value: eventType.replace(/_/g, ' '),
+          inline: true,
+        },
+        {
+          name: 'Target',
+          value: target.name ?? target.id ?? 'Unknown',
+          inline: true,
+        },
+      ],
     });
 
-    // If user/bot is dynamically whitelisted, skip punishment but send a compact notice
-    const isWhitelistedExecutor = executor.bot ? config.whitelistedBots?.includes(executor.id) : config.whitelistedUsers?.includes(executor.id);
+    const isWhitelistedExecutor = executor.bot
+      ? config.whitelistedBots.includes(executor.id)
+      : config.whitelistedUsers.includes(executor.id);
+
     if (isWhitelistedExecutor) {
       trackAction(this.recentActions, guild.id, executor.id, eventType);
       const totalCount = getActionCount(this.recentActions, guild.id, executor.id);
       try {
-        notifyOwner(guild, executor, executor.bot ? 'bot' : 'user', config, totalCount, eventType as ActionType, {
-          whitelisted: true
-        });
-        logToChannel(guild, executor, executor.bot ? 'bot' : 'user', config, totalCount, eventType as ActionType, {
-          whitelisted: true
-        });
-      } catch (e: any) {
-        console.error('[AntiNuke] Failed to send whitelisted notice:', e);
+        await notifyOwner(
+          guild,
+          executor,
+          executor.bot ? 'bot' : 'user',
+          config,
+          totalCount,
+          eventType,
+          { whitelisted: true },
+        );
+        await logToChannel(
+          guild,
+          executor,
+          executor.bot ? 'bot' : 'user',
+          config,
+          totalCount,
+          eventType,
+          { whitelisted: true },
+        );
+      } catch (e: unknown) {
+        logger.error(`[AntiNuke] failed to send whitelisted notice: ${formatError(e)}`);
       }
       return;
     }
+
     if (isTrusted(executor, guild, config)) return;
     if (executor.id === this.client?.user?.id) return;
 
-    // =============================================
-    // STEP 3: TRACK ACTION COUNT (Before lock check!)
-    // This ensures ALL deletions are counted, not just first 2
-    // =============================================
     trackAction(this.recentActions, guild.id, executor.id, eventType);
 
-    // =============================================
-    // STEP 4: CHECK GUILD-LEVEL LOCK
-    // If we're already punishing this guild, exit
-    // BUT tracking of both deletion AND action already happened!
-    // =============================================
     if (this.guildUnderAttack.has(guild.id)) {
-      // Already handling - tracking done, exit
       return;
     }
 
-    // =============================================
-    // STEP 5: CHECK THRESHOLD
-    // =============================================
     const count = getActionCount(this.recentActions, guild.id, executor.id);
     const threshold = getThreshold(eventType, config, executor.bot);
-    const thresholdExceeded = count >= threshold;
-    if (thresholdExceeded) {
-      console.log(`[AntiNuke] ⚠️ THRESHOLD: ${executor.username} (${count}/${threshold}) [${executor.bot ? 'BOT' : 'USER'}]`);
 
-      // =============================================
-      // STEP 6: LOCK GUILD (Prevent duplicate punishment)
-      // =============================================
+    if (count >= threshold) {
       this.guildUnderAttack.add(guild.id);
-      setTimeout(() => this.guildUnderAttack.delete(guild.id), 60000);
+      const unlockTimer = setTimeout(() => {
+        this.guildUnderAttack.delete(guild.id);
+      }, 60_000);
+      unlockTimer.unref();
 
-      // =============================================
-      // STEP 7: EMERGENCY RESPONSE
-      // Order matters: STRIP FIRST (fastest), then punish
-      // =============================================
-      const punishType = executor.bot ? 'bot' : 'user';
+      const punishType: 'bot' | 'user' = executor.bot ? 'bot' : 'user';
 
-      // 1. STRIP ROLES IMMEDIATELY
       const stripResult = await stripDangerousRoles(guild, executor);
-      if (stripResult.success && stripResult.strippedCount && stripResult.strippedCount > 0) {
-        this.stats.punishments++;
-        // Log to centralized log channel
-        logManager.log(guild, 'ROLES_STRIPPED', {
+      if (
+        stripResult.success &&
+        stripResult.strippedCount !== undefined &&
+        stripResult.strippedCount > 0
+      ) {
+        this.stats.punishments += 1;
+        await logManager.log(guild, 'ROLES_STRIPPED', {
           target: executor,
-          fields: [{
-            name: '🎭 Roles Removed',
-            value: `${stripResult.strippedCount} dangerous roles`,
-            inline: true
-          }, {
-            name: '📋 Reason',
-            value: 'Exceeded destructive action threshold',
-            inline: true
-          }]
+          fields: [
+            {
+              name: 'Roles Removed',
+              value: `${String(stripResult.strippedCount)} dangerous roles`,
+              inline: true,
+            },
+            {
+              name: 'Reason',
+              value: 'Exceeded destructive action threshold',
+              inline: true,
+            },
+          ],
         });
       }
 
-      // 2. EXECUTE PUNISHMENT (if user and strip succeeded)
-      if (!executor.bot && stripResult.success) {
+      // always punish offending human executors even when they had 0 strippable roles
+      if (!executor.bot) {
         const punishResult = await executePunishment(guild, executor, punishType, config);
-        // Log punishment to centralized log
-        logManager.log(guild, punishType === 'bot' ? 'USER_PUNISHED' : 'USER_PUNISHED', {
+        if (punishResult.success) {
+          this.stats.punishments += 1;
+        }
+        await logManager.log(guild, 'USER_PUNISHED', {
           target: executor,
-          fields: [{
-            name: '⚡ Action',
-            value: config.userAction || 'timeout',
-            inline: true
-          }, {
-            name: '📋 Reason',
-            value: `${count} destructive actions in ${config.timeWindow || 30}s`,
-            inline: true
-          }]
+          fields: [
+            {
+              name: 'Action',
+              value: config.userAction,
+              inline: true,
+            },
+            {
+              name: 'Reason',
+              value: `${String(count)} destructive actions in ${String(config.timeWindow ?? 30)}s`,
+              inline: true,
+            },
+          ],
         });
       }
 
-      // 3. NOTIFY (with spam protection)
       const notifyKey = `${guild.id}-${executor.id}`;
-      const lastNotify = this.notifiedAttacks.get(notifyKey) as any || 0;
-      if (Date.now() - lastNotify > 60000) {
+      const lastNotify = this.notifiedAttacks.get<number>(notifyKey) ?? 0;
+      if (Date.now() - lastNotify > 60_000) {
         this.notifiedAttacks.set(notifyKey, Date.now());
-        // Pass the FULL count from tracking (includes all 21 deletions)
         const totalCount = getActionCount(this.recentActions, guild.id, executor.id);
-        notifyOwner(guild, executor, punishType, config, totalCount, eventType as ActionType);
-        logToChannel(guild, executor, punishType, config, totalCount, eventType as ActionType);
+        await notifyOwner(guild, executor, punishType, config, totalCount, eventType);
+        await logToChannel(guild, executor, punishType, config, totalCount, eventType);
       }
 
-      // 4. SCHEDULE BATCH RESTORE (4s delay to catch all deletions)
       if (config.tryRestore) {
         this.scheduleRestore(guild, 4000);
       }
     }
   }
 
-  // ========================================
-  // RESTORATION
-  // ========================================
-
-  scheduleRestore(guild: Guild, delayMs: number = 4000) {
+  public scheduleRestore(guild: Guild, delayMs = 4000): void {
     const restoreKey = guild.id;
-
-    // Clear existing timer (debounce)
-    if (this.restoreTimers.has(restoreKey)) {
-      clearTimeout(this.restoreTimers.get(restoreKey) as any);
+    const existing = this.restoreTimers.get(restoreKey);
+    if (existing !== undefined) {
+      clearTimeout(existing);
     }
-    const timer = setTimeout(async () => {
-      const result = await batchRestoreChannels(guild, this.deletedChannels, this.deletedRoles, this.backups);
-      this.stats.restorations += result.restored || 0;
-      this.restoreTimers.delete(restoreKey);
+    const timer = setTimeout(() => {
+      void batchRestoreChannels(
+        guild,
+        this.deletedChannels,
+        this.deletedRoles,
+        this.backups,
+      )
+        .then((result) => {
+          this.stats.restorations += result.restored;
+        })
+        .catch((err: unknown) => {
+          logger.error(`[AntiNuke] batch restore failed in ${guild.id}: ${formatError(err)}`);
+        })
+        .finally(() => {
+          this.restoreTimers.delete(restoreKey);
+        });
     }, delayMs);
+    timer.unref();
     this.restoreTimers.set(restoreKey, timer);
   }
 
-  // ========================================
-  // BACKUP MANAGEMENT
-  // ========================================
-
-  scheduleBackup(guild: Guild) {
-    // FIXED: Use separate set for backup debounce (was re-using guildUnderAttack incorrectly)
+  public scheduleBackup(guild: Guild): void {
     const key = `backup-${guild.id}`;
-    if (this.restoreTimers.has(key)) return; // Use restoreTimers for backup debounce
+    if (this.restoreTimers.has(key)) return;
 
-    const timer = setTimeout(async () => {
-      await backupGuild(guild, this.backups);
-      this.restoreTimers.delete(key);
-    }, 10000);
+    const timer = setTimeout(() => {
+      void backupGuild(guild, this.backups)
+        .catch((err: unknown) => {
+          logger.error(`[AntiNuke] scheduled backup failed for ${guild.id}: ${formatError(err)}`);
+        })
+        .finally(() => {
+          this.restoreTimers.delete(key);
+        });
+    }, 10_000);
+    timer.unref();
     this.restoreTimers.set(key, timer);
   }
-  async backupAllGuilds() {
-    return await backupAllGuilds(this.client, this.backups, this.getConfig.bind(this));
+
+  public async backupAllGuilds(): Promise<number> {
+    return backupAllGuilds(this.client, this.backups, this.getConfig.bind(this));
   }
 
-  // ========================================
-  // TIMERS & CLEANUP
-  // ========================================
-
-  startCleanupTimer() {
-    setInterval(() => {
-      // FIXED: Cleanup old deletion tracking (prevent memory leak)
+  public startCleanupTimer(): void {
+    if (this.cleanupTimer !== null) return;
+    this.cleanupTimer = setInterval(() => {
       this.cleanupDeletionTracking();
-    }, 60000);
+    }, 60_000);
+    this.cleanupTimer.unref();
   }
-  cleanupDeletionTracking() {
-    const now = Date.now();
-    const maxAge = 5 * 60 * 1000; // 5 minutes
 
-    // Cleanup channel deletions
+  public cleanupDeletionTracking(): void {
+    const now = Date.now();
+    const maxAge = 5 * 60 * 1000;
+
     for (const [guildId, deletions] of this.deletedChannels.entries()) {
-      const recent = deletions.filter((d: any) => now - d.timestamp < maxAge);
+      const recent = deletions.filter((d) => now - d.timestamp < maxAge);
       if (recent.length === 0) {
         this.deletedChannels.delete(guildId);
       } else {
@@ -377,9 +429,8 @@ class AntiNuke {
       }
     }
 
-    // Cleanup role deletions
     for (const [guildId, deletions] of this.deletedRoles.entries()) {
-      const recent = deletions.filter((d: any) => now - d.timestamp < maxAge);
+      const recent = deletions.filter((d) => now - d.timestamp < maxAge);
       if (recent.length === 0) {
         this.deletedRoles.delete(guildId);
       } else {
@@ -388,39 +439,75 @@ class AntiNuke {
     }
   }
 
-  startBackupTimer() {
-    setTimeout(() => this.backupAllGuilds(), 5000);
-    setInterval(() => this.backupAllGuilds(), 3600000);
+  public startBackupTimer(): void {
+    if (this.backupTimeout === null) {
+      this.backupTimeout = setTimeout(() => {
+        void this.backupAllGuilds();
+      }, 5000);
+      this.backupTimeout.unref();
+    }
+    if (this.backupInterval === null) {
+      this.backupInterval = setInterval(() => {
+        void this.backupAllGuilds();
+      }, 3_600_000);
+      this.backupInterval.unref();
+    }
   }
 
-  // ========================================
-  // API (For commands/dashboard)
-  // ========================================
-
-  getStatus(guildId: GuildId) {
+  public getStatus(guildId: GuildId): Record<string, unknown> {
     const config = this.getConfig(guildId);
-    const tracked = this.recentActions.keys().filter((k: string) => k.startsWith(`${guildId}-`)).length;
+    const tracked = this.recentActions
+      .keys()
+      .filter((k) => k.startsWith(`${guildId}-`)).length;
     const backup = this.backups.get(guildId);
     return {
+      moduleName: this.moduleName,
       enabled: config.enabled,
+      config,
       trackedUsers: tracked,
-      backupChannels: backup?.channels.length || 0,
-      backupRoles: backup?.roles.length || 0,
+      backupChannels: backup?.channels.length ?? 0,
+      backupRoles: backup?.roles.length ?? 0,
       underAttack: this.guildUnderAttack.has(guildId),
-      pendingChannelRestores: this.deletedChannels.get(guildId)?.length || 0,
-      pendingRoleRestores: this.deletedRoles.get(guildId)?.length || 0,
-      stats: this.stats
+      pendingChannelRestores: this.deletedChannels.get(guildId)?.length ?? 0,
+      pendingRoleRestores: this.deletedRoles.get(guildId)?.length ?? 0,
+      stats: this.stats,
     };
   }
-  resetUser(guildId: GuildId, userId: UserId) {
+
+  public resetUser(guildId: GuildId, userId: UserId): void {
     this.recentActions.del(`${guildId}-${userId}`);
   }
-  setClient(client: ExtendedClient) {
-    this.client = client;
-    console.log('[AntiNuke] Client connected');
 
-    // Restore any persisted AntiNuke buttons on startup
-    registerStoredButtons(client).catch((err: any) => console.error('[AntiNuke] Failed to restore button handlers:', err));
+  public setClient(client: ExtendedClient): void {
+    this.client = client;
+    registerStoredButtons().catch((err: unknown) => {
+      logger.error(`[AntiNuke] failed to register button prefix router: ${formatError(err)}`);
+    });
+  }
+
+  public shutdown(): Promise<void> {
+    if (this.cleanupTimer !== null) {
+      clearInterval(this.cleanupTimer);
+      this.cleanupTimer = null;
+    }
+    if (this.backupTimeout !== null) {
+      clearTimeout(this.backupTimeout);
+      this.backupTimeout = null;
+    }
+    if (this.backupInterval !== null) {
+      clearInterval(this.backupInterval);
+      this.backupInterval = null;
+    }
+    for (const timer of this.restoreTimers.values()) {
+      clearTimeout(timer);
+    }
+    this.restoreTimers.clear();
+    this.configs.close();
+    this.recentActions.close();
+    this.executorCache.close();
+    this.notifiedAttacks.close();
+    return Promise.resolve();
   }
 }
+
 export default AntiNuke;

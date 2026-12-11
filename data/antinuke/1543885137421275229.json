@@ -1,7 +1,57 @@
 {
   "backup": {
-    "channels": [],
+    "channels": [
+      {
+        "id": "1543885138323185704",
+        "name": "Kênh Chat",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1543885138323185705",
+        "name": "Kênh đàm thoại",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1543885138323185707",
+        "name": "Chung",
+        "type": 2,
+        "position": 0,
+        "parentId": "1543885138323185705"
+      },
+      {
+        "id": "1553252850174267502",
+        "name": "noituviet",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1553252854553251850",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1553252857262903386",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1553252854553251850"
+      },
+      {
+        "id": "1553253131113070704",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1553252854553251850"
+      }
+    ],
     "roles": [],
-    "updated": 1796964844667
+    "updated": 1796980321437
   }
 }

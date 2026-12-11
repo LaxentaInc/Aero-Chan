@@ -467,30 +467,35 @@
         "id": "1570986484792823869",
         "name": "Confession Replies (#27)",
         "type": 11,
+        "position": 0,
         "parentId": "1556994062639169606"
       },
       {
         "id": "1571934724014743691",
         "name": "Confession Replies (#28)",
         "type": 11,
+        "position": 0,
         "parentId": "1556994062639169606"
       },
       {
         "id": "1572507696584728578",
         "name": "Confession Replies (#29)",
         "type": 11,
+        "position": 0,
         "parentId": "1556994062639169606"
       },
       {
         "id": "1573826678919270401",
         "name": "Confession Replies (#30)",
         "type": 11,
+        "position": 0,
         "parentId": "1556994062639169606"
       },
       {
         "id": "1574428372640071744",
         "name": "Confession Replies (#33)",
         "type": 11,
+        "position": 0,
         "parentId": "1556994062639169606"
       }
     ],
@@ -1009,6 +1014,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1796964844722
+    "updated": 1796980325322
   }
 }

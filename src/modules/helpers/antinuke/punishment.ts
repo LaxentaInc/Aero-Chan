@@ -1,333 +1,341 @@
-import { PermissionFlagsBits, Guild, User, GuildMember, Role } from "discord.js";
-import { saveUserStrip, loadUserStrip } from "./storage";
-/**
- * AntiNuke Punishment
- * Role stripping and punishment execution
- */
+import { Guild, GuildMember, PermissionFlagsBits, Role, User } from 'discord.js';
+import { logger } from '../../../utils/logger';
+import { AntiNukeSettings } from './config';
+import {
+  loadUserStripAsync,
+  saveUserStripAsync,
+  StrippedRoleEntry,
+} from './storage';
 
-const DANGEROUS_PERMISSIONS = ['Administrator', 'ManageGuild', 'ManageRoles', 'ManageChannels', 'BanMembers', 'KickMembers'];
+const DANGEROUS_PERMISSIONS = [
+  'Administrator',
+  'ManageGuild',
+  'ManageRoles',
+  'ManageChannels',
+  'BanMembers',
+  'KickMembers',
+] as const;
 
-/**
- * Strip dangerous roles from a member IMMEDIATELY
- * This is the fastest response - do this FIRST before anything else
- * 
- * @param {Guild} guild - Discord guild
- * @param {User} executor - The executor user object
- * @param {GuildMember} [prefetchedMember] - Optional pre-fetched member to avoid duplicate fetches
- */
-async function stripDangerousRoles(guild: Guild, executor: User, prefetchedMember: GuildMember | null = null) {
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+export interface StripRolesResult {
+  success: boolean;
+  reason?: string;
+  hierarchyIssue?: boolean;
+  strippedCount?: number;
+  failedManagedRoles?: number;
+  strippedRoles?: StrippedRoleEntry[];
+  kickedBot?: boolean;
+}
+
+export interface PunishmentResult {
+  success: boolean;
+  action?: string;
+  reason?: string;
+}
+
+export interface RestorePermissionsResult {
+  success: boolean;
+  restoredCount: number;
+  errors: string[];
+}
+
+// strips dangerous managed and non-managed roles immediately and persists snapshot to redis and json
+async function stripDangerousRoles(
+  guild: Guild,
+  executor: User,
+  prefetchedMember: GuildMember | null = null,
+): Promise<StripRolesResult> {
   try {
-    const member = prefetchedMember || (await guild.members.fetch(executor.id).catch(() => null));
-    if (!member) {
-      console.log(`[AntiNuke] Cannot strip ${executor.username}: User left server`);
-      return {
-        success: false,
-        reason: 'User left server'
-      };
+    const member = prefetchedMember ?? (await guild.members.fetch(executor.id).catch(() => null));
+    if (member === null) {
+      return { success: false, reason: 'User left server', strippedCount: 0 };
     }
-    const botMember = guild.members.me;
-    if (!botMember) return {
-      success: false,
-      reason: 'Cannot fetch bot'
-    };
 
-    // CRITICAL: Check hierarchy BEFORE attempting anything
+    const botMember = guild.members.me;
+    if (botMember === null) {
+      return { success: false, reason: 'Cannot fetch bot', strippedCount: 0 };
+    }
+
     if (!member.manageable) {
-      console.error(`[AntiNuke] Cannot strip ${executor.username}: Role hierarchy issue (their highest role >= bot's highest role)`);
+      logger.warn(
+        `[AntiNuke] cannot strip ${executor.username}: target role >= bot highest role`,
+      );
       return {
         success: false,
         reason: 'Role Hierarchy',
-        hierarchyIssue: true
+        hierarchyIssue: true,
+        strippedCount: 0,
       };
     }
 
-    // Get all roles except @everyone
     const allRoles = member.roles.cache.filter((role: Role) => role.id !== guild.id);
     const managedRoles = allRoles.filter((role: Role) => role.managed);
     const nonManagedRoles = allRoles.filter((role: Role) => !role.managed);
 
-    // Track what we changed so it can be restored later via buttons
-    const strippedRoles = [];
+    const strippedRoles: StrippedRoleEntry[] = [];
     let strippedCount = 0;
     let failedManagedRoles = 0;
 
-    // 1. Handle managed roles (integration roles) - edit permissions directly
-    // Don't check role.editable - just TRY to edit and catch errors
+    const permissionsToRemove = DANGEROUS_PERMISSIONS.map(
+      (perm) => PermissionFlagsBits[perm],
+    );
+
     for (const role of managedRoles.values()) {
       try {
         const currentPermissions = role.permissions;
-        const permissionsToRemove = DANGEROUS_PERMISSIONS.map((perm: any) => (PermissionFlagsBits as any)[perm]).filter(Boolean);
         const newPermissions = currentPermissions.remove(permissionsToRemove);
         if (!currentPermissions.equals(newPermissions)) {
           await role.edit({
             permissions: newPermissions,
-            reason: `AntiNuke: Stripping dangerous permissions from managed role for ${executor.username}`
+            reason: `AntiNuke: Stripping dangerous permissions from managed role for ${executor.username}`,
           });
-          console.log(`[AntiNuke] 🔒 Stripped dangerous permissions from managed role "${role.name}" for ${executor.username}`);
-          // Store original permissions for restoration
           strippedRoles.push({
             id: role.id,
             name: role.name,
             managed: true,
-            permissions: currentPermissions.bitfield?.toString?.() || currentPermissions.bitfield || currentPermissions,
-            type: 'managed'
+            permissions: currentPermissions.bitfield.toString(),
+            type: 'managed',
           });
-          strippedCount++;
+          strippedCount += 1;
         }
-      } catch (err: any) {
-        console.error(`[AntiNuke] Failed to strip permissions from managed role "${role.name}" for ${executor.username}: ${err.message}`);
-        failedManagedRoles++;
+      } catch (err: unknown) {
+        logger.error(
+          `[AntiNuke] failed to strip managed role "${role.name}" for ${executor.username}: ${formatError(err)}`,
+        );
+        failedManagedRoles += 1;
       }
     }
 
-    // 2. Remove non-managed roles
     if (nonManagedRoles.size > 0) {
       try {
-        // Store roles before removal
         nonManagedRoles.forEach((role: Role) => {
           strippedRoles.push({
             id: role.id,
             name: role.name,
             managed: false,
-            permissions: role.permissions.bitfield?.toString?.() || role.permissions.bitfield || role.permissions,
-            type: 'role'
+            permissions: role.permissions.bitfield.toString(),
+            type: 'role',
           });
         });
         await member.roles.remove(nonManagedRoles, 'AntiNuke Emergency Strip');
-        console.log(`[AntiNuke] � STRIPPED ${nonManagedRoles.size} non-managed roles from ${executor.username}`);
         strippedCount += nonManagedRoles.size;
-      } catch (err: any) {
-        console.error(`[AntiNuke] Failed to strip non-managed roles from ${executor.username} (hierarchy issue?): ${err.message}`);
+      } catch (err: unknown) {
+        logger.error(
+          `[AntiNuke] failed to strip non-managed roles from ${executor.username}: ${formatError(err)}`,
+        );
       }
     }
 
-    // 3. If we couldn't strip ANY managed roles and this is a bot, KICK IT as fallback
-    if (failedManagedRoles > 0 && failedManagedRoles === managedRoles.size && executor.bot && member.kickable) {
+    if (
+      failedManagedRoles > 0 &&
+      failedManagedRoles === managedRoles.size &&
+      executor.bot &&
+      member.kickable
+    ) {
       try {
         await member.kick('AntiNuke: Compromised bot - failed to strip all managed role permissions');
-        console.log(`[AntiNuke] � KICKED bot ${executor.username} (couldn't edit any managed roles)`);
         return {
           success: true,
           strippedCount,
-          kickedBot: true
+          kickedBot: true,
         };
-      } catch (kickErr: any) {
-        console.error(`[AntiNuke] Failed to kick bot ${executor.username}: ${kickErr.message}`);
+      } catch (kickErr: unknown) {
+        logger.error(
+          `[AntiNuke] failed to kick bot ${executor.username}: ${formatError(kickErr)}`,
+        );
       }
     }
 
-    // Persist per-user strip snapshot for later restoration
     if (strippedRoles.length > 0) {
-      saveUserStrip(guild.id, executor.id, {
+      await saveUserStripAsync(guild.id, executor.id, {
         strippedRoles,
         strippedCount,
-        failedManagedRoles
+        failedManagedRoles,
       });
     }
 
-    // Success if we stripped at least something
-    const success = strippedCount > 0;
     return {
-      success,
+      success: strippedCount > 0,
       strippedCount,
       failedManagedRoles,
-      strippedRoles
+      strippedRoles,
     };
-  } catch (err: any) {
-    console.error('[AntiNuke] ❌ Strip failed:', err.message);
+  } catch (err: unknown) {
+    logger.error(`[AntiNuke] strip failed: ${formatError(err)}`);
     return {
       success: false,
-      reason: err.message
+      reason: formatError(err),
+      strippedCount: 0,
     };
   }
 }
 
-/**
- * Execute punishment on a user (timeout/kick/ban)
- * 
- * @param {Guild} guild - Discord guild
- * @param {User} executor - The executor user object
- * @param {string} punishType - 'bot' or 'user'
- * @param {Object} config - Guild config
- * @param {GuildMember} [prefetchedMember] - Optional pre-fetched member
- */
-async function executePunishment(guild: Guild, executor: User, punishType: 'bot' | 'user', config: any, prefetchedMember: GuildMember | null = null) {
+// executes configured timeout, kick, or ban punishment on the offending user
+async function executePunishment(
+  guild: Guild,
+  executor: User,
+  punishType: 'bot' | 'user',
+  config: Partial<AntiNukeSettings>,
+  prefetchedMember: GuildMember | null = null,
+): Promise<PunishmentResult> {
   try {
-    const member = prefetchedMember || (await guild.members.fetch(executor.id).catch(() => null));
-    if (!member) {
-      console.log(`[AntiNuke] ⚠️ Cannot punish ${executor.username}: User left server`);
-      return {
-        success: false,
-        reason: 'User left server'
-      };
-    }
-    const botMember = guild.members.me;
-
-    // Permission checks based on action type
-    const action = config.userAction || 'timeout';
-    if (action === 'ban' && !botMember?.permissions.has(PermissionFlagsBits.BanMembers)) {
-      console.error(`[AntiNuke] Missing BAN_MEMBERS permission`);
-      return {
-        success: false,
-        reason: 'Missing BAN_MEMBERS Permission'
-      };
-    }
-    if (action === 'kick' && !botMember?.permissions.has(PermissionFlagsBits.KickMembers)) {
-      console.error(`[AntiNuke] Missing KICK_MEMBERS permission`);
-      return {
-        success: false,
-        reason: 'Missing KICK_MEMBERS Permission'
-      };
-    }
-    if (action === 'timeout' && !botMember?.permissions.has(PermissionFlagsBits.ModerateMembers)) {
-      console.error(`[AntiNuke] Missing MODERATE_MEMBERS permission`);
-      return {
-        success: false,
-        reason: 'Missing MODERATE_MEMBERS Permission'
-      };
-    }
-
-    // Hierarchy check
-    if (!member.manageable) {
-      console.error(`[AntiNuke] Cannot punish ${executor.username}: Role hierarchy issue`);
-      return {
-        success: false,
-        reason: 'Role Hierarchy'
-      };
-    }
-    console.log(`[AntiNuke] Punishing ${executor.username} - Type: ${punishType}, Action: ${action}`);
-    let reason;
     if (punishType === 'bot') {
-      // Bots get stripped only (already done), no additional punishment
-      return {
-        success: true,
-        action: 'strip_all'
-      };
-    } else {
-      // User punishment (configurable)
-      reason = 'AntiNuke: Threshold exceeded';
-      if (action === 'ban') {
-        await member.ban({
-          reason
-        });
-      } else if (action === 'kick') {
-        await member.kick(reason);
-      } else if (action === 'timeout') {
-        const duration = (config.timeoutMinutes || 30) * 60 * 1000;
-        await member.timeout(duration, reason);
-      }
+      return { success: true, action: 'strip_all' };
     }
-    console.log(`[AntiNuke] Punished ${executor.username}: ${action}`);
-    return {
-      success: true,
-      action
-    };
-  } catch (err: any) {
-    console.error('[AntiNuke] Punishment failed:', err.message);
-    return {
-      success: false,
-      reason: err.message
-    };
+
+    const member = prefetchedMember ?? (await guild.members.fetch(executor.id).catch(() => null));
+    if (member === null) {
+      return { success: false, reason: 'User left server' };
+    }
+
+    const botMember = guild.members.me;
+    const action = config.userAction ?? 'timeout';
+
+    if (action === 'ban' && botMember?.permissions.has(PermissionFlagsBits.BanMembers) !== true) {
+      return { success: false, reason: 'Missing BAN_MEMBERS Permission' };
+    }
+    if (action === 'kick' && botMember?.permissions.has(PermissionFlagsBits.KickMembers) !== true) {
+      return { success: false, reason: 'Missing KICK_MEMBERS Permission' };
+    }
+    if (
+      action === 'timeout' &&
+      botMember?.permissions.has(PermissionFlagsBits.ModerateMembers) !== true
+    ) {
+      return { success: false, reason: 'Missing MODERATE_MEMBERS Permission' };
+    }
+
+    if (!member.manageable) {
+      return { success: false, reason: 'Role Hierarchy' };
+    }
+
+    const reason = 'AntiNuke: Threshold exceeded';
+    if (action === 'ban') {
+      await member.ban({ reason });
+    } else if (action === 'kick') {
+      await member.kick(reason);
+    } else if (action === 'timeout') {
+      const duration = (config.timeoutMinutes ?? 30) * 60 * 1000;
+      await member.timeout(duration, reason);
+    }
+
+    return { success: true, action };
+  } catch (err: unknown) {
+    logger.error(`[AntiNuke] punishment failed: ${formatError(err)}`);
+    return { success: false, reason: formatError(err) };
   }
 }
 
-/**
- * Get human-readable action message
- */
-function getActionsTakenMessage(type: 'bot' | 'user', config: any) {
+// formats human-readable action summary for antinuke alerts
+function getActionsTakenMessage(type: 'bot' | 'user', config: Partial<AntiNukeSettings>): string {
   if (type === 'bot') {
-    return '• Bot **STRIPPED** of ALL dangerous permissions\n• Managed roles had permissions **EDITED**\n• Non-managed roles **REMOVED**\n• Bot is now harmless';
+    return 'Bot stripped of dangerous permissions (managed roles edited, non-managed roles removed)';
   }
-  const action = (config.userAction || 'timeout').toUpperCase();
-  let msg = '';
+  const action = (config.userAction ?? 'timeout').toUpperCase();
+  let msg: string;
   if (action === 'TIMEOUT') {
-    msg = `• User **TIMED OUT** for ${config.timeoutMinutes || 30} minutes`;
+    msg = `User timed out for ${String(config.timeoutMinutes ?? 30)} minutes`;
   } else if (action === 'KICK') {
-    msg = '• User **KICKED** from server';
+    msg = 'User kicked from server';
   } else if (action === 'BAN') {
-    msg = '• User **BANNED** from server';
+    msg = 'User banned from server';
+  } else {
+    msg = `Action configured: ${action}`;
   }
-  return msg + '\n• Dangerous roles **STRIPPED**';
+  return `${msg}; dangerous roles stripped`;
 }
 
-/**
- * Restore stripped roles/permissions for a user that AntiNuke previously stripped.
- * Uses JSON-backed userStrip snapshot stored in storage.js
- */
-async function restoreUserPermissions(guild: Guild, userId: string) {
+// restores previously stripped roles and managed permissions from redis or local json snapshot
+async function restoreUserPermissions(
+  guild: Guild,
+  userId: string,
+): Promise<RestorePermissionsResult> {
   try {
     const member = await guild.members.fetch(userId).catch(() => null);
-    if (!member) {
+    if (member === null) {
       return {
         success: false,
         restoredCount: 0,
-        errors: ['User is no longer in the server']
+        errors: ['User is no longer in the server'],
       };
     }
-    const snapshot = loadUserStrip(guild.id, userId);
-    if (!snapshot || !Array.isArray(snapshot.strippedRoles) || snapshot.strippedRoles.length === 0) {
-      return {
-        success: false,
-        restoredCount: 0,
-        errors: ['No stored strip data for this user']
-      };
-    }
-    let restoredCount = 0;
-    const errors = [];
 
-    // Restore non-managed roles by re-adding them
-    const rolesToAdd = [];
-    for (const roleData of snapshot.strippedRoles.filter((r: any) => !r.managed)) {
-      const role = guild.roles.cache.get(roleData.id) as any;
-      if (!role) {
+    const snapshot = await loadUserStripAsync(guild.id, userId);
+    if (snapshot === null || !Array.isArray(snapshot.strippedRoles) || snapshot.strippedRoles.length === 0) {
+      return {
+        success: false,
+        restoredCount: 0,
+        errors: ['No stored strip data for this user'],
+      };
+    }
+
+    let restoredCount = 0;
+    const errors: string[] = [];
+
+    const rolesToAdd: Role[] = [];
+    for (const roleData of snapshot.strippedRoles.filter((r) => !r.managed)) {
+      const role = guild.roles.cache.get(roleData.id);
+      if (role === undefined) {
         errors.push(`Role @${roleData.name} no longer exists`);
         continue;
       }
       rolesToAdd.push(role);
     }
+
     if (rolesToAdd.length > 0) {
       try {
         await member.roles.add(rolesToAdd, 'AntiNuke: Restoring stripped roles');
         restoredCount += rolesToAdd.length;
-      } catch (err: any) {
-        errors.push(`Failed to restore roles: ${err.message}`);
+      } catch (err: unknown) {
+        errors.push(`Failed to restore roles: ${formatError(err)}`);
       }
     }
 
-    // Restore managed role permissions
-    for (const roleData of snapshot.strippedRoles.filter((r: any) => r.managed)) {
-      const role = guild.roles.cache.get(roleData.id) as any;
-      if (!role) {
+    for (const roleData of snapshot.strippedRoles.filter((r) => r.managed)) {
+      const role = guild.roles.cache.get(roleData.id);
+      if (role === undefined) {
         errors.push(`Managed role @${roleData.name} no longer exists`);
         continue;
       }
       try {
-        // Permissions were stored as string/bitfield; set them back
-        await role.setPermissions(BigInt(roleData.permissions), 'AntiNuke: Restoring managed role permissions');
-        restoredCount++;
-      } catch (err: any) {
-        errors.push(`Failed to restore permissions for @${roleData.name}: ${err.message}`);
+        await role.setPermissions(
+          BigInt(roleData.permissions),
+          'AntiNuke: Restoring managed role permissions',
+        );
+        restoredCount += 1;
+      } catch (err: unknown) {
+        errors.push(`Failed to restore permissions for @${roleData.name}: ${formatError(err)}`);
       }
     }
+
     return {
       success: restoredCount > 0,
       restoredCount,
-      errors
+      errors,
     };
-  } catch (err: any) {
-    console.error('[AntiNuke] Failed to restore user permissions:', err);
+  } catch (err: unknown) {
+    logger.error(`[AntiNuke] failed to restore user permissions: ${formatError(err)}`);
     return {
       success: false,
       restoredCount: 0,
-      errors: [err.message]
+      errors: [formatError(err)],
     };
   }
 }
-export { stripDangerousRoles, executePunishment, getActionsTakenMessage, DANGEROUS_PERMISSIONS, restoreUserPermissions };
+
+export {
+  stripDangerousRoles,
+  executePunishment,
+  getActionsTakenMessage,
+  DANGEROUS_PERMISSIONS,
+  restoreUserPermissions,
+};
 export default {
   stripDangerousRoles,
   executePunishment,
   getActionsTakenMessage,
   DANGEROUS_PERMISSIONS,
-  restoreUserPermissions
+  restoreUserPermissions,
 };

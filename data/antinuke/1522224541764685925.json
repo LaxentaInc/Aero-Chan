@@ -1,7 +1,95 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844550
+    "channels": [
+      {
+        "id": "1522224542431445152",
+        "name": "Kênh Chat",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1522224542431445153",
+        "name": "Kênh đàm thoại",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1522224542431445154",
+        "name": "chung",
+        "type": 0,
+        "position": 0,
+        "parentId": "1522224542431445152"
+      },
+      {
+        "id": "1522224542431445155",
+        "name": "Chung",
+        "type": 2,
+        "position": 0,
+        "parentId": "1522224542431445153"
+      },
+      {
+        "id": "1541282507498987540",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1541282510959284235",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1541282507498987540"
+      },
+      {
+        "id": "1541282512809234553",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1541282507498987540"
+      },
+      {
+        "id": "1556137811978231839",
+        "name": "đoán-số",
+        "type": 0,
+        "position": 1,
+        "parentId": "1522224542431445152"
+      },
+      {
+        "id": "1556138365517037659",
+        "name": "nối-từ",
+        "type": 0,
+        "position": 2,
+        "parentId": "1522224542431445152"
+      },
+      {
+        "id": "1556140424639545414",
+        "name": "congrats",
+        "type": 0,
+        "position": 3,
+        "parentId": "1522224542431445152"
+      },
+      {
+        "id": "1557359803183923251",
+        "name": "d",
+        "type": 0,
+        "position": 4,
+        "parentId": "1522224542431445152"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1555882807803256913",
+        "name": "vai trò mới",
+        "color": 0,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980317529
   }
 }

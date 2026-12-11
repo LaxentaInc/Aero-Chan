@@ -1,7 +1,232 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845220
+    "channels": [
+      {
+        "id": "1573856426571333632",
+        "name": "📜 • 𝐈𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭𝐞",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1573861415658328177",
+        "name": "📋┃𝑹𝑬𝑮𝑹𝑨𝑺",
+        "type": 0,
+        "position": 1,
+        "parentId": "1573856426571333632"
+      },
+      {
+        "id": "1573861743258767451",
+        "name": "👑┃𝑯𝑰𝑬𝑹𝑨𝑹𝑸𝑼𝑰𝑨",
+        "type": 0,
+        "position": 2,
+        "parentId": "1573856426571333632"
+      },
+      {
+        "id": "1573861989229264986",
+        "name": "🌍 • 𝐂𝐨𝐦𝐮𝐧𝐢𝐝𝐚𝐝𝐞 𝐆𝐞𝐫𝐚𝐥",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1573862231010054345",
+        "name": "💬┃𝑪𝑯𝑨𝑻-𝑮𝑬𝑹𝑨𝑳",
+        "type": 0,
+        "position": 0,
+        "parentId": "1573861989229264986"
+      },
+      {
+        "id": "1573862401084751913",
+        "name": "🤡┃𝑴𝑬𝑴𝑬𝑺-𝑹𝑬𝑮𝑰𝑺𝑻𝑹𝑨𝑫𝑶𝑺",
+        "type": 0,
+        "position": 1,
+        "parentId": "1573861989229264986"
+      },
+      {
+        "id": "1573863646478729246",
+        "name": "🔊 • 𝐅𝐞𝐬𝐭𝐢𝐧𝐡𝐚𝐬 𝐃𝐚 𝐃𝐊",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1573864515093922025",
+        "name": "❤️┃𝑪𝑨𝑳𝑳 1 𝑫𝑶 𝑮𝑭",
+        "type": 2,
+        "position": 0,
+        "parentId": "1573863646478729246"
+      },
+      {
+        "id": "1573865392462364742",
+        "name": "💖┃𝑪𝑨𝑳𝑳-2-𝑫𝑶-𝑮𝑭",
+        "type": 2,
+        "position": 1,
+        "parentId": "1573863646478729246"
+      },
+      {
+        "id": "1573865437945659523",
+        "name": "💖┃𝑪𝑨𝑳𝑳-3-𝑫𝑶-𝑮𝑭",
+        "type": 2,
+        "position": 2,
+        "parentId": "1573863646478729246"
+      },
+      {
+        "id": "1573865549182533754",
+        "name": "🤖┃𝑪𝑶𝑴𝑨𝑵𝑫𝑶𝑺",
+        "type": 0,
+        "position": 0,
+        "parentId": "1573863646478729246"
+      },
+      {
+        "id": "1573865630908555435",
+        "name": "STAFFS GULOSOS",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1573865679701024989",
+        "name": "chat-staff",
+        "type": 0,
+        "position": 0,
+        "parentId": "1573865630908555435"
+      },
+      {
+        "id": "1573865754598711387",
+        "name": "CALL STAF",
+        "type": 2,
+        "position": 0,
+        "parentId": "1573865630908555435"
+      },
+      {
+        "id": "1573866725097869464",
+        "name": "musicas-gulosas",
+        "type": 0,
+        "position": 1,
+        "parentId": "1573865630908555435"
+      },
+      {
+        "id": "1573873231700566076",
+        "name": "✈️ • 𝐀𝐞𝐫𝐨𝐩𝐨𝐫𝐭𝐨",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1573874097849507930",
+        "name": "✈️┃𝑬𝑵𝑻𝑹𝑨𝑫𝑨",
+        "type": 0,
+        "position": 0,
+        "parentId": "1573873231700566076"
+      },
+      {
+        "id": "1573874186940583986",
+        "name": "✈️┃𝑺𝑨𝑰𝑫𝑨",
+        "type": 0,
+        "position": 1,
+        "parentId": "1573873231700566076"
+      },
+      {
+        "id": "1573947794597613668",
+        "name": "📢┃𝘼𝙉𝙐𝙉𝘾𝙄𝙊𝙎",
+        "type": 0,
+        "position": 0,
+        "parentId": "1573856426571333632"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1573857657813602395",
+        "name": "Soubon",
+        "color": 0,
+        "permissions": "8829078370516991",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1573870798454792283",
+        "name": "• 𝔼𝕊𝕋ℝ𝔼𝕃𝔸 𝔻𝔼 ℙ𝕃𝔸𝕋𝕀ℕ𝔸",
+        "color": 15990528,
+        "permissions": "7455208564973248",
+        "position": 18,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1573871103258927124",
+        "name": "• 𝕃𝕀ℕ𝔾𝕌𝔸 ℙ𝔼ℝ𝕍𝔼ℝ𝕊𝔸",
+        "color": 592384,
+        "permissions": "0",
+        "position": 16,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1573871343055675535",
+        "name": "• 𝕌𝕄𝔸 𝔻𝔸𝕊 𝕋ℝ𝔼𝕊 𝔻𝕀𝕍𝕀ℕ𝔻𝔸𝔻𝔼𝕊",
+        "color": 16712850,
+        "permissions": "0",
+        "position": 15,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1573871581342605313",
+        "name": "𝙼𝚎𝚖𝚋𝚛𝚘 𝚒𝚖𝚞𝚗𝚍𝚒𝚡",
+        "color": 16711747,
+        "permissions": "0",
+        "position": 6,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1573871686451855551",
+        "name": "• 𝕊𝔼ℝ𝔸𝔽𝕀𝕄",
+        "color": 131094,
+        "permissions": "0",
+        "position": 14,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1573871867373031444",
+        "name": "𝐎 𝐕𝐞𝐧𝐭𝐨 𝐪𝐮𝐞 𝐑𝐚𝐬𝐠𝐚 𝐎 𝐂𝐞𝐮",
+        "color": 8971,
+        "permissions": "8",
+        "position": 20,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1573872285771759788",
+        "name": "𝓑𝓞𝓣𝓢",
+        "color": 8126697,
+        "permissions": "8",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1580180511022649375",
+        "name": "novo cargo",
+        "color": 0,
+        "permissions": "0",
+        "position": 1,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1580377651468832788",
+        "name": "• 𝔻𝕀𝕍𝕀ℕ𝔻𝔸𝔻𝔼𝕊",
+        "color": 2752512,
+        "permissions": "2097160",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980339768
   }
 }

@@ -1,7 +1,577 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845009
+    "channels": [
+      {
+        "id": "1538876800476778527",
+        "name": "___hidden___",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1539135375166017537",
+        "name": "giveaway",
+        "type": 0,
+        "position": 2,
+        "parentId": "1517048069454299256"
+      },
+      {
+        "id": "1557732973049155645",
+        "name": "normal-chat",
+        "type": 0,
+        "position": 0,
+        "parentId": "1517048069454299256"
+      },
+      {
+        "id": "1554110039986536498",
+        "name": "hollow-knight-hub",
+        "type": 0,
+        "position": 10,
+        "parentId": null
+      },
+      {
+        "id": "1542047900815851673",
+        "name": "rockys-hq",
+        "type": 0,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1517074597516935301",
+        "name": "chillout-here",
+        "type": 0,
+        "position": 5,
+        "parentId": "1517048069454299256"
+      },
+      {
+        "id": "1538589448839634984",
+        "name": "miki-the-goat",
+        "type": 0,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1533422519401582693",
+        "name": "songs",
+        "type": 0,
+        "position": 11,
+        "parentId": "1517048069454299256"
+      },
+      {
+        "id": "1528652856570286131",
+        "name": "Jackpot",
+        "type": 2,
+        "position": 3,
+        "parentId": "1517048069454299257"
+      },
+      {
+        "id": "1542140797233790976",
+        "name": "suggrstion-for-smt-ig",
+        "type": 15,
+        "position": 1,
+        "parentId": "1517048069454299256"
+      },
+      {
+        "id": "1543511718670635088",
+        "name": "___hidden___",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1517074362061295646",
+        "name": "devil-may-cry",
+        "type": 0,
+        "position": 3,
+        "parentId": "1517048069454299256"
+      },
+      {
+        "id": "1517074534321356821",
+        "name": "anime-rec",
+        "type": 0,
+        "position": 4,
+        "parentId": "1517048069454299256"
+      },
+      {
+        "id": "1541811663576109197",
+        "name": "___hidden___",
+        "type": 0,
+        "position": 11,
+        "parentId": null
+      },
+      {
+        "id": "1530487944450801765",
+        "name": "emojis",
+        "type": 0,
+        "position": 8,
+        "parentId": "1517048069454299256"
+      },
+      {
+        "id": "1548933363539382282",
+        "name": "playlist-spotify",
+        "type": 0,
+        "position": 9,
+        "parentId": null
+      },
+      {
+        "id": "1531182187477598208",
+        "name": "rank-advice",
+        "type": 0,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1539134608002523196",
+        "name": "announcement",
+        "type": 0,
+        "position": 8,
+        "parentId": null
+      },
+      {
+        "id": "1517048069454299257",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1544675440692822147",
+        "name": "___hidden___",
+        "type": 0,
+        "position": 12,
+        "parentId": null
+      },
+      {
+        "id": "1530610959494680856",
+        "name": "drawings",
+        "type": 0,
+        "position": 9,
+        "parentId": "1517048069454299256"
+      },
+      {
+        "id": "1531187744854769887",
+        "name": "rules",
+        "type": 0,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1517048069454299259",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1517048069454299257"
+      },
+      {
+        "id": "1517074404889329725",
+        "name": "only-larping",
+        "type": 0,
+        "position": 10,
+        "parentId": "1517048069454299256"
+      },
+      {
+        "id": "1529092928742494316",
+        "name": "welcome",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1538511191045836841",
+        "name": "hall-of-shame",
+        "type": 0,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1538523343169523763",
+        "name": "___hidden___",
+        "type": 0,
+        "position": 0,
+        "parentId": "1538523280531792003"
+      },
+      {
+        "id": "1528652306420207747",
+        "name": "Game night",
+        "type": 2,
+        "position": 1,
+        "parentId": "1517048069454299257"
+      },
+      {
+        "id": "1538523280531792003",
+        "name": "___hidden___",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1551631471108956352",
+        "name": "positivity",
+        "type": 0,
+        "position": 13,
+        "parentId": "1517048069454299256"
+      },
+      {
+        "id": "1517048069454299256",
+        "name": "Normal chat",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1538115250946179123",
+        "name": "Nsfw",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1528652762630328434",
+        "name": "Blessed voices",
+        "type": 2,
+        "position": 2,
+        "parentId": "1517048069454299257"
+      },
+      {
+        "id": "1530269655774789652",
+        "name": "love-calculator",
+        "type": 0,
+        "position": 7,
+        "parentId": "1517048069454299256"
+      },
+      {
+        "id": "1543511722562822294",
+        "name": "___hidden___",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1542537088266936380",
+        "name": "anti-rocky-clan-server",
+        "type": 0,
+        "position": 12,
+        "parentId": "1517048069454299256"
+      },
+      {
+        "id": "1555600713604661248",
+        "name": "ryus-anime-download-giving-spree",
+        "type": 0,
+        "position": 14,
+        "parentId": "1517048069454299256"
+      },
+      {
+        "id": "1528652955732152372",
+        "name": "edith",
+        "type": 0,
+        "position": 6,
+        "parentId": "1517048069454299256"
+      },
+      {
+        "id": "1574501167294058517",
+        "name": "Black mens",
+        "type": 11,
+        "position": 0,
+        "parentId": "1539134608002523196"
+      },
+      {
+        "id": "1545811721460125756",
+        "name": "Dead suggestions",
+        "type": 11,
+        "position": 0,
+        "parentId": "1542140797233790976"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1531192762496454696",
+        "name": "Lvl 10",
+        "color": 2067276,
+        "permissions": "0",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1538132762605785088",
+        "name": "Marin kitagawa",
+        "color": 16742656,
+        "permissions": "0",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1542753843622711396",
+        "name": "Guts",
+        "color": 269088,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1557733981330346034",
+        "name": "Draedon",
+        "color": 2230876,
+        "permissions": "1721807559716807",
+        "position": 34,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1544039905057972325",
+        "name": "Butterfly dream",
+        "color": 9795744,
+        "permissions": "3973607641837399",
+        "position": 35,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1517074667330994196",
+        "name": "Grand Regents",
+        "color": 10038562,
+        "permissions": "8863158936010609",
+        "position": 25,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1548751031360426004",
+        "name": "Reinhardo",
+        "color": 16711680,
+        "permissions": "1720707913871169",
+        "position": 32,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1538467876439195769",
+        "name": "Elden lord",
+        "color": 15844367,
+        "permissions": "4503599627370496",
+        "position": 31,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1538620732253274192",
+        "name": "Triple T discipline",
+        "color": 12745742,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1537003725372260382",
+        "name": "The Sword Saint",
+        "color": 15277667,
+        "permissions": "131080",
+        "position": 37,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1528447982196883618",
+        "name": "Bots",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 17,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1538514114551218288",
+        "name": "femboy",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1533371832261021706",
+        "name": "Astrea Family",
+        "color": 15277667,
+        "permissions": "7399148400147703",
+        "position": 36,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1537005354754515024",
+        "name": "Possessor of the White Night",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 22,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1531192690895618230",
+        "name": "Lvl 1",
+        "color": 9807270,
+        "permissions": "0",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1529134145048150156",
+        "name": "lvl 1",
+        "color": 15158332,
+        "permissions": "67109904",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1529104722277957693",
+        "name": "Son of sparda",
+        "color": 1588189,
+        "permissions": "0",
+        "position": 30,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1529093946838356039",
+        "name": "Special role",
+        "color": 0,
+        "permissions": "0",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1517075305909452910",
+        "name": "goat d draedon",
+        "color": 7419530,
+        "permissions": "0",
+        "position": 20,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1538523022338555954",
+        "name": "Married",
+        "color": 11342935,
+        "permissions": "0",
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1541819108721561670",
+        "name": "Emperor 2.0",
+        "color": 13272,
+        "permissions": "1721826618638327",
+        "position": 38,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1528407019357339670",
+        "name": "Bot",
+        "color": 15105570,
+        "permissions": "8",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1538927029389365371",
+        "name": "Divorced",
+        "color": 10038562,
+        "permissions": "0",
+        "position": 27,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1548583455103914044",
+        "name": "Leon Kennedy",
+        "color": 16758272,
+        "permissions": "1720707884371521",
+        "position": 33,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1529095891527663797",
+        "name": "Ryo",
+        "color": 2123412,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1534762451776835704",
+        "name": "Emperor",
+        "color": 16711902,
+        "permissions": "8",
+        "position": 28,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1538534805275287663",
+        "name": "Larper",
+        "color": 0,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1517076464028356618",
+        "name": "Great Explosion Murder God Dynamight",
+        "color": 16711680,
+        "permissions": "8",
+        "position": 29,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1517075613184299019",
+        "name": "mommy",
+        "color": 7419530,
+        "permissions": "7719106320400242",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1534762833005510706",
+        "name": "Emperor's Empress",
+        "color": 4129023,
+        "permissions": "1721826618638327",
+        "position": 39,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1538180090863816794",
+        "name": "Monika's lover",
+        "color": 3066993,
+        "permissions": "1721807559716679",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1534557176046293112",
+        "name": "Lvl 5",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980333960
   }
 }

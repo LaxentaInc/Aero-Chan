@@ -1,7 +1,149 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845317
+    "channels": [
+      {
+        "id": "1569514327302611058",
+        "name": "Main rp call 📞",
+        "type": 2,
+        "position": 0,
+        "parentId": "1569516865368105031"
+      },
+      {
+        "id": "1569516529702404277",
+        "name": "𝐌𝐔𝐋𝐓𝐈𝐕𝐄𝐑𝐒𝐄",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1569516865368105031",
+        "name": "𝐌𝐔𝐋𝐓𝐈𝐕𝐄𝐑𝐒𝐄🩶",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1569518016889225379",
+        "name": "Main call",
+        "type": 2,
+        "position": 1,
+        "parentId": "1569516865368105031"
+      },
+      {
+        "id": "1569518280341856289",
+        "name": "Discussing call",
+        "type": 2,
+        "position": 2,
+        "parentId": "1569516865368105031"
+      },
+      {
+        "id": "1569520423706820608",
+        "name": "Rp picking call 📞",
+        "type": 2,
+        "position": 3,
+        "parentId": "1569516865368105031"
+      },
+      {
+        "id": "1569521031507615924",
+        "name": "Talking about problems call 📞",
+        "type": 2,
+        "position": 4,
+        "parentId": "1569516865368105031"
+      },
+      {
+        "id": "1569521455136378901",
+        "name": "class-1a-classroom🧑‍🏫",
+        "type": 0,
+        "position": 0,
+        "parentId": "1569516529702404277"
+      },
+      {
+        "id": "1569521514217210026",
+        "name": "class-2b-🧑‍🏫",
+        "type": 0,
+        "position": 1,
+        "parentId": "1569516529702404277"
+      },
+      {
+        "id": "1569521584568533053",
+        "name": "the-cafe-🥗",
+        "type": 0,
+        "position": 2,
+        "parentId": "1569516529702404277"
+      },
+      {
+        "id": "1569521666521042965",
+        "name": "the-dorms🏠",
+        "type": 0,
+        "position": 3,
+        "parentId": "1569516529702404277"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1569515501271654400",
+        "name": "Mod",
+        "color": 0,
+        "permissions": "8829078370516991",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575946958034440293",
+        "name": "MOMO",
+        "color": 1146986,
+        "permissions": "0",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575947110073766100",
+        "name": "Tsu",
+        "color": 1752220,
+        "permissions": "1720707884502593",
+        "position": 22,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575952603571822765",
+        "name": "Hawks",
+        "color": 10038562,
+        "permissions": "1720707884502593",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575952728344101005",
+        "name": "Dabi",
+        "color": 6323595,
+        "permissions": "1720707884502593",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575952834745077891",
+        "name": "Shoto",
+        "color": 15158332,
+        "permissions": "1720707884502593",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575952952080736277",
+        "name": "Bakugo",
+        "color": 12745742,
+        "permissions": "1721826618638327",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980343360
   }
 }

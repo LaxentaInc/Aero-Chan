@@ -1,456 +1,470 @@
+import {
+  ActionRowBuilder,
+  APIEmbedField,
+  EmbedBuilder,
+  Guild,
+  Message,
+  MessageActionRowComponentBuilder,
+  User,
+} from 'discord.js';
+import { ActionType } from '../../../types/antiraid';
+import { logger } from '../../../utils/logger';
+import { createPlainEmbed } from '../../../utils/plainEmbed';
+import logManager from '../logManager';
+import {
+  buildOwnerActionRow,
+  buildWhitelistedActionRow,
+  registerAndPersistButtons,
+} from './buttons';
+import { APASettings, getPermissionName } from './config';
+import {
+  APAPunishmentResult,
+  APAStripResult,
+  getActionsTakenMessage,
+} from './punishment';
+import type { APAButtonRecord } from './storage';
 
-import { getPermissionName } from "./config";
-import { getActionsTakenMessage } from "./punishment";
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle, Guild, User, GuildMember, EmbedBuilder } from "discord.js";
-import { buildOwnerActionRow, buildWhitelistedActionRow, registerAndPersistButtons } from "./buttons";
-import logManager from "../logManager";
-/**
- * APA (Anti-Permission Abuse) Notifications
- * Owner DMs and channel logging with who/when/why details
- */
+const ownerDmMessages = new Map<string, Message[]>();
 
-// Track recent owner DMs so we can disable old buttons when a new notification is sent
-// Key: `${guildId}-${executorId}` -> [Message, ...]
-const ownerDmMessages = new Map();
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
 
-/**
- * Get human-readable action type title
- */
-function getActionTitle(actionType: any) {
+function getActionTitle(actionType: ActionType): string {
   const titles: Record<string, string> = {
-    'ROLE_CREATE': '<a:marker_1326464173361856524:1342443432240746577> Role Created with Dangerous Permissions',
-    'ROLE_UPDATE': '<a:marker_1326464173361856524:1342443432240746577> Dangerous Permissions Added to Role',
-    'ROLE_ASSIGN': '<a:marker_1326464173361856524:1342443432240746577> Dangerous Role Assigned by Untrusted User'
+    ROLE_CREATE: 'Role Created with Dangerous Permissions',
+    ROLE_UPDATE: 'Dangerous Permissions Added to Role',
+    ROLE_ASSIGN: 'Dangerous Role Assigned by Untrusted User',
   };
-  return titles[actionType] || 'APA Triggered';
+  return titles[actionType] ?? 'APA Triggered';
 }
 
-/**
- * Get action description for embeds
- */
-function getActionDescription(actionType: any, role: any) {
+function getActionDescription(actionType: ActionType, role: { name: string }): string {
   const descriptions: Record<string, string> = {
-    'ROLE_CREATE': `Created role **${role.name}** with dangerous permissions`,
-    'ROLE_UPDATE': `Added dangerous permissions to role **${role.name}**`,
-    'ROLE_ASSIGN': `Assigned dangerous role **${role.name}** to a member`
+    ROLE_CREATE: `Created role **${role.name}** with dangerous permissions`,
+    ROLE_UPDATE: `Added dangerous permissions to role **${role.name}**`,
+    ROLE_ASSIGN: `Assigned dangerous role **${role.name}** to a member`,
   };
-  return descriptions[actionType] || 'Performed dangerous permission action';
+  return descriptions[actionType] ?? 'Performed dangerous permission action';
 }
 
-/**
- * Disable buttons on previous DM messages for this executor
- */
-async function disablePreviousButtons(guildId: any, executorId: any) {
+async function disablePreviousButtons(guildId: string, executorId: string): Promise<void> {
   const dmKey = `${guildId}-${executorId}`;
-  const previousMessages = ownerDmMessages.get(dmKey) as any || [];
+  const previousMessages = ownerDmMessages.get(dmKey) ?? [];
   for (const msg of previousMessages) {
     try {
-      if (msg && msg.edit) {
-        await msg.edit({
-          components: []
-        }).catch(() => {});
-      }
-    } catch {
-      // Ignore failures (deleted/permissions)
+      await msg.edit({ components: [] });
+    } catch (err: unknown) {
+      logger.warn(`[APA] could not clear previous dm buttons in ${guildId}: ${formatError(err)}`);
     }
   }
   ownerDmMessages.delete(dmKey);
 }
 
-/**
- * PREPARE NOTIFICATION PAYLOAD (Shared between DM and Channel)
- * Ensures EXACT syncing of embeds and buttons
- */
-async function prepareNotificationPayload(guild: any, executor: any, actionType: any, role: any, dangerousPerms: any, results: any, config: any) {
-  // Need owner ID for button permissions
+interface APANotificationResults {
+  roleNeutralized: boolean;
+  stripResult: APAStripResult;
+  punishmentResult: APAPunishmentResult;
+}
+
+async function prepareNotificationPayload(
+  guild: Guild,
+  executor: User,
+  actionType: ActionType,
+  role: { id: string; name: string; position: number },
+  dangerousPerms: bigint[],
+  results: APANotificationResults,
+  config: Partial<APASettings>,
+): Promise<{
+  embed: EmbedBuilder;
+  components: ActionRowBuilder<MessageActionRowComponentBuilder>[];
+  buttonMetas: APAButtonRecord[];
+  isWhitelisted: boolean;
+}> {
   const owner = await guild.fetchOwner();
   const ownerId = owner.id;
-  const isWhitelisted = config.whitelistedUsers?.includes(executor.id);
-  const now = Math.floor(Date.now() / 1000);
-  let embed;
-  let components: any[] = [];
-  let buttonMetas: any[] = [];
-  if (isWhitelisted) {
-    // WHITELISTED PAYLOAD
-    const {
-      row,
-      unWhitelistId,
-      kickId,
-      banId,
-      stripId
-    } = buildWhitelistedActionRow(executor);
-    embed = {
-      title: '<:mod:1422451081224392816> Whitelisted User Triggered APA',
-      description: [`A **whitelisted user** performed an action that would normally trigger APA in **${guild.name}**.`, `No automatic punishment was taken because they are whitelisted.`].join('\n\n'),
-      color: 0xFFA500,
-      // Orange
-      fields: [{
-        name: '👤 Who',
-        value: `${executor.username} (<@${executor.id}>)${executor.bot ? ' 🤖' : ''}`,
-        inline: true
-      }, {
-        name: '⏰ When',
-        value: `<t:${now}:R>`,
-        inline: true
-      }, {
-        name: '❓ Why',
-        value: getActionDescription(actionType, role),
-        inline: false
-      }, {
-        name: '<a:computer6:1333357940341735464> Dangerous Permissions',
-        value: dangerousPerms.map((p: any) => `• ${getPermissionName(p)}`).join('\n'),
-        inline: false
-      }],
-      timestamp: new Date(),
-      footer: {
-        text: `APA System | ${guild.name}`
-      }
-    };
-    components = [row];
-    buttonMetas = [{
-      customId: unWhitelistId,
-      type: 'unwhitelist',
-      userId: executor.id,
-      guildId: guild.id,
-      ownerId
-    }, {
-      customId: kickId,
-      type: 'kick',
-      userId: executor.id,
-      guildId: guild.id,
-      ownerId
-    }, {
-      customId: banId,
-      type: 'ban',
-      userId: executor.id,
-      guildId: guild.id,
-      ownerId
-    }, {
-      customId: stripId,
-      type: 'strip',
-      userId: executor.id,
-      guildId: guild.id,
-      ownerId
-    }];
-  } else {
-    // UNTRUSTED PAYLOAD
-    const roleNeutralized = results.roleNeutralized || false;
-    const {
-      row,
-      whitelistId,
-      restoreUserRolesId,
-      restoreRolePermsId
-    } = buildOwnerActionRow(executor, role.id, roleNeutralized);
-    embed = {
-      title: getActionTitle(actionType),
-      description: `<:mod:1422451081224392816> **${guild.name}** - Untrusted user attempted permission abuse. Action has been taken automatically.\n\nUse /dashboard to configure trusted users/roles.`,
-      color: executor.bot ? 0xFF0000 : 0xFF6600,
-      // Red for bots, orange for users
-      fields: [{
-        name: '<:timeout:1422451090259181568> Violator (Who)',
-        value: [`**<a:loading:1333357988953460807> User:** ${executor.username}${executor.bot ? ' 🤖 (BOT)' : ''}`, `**ID:** ${executor.id}`, `**Mention:** <@${executor.id}>`].join('\n'),
-        inline: true
-      }, {
-        name: '<a:Q__1327982827844927552:1342443037371928627> Affected Role',
-        value: [`**<a:loading:1333357988953460807> Role:** ${role.name}`, `**Mention:** <@&${role.id}>`, `**Position:** ${role.position}`].join('\n'),
-        inline: true
-      }, {
-        name: '⏰ When',
-        value: `<t:${now}:F>\n(<t:${now}:R>)`,
-        inline: false
-      }, {
-        name: '<a:computer6:1333357940341735464> Why (Dangerous Permissions)',
-        value: dangerousPerms.map((p: any) => `• ${getPermissionName(p)}`).join('\n'),
-        inline: false
-      }, {
-        name: '<a:wack_1327965151781064715:1332327203106717736> Actions Taken',
-        value: getActionsTakenMessage(results),
-        inline: false
-      }],
-      timestamp: new Date(),
-      footer: {
-        text: `APA System | ${guild.name} | /dashboard to configure`
-      }
-    };
+  const isWhitelisted = config.whitelistedUsers?.includes(executor.id) === true;
+  const nowSec = Math.floor(Date.now() / 1000);
+  let embed: EmbedBuilder;
+  let components: ActionRowBuilder<MessageActionRowComponentBuilder>[];
+  let buttonMetas: APAButtonRecord[];
 
-    // Add bot warning if applicable
+  if (isWhitelisted) {
+    const { row, unWhitelistId, kickId, banId, stripId } = buildWhitelistedActionRow(executor);
+    embed = createPlainEmbed({
+      title: 'Whitelisted User Triggered APA',
+      description: [
+        `A **whitelisted user** performed an action that would normally trigger APA in **${guild.name}**.`,
+        'No automatic punishment was taken because they are whitelisted.',
+      ].join('\n\n'),
+      fields: [
+        {
+          name: 'Executor',
+          value: `${executor.username} (<@${executor.id}>)${executor.bot ? ' [BOT]' : ''}`,
+          inline: true,
+        },
+        {
+          name: 'When',
+          value: `<t:${String(nowSec)}:R>`,
+          inline: true,
+        },
+        {
+          name: 'Action Summary',
+          value: getActionDescription(actionType, role),
+          inline: false,
+        },
+        {
+          name: 'Dangerous Permissions',
+          value: dangerousPerms.map((p) => `- ${getPermissionName(p)}`).join('\n') || 'None',
+          inline: false,
+        },
+      ],
+      footer: `APA System | ${guild.name} | Use /antiraid panel`,
+      timestamp: true,
+    });
+    components = [row];
+    buttonMetas = [
+      { customId: unWhitelistId, type: 'unwhitelist', userId: executor.id, guildId: guild.id, ownerId },
+      { customId: kickId, type: 'kick', userId: executor.id, guildId: guild.id, ownerId },
+      { customId: banId, type: 'ban', userId: executor.id, guildId: guild.id, ownerId },
+      { customId: stripId, type: 'strip', userId: executor.id, guildId: guild.id, ownerId },
+    ];
+  } else {
+    const roleNeutralized = results.roleNeutralized;
+    const { row, whitelistId, restoreUserRolesId, restoreRolePermsId } = buildOwnerActionRow(
+      executor,
+      role.id,
+      roleNeutralized,
+    );
+
+    const fields: APIEmbedField[] = [
+      {
+        name: 'Violator',
+        value: [
+          `**User:** ${executor.username}${executor.bot ? ' [BOT]' : ''}`,
+          `**ID:** ${executor.id}`,
+          `**Mention:** <@${executor.id}>`,
+        ].join('\n'),
+        inline: true,
+      },
+      {
+        name: 'Affected Role',
+        value: [
+          `**Role:** ${role.name}`,
+          `**Mention:** <@&${role.id}>`,
+          `**Position:** ${String(role.position)}`,
+        ].join('\n'),
+        inline: true,
+      },
+      {
+        name: 'When',
+        value: `<t:${String(nowSec)}:F>\n(<t:${String(nowSec)}:R>)`,
+        inline: false,
+      },
+      {
+        name: 'Dangerous Permissions',
+        value: dangerousPerms.map((p) => `- ${getPermissionName(p)}`).join('\n') || 'None',
+        inline: false,
+      },
+      {
+        name: 'Actions Taken',
+        value: getActionsTakenMessage(results),
+        inline: false,
+      },
+    ];
+
     if (executor.bot) {
-      embed.fields.push({
-        name: '<a:pats_1327965154998095973:1332327251253133383> CRITICAL WARNING',
-        value: '<a:server_markerse_1311202842920488:1342443400636403733> **BOT ACCOUNT DETECTED!** This bot may be compromised or misconfigured. Review its permissions and if it\'s yours - reset the token immediately.',
-        inline: false
+      fields.push({
+        name: 'CRITICAL WARNING',
+        value:
+          'Bot account detected. This bot may be compromised or misconfigured. Review its permissions and reset its token if compromised.',
+        inline: false,
       });
     }
+
+    embed = createPlainEmbed({
+      title: getActionTitle(actionType),
+      description: [
+        `**${guild.name}** - Untrusted user attempted permission abuse. Action has been taken automatically.`,
+        'Use `/antiraid panel` inside Discord to configure trusted users or roles (product info: https://colorwall.xyz).',
+      ].join('\n\n'),
+      fields,
+      footer: `APA System | ${guild.name} | /antiraid panel`,
+      timestamp: true,
+    });
+
     components = [row];
-    buttonMetas = [{
-      customId: whitelistId,
-      type: 'whitelist',
-      userId: executor.id,
-      guildId: guild.id,
-      ownerId
-    }, {
-      customId: restoreUserRolesId,
-      type: 'restore_user',
-      userId: executor.id,
-      guildId: guild.id,
-      ownerId
-    }];
+    buttonMetas = [
+      { customId: whitelistId, type: 'whitelist', userId: executor.id, guildId: guild.id, ownerId },
+      { customId: restoreUserRolesId, type: 'restore_user', userId: executor.id, guildId: guild.id, ownerId },
+    ];
     if (roleNeutralized) {
       buttonMetas.push({
         customId: restoreRolePermsId,
         type: 'restore_role',
         roleId: role.id,
         guildId: guild.id,
-        ownerId
+        ownerId,
       });
     }
   }
-  return {
-    embed: new EmbedBuilder(embed as any),
-    components,
-    buttonMetas,
-    isWhitelisted
-  };
+
+  return { embed, components, buttonMetas, isWhitelisted };
 }
 
-/**
- * Unified Notification: Notify Owner + Log to Channel + Persist Buttons
- * Ensures simultaneous button updates across DMs and channels
- */
-async function notifyAndLog(guild: any, executor: any, actionType: any, role: any, dangerousPerms: any, results: any, config: any) {
+async function notifyAndLog(
+  guild: Guild,
+  executor: User,
+  actionType: ActionType,
+  role: { id: string; name: string; position: number },
+  dangerousPerms: bigint[],
+  results: APANotificationResults,
+  config: Partial<APASettings>,
+): Promise<void> {
   try {
-    const {
-      embed,
-      components,
-      buttonMetas
-    } = await prepareNotificationPayload(guild, executor, actionType, role, dangerousPerms, results, config);
-    const relatedMessages: any[] = [];
+    const { embed, components, buttonMetas } = await prepareNotificationPayload(
+      guild,
+      executor,
+      actionType,
+      role,
+      dangerousPerms,
+      results,
+      config,
+    );
 
-    // 1. Notify Owner
-    if (config.notifyOwner) {
+    const relatedMessages: { channelId: string; messageId: string }[] = [];
+
+    if (config.notifyOwner === true) {
       try {
         const owner = await guild.fetchOwner();
-        if (owner) {
-          await disablePreviousButtons(guild.id, executor.id);
-          const sentMessage = await owner.send({
-            embeds: [embed],
-            components
-          });
-          if (sentMessage) {
-            relatedMessages.push({
-              channelId: sentMessage.channel.id,
-              messageId: sentMessage.id
-            });
-            const dmKey = `${guild.id}-${executor.id}`;
-            ownerDmMessages.set(dmKey, [sentMessage]);
-            console.log(`[APA] 📧 Owner notified`);
-          }
-        }
-      } catch (err: any) {
-        console.error(`[APA] ❌ Failed to notify owner:`, err.message);
+        await disablePreviousButtons(guild.id, executor.id);
+        const sentMessage = await owner.send({ embeds: [embed], components });
+        relatedMessages.push({
+          channelId: sentMessage.channel.id,
+          messageId: sentMessage.id,
+        });
+        ownerDmMessages.set(`${guild.id}-${executor.id}`, [sentMessage]);
+      } catch (err: unknown) {
+        logger.warn(`[APA] failed to notify owner in ${guild.id}: ${formatError(err)}`);
       }
     }
 
-    // 2. Log to Centralized Channel
     try {
-      const alertMsg = await logManager.logAlert(guild, {
-        embed,
-        components
-      });
-      if (alertMsg) {
+      const alertMsg = await logManager.logAlert(guild, { embed, components });
+      if (alertMsg !== false && alertMsg !== null) {
         relatedMessages.push({
           channelId: alertMsg.channel.id,
-          messageId: alertMsg.id
+          messageId: alertMsg.id,
         });
-        console.log(`[APA] Logged alert to aero-alerts channel`);
       }
-    } catch (err: any) {
-      console.error(`[APA] Failed to log to channel:`, err.message);
+    } catch (err: unknown) {
+      logger.error(`[APA] failed to log alert to channel in ${guild.id}: ${formatError(err)}`);
     }
 
-    // 3. Register Buttons with Linked Messages
-    if (buttonMetas && buttonMetas.length > 0) {
-      const linkedMetas = buttonMetas.map((meta: any) => ({
+    if (buttonMetas.length > 0) {
+      const linkedMetas = buttonMetas.map((meta) => ({
         ...meta,
-        relatedMessages // Attach list of all message locations
+        relatedMessages,
       }));
       await registerAndPersistButtons(guild.id, linkedMetas);
-      console.log(`[APA] Registered persistent buttons with ${relatedMessages.length} linked messages`);
     }
-  } catch (err: any) {
-    console.error(`[APA] NotifyAndLog failed:`, err.message);
+  } catch (err: unknown) {
+    logger.error(`[APA] notifyAndLog failed in ${guild.id}: ${formatError(err)}`);
   }
 }
 
-// Deprecated: kept for compatibility if needed, but notifyAndLog should be used
-async function notifyOwner() {
-  console.warn('Deprecated notifyOwner called');
-}
-async function logToChannel() {
-  console.warn('Deprecated logToChannel called');
+async function notifyOwner(): Promise<void> {
+  logger.warn('[APA] deprecated notifyOwner called');
+  return Promise.resolve();
 }
 
-/**
- * Notify owner about permission failure (bot lacks perms)
- */
-async function notifyPermissionFailure(guild: any, executor: any, actionType: any, role: any, dangerousPerms: any, permCheck: any, config: any) {
-  if (!config.notifyOwner || !config.notifyOnPermissionFailure) return;
+async function logToChannel(): Promise<void> {
+  logger.warn('[APA] deprecated logToChannel called');
+  return Promise.resolve();
+}
+
+async function notifyPermissionFailure(
+  guild: Guild,
+  executor: User | null,
+  actionType: ActionType,
+  role: { id: string; name: string; position: number },
+  dangerousPerms: bigint[],
+  permCheck: {
+    hasEssentialPerms: boolean;
+    missingPermissions: { name: string; critical: boolean }[];
+    rolePosition: number;
+  },
+  config: Partial<APASettings>,
+): Promise<void> {
+  if (config.notifyOwner !== true || config.notifyOnPermissionFailure !== true) return;
   try {
     const owner = await guild.fetchOwner();
-    if (!owner) return;
-    const now = Math.floor(Date.now() / 1000);
-    const fields = [{
-      name: '<:LaxnetaInc:1422449088351178804> CRITICAL SECURITY ALERT',
-      value: '**BOT NEEDS necessary permissions and highest role to protect your server!**',
-      inline: false
-    }];
-    // ... (Existing fields logic preserved but shortened for this overwrite) ...
-    // Re-implementing fields construction as per original file to preserve detailed error messaging
+    const nowSec = Math.floor(Date.now() / 1000);
+    const fields: APIEmbedField[] = [
+      {
+        name: 'CRITICAL SECURITY ALERT',
+        value: 'The bot needs required permissions and a higher role position to protect your server.',
+        inline: false,
+      },
+    ];
 
-    if (executor) {
+    if (executor !== null) {
       fields.push({
-        name: '👤 Violator',
-        value: `${executor.username} (<@${executor.id}>)${executor.bot ? ' 🤖' : ''}`,
-        inline: true
+        name: 'Violator',
+        value: `${executor.username} (<@${executor.id}>)${executor.bot ? ' [BOT]' : ''}`,
+        inline: true,
       });
     }
-    fields.push({
-      name: '🎭 Affected Role',
-      value: `${role.name} (<@&${role.id}>)\n**Position:** ${role.position}`,
-      inline: true
-    });
-    fields.push({
-      name: '⏰ When',
-      value: `<t:${now}:R>`,
-      inline: true
-    });
-    fields.push({
-      name: '<a:computer6:1333357940341735464> Dangerous Permissions Detected',
-      value: dangerousPerms.map((p: any) => `• ${getPermissionName(p)}`).join('\n'),
-      inline: false
-    });
+
+    fields.push(
+      {
+        name: 'Affected Role',
+        value: `${role.name} (<@&${role.id}>)\nPosition: ${String(role.position)}`,
+        inline: true,
+      },
+      {
+        name: 'When',
+        value: `<t:${String(nowSec)}:R>`,
+        inline: true,
+      },
+      {
+        name: 'Dangerous Permissions Detected',
+        value: dangerousPerms.map((p) => `- ${getPermissionName(p)}`).join('\n') || 'None',
+        inline: false,
+      },
+    );
+
     if (permCheck.missingPermissions.length > 0) {
-      const critical = permCheck.missingPermissions.filter((p: any) => p.critical);
-      const optional = permCheck.missingPermissions.filter((p: any) => !p.critical);
+      const critical = permCheck.missingPermissions.filter((p) => p.critical);
+      const optional = permCheck.missingPermissions.filter((p) => !p.critical);
       let permText = '';
       if (critical.length > 0) {
-        permText += '**CRITICAL (Required):**\n' + critical.map((p: any) => `• ${p.name}`).join('\n');
+        permText += `**CRITICAL (Required):**\n${critical.map((p) => `- ${p.name}`).join('\n')}`;
       }
       if (optional.length > 0) {
         if (critical.length > 0) permText += '\n\n';
-        permText += '**OPTIONAL (For Punishment):**\n' + optional.map((p: any) => `• ${p.name}`).join('\n');
+        permText += `**OPTIONAL (For Punishment):**\n${optional.map((p) => `- ${p.name}`).join('\n')}`;
       }
       fields.push({
-        name: '❌ Missing Bot Permissions',
+        name: 'Missing Bot Permissions',
         value: permText,
-        inline: false
+        inline: false,
       });
     }
+
     const botMember = guild.members.me;
-    if (botMember.roles.highest.position <= role.position) {
+    if (botMember !== null && botMember.roles.highest.position <= role.position) {
       fields.push({
-        name: '<a:computer6:1333357940341735464> Role Hierarchy Issue',
-        value: `The bot's highest role (position: ${permCheck.rolePosition}) is not high enough to manage this role (position: ${role.position}). Move the bot's role above this role.`,
-        inline: false
+        name: 'Role Hierarchy Issue',
+        value: `Bot highest role (position ${String(permCheck.rolePosition)}) is not above target role (position ${String(role.position)}).`,
+        inline: false,
       });
     }
+
     fields.push({
-      name: '<a:computer6:1333357940341735464> Required Actions',
-      value: ['1️⃣ Grant the bot the missing permissions listed above', '2️⃣ Ensure the bot\'s role is positioned above ALL roles you want to moderate', '3️⃣ Manually remove the dangerous permissions from the role', '4️⃣ Investigate and punish the violator if necessary'].join('\n'),
-      inline: false
-    });
-    const embed = {
-      title: `${getActionTitle(actionType)} - BOT PERMISSION FAILURE`,
-      description: '**The bot could not automatically protect your server due to insufficient permissions!**',
-      color: 0xFF0000,
-      fields,
-      timestamp: new Date(),
-      footer: {
-        text: `APA System | ${guild.name}`
-      }
-    };
-    const finalEmbed = new EmbedBuilder(embed as any);
-    await owner.send({
-      embeds: [finalEmbed]
-    }).catch((err: any) => {
-      console.error(`[APA] ❌ Failed to send permission failure DM to owner:`, err.message);
+      name: 'Required Actions',
+      value: [
+        '1. Grant the bot the missing permissions listed above',
+        '2. Position the bot role above all staff/moderation roles',
+        '3. Manually remove dangerous permissions from the affected role',
+        '4. Review the violator activity',
+      ].join('\n'),
+      inline: false,
     });
 
-    // Log to centralized alert channel (aero-alerts)
-    await logManager.logAlert(guild, {
-      embed: finalEmbed
+    const finalEmbed = createPlainEmbed({
+      title: `${getActionTitle(actionType)} - BOT PERMISSION FAILURE`,
+      description: 'The bot could not automatically protect your server due to insufficient permissions.',
+      fields,
+      footer: `APA System | ${guild.name}`,
+      timestamp: true,
     });
-  } catch (error: any) {
-    console.error(`[APA] ❌ Failed to notify owner of permission failure:`, error.message);
+
+    await owner.send({ embeds: [finalEmbed] }).catch((err: unknown) => {
+      logger.warn(`[APA] failed permission failure dm to owner: ${formatError(err)}`);
+    });
+
+    await logManager.logAlert(guild, { embed: finalEmbed });
+  } catch (error: unknown) {
+    logger.error(`[APA] failed notifying owner of permission failure: ${formatError(error)}`);
   }
 }
 
-/**
- * Notify owner/log channel about ignored action
- */
-async function notifyIgnoredAction(guild: any, executor: any, actionType: any, role: any, dangerousPerms: any, reason: any, config: any) {
-  if (!config.notifyOwner) return;
+async function notifyIgnoredAction(
+  guild: Guild,
+  executor: User,
+  _actionType: ActionType,
+  role: { id: string; name: string },
+  dangerousPerms: bigint[],
+  reason: string | Record<string, unknown>,
+  config: Partial<APASettings>,
+): Promise<void> {
+  if (config.notifyOwner !== true) return;
   try {
     const owner = await guild.fetchOwner();
-    const now = Math.floor(Date.now() / 1000);
-    const embed = {
-      title: `<:warning:1422451081224392816> APA Action Ignored`,
-      description: `**${guild.name}** - Dangerous permission action detected but **IGNORED** due to: **${reason}**`,
-      color: 0x3498DB,
-      // Blue
-      fields: [{
-        name: '👤 Executor',
-        value: `${executor.username} (<@${executor.id}>)${executor.bot ? ' 🤖' : ''}`,
-        inline: true
-      }, {
-        name: '🎭 Target Role',
-        value: `${role.name} (<@&${role.id}>)`,
-        inline: true
-      }, {
-        name: '⏰ When',
-        value: `<t:${now}:R>`,
-        inline: true
-      }, {
-        name: '❓ Reason Ignored',
-        value: reason,
-        inline: false
-      }, {
-        name: '⚠️ Permissions',
-        value: dangerousPerms.map((p: any) => getPermissionName(p)).join(', '),
-        inline: false
-      }],
-      timestamp: new Date(),
-      footer: {
-        text: `APA System | ${guild.name}`
-      }
-    };
+    const nowSec = Math.floor(Date.now() / 1000);
+    const reasonText = typeof reason === 'string' ? reason : JSON.stringify(reason);
 
-    // Notify Owner
-    const finalEmbed = new EmbedBuilder(embed as any);
-    if (owner) {
-      await owner.send({
-        embeds: [finalEmbed]
-      }).catch(() => {});
-    }
-
-    // Log to alert channel
-    await logManager.logAlert(guild, {
-      embed: finalEmbed
+    const finalEmbed = createPlainEmbed({
+      title: 'APA Action Ignored',
+      description: `**${guild.name}** - Dangerous permission action detected and ignored (${reasonText}).`,
+      fields: [
+        {
+          name: 'Executor',
+          value: `${executor.username} (<@${executor.id}>)${executor.bot ? ' [BOT]' : ''}`,
+          inline: true,
+        },
+        {
+          name: 'Target Role',
+          value: `${role.name} (<@&${role.id}>)`,
+          inline: true,
+        },
+        {
+          name: 'When',
+          value: `<t:${String(nowSec)}:R>`,
+          inline: true,
+        },
+        {
+          name: 'Reason Ignored',
+          value: reasonText,
+          inline: false,
+        },
+        {
+          name: 'Permissions',
+          value: dangerousPerms.map((p) => getPermissionName(p)).join(', ') || 'None',
+          inline: false,
+        },
+      ],
+      footer: `APA System | ${guild.name}`,
+      timestamp: true,
     });
-  } catch (err: any) {
-    console.error(`[APA] Failed to send ignored notification:`, err.message);
+
+    await owner.send({ embeds: [finalEmbed] }).catch((err: unknown) => {
+      logger.warn(`[APA] failed ignored-action dm to owner: ${formatError(err)}`);
+    });
+    await logManager.logAlert(guild, { embed: finalEmbed });
+  } catch (err: unknown) {
+    logger.error(`[APA] failed sending ignored notification: ${formatError(err)}`);
   }
 }
-export { notifyAndLog, notifyPermissionFailure, getActionTitle, getActionDescription, disablePreviousButtons, notifyIgnoredAction, notifyOwner, logToChannel };
-export default {
+
+export {
   notifyAndLog,
-  // Replaces notifyOwner + logToChannel
   notifyPermissionFailure,
   getActionTitle,
   getActionDescription,
   disablePreviousButtons,
   notifyIgnoredAction,
   notifyOwner,
-  // Deprecated exports to prevent crashes if consumed elsewhere
-  logToChannel
+  logToChannel,
+};
+export default {
+  notifyAndLog,
+  notifyPermissionFailure,
+  getActionTitle,
+  getActionDescription,
+  disablePreviousButtons,
+  notifyIgnoredAction,
+  notifyOwner,
+  logToChannel,
 };

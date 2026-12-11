@@ -1,7 +1,57 @@
 {
   "backup": {
-    "channels": [],
+    "channels": [
+      {
+        "id": "1550194951617388574",
+        "name": "Canales de texto",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1550194951617388575",
+        "name": "Canales de voz",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1550194951617388576",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1550194951617388574"
+      },
+      {
+        "id": "1550194951617388577",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1550194951617388575"
+      },
+      {
+        "id": "1550206316356837493",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1550206320399880232",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1550206316356837493"
+      },
+      {
+        "id": "1550206322450890943",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1550206316356837493"
+      }
+    ],
     "roles": [],
-    "updated": 1796964844501
+    "updated": 1796980315711
   }
 }

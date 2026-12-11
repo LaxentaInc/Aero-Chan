@@ -1,7 +1,438 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845134
+    "channels": [
+      {
+        "id": "1568784948251336784",
+        "name": "main-lobby",
+        "type": 0,
+        "position": 0,
+        "parentId": "1568784812855132270"
+      },
+      {
+        "id": "1568788713595740190",
+        "name": "concierge-desk",
+        "type": 0,
+        "position": 5,
+        "parentId": "1568784373766160484"
+      },
+      {
+        "id": "1568791743237988412",
+        "name": "media-room",
+        "type": 0,
+        "position": 5,
+        "parentId": "1568784812855132270"
+      },
+      {
+        "id": "1568802476360994938",
+        "name": "kutsuki-room",
+        "type": 0,
+        "position": 4,
+        "parentId": "1568802150136414348"
+      },
+      {
+        "id": "1568794532391289014",
+        "name": "MOD",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1568794649408045147",
+        "name": "mod-chat",
+        "type": 0,
+        "position": 0,
+        "parentId": "1568794532391289014"
+      },
+      {
+        "id": "1568802150136414348",
+        "name": "Rooms",
+        "type": 4,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1568798265846136953",
+        "name": "admin-intro",
+        "type": 0,
+        "position": 5,
+        "parentId": "1568795115462463590"
+      },
+      {
+        "id": "1568802385290076301",
+        "name": "autumn-room",
+        "type": 0,
+        "position": 3,
+        "parentId": "1568802150136414348"
+      },
+      {
+        "id": "1568798216311279699",
+        "name": "members-intro",
+        "type": 0,
+        "position": 4,
+        "parentId": "1568795115462463590"
+      },
+      {
+        "id": "1568793617085104279",
+        "name": "private-suites",
+        "type": 0,
+        "position": 2,
+        "parentId": "1568792942099955712"
+      },
+      {
+        "id": "1568802331871543326",
+        "name": "shadow-room",
+        "type": 0,
+        "position": 2,
+        "parentId": "1568802150136414348"
+      },
+      {
+        "id": "1568784481614041260",
+        "name": "commands",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1568784914831114300",
+        "name": "tickets",
+        "type": 0,
+        "position": 4,
+        "parentId": "1568784373766160484"
+      },
+      {
+        "id": "1568800139894587543",
+        "name": "🔊-conference-room",
+        "type": 2,
+        "position": 1,
+        "parentId": "1568799812948729917"
+      },
+      {
+        "id": "1568794097001439324",
+        "name": "rooftop-pool",
+        "type": 0,
+        "position": 0,
+        "parentId": "1568793991439196170"
+      },
+      {
+        "id": "1568796901845770260",
+        "name": "giveaways",
+        "type": 0,
+        "position": 3,
+        "parentId": "1568795115462463590"
+      },
+      {
+        "id": "1568793991439196170",
+        "name": "Upstairs & Downstairs",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1568794325138145320",
+        "name": "the-boiler-room",
+        "type": 0,
+        "position": 2,
+        "parentId": "1568793991439196170"
+      },
+      {
+        "id": "1568827879263961098",
+        "name": "shark-room",
+        "type": 0,
+        "position": 5,
+        "parentId": "1568802150136414348"
+      },
+      {
+        "id": "1568792942099955712",
+        "name": "Guest Rooms",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1568784529655595038",
+        "name": "leaving",
+        "type": 0,
+        "position": 0,
+        "parentId": "1568784373766160484"
+      },
+      {
+        "id": "1568785200651964558",
+        "name": "gift-shop",
+        "type": 0,
+        "position": 2,
+        "parentId": "1568784812855132270"
+      },
+      {
+        "id": "1568908903180402762",
+        "name": "🔊-movie-night",
+        "type": 2,
+        "position": 3,
+        "parentId": "1568799812948729917"
+      },
+      {
+        "id": "1568802260199153764",
+        "name": "zozo-room",
+        "type": 0,
+        "position": 1,
+        "parentId": "1568802150136414348"
+      },
+      {
+        "id": "1568798552254320660",
+        "name": "partnerships",
+        "type": 0,
+        "position": 6,
+        "parentId": "1568784373766160484"
+      },
+      {
+        "id": "1568798332908740760",
+        "name": "moderator-intro",
+        "type": 0,
+        "position": 6,
+        "parentId": "1568795115462463590"
+      },
+      {
+        "id": "1568793717077442632",
+        "name": "room-service-chaos",
+        "type": 0,
+        "position": 3,
+        "parentId": "1568792942099955712"
+      },
+      {
+        "id": "1568793506015748177",
+        "name": "elevator-and-hallways",
+        "type": 0,
+        "position": 1,
+        "parentId": "1568792942099955712"
+      },
+      {
+        "id": "1568799812948729917",
+        "name": "Voice Channel (The Facilities)",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1568907764116361218",
+        "name": "🔊-do-not-disturb",
+        "type": 2,
+        "position": 2,
+        "parentId": "1568799812948729917"
+      },
+      {
+        "id": "1568796803409907732",
+        "name": "spam",
+        "type": 0,
+        "position": 2,
+        "parentId": "1568795115462463590"
+      },
+      {
+        "id": "1568802011514671184",
+        "name": "memes",
+        "type": 0,
+        "position": 6,
+        "parentId": "1568784812855132270"
+      },
+      {
+        "id": "1568784629350011030",
+        "name": "keycard-assignment",
+        "type": 0,
+        "position": 2,
+        "parentId": "1568784373766160484"
+      },
+      {
+        "id": "1568793415267782706",
+        "name": "room-assignment-board",
+        "type": 0,
+        "position": 0,
+        "parentId": "1568792942099955712"
+      },
+      {
+        "id": "1568786673389539468",
+        "name": "arcade-room",
+        "type": 0,
+        "position": 3,
+        "parentId": "1568784812855132270"
+      },
+      {
+        "id": "1568786801844297808",
+        "name": "therapy",
+        "type": 0,
+        "position": 4,
+        "parentId": "1568784812855132270"
+      },
+      {
+        "id": "1568784693128732682",
+        "name": "bellhop-announcements",
+        "type": 0,
+        "position": 3,
+        "parentId": "1568784373766160484"
+      },
+      {
+        "id": "1568800040145911898",
+        "name": "🔊 Spa & Relaxation",
+        "type": 2,
+        "position": 0,
+        "parentId": "1568799812948729917"
+      },
+      {
+        "id": "1568784575809720424",
+        "name": "hotel-rules",
+        "type": 0,
+        "position": 1,
+        "parentId": "1568784373766160484"
+      },
+      {
+        "id": "1568795115462463590",
+        "name": "Others",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1568909039998603314",
+        "name": "🔊-game-night-🔊",
+        "type": 2,
+        "position": 4,
+        "parentId": "1568799812948729917"
+      },
+      {
+        "id": "1568794182280155446",
+        "name": "arcade-and-gameroom",
+        "type": 0,
+        "position": 1,
+        "parentId": "1568793991439196170"
+      },
+      {
+        "id": "1568798667991679026",
+        "name": "levels",
+        "type": 0,
+        "position": 7,
+        "parentId": "1568784373766160484"
+      },
+      {
+        "id": "1568785003880517642",
+        "name": "cafe-and-bistro",
+        "type": 0,
+        "position": 1,
+        "parentId": "1568784812855132270"
+      },
+      {
+        "id": "1568784812855132270",
+        "name": "The Lounge",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1568801838168285245",
+        "name": "starboard",
+        "type": 0,
+        "position": 8,
+        "parentId": "1568784373766160484"
+      },
+      {
+        "id": "1568784373766160484",
+        "name": "Lobby",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1568795142486233140",
+        "name": "art",
+        "type": 0,
+        "position": 0,
+        "parentId": "1568795115462463590"
+      },
+      {
+        "id": "1568795363807330455",
+        "name": "edits",
+        "type": 0,
+        "position": 1,
+        "parentId": "1568795115462463590"
+      },
+      {
+        "id": "1568802220529422398",
+        "name": "zoey-room",
+        "type": 0,
+        "position": 0,
+        "parentId": "1568802150136414348"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1568394678955548703",
+        "name": "𝓢𝓮𝓬𝓾𝓻𝓲𝓽𝔂 𝓽𝓮𝓪𝓶",
+        "color": 15158332,
+        "permissions": "1721807559716807",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568396271847477259",
+        "name": "𝓒𝓸𝓷𝓬𝓲𝓮𝓻𝓰𝓮",
+        "color": 11066076,
+        "permissions": "1721807559716807",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568397270938816602",
+        "name": "𝓐𝓬𝓽𝓲𝓿𝓲𝓽𝔂 𝓓𝓲𝓻𝓮𝓬𝓽𝓸𝓻𝓼",
+        "color": 16744242,
+        "permissions": "1721807559716807",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568399173496209428",
+        "name": "𝓥𝓘𝓟 𝓖𝓾𝓮𝓼𝓽𝓼",
+        "color": 16766720,
+        "permissions": "1720707884502593",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568400047501090948",
+        "name": "𝓒𝓱𝓮𝓬𝓴𝓮𝓭 𝓘𝓷",
+        "color": 12172222,
+        "permissions": "1720707884502593",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568400428159213578",
+        "name": "𝓡𝓮𝓼𝓲𝓭𝓮𝓷𝓽𝓼",
+        "color": 65535,
+        "permissions": "1720707884502593",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568401104428073030",
+        "name": "𝓗𝓸𝓽𝓮𝓵 𝓑𝓸𝓪𝓻𝓭",
+        "color": 6045747,
+        "permissions": "1721826618638327",
+        "position": 22,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568401624362127451",
+        "name": "𝓗𝓸𝓽𝓮𝓛 𝓜𝓪𝓷𝓪𝓰𝓮𝓶𝓮𝓷𝓽",
+        "color": 277601,
+        "permissions": "1721826618638327",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980338015
   }
 }

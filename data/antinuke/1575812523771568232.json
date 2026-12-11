@@ -1,7 +1,1180 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845378
+    "channels": [
+      {
+        "id": "1576046901340409946",
+        "name": "﹒⌗﹒media",
+        "type": 0,
+        "position": 4,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576127605827047434",
+        "name": "no-mic-voice-chat‼️⁉️",
+        "type": 0,
+        "position": 10,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576135455055937766",
+        "name": "art voice channel🖌️🎨",
+        "type": 2,
+        "position": 3,
+        "parentId": "1575812524929056850"
+      },
+      {
+        "id": "1576710146690781366",
+        "name": "confessions💢",
+        "type": 0,
+        "position": 20,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576128266790633604",
+        "name": "IMPORTANT‼️‼️",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1576052288852590892",
+        "name": "﹒⌗﹒roblox",
+        "type": 0,
+        "position": 6,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1575814711230865418",
+        "name": "﹒⌗﹒voice chat",
+        "type": 2,
+        "position": 0,
+        "parentId": "1575812524929056850"
+      },
+      {
+        "id": "1576219254720565309",
+        "name": "mod-help📵",
+        "type": 0,
+        "position": 1,
+        "parentId": "1576128266790633604"
+      },
+      {
+        "id": "1576313320405729410",
+        "name": "socials📲",
+        "type": 0,
+        "position": 13,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576270173902602461",
+        "name": "welcome♨️",
+        "type": 0,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1576017254662021190",
+        "name": "﹒⌗﹒art",
+        "type": 0,
+        "position": 0,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576520171059683401",
+        "name": "vent-thingy",
+        "type": 0,
+        "position": 17,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576369402365083839",
+        "name": "﹒⌗﹒gorillaz",
+        "type": 0,
+        "position": 15,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576050704714567741",
+        "name": "possibly-for-dandys-world-players👀",
+        "type": 0,
+        "position": 5,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576690609786458314",
+        "name": "hall-of-shame",
+        "type": 0,
+        "position": 19,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576127388499058728",
+        "name": "silent voice chat⁉️",
+        "type": 2,
+        "position": 2,
+        "parentId": "1575812524929056850"
+      },
+      {
+        "id": "1575812524929056850",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1576356984796618792",
+        "name": "heh",
+        "type": 0,
+        "position": 14,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576043768094654584",
+        "name": "﹒⌗﹒random",
+        "type": 0,
+        "position": 3,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576185589018009742",
+        "name": "oasis-why-is-this-even-here-this-is-a-blur-server",
+        "type": 0,
+        "position": 11,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576016559879487568",
+        "name": "⭐꒰-。suggestions-◟-˖",
+        "type": 0,
+        "position": 9,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1575815039640932373",
+        "name": "﹒⌗﹒rules",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1576528783329198160",
+        "name": "photodump-uwu",
+        "type": 0,
+        "position": 18,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576005054018756648",
+        "name": "questions⭐",
+        "type": 0,
+        "position": 7,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1575814619266678944",
+        "name": "﹒⌗﹒chat",
+        "type": 0,
+        "position": 1,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576054994136727592",
+        "name": "friday-night-games🍃",
+        "type": 0,
+        "position": 8,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576247696790917160",
+        "name": "no mic voice chat💤",
+        "type": 2,
+        "position": 4,
+        "parentId": "1575812524929056850"
+      },
+      {
+        "id": "1576503759725400215",
+        "name": "mod-channel-which-is-not-a-mod-channel",
+        "type": 0,
+        "position": 16,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1575814909726556263",
+        "name": "﹒⌗﹒introduction",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1576271862277603338",
+        "name": "bot-channel",
+        "type": 0,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1576710158485033141",
+        "name": "beatles-channel",
+        "type": 0,
+        "position": 21,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576018362935283854",
+        "name": "﹒⌗﹒blur",
+        "type": 0,
+        "position": 2,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576053841848434728",
+        "name": "roblox/friday night games!",
+        "type": 2,
+        "position": 1,
+        "parentId": "1575812524929056850"
+      },
+      {
+        "id": "1575812524929056849",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1576833390550847539",
+        "name": "any-fandom-heh",
+        "type": 0,
+        "position": 22,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576100364699046098",
+        "name": "mod-applications🌫️📸",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1576128088486449202",
+        "name": "annoumcents",
+        "type": 0,
+        "position": 0,
+        "parentId": "1576128266790633604"
+      },
+      {
+        "id": "1576270344342343732",
+        "name": "leave🌀",
+        "type": 0,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1576130867871617044",
+        "name": "truth-or-dare‼️‼️‼️‼️‼️‼️‼️‼️",
+        "type": 0,
+        "position": 12,
+        "parentId": "1575812524929056849"
+      },
+      {
+        "id": "1576520699487457392",
+        "name": "staff members can argue but members can",
+        "type": 11,
+        "position": 0,
+        "parentId": "1575814619266678944"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1576490701028458636",
+        "name": "danishas maybe favorite person..?",
+        "color": 10038562,
+        "permissions": "0",
+        "position": 72,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576279480576512140",
+        "name": "been here since the start🥺",
+        "color": 2123412,
+        "permissions": "1720707884502593",
+        "position": 88,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1577073577503625226",
+        "name": "trafalgar sqaure",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 22,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576753409774850268",
+        "name": "john lemon",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 33,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576531936946684054",
+        "name": "**blushes cuter**",
+        "color": 16489208,
+        "permissions": "0",
+        "position": 57,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576682343685693480",
+        "name": "tell me",
+        "color": 5701711,
+        "permissions": "0",
+        "position": 40,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576485088680480868",
+        "name": "nasty ass bitch role that their not getting back",
+        "color": 3066993,
+        "permissions": "8",
+        "position": 74,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576767782387974314",
+        "name": "15+",
+        "color": 0,
+        "permissions": "0",
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1579122882615967984",
+        "name": "old as fuck",
+        "color": 0,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576526141165142096",
+        "name": "UHEDJUFIHEIEIEI OUUUU",
+        "color": 15158332,
+        "permissions": "0",
+        "position": 62,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576523685383372900",
+        "name": "GRRRRRRRRR",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 63,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578472762375143444",
+        "name": "veneziano lover",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576422066536583279",
+        "name": "ashy ash",
+        "color": 6254457,
+        "permissions": "1720707884502593",
+        "position": 81,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576550922065027343",
+        "name": "hash brown millo",
+        "color": 15767369,
+        "permissions": "0",
+        "position": 55,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576466202677616810",
+        "name": "﹒ 𖧧　!! 𓏼　sprinkles!   ⌣  🌈 .",
+        "color": 16757753,
+        "permissions": "1721826618638327",
+        "position": 76,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578307465676587161",
+        "name": "lying about being allergic to pistachios",
+        "color": 1752220,
+        "permissions": "0",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576682029053907125",
+        "name": "\"soooo",
+        "color": 6684782,
+        "permissions": "0",
+        "position": 41,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576498724006527068",
+        "name": "supersonic...",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 68,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576047194925047898",
+        "name": "He/his",
+        "color": 12248319,
+        "permissions": "0",
+        "position": 97,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576510842474864732",
+        "name": "*blushes*",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 65,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576743787873443982",
+        "name": "alex james fan.",
+        "color": 0,
+        "permissions": "0",
+        "position": 35,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576586375082414282",
+        "name": "instragm user",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 52,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576588137273098350",
+        "name": "BRO IS NEVER ONLINE",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 51,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578640777687339129",
+        "name": "dumbass",
+        "color": 0,
+        "permissions": "0",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576680809463676978",
+        "name": "TAKEN AS A PICKLE (｡•́︿•̀｡)",
+        "color": 8637949,
+        "permissions": "0",
+        "position": 47,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576453608495513670",
+        "name": "maybe-ish my fav person🥹",
+        "color": 21901,
+        "permissions": "1720707884502593",
+        "position": 78,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576267831346077806",
+        "name": "@ everyone",
+        "color": 0,
+        "permissions": "0",
+        "position": 90,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576226964883247304",
+        "name": "i leik(like) them",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 91,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578645424170991667",
+        "name": "𖥻 ׁ ׅ millo/ ! ﹒ ◡◡🧁",
+        "color": 16756842,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576681905988968610",
+        "name": "all your secrets",
+        "color": 8662948,
+        "permissions": "0",
+        "position": 42,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576717743388893416",
+        "name": "hello.",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 36,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1577071479676346408",
+        "name": "american",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576671531872821279",
+        "name": "silly cool cute member role if you fucking want this",
+        "color": 16757240,
+        "permissions": "0",
+        "position": 48,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576667300482777179",
+        "name": "not a member just a ugly ass hoe",
+        "color": 14827007,
+        "permissions": "0",
+        "position": 49,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576498074551976086",
+        "name": "gin and tonic..",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 69,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575816303602827394",
+        "name": "OWNER 𓊆ྀི❤︎𓊇ྀི",
+        "color": 15277667,
+        "permissions": "8797435200664",
+        "position": 106,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575980276918780165",
+        "name": "ᯓ★mod!!ᡣ𐭩",
+        "color": 11338245,
+        "permissions": "8",
+        "position": 104,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576584953817202699",
+        "name": "europe",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 53,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576021894895902893",
+        "name": "member ⚞^. .^⚟",
+        "color": 16777215,
+        "permissions": "1720707884502593",
+        "position": 103,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576465405512388829",
+        "name": "sprinkles bff!",
+        "color": 10563,
+        "permissions": "1720707884502593",
+        "position": 77,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578237344861921382",
+        "name": "Owner",
+        "color": 3447003,
+        "permissions": "1721826618638327",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576681050094960832",
+        "name": "Doja cat fan(*^‿^*)",
+        "color": 15663030,
+        "permissions": "0",
+        "position": 46,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578239971964358758",
+        "name": "cracker island",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578242497111654420",
+        "name": "ashy ash co owner",
+        "color": 9807270,
+        "permissions": "8",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1579304562903490662",
+        "name": "la sus",
+        "color": 10038562,
+        "permissions": "0",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576046636340215988",
+        "name": "Female!",
+        "color": 16770548,
+        "permissions": "0",
+        "position": 101,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576047137827987576",
+        "name": "She/hers",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 98,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576764973789614190",
+        "name": "new role",
+        "color": 0,
+        "permissions": "0",
+        "position": 32,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578239235469873253",
+        "name": "OWNER.",
+        "color": 10181046,
+        "permissions": "8",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576511449407295598",
+        "name": "about to end their shi",
+        "color": 0,
+        "permissions": "0",
+        "position": 64,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576046780569751682",
+        "name": "Male!",
+        "color": 12904187,
+        "permissions": "0",
+        "position": 100,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576104784266535002",
+        "name": "royal member👑",
+        "color": 16765440,
+        "permissions": "0",
+        "position": 95,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576500522893181048",
+        "name": "BARK BARK STAY AWAY FROM HER",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 66,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576286666031636561",
+        "name": "Bots!",
+        "color": 15303298,
+        "permissions": "1720707884502593",
+        "position": 85,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576765243991007334",
+        "name": "♯. co owner ok bussdown",
+        "color": 9807270,
+        "permissions": "8",
+        "position": 31,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578644835760472104",
+        "name": "mod role for this bitch im getting lazy with the names",
+        "color": 3066993,
+        "permissions": "8",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576683235713229031",
+        "name": "fucking loves that one song( sanity flower song)",
+        "color": 13657340,
+        "permissions": "0",
+        "position": 39,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1577070524368953455",
+        "name": "hashbrown danisha",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 25,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576047062083043418",
+        "name": "Nonbinary!",
+        "color": 15778559,
+        "permissions": "0",
+        "position": 99,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576491090729504780",
+        "name": "T.O.P.M.A.N.",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 71,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576129140518555658",
+        "name": "Chat revive☘️!",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 92,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576681376466608168",
+        "name": "i tell you",
+        "color": 14454783,
+        "permissions": "0",
+        "position": 44,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1580343742559162438",
+        "name": "99 bottles of beer",
+        "color": 12745742,
+        "permissions": "0",
+        "position": 1,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576047281822629978",
+        "name": "They/them",
+        "color": 16235775,
+        "permissions": "0",
+        "position": 96,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576767170627637400",
+        "name": "megachile",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 30,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576767687961477270",
+        "name": "fruit ninja player",
+        "color": 65325,
+        "permissions": "0",
+        "position": 27,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576752460884742247",
+        "name": "just depressed as fuck",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 34,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576571352113090681",
+        "name": "listening ears activated!",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 54,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576681232542998609",
+        "name": "mine..\"",
+        "color": 9919408,
+        "permissions": "0",
+        "position": 45,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576767570198007869",
+        "name": "best person here Lol",
+        "color": 0,
+        "permissions": "0",
+        "position": 29,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576767678050476104",
+        "name": "kitty bsf",
+        "color": 0,
+        "permissions": "0",
+        "position": 28,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576666933577785456",
+        "name": "had pissed me off before (millo)",
+        "color": 16727037,
+        "permissions": "0",
+        "position": 50,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578766908021543034",
+        "name": "nice as fuck",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578307388052602890",
+        "name": "allergic to pistachios",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578775697491624046",
+        "name": "thirsty",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576486362885136464",
+        "name": "hashbrown patty",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 73,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578767698618220615",
+        "name": "mui speical role for some reason",
+        "color": 15277667,
+        "permissions": "8",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575977997218086933",
+        "name": "ᯓ★co owner coke addict!! ᡣ𐭩",
+        "color": 16394101,
+        "permissions": "6612458499735519",
+        "position": 105,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578641214545199164",
+        "name": "any pronouns🧁",
+        "color": 16498316,
+        "permissions": "1721826618638327",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578241970927706202",
+        "name": "the youngest person ever",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576423330263601373",
+        "name": "member ⚞^. .^⚟",
+        "color": 16777215,
+        "permissions": "1720707884502593",
+        "position": 80,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576355658704494612",
+        "name": "heh...",
+        "color": 9807270,
+        "permissions": "0",
+        "position": 82,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576128890605277366",
+        "name": "𝐅𝐮𝐧𝐧𝐲 𝐚𝐧𝐧𝐨𝐮𝐧𝐜𝐞𝐦𝐞𝐧𝐭!",
+        "color": 10407662,
+        "permissions": "0",
+        "position": 93,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576539658152710244",
+        "name": "game night owner",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 56,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578645824781684776",
+        "name": "𖥻 ׁ ׅ sprinkles! ﹒ ◡◡💢",
+        "color": 12357449,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576466582778159147",
+        "name": "﹒ 𖧧　!! 𓏼　/ millo!   ⌣  🧁  .",
+        "color": 10181046,
+        "permissions": "1721826618638327",
+        "position": 75,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576528936840593419",
+        "name": "crack white bay",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 59,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576026511981547692",
+        "name": "bots :/",
+        "color": 8434936,
+        "permissions": "1720707884502593",
+        "position": 102,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576526855882801274",
+        "name": "poopy diarhhea",
+        "color": 2560273,
+        "permissions": "0",
+        "position": 61,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576497925369106442",
+        "name": "zesty",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 70,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576327085612597290",
+        "name": "all of above(any pronouns)💤",
+        "color": 16768685,
+        "permissions": "1720707884502593",
+        "position": 83,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576529663927521390",
+        "name": "person that keeps saying abcdefg",
+        "color": 14678783,
+        "permissions": "0",
+        "position": 58,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1577071399267475476",
+        "name": "argentina",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578243073480069160",
+        "name": "mod role for qui",
+        "color": 11342935,
+        "permissions": "8",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576527732622491658",
+        "name": "danishas AMAZING BROTHER AND CO OWNER",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 60,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576683663075180645",
+        "name": "dainty fucking flower",
+        "color": 5832809,
+        "permissions": "0",
+        "position": 38,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576681591311179956",
+        "name": "and",
+        "color": 9179554,
+        "permissions": "0",
+        "position": 43,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576106901496791040",
+        "name": "larper😱",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 94,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576500398817153024",
+        "name": "dansiha gf",
+        "color": 14381311,
+        "permissions": "0",
+        "position": 67,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980345692
   }
 }

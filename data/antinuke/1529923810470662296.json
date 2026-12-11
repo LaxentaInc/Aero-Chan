@@ -1,7 +1,105 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844868
+    "channels": [
+      {
+        "id": "1529923811410055420",
+        "name": "Text channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1529923811410055421",
+        "name": "Voice channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1529923811410055422",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1529923811410055420"
+      },
+      {
+        "id": "1529923811410055423",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1529923811410055421"
+      },
+      {
+        "id": "1529931873940275200",
+        "name": "memory",
+        "type": 0,
+        "position": 1,
+        "parentId": "1529923811410055420"
+      },
+      {
+        "id": "1549468161391206501",
+        "name": "blowjob",
+        "type": 0,
+        "position": 2,
+        "parentId": "1529923811410055420"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1529931117115998500",
+        "name": "Meow",
+        "color": 0,
+        "permissions": "1721807559716807",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1529931730482630787",
+        "name": "Luckybish",
+        "color": 0,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1553195662655619133",
+        "name": "rapetoy",
+        "color": 0,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1574109442369126651",
+        "name": "new role",
+        "color": 0,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576651805457121512",
+        "name": "waaaa",
+        "color": 0,
+        "permissions": "1721826619162615",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576652244995153930",
+        "name": "new role",
+        "color": 0,
+        "permissions": "0",
+        "position": 1,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980330169
   }
 }

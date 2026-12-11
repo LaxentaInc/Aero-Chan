@@ -1,7 +1,145 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845102
+    "channels": [
+      {
+        "id": "1560910949576212533",
+        "name": "welcome👋👁_👁",
+        "type": 0,
+        "position": 0,
+        "parentId": "1572235755307147374"
+      },
+      {
+        "id": "1572235755307147374",
+        "name": "Welcome👁_👁",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1572236416979701940",
+        "name": "text channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1572236482423300209",
+        "name": "main-chat",
+        "type": 0,
+        "position": 0,
+        "parentId": "1572236416979701940"
+      },
+      {
+        "id": "1572236691727585440",
+        "name": "DEV-CHANNELS",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1572236773512192050",
+        "name": "dev-chat",
+        "type": 0,
+        "position": 1,
+        "parentId": "1572236691727585440"
+      },
+      {
+        "id": "1572237466361139251",
+        "name": "game-demos",
+        "type": 15,
+        "position": 0,
+        "parentId": "1572236691727585440"
+      },
+      {
+        "id": "1572238714812239954",
+        "name": "rules",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1572238714812239957",
+        "name": "moderator-only",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1572243748329627729",
+        "name": "Internet🌍",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1572243821260185640",
+        "name": "memes",
+        "type": 0,
+        "position": 0,
+        "parentId": "1572243748329627729"
+      },
+      {
+        "id": "1572244354339438662",
+        "name": "links🖥🔗",
+        "type": 0,
+        "position": 1,
+        "parentId": "1572243748329627729"
+      },
+      {
+        "id": "1572246580986380379",
+        "name": "Game demos(FOR DEVS)",
+        "type": 11,
+        "position": 0,
+        "parentId": "1572237466361139251"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1572247198811553843",
+        "name": "Dev",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1572247556514390040",
+        "name": "Owner",
+        "color": 8066311,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1572248305390325770",
+        "name": "Member",
+        "color": 3066993,
+        "permissions": "1720707884371521",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1572248755967631412",
+        "name": "App",
+        "color": 10038562,
+        "permissions": "0",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1572248989980688384",
+        "name": "Staff",
+        "color": 3447003,
+        "permissions": "1721807559716807",
+        "position": 1,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980337268
   }
 }

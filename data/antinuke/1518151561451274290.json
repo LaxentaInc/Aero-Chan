@@ -1,7 +1,152 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844651
+    "channels": [
+      {
+        "id": "1518151562663301170",
+        "name": "Jus chill and chat",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1518151562663301171",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1518151562663301172",
+        "name": "🤣memes-only",
+        "type": 0,
+        "position": 1,
+        "parentId": "1518151562663301170"
+      },
+      {
+        "id": "1518151562663301173",
+        "name": "🗣️Voice chat",
+        "type": 2,
+        "position": 1,
+        "parentId": "1518151562663301171"
+      },
+      {
+        "id": "1518152271458865192",
+        "name": "📹edits-only",
+        "type": 0,
+        "position": 0,
+        "parentId": "1518151562663301170"
+      },
+      {
+        "id": "1518152701261643936",
+        "name": "☮️chat",
+        "type": 0,
+        "position": 2,
+        "parentId": "1518151562663301170"
+      },
+      {
+        "id": "1518163433508573224",
+        "name": "welcome🥰",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1543890240236822548",
+        "name": "📝rules",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1543899605350097006",
+        "name": "🎮games",
+        "type": 0,
+        "position": 3,
+        "parentId": "1518151562663301170"
+      },
+      {
+        "id": "1544001622915678318",
+        "name": "📢announcement",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1544001626795151390",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1544001629769048159",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1544001626795151390"
+      },
+      {
+        "id": "1544003772433436702",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1544001626795151390"
+      },
+      {
+        "id": "1544014152987574322",
+        "name": "🎮Games",
+        "type": 2,
+        "position": 0,
+        "parentId": "1518151562663301171"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1518170843308494858",
+        "name": "Moderators",
+        "color": 15277667,
+        "permissions": "6031907636117191",
+        "position": 10,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1543887232862257152",
+        "name": "Brothers",
+        "color": 9705418,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543889431424147547",
+        "name": "OWNER",
+        "color": 15990784,
+        "permissions": "0",
+        "position": 8,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1543897724204744764",
+        "name": "BROS",
+        "color": 60526,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1543910182667423774",
+        "name": "APPS",
+        "color": 680959,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980320934
   }
 }

@@ -1,7 +1,120 @@
 {
   "backup": {
-    "channels": [],
+    "channels": [
+      {
+        "id": "1564019664609353749",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1564019664609353750",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1564019664609353752",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1564019664609353750"
+      },
+      {
+        "id": "1564081220734685295",
+        "name": "nai",
+        "type": 0,
+        "position": 4,
+        "parentId": "1564019664609353749"
+      },
+      {
+        "id": "1564599010088460290",
+        "name": "b",
+        "type": 0,
+        "position": 10,
+        "parentId": "1564019664609353749"
+      },
+      {
+        "id": "1565471549174194216",
+        "name": "karuta",
+        "type": 0,
+        "position": 0,
+        "parentId": "1564019664609353749"
+      },
+      {
+        "id": "1565486461350969385",
+        "name": "nai-2",
+        "type": 0,
+        "position": 5,
+        "parentId": "1564019664609353749"
+      },
+      {
+        "id": "1565487068501643466",
+        "name": "nai-3",
+        "type": 0,
+        "position": 6,
+        "parentId": "1564019664609353749"
+      },
+      {
+        "id": "1565497284903575662",
+        "name": "karuta-2",
+        "type": 0,
+        "position": 1,
+        "parentId": "1564019664609353749"
+      },
+      {
+        "id": "1565501736670470164",
+        "name": "lumi",
+        "type": 0,
+        "position": 7,
+        "parentId": "1564019664609353749"
+      },
+      {
+        "id": "1565501906317611138",
+        "name": "lumi-2",
+        "type": 0,
+        "position": 8,
+        "parentId": "1564019664609353749"
+      },
+      {
+        "id": "1565505680880967841",
+        "name": "lumi-rolls",
+        "type": 0,
+        "position": 9,
+        "parentId": "1564019664609353749"
+      },
+      {
+        "id": "1565514076656767117",
+        "name": "karuta-visit",
+        "type": 0,
+        "position": 3,
+        "parentId": "1564019664609353749"
+      },
+      {
+        "id": "1565622164357390426",
+        "name": "pokemon-69",
+        "type": 0,
+        "position": 12,
+        "parentId": "1564019664609353749"
+      },
+      {
+        "id": "1565941792346611832",
+        "name": "nfs",
+        "type": 0,
+        "position": 11,
+        "parentId": "1564019664609353749"
+      },
+      {
+        "id": "1567866201663733820",
+        "name": "idk",
+        "type": 0,
+        "position": 2,
+        "parentId": "1564019664609353749"
+      }
+    ],
     "roles": [],
-    "updated": 1796964844647
+    "updated": 1796980320930
   }
 }

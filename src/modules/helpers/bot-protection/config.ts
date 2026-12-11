@@ -1,62 +1,86 @@
-/**
- * Configuration Management for Bot Protection
- * Handles default configs and trusted user checks
- */
+import { Guild, User } from 'discord.js';
 
-/**
- * Get default configuration
- */
-function getDefaultConfig() {
+export interface BotProtectionSettings {
+  enabled: boolean;
+  minAccountAge: number;
+  checkUnverified: boolean;
+  trustedUsers: string[];
+  trustedRoles: string[];
+  bypassTrusted: boolean;
+  punishmentActions: string[];
+  timeoutDuration: number;
+  notifyOwner: boolean;
+  logChannelId: string | null;
+  logActions: boolean;
+  debug: boolean;
+  whitelistedBots: string[];
+  whitlistedBots?: string[];
+  autoKickBots: boolean;
+  punishAdders: boolean;
+  [key: string]: unknown;
+}
+
+function getDefaultConfig(): BotProtectionSettings {
   return {
     enabled: true,
     minAccountAge: 168,
-    // 7 days in hours
     checkUnverified: true,
     trustedUsers: [],
     trustedRoles: [],
     bypassTrusted: true,
     punishmentActions: ['kick_bot', 'remove_roles_adder', 'timeout_adder'],
     timeoutDuration: 3600,
-    // 1 hour in seconds
     notifyOwner: true,
     logChannelId: null,
     logActions: true,
     debug: false,
-    whitlistedBots: [],
+    whitelistedBots: [],
     autoKickBots: true,
-    punishAdders: true
+    punishAdders: true,
   };
 }
 
-/**
- * Check if user is trusted (owner, bypass config, or in trusted lists)
- * Trusted users are bypassed and NOT punished even if bot has higher hierarchy
- */
-function isTrustedUser(user: any, guild: any, config: any) {
-  // Guild owner is ALWAYS trusted
+// normalizes legacy whitlistedBots typo alongside canonical whitelistedBots into a deduplicated array
+function normalizeBotProtectionConfig(
+  raw: Partial<BotProtectionSettings> | undefined,
+): BotProtectionSettings {
+  const defaults = getDefaultConfig();
+  const merged: BotProtectionSettings = {
+    ...defaults,
+    ...(raw ?? {}),
+  };
+
+  const canonical = Array.isArray(merged.whitelistedBots) ? merged.whitelistedBots : [];
+  const legacy = Array.isArray(merged.whitlistedBots) ? merged.whitlistedBots : [];
+  const combined = Array.from(new Set([...canonical, ...legacy]));
+
+  merged.whitelistedBots = combined;
+  delete merged.whitlistedBots;
+  return merged;
+}
+
+function isTrustedUser(
+  user: User,
+  guild: Guild,
+  config: Partial<BotProtectionSettings>,
+): boolean {
   if (user.id === guild.ownerId) return true;
-
-  // If bypass is disabled, ONLY owner is trusted
-  if (!config.bypassTrusted) {
-    return false;
-  }
-
-  // Check trusted user IDs from config
-  if (config.trustedUsers && config.trustedUsers.includes(user.id)) {
+  if (config.bypassTrusted !== true) return false;
+  if (Array.isArray(config.trustedUsers) && config.trustedUsers.includes(user.id)) {
     return true;
   }
-
-  // Check if user has any trusted roles from config
-  const member = guild.members.cache.get(user.id) as any;
-  if (member && config.trustedRoles && config.trustedRoles.length > 0) {
-    if (config.trustedRoles.some((roleId: any) => member.roles.cache.has(roleId))) {
+  const member = guild.members.cache.get(user.id);
+  if (member !== undefined && Array.isArray(config.trustedRoles) && config.trustedRoles.length > 0) {
+    if (config.trustedRoles.some((roleId) => member.roles.cache.has(roleId))) {
       return true;
     }
   }
   return false;
 }
-export { getDefaultConfig, isTrustedUser };
+
+export { getDefaultConfig, normalizeBotProtectionConfig, isTrustedUser };
 export default {
   getDefaultConfig,
-  isTrustedUser
+  normalizeBotProtectionConfig,
+  isTrustedUser,
 };

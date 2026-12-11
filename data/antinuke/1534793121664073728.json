@@ -1,7 +1,2210 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844652
+    "channels": [
+      {
+        "id": "1552535800489451570",
+        "name": "team-1",
+        "type": 0,
+        "position": 0,
+        "parentId": "1552533483765768293"
+      },
+      {
+        "id": "1574622053527457983",
+        "name": "captain-chat",
+        "type": 0,
+        "position": 3,
+        "parentId": "1557537075102744576"
+      },
+      {
+        "id": "1535007646208360529",
+        "name": "pxg",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539470073994158100"
+      },
+      {
+        "id": "1552533483765768293",
+        "name": "Tournment teams",
+        "type": 4,
+        "position": 15,
+        "parentId": null
+      },
+      {
+        "id": "1534809698941931581",
+        "name": "staff-room",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1539470419466133554",
+        "name": "🇩🇪│Bastard Munchen",
+        "type": 4,
+        "position": 9,
+        "parentId": null
+      },
+      {
+        "id": "1542368098852544553",
+        "name": "update-log",
+        "type": 5,
+        "position": 12,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1564861270526525450",
+        "name": "apply-for-mod-ticket",
+        "type": 0,
+        "position": 0,
+        "parentId": "1564859660555526186"
+      },
+      {
+        "id": "1534807689165803643",
+        "name": "waiting-room",
+        "type": 15,
+        "position": 3,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1539663669422719008",
+        "name": "🥀│bastard│munchen│game│planout",
+        "type": 0,
+        "position": 1,
+        "parentId": "1539470419466133554"
+      },
+      {
+        "id": "1539812033799786608",
+        "name": "tik-tocs",
+        "type": 0,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1546675864572399686",
+        "name": "therapy",
+        "type": 15,
+        "position": 1,
+        "parentId": "1546675051473010709"
+      },
+      {
+        "id": "1539480580167835689",
+        "name": "🎙️│Re Al│VC",
+        "type": 2,
+        "position": 0,
+        "parentId": "1539478168400961616"
+      },
+      {
+        "id": "1539664383775481946",
+        "name": "🦈│paris│x│gen│game│planout",
+        "type": 0,
+        "position": 1,
+        "parentId": "1539470073994158100"
+      },
+      {
+        "id": "1574928330778484826",
+        "name": "Drafting",
+        "type": 2,
+        "position": 3,
+        "parentId": "1534793122138165266"
+      },
+      {
+        "id": "1575972777192726559",
+        "name": "all star",
+        "type": 2,
+        "position": 4,
+        "parentId": "1534793122138165266"
+      },
+      {
+        "id": "1553255211961942110",
+        "name": "team-7-vc",
+        "type": 2,
+        "position": 6,
+        "parentId": "1552533483765768293"
+      },
+      {
+        "id": "1541593115213828226",
+        "name": "time-zones",
+        "type": 0,
+        "position": 13,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1552536277562167346",
+        "name": "team-7",
+        "type": 0,
+        "position": 6,
+        "parentId": "1552533483765768293"
+      },
+      {
+        "id": "1539487775395414156",
+        "name": "captains-games-making",
+        "type": 0,
+        "position": 0,
+        "parentId": "1557537075102744576"
+      },
+      {
+        "id": "1539735303441617036",
+        "name": "General Gaming",
+        "type": 2,
+        "position": 2,
+        "parentId": "1534793122138165266"
+      },
+      {
+        "id": "1539480837089787985",
+        "name": "🎙️│Paris X Gen│VC",
+        "type": 2,
+        "position": 0,
+        "parentId": "1539470073994158100"
+      },
+      {
+        "id": "1534793122138165265",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1534793122138165262"
+      },
+      {
+        "id": "1579077840802947082",
+        "name": "style-rules",
+        "type": 15,
+        "position": 1,
+        "parentId": "1579077612456775760"
+      },
+      {
+        "id": "1576339876926849084",
+        "name": "ranked-leaderboards",
+        "type": 5,
+        "position": 15,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1553255104256151602",
+        "name": "team-5-vc",
+        "type": 2,
+        "position": 4,
+        "parentId": "1552533483765768293"
+      },
+      {
+        "id": "1540621842367254668",
+        "name": "job-applacation",
+        "type": 0,
+        "position": 0,
+        "parentId": "1546675051473010709"
+      },
+      {
+        "id": "1539475537645539449",
+        "name": "🏴󠁧󠁢󠁥󠁮󠁧󠁿│Arsenali",
+        "type": 4,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1553186749709287494",
+        "name": "team 1 vc",
+        "type": 2,
+        "position": 0,
+        "parentId": "1552533483765768293"
+      },
+      {
+        "id": "1553254995879665685",
+        "name": "Team 3 vc",
+        "type": 2,
+        "position": 2,
+        "parentId": "1552533483765768293"
+      },
+      {
+        "id": "1540612990456430652",
+        "name": "match-gameplay",
+        "type": 0,
+        "position": 11,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1558965596400517140",
+        "name": "dont-text-in-here",
+        "type": 0,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1534793122138165263",
+        "name": "bastard-munchen",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539470419466133554"
+      },
+      {
+        "id": "1539478168400961616",
+        "name": "🇪🇸│RE AL",
+        "type": 4,
+        "position": 12,
+        "parentId": null
+      },
+      {
+        "id": "1580127602293739640",
+        "name": "news",
+        "type": 5,
+        "position": 17,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1535013579873587270",
+        "name": "arsenaly",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539475537645539449"
+      },
+      {
+        "id": "1579696547770138664",
+        "name": "king-of-the-hill",
+        "type": 0,
+        "position": 19,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1539510718485762128",
+        "name": "new-player-chat",
+        "type": 0,
+        "position": 1,
+        "parentId": "1534793122138165262"
+      },
+      {
+        "id": "1540140996698972160",
+        "name": "player-status",
+        "type": 0,
+        "position": 10,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1541609825828347984",
+        "name": "all-stars",
+        "type": 0,
+        "position": 1,
+        "parentId": "1541610066506153984"
+      },
+      {
+        "id": "1534793122138165262",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1534793122138165264",
+        "name": "ubers",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539469825431179306"
+      },
+      {
+        "id": "1539889249409826876",
+        "name": "polls",
+        "type": 0,
+        "position": 9,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1578641825495912529",
+        "name": "crows-general-and-bs",
+        "type": 0,
+        "position": 2,
+        "parentId": "1534793122138165262"
+      },
+      {
+        "id": "1539482438743498782",
+        "name": "Games",
+        "type": 13,
+        "position": 1,
+        "parentId": "1534793122138165266"
+      },
+      {
+        "id": "1534793122138165258",
+        "name": "Information",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1539664137578217534",
+        "name": "🏴󠁧󠁢󠁥󠁮󠁧󠁿│manshine│city│game│planout",
+        "type": 0,
+        "position": 1,
+        "parentId": "1539477645882953799"
+      },
+      {
+        "id": "1534793122138165266",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1535013507202941039",
+        "name": "real",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539478168400961616"
+      },
+      {
+        "id": "1560802334647390238",
+        "name": "roles",
+        "type": 5,
+        "position": 14,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1552536098536689714",
+        "name": "team-5",
+        "type": 0,
+        "position": 4,
+        "parentId": "1552533483765768293"
+      },
+      {
+        "id": "1534793122138165260",
+        "name": "announcements",
+        "type": 0,
+        "position": 1,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1557537075102744576",
+        "name": "For captains",
+        "type": 4,
+        "position": 18,
+        "parentId": null
+      },
+      {
+        "id": "1576660776880439317",
+        "name": "mcdonalds-breakfast-cafe",
+        "type": 0,
+        "position": 1,
+        "parentId": "1539734523003281439"
+      },
+      {
+        "id": "1548906817424334919",
+        "name": "music-channel",
+        "type": 0,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1539431165306470490",
+        "name": "mc-donalds",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539734523003281439"
+      },
+      {
+        "id": "1535007758124847104",
+        "name": "manshine",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539477645882953799"
+      },
+      {
+        "id": "1539734852738355411",
+        "name": "ref-room",
+        "type": 0,
+        "position": 0,
+        "parentId": "1553180361553481729"
+      },
+      {
+        "id": "1578968262849331331",
+        "name": "team-wins",
+        "type": 0,
+        "position": 18,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1539479747334119446",
+        "name": "🎙️│Bastard Munchen│VC",
+        "type": 2,
+        "position": 0,
+        "parentId": "1539470419466133554"
+      },
+      {
+        "id": "1539480395555410001",
+        "name": "🎙️│Fc Barcha│VC",
+        "type": 2,
+        "position": 0,
+        "parentId": "1539472408828846120"
+      },
+      {
+        "id": "1539664505322344522",
+        "name": "🛡️│ubers│game│planout",
+        "type": 0,
+        "position": 1,
+        "parentId": "1539469825431179306"
+      },
+      {
+        "id": "1546675051473010709",
+        "name": "Help",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1539480747495137350",
+        "name": "🎙️│Ubers│VC",
+        "type": 2,
+        "position": 0,
+        "parentId": "1539469825431179306"
+      },
+      {
+        "id": "1539469825431179306",
+        "name": "🛡️│Ubers",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1576335932813222129",
+        "name": "gamemodes",
+        "type": 0,
+        "position": 16,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1570299851181395999",
+        "name": "allstars-lineup",
+        "type": 0,
+        "position": 2,
+        "parentId": "1541610066506153984"
+      },
+      {
+        "id": "1544915145346519060",
+        "name": "off-topic",
+        "type": 0,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1539473716973539508",
+        "name": "teams making 2",
+        "type": 13,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1535024311063281766",
+        "name": "captains",
+        "type": 0,
+        "position": 8,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1541635440178634803",
+        "name": "gamenights-and-movie-nights",
+        "type": 0,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1552536210298249266",
+        "name": "team-6",
+        "type": 0,
+        "position": 5,
+        "parentId": "1552533483765768293"
+      },
+      {
+        "id": "1539480516255031326",
+        "name": "🎙️│Manshine City│VC",
+        "type": 2,
+        "position": 0,
+        "parentId": "1539477645882953799"
+      },
+      {
+        "id": "1539472408828846120",
+        "name": "🇪🇸│Fc Barcha",
+        "type": 4,
+        "position": 10,
+        "parentId": null
+      },
+      {
+        "id": "1579087000806629491",
+        "name": "general-rules",
+        "type": 15,
+        "position": 2,
+        "parentId": "1579077612456775760"
+      },
+      {
+        "id": "1534935705065754755",
+        "name": "apply-here",
+        "type": 0,
+        "position": 5,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1553180361553481729",
+        "name": "Ref",
+        "type": 4,
+        "position": 16,
+        "parentId": null
+      },
+      {
+        "id": "1539456531479924736",
+        "name": "roblox-usernames",
+        "type": 0,
+        "position": 0,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1553255050392899694",
+        "name": "team-4-vc",
+        "type": 2,
+        "position": 3,
+        "parentId": "1552533483765768293"
+      },
+      {
+        "id": "1547106426319806526",
+        "name": "Matches",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1539480459178942554",
+        "name": "🎙️│Arsenali│VC",
+        "type": 2,
+        "position": 0,
+        "parentId": "1539475537645539449"
+      },
+      {
+        "id": "1541647623734435920",
+        "name": "Gamenights and movie nights",
+        "type": 2,
+        "position": 0,
+        "parentId": "1534793122138165266"
+      },
+      {
+        "id": "1539739882098794578",
+        "name": "appeals",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1579077612456775760",
+        "name": "Rules",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1552536028374503505",
+        "name": "team-4",
+        "type": 0,
+        "position": 3,
+        "parentId": "1552533483765768293"
+      },
+      {
+        "id": "1539663926663315456",
+        "name": "🐝│fc│barcha│game│planout",
+        "type": 0,
+        "position": 1,
+        "parentId": "1539472408828846120"
+      },
+      {
+        "id": "1535019438678737008",
+        "name": "schueldes",
+        "type": 0,
+        "position": 7,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1552535872036016190",
+        "name": "team-2",
+        "type": 0,
+        "position": 1,
+        "parentId": "1552533483765768293"
+      },
+      {
+        "id": "1539470073994158100",
+        "name": "🇫🇷│PXG",
+        "type": 4,
+        "position": 8,
+        "parentId": null
+      },
+      {
+        "id": "1539762739172483204",
+        "name": "suggestiona",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1552535953325695037",
+        "name": "team-3",
+        "type": 0,
+        "position": 2,
+        "parentId": "1552533483765768293"
+      },
+      {
+        "id": "1553185148382617670",
+        "name": "ref match",
+        "type": 2,
+        "position": 0,
+        "parentId": "1553180361553481729"
+      },
+      {
+        "id": "1534801737355890728",
+        "name": "barcha",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539472408828846120"
+      },
+      {
+        "id": "1539734523003281439",
+        "name": "food",
+        "type": 4,
+        "position": 13,
+        "parentId": null
+      },
+      {
+        "id": "1557534026548383775",
+        "name": "player-stats",
+        "type": 15,
+        "position": 1,
+        "parentId": "1557537075102744576"
+      },
+      {
+        "id": "1564859660555526186",
+        "name": "🎫 Apply for Mod",
+        "type": 4,
+        "position": 19,
+        "parentId": null
+      },
+      {
+        "id": "1570301651934515241",
+        "name": "all-stars-random-things",
+        "type": 15,
+        "position": 0,
+        "parentId": "1541610066506153984"
+      },
+      {
+        "id": "1539664222475132969",
+        "name": "🇪🇸│re│al│game│planout",
+        "type": 0,
+        "position": 1,
+        "parentId": "1539478168400961616"
+      },
+      {
+        "id": "1539664050382831748",
+        "name": "🏴󠁧󠁢󠁥󠁮󠁧󠁿│arsenali│game│planout",
+        "type": 0,
+        "position": 1,
+        "parentId": "1539475537645539449"
+      },
+      {
+        "id": "1553255159658971217",
+        "name": "team-6-vc",
+        "type": 2,
+        "position": 5,
+        "parentId": "1552533483765768293"
+      },
+      {
+        "id": "1553186809352159322",
+        "name": "team-2-vc",
+        "type": 2,
+        "position": 1,
+        "parentId": "1552533483765768293"
+      },
+      {
+        "id": "1556869574442623066",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 1,
+        "parentId": "1556869564728352849"
+      },
+      {
+        "id": "1556869571955261471",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 0,
+        "parentId": "1556869564728352849"
+      },
+      {
+        "id": "1547107096154214553",
+        "name": "Live games",
+        "type": 13,
+        "position": 0,
+        "parentId": "1547106426319806526"
+      },
+      {
+        "id": "1534793122138165259",
+        "name": "welcome-and-rules",
+        "type": 0,
+        "position": 2,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1541610066506153984",
+        "name": "All stars",
+        "type": 4,
+        "position": 14,
+        "parentId": null
+      },
+      {
+        "id": "1574623303635837020",
+        "name": "drafting",
+        "type": 15,
+        "position": 2,
+        "parentId": "1557537075102744576"
+      },
+      {
+        "id": "1535004231789051904",
+        "name": "rules",
+        "type": 0,
+        "position": 0,
+        "parentId": "1579077612456775760"
+      },
+      {
+        "id": "1556869564728352849",
+        "name": "Aero",
+        "type": 4,
+        "position": 17,
+        "parentId": null
+      },
+      {
+        "id": "1546369264766816256",
+        "name": "lover boy alien ship",
+        "type": 2,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1539477645882953799",
+        "name": "🏴󠁧󠁢󠁥󠁮󠁧󠁿│Manshine City",
+        "type": 4,
+        "position": 11,
+        "parentId": null
+      },
+      {
+        "id": "1539719359088304209",
+        "name": "teams-thst-are-open",
+        "type": 15,
+        "position": 4,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1539764401731538965",
+        "name": "teams-members",
+        "type": 15,
+        "position": 6,
+        "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1564858464390488064",
+        "name": "apply-for-mod",
+        "type": 0,
+        "position": 2,
+        "parentId": "1546675051473010709"
+      },
+      {
+        "id": "1569542424886251601",
+        "name": "My stats ig",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1569900570024738877",
+        "name": "Fries",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1570263815529042062",
+        "name": "Stats",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1572508848093397174",
+        "name": "Stats idk",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1574355904814522469",
+        "name": "Stats Midfielder",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1574473616257589418",
+        "name": "free agent",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1576287666402496523",
+        "name": "Gk cm",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1576904439145570415",
+        "name": "Gk stats",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1577502301189316628",
+        "name": "My stats",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1578613063706349658",
+        "name": "Tib",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1578993417906688161",
+        "name": "New personppl (practice for croww)",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1578994326623748188",
+        "name": "New person (practice crow)",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1579065933878788186",
+        "name": "I’m new",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1579279493065998557",
+        "name": "Roblox: PRODZ2MOON",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1579593750307414138",
+        "name": "I play cm or winger",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1579594702234325063",
+        "name": "Yo I need a team fr",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1580336315126259922",
+        "name": "MunYay",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1580388442259587082",
+        "name": "Yo",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1580442015576100896",
+        "name": "My application 👌",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1580688098474594395",
+        "name": "me",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1580738730065526884",
+        "name": "Istg if anyone on pxg DOESNT vote Saturday im FORCEFULLY removing ur balls.",
+        "type": 11,
+        "position": 0,
+        "parentId": "1539889249409826876"
+      },
+      {
+        "id": "1570294921926021195",
+        "name": "Game voteee",
+        "type": 11,
+        "position": 0,
+        "parentId": "1541609825828347984"
+      },
+      {
+        "id": "1559396186656477305",
+        "name": "How many pickles does it take to knock you out?",
+        "type": 11,
+        "position": 0,
+        "parentId": "1546675864572399686"
+      },
+      {
+        "id": "1567385268678303875",
+        "name": "I’m lonely",
+        "type": 11,
+        "position": 0,
+        "parentId": "1546675864572399686"
+      },
+      {
+        "id": "1569455225293770874",
+        "name": "Dih",
+        "type": 11,
+        "position": 0,
+        "parentId": "1546675864572399686"
+      },
+      {
+        "id": "1570299961487269981",
+        "name": "I’m sad",
+        "type": 11,
+        "position": 0,
+        "parentId": "1546675864572399686"
+      },
+      {
+        "id": "1557591516053118996",
+        "name": "Rar",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1557591739189956608",
+        "name": "Zxhir.bze",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1557595397805838366",
+        "name": "STar",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1557595946727251998",
+        "name": "Bleh",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1557601043410460682",
+        "name": "Ranze not the pxg one",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1557601114843775107",
+        "name": "Coka/ me",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1557743024812064799",
+        "name": "Onion ring",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1557896265230983168",
+        "name": "Toast",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1557896532697817139",
+        "name": "Toast",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1558253096440832122",
+        "name": "Hope/ L",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1558304261039984730",
+        "name": "Asta",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1558305440016633857",
+        "name": "Y7D",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1558342728381894666",
+        "name": "Plzhelpmeh",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1558640180242677800",
+        "name": "Cheese bur bur",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1574650376177844304",
+        "name": "Akazka",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1574796408547049482",
+        "name": "Vasto",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1574820893052637216",
+        "name": "Dj",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1574869470684647577",
+        "name": "Pip berdenate",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1574896863189147768",
+        "name": "Crimson",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1574897052926738513",
+        "name": "Vinsmoke",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1574897393680257178",
+        "name": "Kvz",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1574897838784127206",
+        "name": "Onion",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1574904569090154606",
+        "name": "Ali",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1574906434708177036",
+        "name": "Hurbs",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1574908978847023114",
+        "name": "Briallancr",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1574909110984376562",
+        "name": "Lol.gg",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1574909652263772170",
+        "name": "Kira",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1574909749600985298",
+        "name": "Ranze/ pxg one",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1574928116080447671",
+        "name": "Sunde",
+        "type": 11,
+        "position": 0,
+        "parentId": "1557534026548383775"
+      },
+      {
+        "id": "1570392847536881775",
+        "name": "Put zay left cf so he's on my side me and him have decent chem",
+        "type": 11,
+        "position": 0,
+        "parentId": "1570299851181395999"
+      },
+      {
+        "id": "1570301919715401789",
+        "name": "Planning",
+        "type": 11,
+        "position": 0,
+        "parentId": "1570301651934515241"
+      },
+      {
+        "id": "1570446373760008323",
+        "name": "Crow crow crow",
+        "type": 11,
+        "position": 0,
+        "parentId": "1570301651934515241"
+      },
+      {
+        "id": "1570604220502118472",
+        "name": "The other teams members",
+        "type": 11,
+        "position": 0,
+        "parentId": "1570301651934515241"
+      },
+      {
+        "id": "1571351443573706842",
+        "name": "LET ME ON",
+        "type": 11,
+        "position": 0,
+        "parentId": "1570301651934515241"
+      },
+      {
+        "id": "1574632865197588621",
+        "name": "How it'll work",
+        "type": 11,
+        "position": 0,
+        "parentId": "1574623303635837020"
+      },
+      {
+        "id": "1574633359735259187",
+        "name": "Planning",
+        "type": 11,
+        "position": 0,
+        "parentId": "1574623303635837020"
+      },
+      {
+        "id": "1579078358522921001",
+        "name": "Zentetsu",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579078880612847636",
+        "name": "Karsu",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579078976230391840",
+        "name": "Sendou",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579079136545079338",
+        "name": "Kurona",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579079328518377533",
+        "name": "Ness",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579079814097272842",
+        "name": "Nel bachira",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579080022214316144",
+        "name": "Niko",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579080606879584307",
+        "name": "Kaiser",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579081710233190451",
+        "name": "Don lorenzo",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579082102048301116",
+        "name": "Yukimiya",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579082389999718480",
+        "name": "Charles",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579082639523053568",
+        "name": "Sae",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579082901818187786",
+        "name": "Kunigami",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579083192604827728",
+        "name": "Nel Isagi",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579083539599859773",
+        "name": "Nel rin",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579083989115732079",
+        "name": "Nel shidou",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579084183396159609",
+        "name": "Nel reo",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579084503044063352",
+        "name": "Aiku",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579085848895299585",
+        "name": "Nel chirgri/ Base chigri",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579086300907044906",
+        "name": "Banned styles",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579508864934744207",
+        "name": "Nel nagi",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579077840802947082"
+      },
+      {
+        "id": "1579087430987022387",
+        "name": "Chem rules",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579087000806629491"
+      },
+      {
+        "id": "1579087607030227075",
+        "name": "Awakening rules",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579087000806629491"
+      },
+      {
+        "id": "1579088239099117830",
+        "name": "Match rules",
+        "type": 11,
+        "position": 0,
+        "parentId": "1579087000806629491"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1535014054538645634",
+        "name": "🔳│Arsenali",
+        "color": 16777215,
+        "permissions": "1720707884371521",
+        "position": 56,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1564877856318951464",
+        "name": "Wild Card",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540960770253389844",
+        "name": "Co owner",
+        "color": 0,
+        "permissions": "1721826619162623",
+        "position": 98,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539485267751207032",
+        "name": "👾│Ubers│Starter",
+        "color": 7419530,
+        "permissions": "1720707884371521",
+        "position": 71,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1535007842434682981",
+        "name": "🧿│Manshine City│Captain",
+        "color": 74038,
+        "permissions": "1720707884371521",
+        "position": 55,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1563620826664804435",
+        "name": "🫟|CO-CAP UBERS",
+        "color": 7419530,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535008026031820881",
+        "name": "🦈│Pxg│Captain",
+        "color": 213565,
+        "permissions": "1720707884371537",
+        "position": 76,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1540870686954749992",
+        "name": "Manshine co cap",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 45,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539482619044036618",
+        "name": "🐼│Arsenali│ Sub",
+        "color": 16777215,
+        "permissions": "1720707884371521",
+        "position": 57,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1539485871286263879",
+        "name": "🦐│Bastard munchen│Starter",
+        "color": 7671310,
+        "permissions": "1720707884371521",
+        "position": 80,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1539481896117866508",
+        "name": "🌀│Manshine City│Sub",
+        "color": 3447003,
+        "permissions": "1720707884371521",
+        "position": 53,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1539484820130758776",
+        "name": "🐯│Barcha│Co captain",
+        "color": 15844367,
+        "permissions": "1720707884371521",
+        "position": 67,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1539481214011052093",
+        "name": "💠│Manshine City│Starter",
+        "color": 3447003,
+        "permissions": "1720707884371521",
+        "position": 54,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1562623020521103360",
+        "name": "🐇🌹💤EMMAA🌹💤🐇",
+        "color": 0,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1560801604180119592",
+        "name": "​El Prodigio de España",
+        "color": 14001464,
+        "permissions": "0",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1547097335753085008",
+        "name": "Therapist",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 36,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1547107005603385404",
+        "name": "Commenters",
+        "color": 5200476,
+        "permissions": "0",
+        "position": 34,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1559286178564542464",
+        "name": "The Lazy Genuis",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552534586842550333",
+        "name": "Team 4",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 29,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539485694714712206",
+        "name": "🐋│Pxg│Sub",
+        "color": 3464141,
+        "permissions": "1720707884371521",
+        "position": 74,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1539485620634910771",
+        "name": "🐬│Pxg│Starter",
+        "color": 3464141,
+        "permissions": "1720707884371521",
+        "position": 75,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1580108452313960468",
+        "name": "Reporters",
+        "color": 6462658,
+        "permissions": "0",
+        "position": 1,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1561146524975759410",
+        "name": "Telamon",
+        "color": 4217451,
+        "permissions": "1721807559716807",
+        "position": 93,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1560799867536937100",
+        "name": "The Demon King",
+        "color": 9471,
+        "permissions": "0",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1534804362822549604",
+        "name": "🐝│Barcha│Captain",
+        "color": 5390851,
+        "permissions": "1720707884371521",
+        "position": 68,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1557493636646572222",
+        "name": "The Wizard",
+        "color": 16449791,
+        "permissions": "0",
+        "position": 84,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1561147223692148746",
+        "name": "The Emperor",
+        "color": 7296729,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1560800289043255356",
+        "name": "The Shark",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539484367590522961",
+        "name": "🌸│Re Al",
+        "color": 14965852,
+        "permissions": "1720707884371521",
+        "position": 60,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1539484252792553523",
+        "name": "🔱│Re Al│Starter",
+        "color": 14965852,
+        "permissions": "1720707884371521",
+        "position": 62,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1560800202435338330",
+        "name": "Ultra Sadist",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1560803163169357916",
+        "name": "🐇bunny hopper🐇",
+        "color": 0,
+        "permissions": "0",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1545876016856170597",
+        "name": "Loan",
+        "color": 3421236,
+        "permissions": "0",
+        "position": 39,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1579704725438468116",
+        "name": "King of the hill",
+        "color": 4661540,
+        "permissions": "0",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1564879127058579517",
+        "name": "Princess",
+        "color": 15414394,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539481974673113209",
+        "name": "♾️│Manshine City",
+        "color": 3447003,
+        "permissions": "1720707884371521",
+        "position": 52,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1574635492924719144",
+        "name": "Captain",
+        "color": 8401080,
+        "permissions": "0",
+        "position": 79,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540943173839487026",
+        "name": "BASTARD MUNCHEN CO CAP",
+        "color": 11468800,
+        "permissions": "0",
+        "position": 44,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552137896285437983",
+        "name": "Dusr's Crowned Children",
+        "color": 7890623,
+        "permissions": "0",
+        "position": 83,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1559283950780948581",
+        "name": "The Ace Eater",
+        "color": 2067276,
+        "permissions": "0",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540512904200331354",
+        "name": "Owner",
+        "color": 794411,
+        "permissions": "0",
+        "position": 99,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539469508425810021",
+        "name": "OG",
+        "color": 15920432,
+        "permissions": "0",
+        "position": 51,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1555381484720758784",
+        "name": "Japen's prodigy",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 82,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546370234481508463",
+        "name": "My day 1 😁😁😁",
+        "color": 9807270,
+        "permissions": "564049733485576",
+        "position": 97,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1534807168430116874",
+        "name": "🥀│Bastard munchen│Captain",
+        "color": 3473408,
+        "permissions": "1720707884371521",
+        "position": 81,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1554274582645448704",
+        "name": "Revenger",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 25,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1579343191037968485",
+        "name": "Head staff",
+        "color": 0,
+        "permissions": "0",
+        "position": 92,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1541594825025912872",
+        "name": "Game night manager",
+        "color": 3565189,
+        "permissions": "1720707884371521",
+        "position": 42,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540359260549161072",
+        "name": "Birthday boy",
+        "color": 13128602,
+        "permissions": "0",
+        "position": 47,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1562624200781598820",
+        "name": "🌹🐇💤🕊️HGG🌹🐇🌻💤🕊️",
+        "color": 0,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539734943612149830",
+        "name": "REF",
+        "color": 0,
+        "permissions": "577213790801857",
+        "position": 95,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1558985569449676962",
+        "name": "New Gen X11",
+        "color": 9807270,
+        "permissions": "0",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539492380745531485",
+        "name": "Influencer",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 49,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552534955710488766",
+        "name": "Team 5",
+        "color": 12416956,
+        "permissions": "0",
+        "position": 28,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539485000406278255",
+        "name": "💫│Barcha",
+        "color": 15844367,
+        "permissions": "594805830176321",
+        "position": 65,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1546271299331166301",
+        "name": "PXG CO CAP",
+        "color": 2123412,
+        "permissions": "0",
+        "position": 38,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539485738608107531",
+        "name": "🐟│Pxg",
+        "color": 3464141,
+        "permissions": "1720707884371521",
+        "position": 73,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1539482571535155220",
+        "name": "🐻‍❄️│Arsenali│ Starter",
+        "color": 16777215,
+        "permissions": "1720707884371521",
+        "position": 58,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1539485915976830977",
+        "name": "🦞│Bastard munchen│Sub",
+        "color": 7671310,
+        "permissions": "1720707884371521",
+        "position": 78,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1539484890964299848",
+        "name": "🔰│Barcha│Sub",
+        "color": 15844367,
+        "permissions": "1720707884371521",
+        "position": 66,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1543318303009808545",
+        "name": "Arsenaly co cap",
+        "color": 0,
+        "permissions": "0",
+        "position": 40,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539485445145231400",
+        "name": "🫟│Ubers│Sub",
+        "color": 7419530,
+        "permissions": "1720707884371521",
+        "position": 70,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1564878002582454432",
+        "name": "The King of the Field",
+        "color": 7405568,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1570293877007581266",
+        "name": "All stars",
+        "color": 12770273,
+        "permissions": "0",
+        "position": 35,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540866794552688721",
+        "name": "Real's Co-capatain",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 63,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1568412776328593542",
+        "name": "Very Restricted Admin",
+        "color": 0,
+        "permissions": "0",
+        "position": 90,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1534999362583789779",
+        "name": "Staff",
+        "color": 16777215,
+        "permissions": "1721809170329537",
+        "position": 91,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1559283393819050026",
+        "name": "🌌🌻🐝🌌",
+        "color": 0,
+        "permissions": "0",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1540839530171727922",
+        "name": "Game host",
+        "color": 9807270,
+        "permissions": "0",
+        "position": 46,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552535472843137124",
+        "name": "Team 6",
+        "color": 15158332,
+        "permissions": "0",
+        "position": 27,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552535593622446160",
+        "name": "Team 7",
+        "color": 10038562,
+        "permissions": "0",
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539485500031770624",
+        "name": "🪻│Ubers",
+        "color": 7419530,
+        "permissions": "1720707884371521",
+        "position": 69,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1539482427423072256",
+        "name": "👁‍🗨│Arsenali│ Captain",
+        "color": 3355443,
+        "permissions": "1720707884371521",
+        "position": 59,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1534806118742626434",
+        "name": "Member",
+        "color": 8718113,
+        "permissions": "31855876623937",
+        "position": 50,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1564875732591845416",
+        "name": "The Uncontrollable Demon",
+        "color": 16711808,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1558988028079251556",
+        "name": "The Snake",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 22,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539844877272092763",
+        "name": "Mc Donald's employee",
+        "color": 16776024,
+        "permissions": "0",
+        "position": 48,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539466991125921842",
+        "name": "Administrator",
+        "color": 0,
+        "permissions": "1721826350194625",
+        "position": 96,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1560800657462661210",
+        "name": "The 1 on 1 Emperor",
+        "color": 11113785,
+        "permissions": "0",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539485966073466910",
+        "name": "🦀│Bastard munchen",
+        "color": 7671310,
+        "permissions": "1720707884371521",
+        "position": 77,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1560800096759717959",
+        "name": "The Monster",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1539484316898164766",
+        "name": "💮│Re Al│Sub",
+        "color": 14965852,
+        "permissions": "1720707884371521",
+        "position": 61,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1552533869918421102",
+        "name": "Team 2",
+        "color": 9807270,
+        "permissions": "0",
+        "position": 31,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552533688095477790",
+        "name": "Team 1",
+        "color": 1118748,
+        "permissions": "0",
+        "position": 32,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1559285802461040762",
+        "name": "The last wall of defense",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1552534405204152372",
+        "name": "Team 3",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 30,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546621590882615316",
+        "name": "ChatRevival",
+        "color": 392960,
+        "permissions": "0",
+        "position": 37,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1535013933428117705",
+        "name": "👹│Re Al│Captain",
+        "color": 4456448,
+        "permissions": "1720707884371521",
+        "position": 64,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1534804253032579092",
+        "name": "⚜️│Ubers│Captain",
+        "color": 3277638,
+        "permissions": "1720707884502593",
+        "position": 72,
+        "hoist": true,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980320936
   }
 }

@@ -1,7 +1,92 @@
 {
   "backup": {
-    "channels": [],
+    "channels": [
+      {
+        "id": "1531156566504374303",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1531156566504374304",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1531156566504374305",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1531156566504374303"
+      },
+      {
+        "id": "1556404551714873405",
+        "name": "Aero",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1556404555162325113",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1556404551714873405"
+      },
+      {
+        "id": "1556404869114364015",
+        "name": "music",
+        "type": 2,
+        "position": 1,
+        "parentId": "1531156566504374303"
+      },
+      {
+        "id": "1556752825944383579",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1556404551714873405"
+      },
+      {
+        "id": "1556753493077921792",
+        "name": "music-bot",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1558872071470059750",
+        "name": "cards-bot",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1565872099761979525",
+        "name": "flavibot-updates",
+        "type": 0,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1579680882585903184",
+        "name": "comandos-neko",
+        "type": 0,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1579686043136032849",
+        "name": "counting",
+        "type": 0,
+        "position": 5,
+        "parentId": null
+      }
+    ],
     "roles": [],
-    "updated": 1796964845034
+    "updated": 1796980335324
   }
 }

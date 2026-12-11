@@ -1,7 +1,123 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845092
+    "channels": [
+      {
+        "id": "1545441845226639481",
+        "name": "📖 INFORMATION",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1545446293516718185",
+        "name": "🎫 TICKET REQUESTS",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1545446296263991357",
+        "name": "🤝 MIDDLEMAN",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1545446299816697857",
+        "name": "📜︱rules",
+        "type": 0,
+        "position": 0,
+        "parentId": "1545441845226639481"
+      },
+      {
+        "id": "1545446300709818459",
+        "name": "📢︱announcement",
+        "type": 0,
+        "position": 1,
+        "parentId": "1545441845226639481"
+      },
+      {
+        "id": "1545446301552869509",
+        "name": "🤝︱request-mm",
+        "type": 0,
+        "position": 0,
+        "parentId": "1545446293516718185"
+      },
+      {
+        "id": "1545446309249683606",
+        "name": "⭐︱mm-vouch",
+        "type": 0,
+        "position": 2,
+        "parentId": "1545446296263991357"
+      },
+      {
+        "id": "1545446311774392321",
+        "name": "📸︱proof",
+        "type": 0,
+        "position": 1,
+        "parentId": "1545446296263991357"
+      },
+      {
+        "id": "1545446314173665341",
+        "name": "ℹ️︱mm-info",
+        "type": 0,
+        "position": 0,
+        "parentId": "1545446296263991357"
+      },
+      {
+        "id": "1545537793789272124",
+        "name": "🔒Staff",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1545538048781975592",
+        "name": "︱mm-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1545537793789272124"
+      },
+      {
+        "id": "1546520944540000296",
+        "name": "Aero",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1546521198987575430",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 0,
+        "parentId": "1546520944540000296"
+      },
+      {
+        "id": "1546521201910743071",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 1,
+        "parentId": "1546520944540000296"
+      },
+      {
+        "id": "1546584060199960596",
+        "name": "beam",
+        "type": 0,
+        "position": 1,
+        "parentId": "1545537793789272124"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1545446290094039170",
+        "name": "🤝 Middleman",
+        "color": 3066993,
+        "permissions": "268435456",
+        "position": 11,
+        "hoist": true,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980336717
   }
 }

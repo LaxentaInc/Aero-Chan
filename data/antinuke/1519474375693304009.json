@@ -1,7 +1,95 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844780
+    "channels": [
+      {
+        "id": "1519474375693304010",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1519474375693304011",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1519474375693304012",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1519474375693304010"
+      },
+      {
+        "id": "1519474375693304013",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1519474375693304011"
+      },
+      {
+        "id": "1521006967831920752",
+        "name": "PRIVATE VC",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1521006968662134837",
+        "name": "➕ private",
+        "type": 2,
+        "position": 0,
+        "parentId": "1521006967831920752"
+      },
+      {
+        "id": "1521006970109165599",
+        "name": "✨・interface",
+        "type": 0,
+        "position": 0,
+        "parentId": "1521006967831920752"
+      },
+      {
+        "id": "1537575352644272170",
+        "name": "Aero",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1537575355274231881",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1537575352644272170"
+      },
+      {
+        "id": "1537575357123924059",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1537575352644272170"
+      },
+      {
+        "id": "1538923855115063297",
+        "name": "owo",
+        "type": 0,
+        "position": 1,
+        "parentId": "1519474375693304010"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1519695213831127070",
+        "name": "Owner",
+        "color": 15277667,
+        "permissions": "8864258447638527",
+        "position": 11,
+        "hoist": true,
+        "mentionable": true
+      }
+    ],
+    "updated": 1796980327026
   }
 }

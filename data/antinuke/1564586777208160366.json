@@ -1,7 +1,491 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844747
+    "channels": [
+      {
+        "id": "1576279225189793983",
+        "name": "⋮﹒📬．tiktok",
+        "type": 0,
+        "position": 2,
+        "parentId": "1564687811444080661"
+      },
+      {
+        "id": "1565012576167919687",
+        "name": "⫶﹒🔒．mod-logs",
+        "type": 0,
+        "position": 1,
+        "parentId": "1565012573655404665"
+      },
+      {
+        "id": "1580615817970716682",
+        "name": "┈・୨ ✦ ୧・┈",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1576313099324100628",
+        "name": "⫶﹒🚀．│announcements﹒₀₀₂",
+        "type": 5,
+        "position": 3,
+        "parentId": "1579228688543649873"
+      },
+      {
+        "id": "1579228688543649873",
+        "name": "-ˋˏ ༻❁✿❀༺ ˎˊ-",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1564753270780469298",
+        "name": "⋮﹒🕯️．typology",
+        "type": 0,
+        "position": 8,
+        "parentId": "1564687811444080661"
+      },
+      {
+        "id": "1575911255330267136",
+        "name": "⫶﹒🚦．debates",
+        "type": 15,
+        "position": 11,
+        "parentId": "1564687811444080661"
+      },
+      {
+        "id": "1564586778189635584",
+        "name": "ノ ˚ ⚙️. Main Channels & Info",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1564687811444080661",
+        "name": "ノ ˚ 🔭 . Specific Pieces of Media",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1564652446574321836",
+        "name": "⫶﹒🎨．art",
+        "type": 0,
+        "position": 4,
+        "parentId": "1564586778189635584"
+      },
+      {
+        "id": "1564590796097720432",
+        "name": "⫶﹒🛠️．│rules﹒₀₀₁",
+        "type": 0,
+        "position": 2,
+        "parentId": "1579228688543649873"
+      },
+      {
+        "id": "1564590817052459111",
+        "name": "⫶﹒💳．intro",
+        "type": 0,
+        "position": 3,
+        "parentId": "1564586778189635584"
+      },
+      {
+        "id": "1564687848534315068",
+        "name": "⋮﹒🍥．ao3",
+        "type": 0,
+        "position": 0,
+        "parentId": "1564687811444080661"
+      },
+      {
+        "id": "1564687933951451257",
+        "name": "⋮﹒👾．games",
+        "type": 0,
+        "position": 5,
+        "parentId": "1564687811444080661"
+      },
+      {
+        "id": "1564999775483596870",
+        "name": "⋮﹒🎶．music",
+        "type": 0,
+        "position": 7,
+        "parentId": "1564687811444080661"
+      },
+      {
+        "id": "1564687894948483152",
+        "name": "⋮﹒🎐．twitter",
+        "type": 0,
+        "position": 1,
+        "parentId": "1564687811444080661"
+      },
+      {
+        "id": "1565374302008778822",
+        "name": "fun",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1565012573655404665",
+        "name": "˚ ⚖️ . Jail",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1575919229251616948",
+        "name": "⫶﹒🏰．forums﹒×",
+        "type": 15,
+        "position": 10,
+        "parentId": "1564687811444080661"
+      },
+      {
+        "id": "1575916224661954671",
+        "name": "⫶﹒📑． Stream",
+        "type": 13,
+        "position": 1,
+        "parentId": "1564586778189635590"
+      },
+      {
+        "id": "1579158914069438585",
+        "name": "⋮﹒🎪．shows-n-movies",
+        "type": 0,
+        "position": 6,
+        "parentId": "1564687811444080661"
+      },
+      {
+        "id": "1564694929857450204",
+        "name": "⋮﹒📸．pics",
+        "type": 0,
+        "position": 5,
+        "parentId": "1564586778189635584"
+      },
+      {
+        "id": "1565012574767026449",
+        "name": "⫶﹒🔒．jail",
+        "type": 0,
+        "position": 0,
+        "parentId": "1565012573655404665"
+      },
+      {
+        "id": "1565793243222778026",
+        "name": "⫶﹒🎠．td",
+        "type": 0,
+        "position": 9,
+        "parentId": "1564586778189635584"
+      },
+      {
+        "id": "1578540334692966571",
+        "name": "┆𖤓．𝘨𝘳𝘦𝘦𝘵𝘪𝘯𝘨𝘴",
+        "type": 0,
+        "position": 0,
+        "parentId": "1579228688543649873"
+      },
+      {
+        "id": "1564586778189635590",
+        "name": "ノ ˚ 🎙️. Voice Channels",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1564652408183857253",
+        "name": "⫶﹒🕊️．rants",
+        "type": 0,
+        "position": 1,
+        "parentId": "1564586778189635584"
+      },
+      {
+        "id": "1578615503558152253",
+        "name": "┆𖤓．𝘧𝘢𝘳𝘦𝘸𝘦𝘭𝘭",
+        "type": 0,
+        "position": 1,
+        "parentId": "1579228688543649873"
+      },
+      {
+        "id": "1567520833180536962",
+        "name": "help",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1578983267791536128",
+        "name": "⋮﹒🎖️．sports",
+        "type": 0,
+        "position": 4,
+        "parentId": "1564687811444080661"
+      },
+      {
+        "id": "1579537914701021384",
+        "name": "⫶﹒📨．count",
+        "type": 0,
+        "position": 7,
+        "parentId": "1564586778189635584"
+      },
+      {
+        "id": "1570961364237680670",
+        "name": "⫶﹒🏛️．gachapon",
+        "type": 0,
+        "position": 9,
+        "parentId": "1564687811444080661"
+      },
+      {
+        "id": "1579217399758983370",
+        "name": "⫶﹒🖇️．word",
+        "type": 0,
+        "position": 6,
+        "parentId": "1564586778189635584"
+      },
+      {
+        "id": "1564586778189635591",
+        "name": "⫶﹒📚． Study",
+        "type": 2,
+        "position": 0,
+        "parentId": "1564586778189635590"
+      },
+      {
+        "id": "1566196752585850880",
+        "name": "⫶﹒🦴．spamming",
+        "type": 0,
+        "position": 8,
+        "parentId": "1564586778189635584"
+      },
+      {
+        "id": "1565327758098305114",
+        "name": "⫶﹒📰．roles",
+        "type": 0,
+        "position": 2,
+        "parentId": "1564586778189635584"
+      },
+      {
+        "id": "1570833515522687037",
+        "name": "⋮﹒📖．books",
+        "type": 0,
+        "position": 3,
+        "parentId": "1564687811444080661"
+      },
+      {
+        "id": "1564586778189635585",
+        "name": "⫶﹒💬．general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1564586778189635584"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1564610322088591461",
+        "name": "he/him",
+        "color": 6842472,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1564610258872041552",
+        "name": "she/her",
+        "color": 6842472,
+        "permissions": "0",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1564608389642985552",
+        "name": "Online School",
+        "color": 11327734,
+        "permissions": "268552257",
+        "position": 25,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1564918208920690779",
+        "name": "christian",
+        "color": 6323595,
+        "permissions": "0",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1564717329508466759",
+        "name": "goatianna",
+        "color": 16777215,
+        "permissions": "8797435200536",
+        "position": 34,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1575388118452797450",
+        "name": "active",
+        "color": 9807270,
+        "permissions": "0",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576390368419774666",
+        "name": "university",
+        "color": 13355979,
+        "permissions": "0",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575388175667437679",
+        "name": "inactive",
+        "color": 9807270,
+        "permissions": "0",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575412165735616542",
+        "name": "dni",
+        "color": 9807270,
+        "permissions": "0",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575539070682276003",
+        "name": "bots",
+        "color": 12437703,
+        "permissions": "0",
+        "position": 2,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1564681965192347738",
+        "name": "any/all",
+        "color": 6842472,
+        "permissions": "0",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1564610497796374589",
+        "name": "owner",
+        "color": 15277667,
+        "permissions": "8",
+        "position": 33,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1564918322703634492",
+        "name": "atheist / agnostic",
+        "color": 6323595,
+        "permissions": "0",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1564593411200258138",
+        "name": "awdmins",
+        "color": 15277667,
+        "permissions": "8",
+        "position": 32,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1564918268727394414",
+        "name": "buddhist / other",
+        "color": 6323595,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1564608388627955814",
+        "name": "Physical School",
+        "color": 11327734,
+        "permissions": "268553297",
+        "position": 24,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1575544923539767336",
+        "name": "13 – 15",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575544982977257582",
+        "name": "16 – 18",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1576390401592397966",
+        "name": "college",
+        "color": 13355979,
+        "permissions": "0",
+        "position": 22,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1564918027403788298",
+        "name": "muslim",
+        "color": 6323595,
+        "permissions": "0",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575544831113953331",
+        "name": "9 – 12",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1564608392222482483",
+        "name": "yen",
+        "color": 16777215,
+        "permissions": "8",
+        "position": 31,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1564610419669340160",
+        "name": "they/them",
+        "color": 6842472,
+        "permissions": "0",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1575545032847532092",
+        "name": "18+",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980326010
   }
 }

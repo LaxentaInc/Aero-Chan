@@ -1,7 +1,64 @@
 {
   "backup": {
-    "channels": [],
+    "channels": [
+      {
+        "id": "1563874814152941598",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1563874814152941599",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1563874814152941598"
+      },
+      {
+        "id": "1563874814152941600",
+        "name": "games",
+        "type": 0,
+        "position": 1,
+        "parentId": "1563874814152941598"
+      },
+      {
+        "id": "1563874814152941601",
+        "name": "music",
+        "type": 0,
+        "position": 2,
+        "parentId": "1563874814152941598"
+      },
+      {
+        "id": "1563874814152941602",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1563874814152941603",
+        "name": "Lounge",
+        "type": 2,
+        "position": 0,
+        "parentId": "1563874814152941602"
+      },
+      {
+        "id": "1563874814152941604",
+        "name": "Stream Room",
+        "type": 2,
+        "position": 1,
+        "parentId": "1563874814152941602"
+      },
+      {
+        "id": "1569980077884710982",
+        "name": "memes",
+        "type": 0,
+        "position": 3,
+        "parentId": "1563874814152941598"
+      }
+    ],
     "roles": [],
-    "updated": 1796964844841
+    "updated": 1796980328793
   }
 }

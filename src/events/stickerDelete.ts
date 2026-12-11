@@ -1,14 +1,21 @@
-// @ts-nocheck
-import antiNuke from "../modules/AntiNuke";
+import { Sticker } from 'discord.js';
+import antiNuke from '../modules/AntiNuke';
+import { logger } from '../utils/logger';
+
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+// forwards guild sticker deletion events to antinuke threshold tracking
 export default {
   name: 'stickerDelete',
-  async execute(sticker: any, client: any) {
+  execute(sticker: Sticker): Promise<void> {
     try {
-      if (!sticker.guild) return;
-      console.log(`[ANTI-NUKE] Sticker deleted: ${sticker.name} in ${sticker.guild.name}`);
-      await antiNuke.handleStickerDelete(sticker);
-    } catch (error: any) {
-      console.error('[ANTI-NUKE] Error in stickerDelete event:', error.message);
+      if (sticker.guild === null) return Promise.resolve();
+      antiNuke.handleStickerDelete(sticker);
+    } catch (error: unknown) {
+      logger.error(`[ANTI-NUKE] error in stickerDelete event: ${formatError(error)}`);
     }
-  }
+    return Promise.resolve();
+  },
 };

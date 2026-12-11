@@ -1,361 +1,450 @@
+import {
+  ActionRowBuilder,
+  ButtonBuilder,
+  ButtonStyle,
+  Guild,
+  GuildMember,
+  MessageActionRowComponentBuilder,
+} from 'discord.js';
+import type NodeCache from 'node-cache';
+import { logger } from '../../../utils/logger';
+import { createPlainEmbed } from '../../../utils/plainEmbed';
+import logManager from '../logManager';
+import { registerAndPersist } from './buttons';
+import type { AntiSpamSettings } from './config';
+import type { SpamPunishmentContext, SpamViolation } from './punishment';
 
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType, EmbedBuilder } from "discord.js";
-import logManager from "../logManager";
-import { registerAndPersist } from "./buttons";
-// Persistent Buttons
-
-/**
- * Format violations list for embeds
- */
-function formatViolationList(violations: any) {
-  return violations.map((v: any) => {
-    switch (v.type) {
-      case 'message_spam':
-        return `<a:computer6:1333357940341735464> Message spam: ${v.data.count} messages in ${v.data.timeWindow}s`;
-      case 'link_spam':
-        // Redact links: keep domain, mask path
-        const safeLinks = (Array.isArray(v.data.links) ? v.data.links : [v.data.links]).map((l: any) => {
-          const clean = l.replace(/(https?:\/\/)?(www\.)?/i, '');
-          const parts = clean.split('/');
-          if (parts.length > 1) {
-            // Keep domain, mask path: discord.gg/jgg*****
-            const domain = parts[0];
-            const path = parts.slice(1).join('/');
-            const maskedPath = path.substring(0, 2) + '****';
-            return `${domain}/${maskedPath}`;
-          }
-          return clean; // Just domain
-        }).join(', ');
-        return `<a:computer6:1333357940341735464> Link: \`${safeLinks}\``;
-      case 'image_spam':
-        return `<a:computer6:1333357940341735464> Image spam: ${v.data.count} images in ${v.data.timeWindow}s`;
-      case 'webhook_spam':
-        return `<a:computer6:1333357940341735464> Webhook spam: ${v.data.count} messages in ${v.data.timeWindow}s`;
-      case 'manual_warn':
-        return `<a:computer6:1333357940341735464> Manual warning by ${v.data.moderator}: ${v.data.reason}`;
-      default:
-        return `<a:computer6:1333357940341735464> Spam detected`;
-    }
-  }).join('\n');
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
 }
 
-/**
- * Send warning messages
- */
-async function sendWarnings(context: any, targetMember: any, violations: any, strikes: any, config: any) {
-  const violationText = violations.map((v: any) => {
-    switch (v.type) {
-      case 'message_spam':
-        return `Sending messages too fast (${v.data.count} in ${v.data.timeWindow}s)`;
-      case 'link_spam':
-        return `Posting blocked links: ${v.data.links.slice(0, 2).join(', ')}`;
-      case 'image_spam':
-        return `Posting images too fast (${v.data.count} in ${v.data.timeWindow}s)`;
-      case 'webhook_spam':
-        return `Webhook spam detected (${v.data.count} in ${v.data.timeWindow}s)`;
-      case 'manual_warn':
-        return `Manually warned by **${v.data.moderator}**: ${v.data.reason}`;
-      default:
-        return 'Spam detected';
-    }
-  }).join('\n');
-
-  // Calculate strike expiry time
-  const strikeExpiryMs = config.strikeExpiry * 1000;
-  const expiryTime = Math.floor((Date.now() + strikeExpiryMs) / 1000); // Discord timestamp
-
-  const punishmentInfo = config.punishmentType === 'timeout' ? `timed out for ${config.timeoutDuration / 60} minutes` : config.punishmentType === 'kick' ? 'kicked from the server' : 'banned from the server';
-
-  // Send warning in channel (auto-delete)
-  if (config.sendWarningInChannel) {
-    try {
-      const warningEmbed = {
-        description: `<:helppppp:1437818267489013960> **Warning ${strikes}/${config.maxStrikes}**\n**Reason:** ${violationText}\n${strikes >= config.maxStrikes ? `**Next violation will result in ${punishmentInfo}!**` : `**Action:** You have been timed out for 10 seconds.`}`
-      };
-      const channelWarning = await context.channel.send({
-        content: `<@${targetMember.id}>`,
-        embeds: [warningEmbed]
-      });
-      if (channelWarning && config.deleteWarningAfter > 0) {
-        setTimeout(() => {
-          channelWarning.delete().catch(() => {});
-        }, config.deleteWarningAfter * 2000);
-      }
-    } catch (err: any) {
-      // Channel might be deleted or bot lacks permissions
-    }
-  }
-
-  // Send enhanced DM warning
-  if (config.sendWarningDM) {
-    targetMember.send({
-      embeds: [{
-        title: '<:helppppp:1437818267489013960> Violation Strike',
-        description: `You've been warned for a violation in **${context.guild.name}**\n\n**Strike:** ${strikes}/${config.maxStrikes}\n**Reason:** ${violationText}\n\n${strikes >= config.maxStrikes ? `<a:cute_1267064546586005686:1342444020726501407> **Next violation will result in being ${punishmentInfo}!**` : `You have been timed out for 10 seconds.\nPlease slow down. ${config.maxStrikes - strikes} warning(s) remaining before you are ${punishmentInfo}.`}\n\n-# Strikes expire <t:${expiryTime}:R> • Resets in ${config.strikeExpiry / 60} minutes`,
-        timestamp: new Date(),
-        footer: {
-          text: `Strike ${strikes}/${config.maxStrikes} • Expires in ${config.strikeExpiry / 60}min`
+// formats spam violations for plain-text embeds without decorative emojis
+function formatViolationList(violations: SpamViolation[]): string {
+  return violations
+    .map((v) => {
+      switch (v.type) {
+        case 'message_spam':
+          return `Message spam: ${String(v.data.count ?? 0)} messages in ${String(v.data.timeWindow ?? 0)}s`;
+        case 'link_spam': {
+          const rawLinks = Array.isArray(v.data.links)
+            ? v.data.links
+            : typeof v.data.links === 'string'
+              ? [v.data.links]
+              : [];
+          const safeLinks = rawLinks
+            .map((l) => {
+              const clean = l.replace(/(https?:\/\/)?(www\.)?/i, '');
+              const parts = clean.split('/');
+              if (parts.length > 1) {
+                const domain = parts[0] ?? '';
+                const pathPart = parts.slice(1).join('/');
+                return `${domain}/${pathPart.substring(0, 2)}****`;
+              }
+              return clean;
+            })
+            .join(', ');
+          return `Link spam: \`${safeLinks || 'blocked link'}\``;
         }
-      }]
-    }).catch(() => {
-      // User has DMs disabled
-    });
-  }
-}
-
-/**
- * Send punishment notification DM to the user
- */
-async function sendPunishmentDM(context: any, targetMember: any, violations: any, punishmentType: any, punishmentDetails: any, config: any) {
-  try {
-    const violationList = formatViolationList(violations); // Use helper
-
-    const embed = {
-      title: '<:helppppp:1437818267489013960> Antispam Violation',
-      description: `<:pout_1266746515377094689:1342443781353508905> You have been **${punishmentType.toLowerCase()}** from **${context.guild.name}** for spam violations.\n\n**Action:** ${punishmentType} ${punishmentDetails ? `(${punishmentDetails})` : ''}\n**Reason:**\n${violationList}\n\n-# Thy exceeded the maximum striketh limith (${config.maxStrikes}/${config.maxStrikes})`,
-      timestamp: new Date(),
-      footer: {
-        text: `${context.guild.name} • AntiSpam`,
-        icon_url: context.guild.iconURL()
+        case 'image_spam':
+          return `Image spam: ${String(v.data.count ?? 0)} images in ${String(v.data.timeWindow ?? 0)}s`;
+        case 'webhook_spam':
+          return `Webhook spam: ${String(v.data.count ?? 0)} messages in ${String(v.data.timeWindow ?? 0)}s`;
+        case 'manual_warn':
+          return `Manual warning by ${v.data.moderator ?? 'Moderator'}: ${v.data.reason ?? 'Spam'}`;
+        default:
+          return 'Spam detected';
       }
-    };
-    await targetMember.send({
-      embeds: [embed]
-    }).catch(() => {
-      // User has DMs disabled
+    })
+    .join('\n');
+}
+
+// sends channel and optional dm warnings; safely handles null targetMember for webhook messages
+async function sendWarnings(
+  context: SpamPunishmentContext & {
+    channel: { id: string; send?: (opts: unknown) => Promise<{ delete: () => Promise<unknown> } | unknown> };
+  },
+  targetMember: GuildMember | null | undefined,
+  violations: SpamViolation[],
+  strikes: number,
+  config: Partial<AntiSpamSettings>,
+): Promise<void> {
+  const violationText = violations
+    .map((v) => {
+      switch (v.type) {
+        case 'message_spam':
+          return `Sending messages too fast (${String(v.data.count ?? 0)} in ${String(v.data.timeWindow ?? 0)}s)`;
+        case 'link_spam': {
+          const rawLinks = Array.isArray(v.data.links)
+            ? v.data.links
+            : typeof v.data.links === 'string'
+              ? [v.data.links]
+              : [];
+          return `Posting blocked links: ${rawLinks.slice(0, 2).join(', ')}`;
+        }
+        case 'image_spam':
+          return `Posting images too fast (${String(v.data.count ?? 0)} in ${String(v.data.timeWindow ?? 0)}s)`;
+        case 'webhook_spam':
+          return `Webhook spam detected (${String(v.data.count ?? 0)} in ${String(v.data.timeWindow ?? 0)}s)`;
+        case 'manual_warn':
+          return `Manually warned by **${v.data.moderator ?? 'Moderator'}**: ${v.data.reason ?? 'Spam'}`;
+        default:
+          return 'Spam detected';
+      }
+    })
+    .join('\n');
+
+  const maxStrikes = config.maxStrikes ?? 3;
+  const strikeExpiry = config.strikeExpiry ?? 10800;
+  const timeoutDuration = config.timeoutDuration ?? 300;
+  const expiryTime = Math.floor((Date.now() + strikeExpiry * 1000) / 1000);
+
+  const punishmentInfo =
+    config.punishmentType === 'timeout'
+      ? `timed out for ${String(Math.round(timeoutDuration / 60))} minutes`
+      : config.punishmentType === 'kick'
+        ? 'kicked from the server'
+        : 'banned from the server';
+
+  if (config.sendWarningInChannel === true && typeof context.channel.send === 'function') {
+    try {
+      const warningEmbed = createPlainEmbed({
+        description: [
+          `**Warning ${String(strikes)}/${String(maxStrikes)}**`,
+          `**Reason:** ${violationText}`,
+          strikes >= maxStrikes
+            ? `**Next violation will result in ${punishmentInfo}.**`
+            : targetMember !== null && targetMember !== undefined
+              ? '**Action:** Temporary 10 second timeout applied.'
+              : '**Action:** Spam message removed.',
+        ].join('\n'),
+      });
+
+      const payload: { content?: string; embeds: [typeof warningEmbed] } = {
+        embeds: [warningEmbed],
+      };
+      if (targetMember !== null && targetMember !== undefined) {
+        payload.content = `<@${targetMember.id}>`;
+      }
+
+      const channelWarning = await context.channel.send(payload);
+      const deleteAfter = config.deleteWarningAfter ?? 3;
+      if (
+        channelWarning !== null &&
+        channelWarning !== undefined &&
+        typeof channelWarning === 'object' &&
+        'delete' in channelWarning &&
+        typeof (channelWarning as { delete: unknown }).delete === 'function' &&
+        deleteAfter > 0
+      ) {
+        const timer = setTimeout(() => {
+          void (channelWarning as { delete: () => Promise<unknown> })
+            .delete()
+            .catch((err: unknown) => {
+              logger.warn(`[SpamProtection] could not delete warning message: ${formatError(err)}`);
+            });
+        }, deleteAfter * 2000);
+        timer.unref();
+      }
+    } catch (err: unknown) {
+      logger.warn(`[SpamProtection] failed sending channel warning: ${formatError(err)}`);
+    }
+  }
+
+  if (config.sendWarningDM === true && targetMember !== null && targetMember !== undefined) {
+    const dmEmbed = createPlainEmbed({
+      title: 'Violation Strike',
+      description: [
+        `You received a spam warning in **${context.guild.name}**.`,
+        '',
+        `**Strike:** ${String(strikes)}/${String(maxStrikes)}`,
+        `**Reason:** ${violationText}`,
+        '',
+        strikes >= maxStrikes
+          ? `**Next violation will result in being ${punishmentInfo}.**`
+          : `You have been timed out for 10 seconds. ${String(maxStrikes - strikes)} warning(s) remaining before being ${punishmentInfo}.`,
+        '',
+        `Strikes expire <t:${String(expiryTime)}:R> (resets in ${String(Math.round(strikeExpiry / 60))} minutes).`,
+      ].join('\n'),
+      footer: `Strike ${String(strikes)}/${String(maxStrikes)}`,
+      timestamp: true,
     });
-  } catch (err: any) {
-    // Silently fail if user has DMs disabled or left server
+
+    await targetMember.send({ embeds: [dmEmbed] }).catch((err: unknown) => {
+      logger.warn(`[SpamProtection] could not dm warning to ${targetMember.id}: ${formatError(err)}`);
+    });
   }
 }
 
-/**
- * Helper: Create whitelist button components
- */
-function createComponents(targetMember: any) {
-  const row = new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId(`whitelist_spam_user_${targetMember.id}`).setLabel('Whitelist This User').setStyle(ButtonStyle.Success).setEmoji('<a:st:1461771374799622183>'), new ButtonBuilder().setCustomId(`remove_punishment_${targetMember.id}`).setLabel('Remove Punishment').setStyle(ButtonStyle.Secondary).setEmoji('🛡️'));
+// sends punishment notification dm to the punished member
+async function sendPunishmentDM(
+  context: SpamPunishmentContext,
+  targetMember: GuildMember | null | undefined,
+  violations: SpamViolation[],
+  punishmentType: string,
+  punishmentDetails: string,
+  config: Partial<AntiSpamSettings>,
+): Promise<void> {
+  if (targetMember === null || targetMember === undefined) return;
+  try {
+    const violationList = formatViolationList(violations);
+    const maxStrikes = config.maxStrikes ?? 3;
+    const embed = createPlainEmbed({
+      title: 'AntiSpam Violation',
+      description: [
+        `You have been **${punishmentType.toLowerCase()}** in **${context.guild.name}** for spam violations.`,
+        '',
+        `**Action:** ${punishmentType}${punishmentDetails.length > 0 ? ` (${punishmentDetails})` : ''}`,
+        `**Reason:**\n${violationList}`,
+        '',
+        `Exceeded maximum strike limit (${String(maxStrikes)}/${String(maxStrikes)}).`,
+      ].join('\n'),
+      footer: `${context.guild.name} | AntiSpam`,
+      timestamp: true,
+    });
+
+    await targetMember.send({ embeds: [embed] }).catch((err: unknown) => {
+      logger.warn(`[SpamProtection] could not dm punishment notice to ${targetMember.id}: ${formatError(err)}`);
+    });
+  } catch (err: unknown) {
+    logger.warn(`[SpamProtection] sendPunishmentDM failed: ${formatError(err)}`);
+  }
+}
+
+function createComponents(
+  targetMember: GuildMember,
+): ActionRowBuilder<MessageActionRowComponentBuilder>[] {
+  const row = new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
+    new ButtonBuilder()
+      .setCustomId(`whitelist_spam_user_${targetMember.id}`)
+      .setLabel('Whitelist This User')
+      .setStyle(ButtonStyle.Success),
+    new ButtonBuilder()
+      .setCustomId(`remove_punishment_${targetMember.id}`)
+      .setLabel('Remove Punishment')
+      .setStyle(ButtonStyle.Secondary),
+  );
   return [row];
 }
 
-/**
- * Helper: Create buttons for trusted user spam
- */
-function createTrustedComponents(targetMember: any) {
-  const row = new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId(`unwhitelist_spam_user_${targetMember.id}`).setLabel('Unwhitelist User').setStyle(ButtonStyle.Danger), new ButtonBuilder().setCustomId(`punish_spam_user_${targetMember.id}`).setLabel('Punish User').setStyle(ButtonStyle.Danger));
+function createTrustedComponents(
+  targetMember: GuildMember,
+): ActionRowBuilder<MessageActionRowComponentBuilder>[] {
+  const row = new ActionRowBuilder<MessageActionRowComponentBuilder>().addComponents(
+    new ButtonBuilder()
+      .setCustomId(`unwhitelist_spam_user_${targetMember.id}`)
+      .setLabel('Unwhitelist User')
+      .setStyle(ButtonStyle.Danger),
+    new ButtonBuilder()
+      .setCustomId(`punish_spam_user_${targetMember.id}`)
+      .setLabel('Punish User')
+      .setStyle(ButtonStyle.Danger),
+  );
   return [row];
 }
 
-/**
- * Notify about punishment (Log Channel/Owner)
- */
-async function notifyPunishment(context: any, targetMember: any, violations: any, config: any, recentNotifications: any) {
+// sends alert to aero-alerts and server owner dm with persisted interactive buttons
+async function notifyPunishment(
+  context: SpamPunishmentContext,
+  targetMember: GuildMember | null | undefined,
+  violations: SpamViolation[],
+  config: Partial<AntiSpamSettings>,
+  recentNotifications: NodeCache,
+): Promise<void> {
+  if (targetMember === null || targetMember === undefined) return;
   const notifKey = `${context.guild.id}:${targetMember.id}`;
-
-  // Check if we recently notified about this user
-  const lastNotif = recentNotifications.get(notifKey) as any;
-  if (lastNotif && Date.now() - lastNotif < config.notificationDebounce) {
-    if (config.debug) {
-      console.log(`[SpamProtection] Skipping duplicate notification for ${targetMember.user.username}`);
-    }
+  const debounceMs = config.notificationDebounce ?? 10000;
+  const lastNotif = recentNotifications.get<number>(notifKey);
+  if (lastNotif !== undefined && Date.now() - lastNotif < debounceMs) {
     return;
   }
   recentNotifications.set(notifKey, Date.now());
+
   try {
     const violationList = formatViolationList(violations);
-    const punishmentType = config.punishmentType.charAt(0).toUpperCase() + config.punishmentType.slice(1);
+    const rawType = config.punishmentType ?? 'timeout';
+    const punishmentType = rawType.charAt(0).toUpperCase() + rawType.slice(1);
 
-    // Common Embed Payload
-    const embed = {
-      title: '<a:verified:1342443653825826846> AntiSpam Action Taken',
-      fields: [{
-        name: 'User',
-        value: `${targetMember.user.tag} (${targetMember.id})`,
-        inline: true
-      }, {
-        name: 'Action',
-        value: punishmentType,
-        inline: true
-      }, {
-        name: 'Channel',
-        value: `<#${context.channel.id}>`,
-        inline: true
-      }, {
-        name: 'Violations',
-        value: violationList,
-        inline: false
-      }],
-      timestamp: new Date()
-    };
+    const finalEmbed = createPlainEmbed({
+      title: 'AntiSpam Action Taken',
+      fields: [
+        { name: 'User', value: `${targetMember.user.tag} (${targetMember.id})`, inline: true },
+        { name: 'Action', value: punishmentType, inline: true },
+        { name: 'Channel', value: `<#${context.channel.id}>`, inline: true },
+        { name: 'Violations', value: violationList, inline: false },
+      ],
+      footer: 'AntiSpam | Use /antiraid panel to configure',
+      timestamp: true,
+    });
+
     const components = createComponents(targetMember);
     const customId = `whitelist_spam_user_${targetMember.id}`;
-    const relatedMessages = [];
+    const relatedMessages: { channelId: string; messageId: string }[] = [];
 
-    const finalEmbed = new EmbedBuilder(embed as any);
-    // 1. Log to Centralized Channel
     try {
       const alertMsg = await logManager.logAlert(context.guild, {
         embed: finalEmbed,
-        components
+        components,
       });
-      if (alertMsg) {
+      if (alertMsg !== false && alertMsg !== null) {
         relatedMessages.push({
           channelId: alertMsg.channel.id,
-          messageId: alertMsg.id
+          messageId: alertMsg.id,
         });
-        console.log(`[SpamProtection] Logged punishment alert to aero-alerts`);
       }
-    } catch (e: any) {}
-
-    // 2. Notify Owner
-    if (config.notifyOwner) {
-      try {
-        const owner = await context.guild.fetchOwner();
-        if (owner) {
-          const sentMsg = await owner.send({
-            embeds: [finalEmbed],
-            components
-          });
-          if (sentMsg) {
-            relatedMessages.push({
-              channelId: sentMsg.channel.id,
-              messageId: sentMsg.id
-            });
-          }
-        }
-      } catch (e: any) {}
+    } catch (e: unknown) {
+      logger.error(`[SpamProtection] failed logging alert to aero-alerts: ${formatError(e)}`);
     }
 
-    // 3. Register Persistent Button
+    if (config.notifyOwner === true) {
+      try {
+        const owner = await context.guild.fetchOwner();
+        const sentMsg = await owner.send({
+          embeds: [finalEmbed],
+          components,
+        });
+        relatedMessages.push({
+          channelId: sentMsg.channel.id,
+          messageId: sentMsg.id,
+        });
+      } catch (e: unknown) {
+        logger.warn(`[SpamProtection] failed notifying owner for ${context.guild.id}: ${formatError(e)}`);
+      }
+    }
+
     if (relatedMessages.length > 0) {
       await registerAndPersist(context.guild.id, customId, {
         type: 'whitelist_user',
         targetId: targetMember.id,
         guildId: context.guild.id,
-        relatedMessages
+        relatedMessages,
       });
-      // Also register remove punishment button
       await registerAndPersist(context.guild.id, `remove_punishment_${targetMember.id}`, {
         type: 'remove_punishment',
         targetId: targetMember.id,
         guildId: context.guild.id,
-        punishmentType: config.punishmentType,
-        relatedMessages
+        punishmentType: rawType,
+        relatedMessages,
       });
-      console.log(`[SpamProtection] Registered persistent buttons for ${targetMember.user.username}`);
     }
-  } catch (err: any) {
-    console.error('[SpamProtection] Failed to send notification:', err.message);
+  } catch (err: unknown) {
+    logger.error(`[SpamProtection] failed to send notification: ${formatError(err)}`);
   }
 }
-export { sendWarnings, sendPunishmentDM, notifyPunishment, notifyTrustedSpam };
-export default {
-  sendWarnings,
-  sendPunishmentDM,
-  notifyPunishment,
-  notifyTrustedSpam
-};
-/**
- * Notify about Trusted User Spam (Log Channel/Owner)
- * No DM to user, different buttons
- */
-async function notifyTrustedSpam(context: any, targetMember: any, violations: any, config: any, recentNotifications: any) {
-  const notifKey = `${context.guild.id}:${targetMember.id}:trusted`;
 
-  // Check if we recently notified about this user
-  const lastNotif = recentNotifications.get(notifKey) as any;
-  if (lastNotif && Date.now() - lastNotif < config.notificationDebounce) {
-    if (config.debug) {
-      console.log(`[SpamProtection] Skipping duplicate trusted notification for ${targetMember.user.username}`);
-    }
+// notifies owner and aero-alerts when a trusted/whitelisted user triggers spam rules
+async function notifyTrustedSpam(
+  context: SpamPunishmentContext,
+  targetMember: GuildMember | null | undefined,
+  violations: SpamViolation[],
+  config: Partial<AntiSpamSettings>,
+  recentNotifications: NodeCache,
+): Promise<void> {
+  if (targetMember === null || targetMember === undefined) return;
+  const notifKey = `${context.guild.id}:${targetMember.id}:trusted`;
+  const debounceMs = config.notificationDebounce ?? 10000;
+  const lastNotif = recentNotifications.get<number>(notifKey);
+  if (lastNotif !== undefined && Date.now() - lastNotif < debounceMs) {
     return;
   }
   recentNotifications.set(notifKey, Date.now());
+
   try {
     const violationList = formatViolationList(violations);
+    const finalEmbed = createPlainEmbed({
+      title: 'Whitelisted User Spam Detected',
+      fields: [
+        { name: 'User', value: `${targetMember.user.tag} (${targetMember.id})`, inline: true },
+        { name: 'Status', value: 'Whitelisted (No Action Taken)', inline: true },
+        { name: 'Channel', value: `<#${context.channel.id}>`, inline: true },
+        { name: 'Violations', value: violationList, inline: false },
+      ],
+      footer: 'AntiSpam | Use /antiraid panel to configure',
+      timestamp: true,
+    });
 
-    // Warning Embed Payload
-    const embed = {
-      title: '<a:computer6:1333357940341735464> Whitelister User Spam Detected',
-      color: 0xFEE75C,
-      // Yellow
-      fields: [{
-        name: 'User',
-        value: `${targetMember.user.tag} (${targetMember.id})`,
-        inline: true
-      }, {
-        name: 'Status',
-        value: 'Whitelisted (No Action Taken)',
-        inline: true
-      }, {
-        name: 'Channel',
-        value: `<#${context.channel.id}>`,
-        inline: true
-      }, {
-        name: 'Violations',
-        value: violationList,
-        inline: false
-      }],
-      timestamp: new Date()
-    };
     const components = createTrustedComponents(targetMember);
-    const relatedMessages = [];
+    const relatedMessages: { channelId: string; messageId: string }[] = [];
 
-    const finalEmbed = new EmbedBuilder(embed as any);
-    // 1. Log to Centralized Channel
     try {
       const alertMsg = await logManager.logAlert(context.guild, {
         embed: finalEmbed,
-        components
+        components,
       });
-      if (alertMsg) {
+      if (alertMsg !== false && alertMsg !== null) {
         relatedMessages.push({
           channelId: alertMsg.channel.id,
-          messageId: alertMsg.id
+          messageId: alertMsg.id,
         });
-        console.log(`[SpamProtection] Logged trusted spam alert to aero-alerts`);
       }
-    } catch (e: any) {}
-
-    // 2. Notify Owner
-    if (config.notifyOwner) {
-      try {
-        const owner = await context.guild.fetchOwner();
-        if (owner) {
-          const sentMsg = await owner.send({
-            embeds: [finalEmbed],
-            components
-          });
-          if (sentMsg) {
-            relatedMessages.push({
-              channelId: sentMsg.channel.id,
-              messageId: sentMsg.id
-            });
-          }
-        }
-      } catch (e: any) {}
+    } catch (e: unknown) {
+      logger.error(`[SpamProtection] failed logging trusted spam alert: ${formatError(e)}`);
     }
 
-    // 3. Register Persistent Buttons
+    if (config.notifyOwner === true) {
+      try {
+        const owner = await context.guild.fetchOwner();
+        const sentMsg = await owner.send({
+          embeds: [finalEmbed],
+          components,
+        });
+        relatedMessages.push({
+          channelId: sentMsg.channel.id,
+          messageId: sentMsg.id,
+        });
+      } catch (e: unknown) {
+        logger.warn(`[SpamProtection] failed notifying owner about trusted spam: ${formatError(e)}`);
+      }
+    }
+
     if (relatedMessages.length > 0) {
-      // Unwhitelist button
       await registerAndPersist(context.guild.id, `unwhitelist_spam_user_${targetMember.id}`, {
         type: 'unwhitelist_user',
         targetId: targetMember.id,
         guildId: context.guild.id,
-        relatedMessages
+        relatedMessages,
       });
-      // Punish button
       await registerAndPersist(context.guild.id, `punish_spam_user_${targetMember.id}`, {
         type: 'punish_user',
         targetId: targetMember.id,
         guildId: context.guild.id,
         violations,
-        // Saving violations to use if punish is clicked
-        relatedMessages
+        relatedMessages,
       });
-      console.log(`[SpamProtection] Registered persistent buttons for trusted user ${targetMember.user.username}`);
     }
-  } catch (err: any) {
-    console.error('[SpamProtection] Failed to send trusted notification:', err.message);
+  } catch (err: unknown) {
+    logger.error(`[SpamProtection] failed to send trusted notification: ${formatError(err)}`);
   }
 }
+
+// logs webhook spam alerts safely without requiring a GuildMember instance
+async function notifyWebhookSpam(
+  guild: Guild,
+  channelId: string,
+  webhookId: string,
+  violations: SpamViolation[],
+): Promise<void> {
+  try {
+    const embed = createPlainEmbed({
+      title: 'Webhook Spam Mitigated',
+      fields: [
+        { name: 'Webhook ID', value: webhookId, inline: true },
+        { name: 'Channel', value: `<#${channelId}>`, inline: true },
+        { name: 'Violations', value: formatViolationList(violations), inline: false },
+      ],
+      footer: 'AntiSpam | Webhook Protection',
+      timestamp: true,
+    });
+    await logManager.logAlert(guild, { embed });
+  } catch (err: unknown) {
+    logger.error(`[SpamProtection] failed logging webhook spam alert: ${formatError(err)}`);
+  }
+}
+
+export { sendWarnings, sendPunishmentDM, notifyPunishment, notifyTrustedSpam, notifyWebhookSpam };
+export default {
+  sendWarnings,
+  sendPunishmentDM,
+  notifyPunishment,
+  notifyTrustedSpam,
+  notifyWebhookSpam,
+};

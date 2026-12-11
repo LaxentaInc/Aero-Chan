@@ -1,7 +1,320 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845100
+    "channels": [
+      {
+        "id": "1485849099638013982",
+        "name": "🪬𝑊𝐸𝐿𝐶𝑂𝑀𝐸🪬",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1485849099638013984",
+        "name": "welcome",
+        "type": 0,
+        "position": 0,
+        "parentId": "1485849099638013982"
+      },
+      {
+        "id": "1485851076937650287",
+        "name": "about-us",
+        "type": 0,
+        "position": 0,
+        "parentId": "1499116031874961558"
+      },
+      {
+        "id": "1499116031874961558",
+        "name": "76RS",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1499116214008545400",
+        "name": "achievements",
+        "type": 0,
+        "position": 3,
+        "parentId": "1499116031874961558"
+      },
+      {
+        "id": "1499116322087370916",
+        "name": "partnerships",
+        "type": 0,
+        "position": 4,
+        "parentId": "1499116031874961558"
+      },
+      {
+        "id": "1499116363674030140",
+        "name": "PUBLIC",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1526623072830886020",
+        "name": "news",
+        "type": 5,
+        "position": 1,
+        "parentId": "1499116031874961558"
+      },
+      {
+        "id": "1526623754262675517",
+        "name": "scrimm-result",
+        "type": 0,
+        "position": 0,
+        "parentId": "1543521510931701820"
+      },
+      {
+        "id": "1542160995164754022",
+        "name": "chat-english",
+        "type": 0,
+        "position": 1,
+        "parentId": "1499116363674030140"
+      },
+      {
+        "id": "1542161110940262433",
+        "name": "scrimm-request",
+        "type": 0,
+        "position": 2,
+        "parentId": "1499116363674030140"
+      },
+      {
+        "id": "1542395354283118622",
+        "name": "chat-mongolia",
+        "type": 0,
+        "position": 0,
+        "parentId": "1499116363674030140"
+      },
+      {
+        "id": "1543521510931701820",
+        "name": "RESULT",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1543521941258899536",
+        "name": "tournament-result",
+        "type": 0,
+        "position": 2,
+        "parentId": "1543521510931701820"
+      },
+      {
+        "id": "1543522015787356220",
+        "name": "asia-result",
+        "type": 0,
+        "position": 3,
+        "parentId": "1543521510931701820"
+      },
+      {
+        "id": "1543526927535448105",
+        "name": "rules",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1543526927535448108",
+        "name": "moderator-only",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1565316125414400141",
+        "name": "cw-result",
+        "type": 0,
+        "position": 1,
+        "parentId": "1543521510931701820"
+      },
+      {
+        "id": "1568613261396410378",
+        "name": "roster",
+        "type": 0,
+        "position": 2,
+        "parentId": "1499116031874961558"
+      },
+      {
+        "id": "1572628055766077553",
+        "name": "clan-request",
+        "type": 0,
+        "position": 3,
+        "parentId": "1499116363674030140"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1485849325606146218",
+        "name": "LEADER",
+        "color": 3606,
+        "permissions": "8864262743130111",
+        "position": 22,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1486268427596333167",
+        "name": "OWNER",
+        "color": 1279,
+        "permissions": "8864262743130111",
+        "position": 23,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1553588187564347443",
+        "name": "ADMIN",
+        "color": 3080447,
+        "permissions": "8",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1553588420431978566",
+        "name": "MODERATOR",
+        "color": 16711680,
+        "permissions": "8",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1553588664066383963",
+        "name": "Seventy Sixers main",
+        "color": 13303552,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1553588821873000448",
+        "name": "MANAGER",
+        "color": 12379647,
+        "permissions": "8864262743130103",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1553588906178646036",
+        "name": "76RS Fans",
+        "color": 1,
+        "permissions": "0",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1561282250669162636",
+        "name": "Community",
+        "color": 15531929,
+        "permissions": "0",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1561282356344651836",
+        "name": "clan member",
+        "color": 2107,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1562095651590905856",
+        "name": "Tryout player",
+        "color": 7471195,
+        "permissions": "0",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1562365359326105650",
+        "name": "partner",
+        "color": 6323595,
+        "permissions": "0",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1563915255774584862",
+        "name": "Bandagashi",
+        "color": 4595712,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1563919370336337980",
+        "name": "Baasshi",
+        "color": 2102272,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1563953194709553162",
+        "name": "SPONSOR",
+        "color": 16774912,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1563953459055829053",
+        "name": "RICH BITCH",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1563961881587097631",
+        "name": "CO LEADER",
+        "color": 0,
+        "permissions": "1099780063236",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1563961966039539832",
+        "name": "OWNER",
+        "color": 1179825,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1564087962822779000",
+        "name": "role giver",
+        "color": 12945908,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1577616234780827678",
+        "name": "DOG",
+        "color": 10038562,
+        "permissions": "0",
+        "position": 1,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980336720
   }
 }

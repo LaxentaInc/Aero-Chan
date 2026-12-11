@@ -1,268 +1,257 @@
+import { AuditLogEvent, Guild, GuildMember, User } from 'discord.js';
+import type NodeCache from 'node-cache';
+import { logger } from '../../../utils/logger';
+import logManager from '../logManager';
+import type { AMASettings } from './config';
+import { notifyAndLog } from './notification';
+import { executePunishment } from './punishment';
 
-import { AuditLogEvent } from "discord.js";
-import { executePunishment } from "./punishment";
-import { notifyAndLog } from "./notification";
-import logManager from "../logManager";
-/**
- * AMA Detection Logic
- */
+export interface AMATrackedAction {
+  type: string;
+  targetId: string;
+  targetUsername: string;
+  timestamp: number;
+}
 
-/**
- * Check if user is trusted (owner or in trusted list)
- */
-function isTrustedUser(user: any, guild: any, config: any) {
-  // Guild owner is always trusted
+export interface AMAViolationData {
+  kickCount: number;
+  banCount: number;
+  kickThresholdExceeded: boolean;
+  banThresholdExceeded: boolean;
+  recentActions: AMATrackedAction[];
+  targetUser: {
+    id: string;
+    username: string;
+  };
+  isBot: boolean;
+}
+
+export interface AMAContext {
+  getConfig?: (guildId: string) => AMASettings;
+  getGuildById?: (guildId: string) => Promise<Guild | null>;
+  trackAction?: (
+    guildId: string,
+    executorId: string,
+    actionType: string,
+    targetUser: User,
+    config: AMASettings,
+    executor?: User,
+  ) => Promise<void>;
+  handleMassActionViolation?: (
+    guildId: string,
+    executorId: string,
+    violationData: AMAViolationData,
+    config: AMASettings,
+  ) => Promise<void>;
+  stripDangerousRoles?: (
+    member: GuildMember,
+    guild: Guild,
+  ) => Promise<{ success: boolean; removedCount?: number }>;
+  actionTracking?: NodeCache;
+  processingViolations?: Set<string>;
+  moduleName: string;
+  executor?: User;
+}
+
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function isTrustedUser(
+  user: { id: string },
+  guild: Guild,
+  config: Partial<AMASettings>,
+): boolean {
   if (user.id === guild.ownerId) return true;
+  if (Array.isArray(config.trustedUsers) && config.trustedUsers.includes(user.id)) return true;
 
-  // Check trusted user IDs
-  if (config.trustedUsers.includes(user.id)) return true;
-
-  // Check if user has trusted roles
-  const member = guild.members.cache.get(user.id) as any;
-  if (member && config.trustedRoles.some((roleId: any) => member.roles.cache.has(roleId))) {
-    return true;
+  const member = guild.members.cache.get(user.id);
+  if (member !== undefined && Array.isArray(config.trustedRoles)) {
+    return config.trustedRoles.some((roleId) => member.roles.cache.has(roleId));
   }
   return false;
 }
 
-/**
- * Handle moderator actions (kick/ban)
- */
-async function handleModeratorAction(guild: any, actionType: any, targetUser: any, context: any) {
-  const {
-    getConfig,
-    trackAction,
-    moduleName
-  } = context;
-  const guildId = guild.id;
-  const config = getConfig(guildId);
+async function handleModeratorAction(
+  guild: Guild,
+  actionType: string,
+  targetUser: User,
+  context: AMAContext,
+): Promise<void> {
+  if (context.getConfig === undefined || context.trackAction === undefined) return;
+  const config = context.getConfig(guild.id);
+  if (!config.enabled) return;
 
-  // Only check module-specific toggle
-  if (!config.enabled) {
-    if (config.debug) {
-      console.log(`[${moduleName}] Skipping - module disabled`);
-    }
-    return;
-  }
   try {
-    // Convert string action type to AuditLogEvent
-    const auditLogType = actionType === 'MEMBER_KICK' ? AuditLogEvent.MemberKick : AuditLogEvent.MemberBanAdd;
+    const auditLogType =
+      actionType === 'MEMBER_KICK' ? AuditLogEvent.MemberKick : AuditLogEvent.MemberBanAdd;
 
-    // Fetch recent audit log entry for this action
     const auditLogs = await guild.fetchAuditLogs({
       type: auditLogType,
-      limit: 10
+      limit: 10,
     });
 
-    // Find the audit log entry for this specific action
-    const relevantEntry = auditLogs.entries.find((entry: any) => {
-      const targetId = targetUser.id || targetUser.user && targetUser.user.id;
-      return entry.target && entry.target.id === targetId && Date.now() - entry.createdTimestamp < 15000; // Within last 15 seconds
-    }) as any;
-    if (!relevantEntry) {
-      if (config.debug) {
-        const username = targetUser.username || targetUser.user && targetUser.user.username || 'Unknown';
-        console.log(`[${moduleName}] No audit log found for ${actionType} on ${username} - likely voluntary leave or Ban (handled separately)`);
-      }
-      return;
-    }
+    const relevantEntry = auditLogs.entries.find((entry) => {
+      const targetObj = entry.target as { id?: string } | null;
+      return targetObj?.id === targetUser.id && Date.now() - entry.createdTimestamp < 15_000;
+    });
+
+    if (relevantEntry === undefined) return;
     const executor = relevantEntry.executor;
+    if (!(executor instanceof User)) return;
+    if (executor.system) return;
 
-    // Skip if executor is the system itself (not bots - we want to track bots!)
-    if (executor.system) {
-      if (config.debug) {
-        console.log(`[${moduleName}] Skipping system action`);
-      }
-      return;
-    }
-
-    // Check if executor is trusted and should be bypassed
     if (config.bypassTrusted && isTrustedUser(executor, guild, config)) {
-      if (config.debug) {
-        console.log(`[${moduleName}] Bypassing trusted user: ${executor.username}`);
-      }
       return;
     }
 
-    // Track this action (pass executor to check if bot)
-    await trackAction(guildId, executor.id, actionType, targetUser, config, {
-      ...context,
-      executor
-    });
-  } catch (error: any) {
-    console.error(`[${moduleName}] ❌ Error handling ${actionType}:`, error.message);
-    // console.error('Stack trace:', error.stack);
+    await context.trackAction(guild.id, executor.id, actionType, targetUser, config, executor);
+  } catch (error: unknown) {
+    logger.error(
+      `[${context.moduleName}] error handling ${actionType} in ${guild.id}: ${formatError(error)}`,
+    );
   }
 }
 
-/**
- * Track and analyze moderator actions
- */
-/**
- * Track and analyze moderator actions
- */
-async function trackAction(guildId: any, executorId: any, actionType: any, targetUser: any, config: any, context: any) {
-  const {
-    actionTracking,
-    processingViolations,
-    handleMassActionViolation,
-    moduleName,
-    executor
-  } = context;
+async function trackAction(
+  guildId: string,
+  executorId: string,
+  actionType: string,
+  targetUser: User,
+  config: AMASettings,
+  context: AMAContext,
+): Promise<void> {
+  const { actionTracking, processingViolations, handleMassActionViolation, executor } =
+    context;
+  if (actionTracking === undefined || handleMassActionViolation === undefined) return;
 
-  // Determine if this is a bot executor
-  const isBot = executor && executor.bot;
-
-  // DEBOUNCE: If user is already being punished/processed, ignore new actions
+  const isBot = executor?.bot === true;
   const uniqueKey = `${guildId}-${executorId}`;
-  if (processingViolations && processingViolations.has(uniqueKey)) {
-    if (config.debug) {
-      // console.log(`[${moduleName}] Skipping debounce for ${executorId}`);
-    }
+
+  if (processingViolations?.has(uniqueKey) === true) {
     return;
   }
 
-  // Retrieve tracking for user
-  const userActions = (actionTracking.get(uniqueKey) as any[]) || [];
+  const userActions = actionTracking.get<AMATrackedAction[]>(uniqueKey) ?? [];
   const now = Date.now();
+  const targetId = targetUser.id;
+  const targetUsername = targetUser.username;
 
-  // Extract user info safely
-  const targetId = targetUser.id || targetUser.user && targetUser.user.id;
-  const targetUsername = targetUser.username || targetUser.user && targetUser.user.username || 'Unknown';
-
-  // Add current action
   userActions.push({
     type: actionType,
     targetId,
     targetUsername,
-    timestamp: now
+    timestamp: now,
   });
 
-  // Remove actions outside time window
   const timeWindowMs = config.timeWindow * 1000;
-  const recentActions = userActions.filter((action: any) => now - action.timestamp < timeWindowMs);
+  const recentActions = userActions.filter((action) => now - action.timestamp < timeWindowMs);
   actionTracking.set(uniqueKey, recentActions);
 
-  // Count actions by type
-  const kickCount = recentActions.filter((a: any) => a.type === 'MEMBER_KICK').length;
-  const banCount = recentActions.filter((a: any) => a.type === 'MEMBER_BAN_ADD').length;
+  const kickCount = recentActions.filter((a) => a.type === 'MEMBER_KICK').length;
+  const banCount = recentActions.filter((a) => a.type === 'MEMBER_BAN_ADD').length;
 
-  // Log each kick/ban to centralized log channel
-  if (context.getGuildById) {
-    const guild = await context.getGuildById(guildId);
-    if (guild) {
-      const eventTypeLog = actionType === 'MEMBER_KICK' ? 'KICK_TRACKED' : 'BAN_TRACKED';
-      logManager.log(guild, eventTypeLog, {
-        executor: executor,
-        description: `${actionType === 'MEMBER_KICK' ? 'Kick' : 'Ban'} tracked: ${executor?.username || executorId} -> ${targetUsername}`,
-        fields: [{
-          name: '🎯 Target',
-          value: `${targetUsername} (${targetId})`,
-          inline: true
-        }, {
-          name: '📊 Count',
-          value: `${kickCount} kicks, ${banCount} bans`,
-          inline: true
-        }]
-      });
-    }
-  }
-  if (config.debug) {
-    const executorType = isBot ? 'BOT' : 'USER';
-    console.log(`[${moduleName}] ${executorType} ${executorId} actions in ${config.timeWindow}s: ${kickCount} kicks, ${banCount} bans`);
+  const guild =
+    context.getGuildById !== undefined ? await context.getGuildById(guildId) : null;
+
+  if (guild !== null) {
+    const eventTypeLog = actionType === 'MEMBER_KICK' ? 'KICK_TRACKED' : 'BAN_TRACKED';
+    await logManager.log(guild, eventTypeLog, {
+      executor,
+      description: `${actionType === 'MEMBER_KICK' ? 'Kick' : 'Ban'} tracked: ${executor?.username ?? executorId} -> ${targetUsername}`,
+      fields: [
+        { name: 'Target', value: `${targetUsername} (${targetId})`, inline: true },
+        { name: 'Count', value: `${String(kickCount)} kicks, ${String(banCount)} bans`, inline: true },
+      ],
+    });
   }
 
-  // Use bot-specific thresholds if executor is a bot
   const kickThreshold = isBot ? config.botKickThreshold || 2 : config.kickThreshold;
   const banThreshold = isBot ? config.botBanThreshold || 2 : config.banThreshold;
 
-  // Check if thresholds exceeded
   const kickThresholdExceeded = kickCount >= kickThreshold;
   const banThresholdExceeded = banCount >= banThreshold;
+
   if (kickThresholdExceeded || banThresholdExceeded) {
-    // Log threshold exceeded to centralized log
-    if (context.getGuildById) {
-      const guild = await context.getGuildById(guildId);
-      if (guild) {
-        logManager.log(guild, 'MASS_ACTION_DETECTED', {
-          executor: executor,
-          description: `🚨 MASS ACTION THRESHOLD EXCEEDED - ${isBot ? 'BOT' : 'USER'}`,
-          fields: [{
-            name: '👢 Kicks',
-            value: `${kickCount}/${kickThreshold}`,
-            inline: true
-          }, {
-            name: '🔨 Bans',
-            value: `${banCount}/${banThreshold}`,
-            inline: true
-          }, {
-            name: '⏰ Window',
-            value: `${config.timeWindow}s`,
-            inline: true
-          }]
-        });
-      }
+    if (guild !== null) {
+      await logManager.log(guild, 'MASS_ACTION_DETECTED', {
+        executor,
+        description: `Mass action threshold exceeded (${isBot ? 'BOT' : 'USER'})`,
+        fields: [
+          { name: 'Kicks', value: `${String(kickCount)}/${String(kickThreshold)}`, inline: true },
+          { name: 'Bans', value: `${String(banCount)}/${String(banThreshold)}`, inline: true },
+          { name: 'Window', value: `${String(config.timeWindow)}s`, inline: true },
+        ],
+      });
     }
-    await handleMassActionViolation(guildId, executorId, {
-      kickCount,
-      banCount,
-      kickThresholdExceeded,
-      banThresholdExceeded,
-      recentActions,
-      targetUser: {
-        id: targetId,
-        username: targetUsername
+
+    await handleMassActionViolation(
+      guildId,
+      executorId,
+      {
+        kickCount,
+        banCount,
+        kickThresholdExceeded,
+        banThresholdExceeded,
+        recentActions,
+        targetUser: {
+          id: targetId,
+          username: targetUsername,
+        },
+        isBot,
       },
-      isBot // Pass bot info to violation handler
-    }, config);
+      config,
+    );
   }
 }
 
-/**
- * Handle mass action violation
- */
-async function handleMassActionViolation(guildId: any, executorId: any, violationData: any, config: any, context: any) {
-  const {
-    getGuildById,
-    actionTracking,
-    processingViolations,
-    moduleName,
-    stripDangerousRoles
-  } = context;
+async function handleMassActionViolation(
+  guildId: string,
+  executorId: string,
+  violationData: AMAViolationData,
+  config: AMASettings,
+  context: AMAContext,
+): Promise<void> {
+  const { getGuildById, actionTracking, processingViolations, moduleName, stripDangerousRoles } =
+    context;
+  if (
+    getGuildById === undefined ||
+    actionTracking === undefined ||
+    processingViolations === undefined
+  ) {
+    return;
+  }
 
-  // DEBOUNCE: Double check lock
   const uniqueKey = `${guildId}-${executorId}`;
   if (processingViolations.has(uniqueKey)) return;
 
-  // LOCK User
   processingViolations.add(uniqueKey);
-  // Auto-unlock after 60 seconds (or appropriate cooldown)
-  setTimeout(() => processingViolations.delete(uniqueKey), 60000);
-  const guild = await getGuildById(guildId);
-  if (!guild) return;
-  const executor = await guild.members.fetch(executorId).catch(() => null);
-  if (!executor) return;
-  console.log(`[${moduleName}] 🚨 AMA violation detected in guild ${guildId}`);
-  console.log(`[${moduleName}] User: ${executor.user.username} (${executorId})`);
-  console.log(`[${moduleName}] Actions: ${violationData.kickCount} kicks, ${violationData.banCount} bans`);
-  try {
-    // 1. IMMEDIATELY clear tracked actions to prevent race conditions
-    const guildTracking = actionTracking.get(guildId) as any;
-    if (guildTracking) {
-      guildTracking.delete(executorId);
-    }
-    const actionsPerformed = [];
+  const unlockTimer = setTimeout(() => {
+    processingViolations.delete(uniqueKey);
+  }, 60_000);
+  unlockTimer.unref();
 
-    // 2. STRIP DANGEROUS ROLES FIRST
-    // This prevents "Missing Permissions" when trying to timeout/kick admins
-    if (stripDangerousRoles) {
+  const guild = await getGuildById(guildId);
+  if (guild === null) return;
+
+  const executor = await guild.members.fetch(executorId).catch(() => null);
+  if (executor === null) return;
+
+  try {
+    // clear tracked actions using canonical `${guildId}-${executorId}` key
+    actionTracking.del(uniqueKey);
+
+    const actionsPerformed: string[] = [];
+
+    if (stripDangerousRoles !== undefined) {
       const stripResult = await stripDangerousRoles(executor, guild);
-      if (stripResult.success && stripResult.removedCount > 0) {
-        actionsPerformed.push(`Emergency Strip: Removed ${stripResult.removedCount} admin roles`);
+      if (stripResult.success && (stripResult.removedCount ?? 0) > 0) {
+        actionsPerformed.push(
+          `Emergency Strip: Removed ${String(stripResult.removedCount ?? 0)} admin roles`,
+        );
       }
     }
 
-    // 3. Execute configured punishments
     for (const action of config.punishmentActions) {
       const result = await executePunishment(executor, guild, action, config);
       if (result.success) {
@@ -270,16 +259,18 @@ async function handleMassActionViolation(guildId: any, executorId: any, violatio
       }
     }
 
-    // 4. Notify and Log (Unified)
     await notifyAndLog(guild, executor, violationData, actionsPerformed, config);
-  } catch (error: any) {
-    console.error(`[${moduleName}] ❌ Error handling mass action violation:`, error.message);
+  } catch (error: unknown) {
+    logger.error(
+      `[${moduleName}] error handling mass action violation in ${guildId}: ${formatError(error)}`,
+    );
   }
 }
+
 export { isTrustedUser, handleModeratorAction, trackAction, handleMassActionViolation };
 export default {
   isTrustedUser,
   handleModeratorAction,
   trackAction,
-  handleMassActionViolation
+  handleMassActionViolation,
 };

@@ -1,7 +1,155 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845027
+    "channels": [
+      {
+        "id": "1539608007934222408",
+        "name": "ww",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1539608007934222409",
+        "name": "calls",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1539608007934222410",
+        "name": "cms",
+        "type": 0,
+        "position": 1,
+        "parentId": "1539608007934222408"
+      },
+      {
+        "id": "1539608008592592996",
+        "name": "evs",
+        "type": 2,
+        "position": 3,
+        "parentId": "1539608007934222409"
+      },
+      {
+        "id": "1539608864666689536",
+        "name": "freely",
+        "type": 2,
+        "position": 0,
+        "parentId": "1539608007934222408"
+      },
+      {
+        "id": "1539619551203958825",
+        "name": "all",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1539619867521454203",
+        "name": "3",
+        "type": 2,
+        "position": 0,
+        "parentId": "1539619551203958825"
+      },
+      {
+        "id": "1539621199473152151",
+        "name": "3",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539619551203958825"
+      },
+      {
+        "id": "1539625763379224607",
+        "name": "Call 1",
+        "type": 2,
+        "position": 0,
+        "parentId": "1539608007934222409"
+      },
+      {
+        "id": "1539625811785678898",
+        "name": "Call 2",
+        "type": 2,
+        "position": 1,
+        "parentId": "1539608007934222409"
+      },
+      {
+        "id": "1539625856857546763",
+        "name": "Call 3",
+        "type": 2,
+        "position": 2,
+        "parentId": "1539608007934222409"
+      },
+      {
+        "id": "1540026796227956766",
+        "name": "warn",
+        "type": 0,
+        "position": 0,
+        "parentId": "1539608007934222408"
+      },
+      {
+        "id": "1540036947060203530",
+        "name": "ad",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1540038822505746503",
+        "name": "Aero",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1540038825399685122",
+        "name": "logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1540038822505746503"
+      },
+      {
+        "id": "1540039023698124880",
+        "name": "geral",
+        "type": 0,
+        "position": 2,
+        "parentId": "1539608007934222408"
+      },
+      {
+        "id": "1540040080054288384",
+        "name": "alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1540038822505746503"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1539618248071446568",
+        "name": "Owner",
+        "color": 7473920,
+        "permissions": "8864258447638527",
+        "position": 10,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1539620424021708881",
+        "name": "w_w",
+        "color": 16777215,
+        "permissions": "70677985025601",
+        "position": 7,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1540031875010011177",
+        "name": "Staff",
+        "color": 2441040,
+        "permissions": "8",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980334577
   }
 }

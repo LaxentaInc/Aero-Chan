@@ -1,177 +1,181 @@
-import { AuditLogEvent, Guild, User, GuildMember } from "discord.js";
-import { ActionType, UserId } from "../../../types/antiraid";
-/**
- * AntiNuke Detection
- * Executor finding, caching, and validation
- */
+import { AuditLogEvent, Guild, GuildMember, User } from 'discord.js';
+import type NodeCache from 'node-cache';
+import { ActionType, UserId } from '../../../types/antiraid';
+import { logger } from '../../../utils/logger';
+import { AntiNukeSettings } from './config';
 
-/**
- * Map event type to AuditLogEvent
- */
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+// maps antinuke action types to discord audit log events including sticker deletion
 function getAuditType(eventType: ActionType): AuditLogEvent | undefined {
-  const map = {
+  const map: Record<string, AuditLogEvent> = {
     CHANNEL_DELETE: AuditLogEvent.ChannelDelete,
     CHANNEL_CREATE: AuditLogEvent.ChannelCreate,
     ROLE_DELETE: AuditLogEvent.RoleDelete,
     EMOJI_DELETE: AuditLogEvent.EmojiDelete,
+    STICKER_DELETE: AuditLogEvent.StickerDelete,
     WEBHOOK_CREATE: AuditLogEvent.WebhookCreate,
-    WEBHOOK_UPDATE: AuditLogEvent.WebhookUpdate
+    WEBHOOK_UPDATE: AuditLogEvent.WebhookUpdate,
   };
-  return map[eventType as keyof typeof map];
+  return map[eventType];
 }
 
-/**
- * Find executor from audit logs with caching and request coalescing
- */
-async function findExecutor(guild: Guild, eventType: ActionType, target: any, context: { executorCache: any, auditLogRequests: Map<string, any> }): Promise<User | null> {
+interface CachedExecutorEntry {
+  executor: User;
+  timestamp: number;
+}
+
+export interface AuditDetectionContext {
+  executorCache: NodeCache;
+  auditLogRequests: Map<string, Promise<User | null>>;
+}
+
+// resolves the executor from guild audit logs using a short-lived cache and in-flight request coalescing
+async function findExecutor(
+  guild: Guild,
+  eventType: ActionType,
+  target: { id?: string; user?: { id?: string } },
+  context: AuditDetectionContext,
+): Promise<User | null> {
   const auditType = getAuditType(eventType);
-  if (!auditType) {
-    console.log(`[AntiNuke] No audit type for event: ${eventType}`);
+  if (auditType === undefined) {
+    logger.warn(`[AntiNuke] no audit type mapped for event: ${eventType}`);
     return null;
   }
-  const cacheKey = `${guild.id}-${auditType}`;
 
-  // 1. FAST CACHE CHECK (2s window - increased from 1.5s for better raid detection)
-  const cached = context.executorCache.get(cacheKey) as any;
-  if (cached && Date.now() - cached.timestamp < 2000) {
-    console.log(`[AntiNuke] Using cached executor: ${cached.executor.username}`);
+  const cacheKey = `${guild.id}-${String(auditType)}`;
+
+  const cached = context.executorCache.get<CachedExecutorEntry>(cacheKey);
+  if (cached !== undefined && Date.now() - cached.timestamp < 2000) {
     return cached.executor;
   }
 
-  // 2. REQUEST COALESCING - wait for in-flight request
-  if (context.auditLogRequests.has(cacheKey)) {
-    console.log(`[AntiNuke] Waiting for in-flight audit log request...`);
-    return await (context.auditLogRequests.get(cacheKey) as any);
+  const pendingRequest = context.auditLogRequests.get(cacheKey);
+  if (pendingRequest !== undefined) {
+    return pendingRequest;
   }
 
-  // 3. FETCH FROM API
-  const fetchPromise = (async () => {
+  const fetchPromise = (async (): Promise<User | null> => {
     try {
       const logs = await guild.fetchAuditLogs({
         type: auditType,
-        limit: 10
-      }); // Increased limit
+        limit: 10,
+      });
 
-      // During rapid-fire, we might not match exact target ID
-      // So we look for ANY recent action of this type
-      const entry = logs.entries.find(e => {
-        const targetId = target.id || target.user?.id;
-        const exactMatch = (e.target as any)?.id === targetId;
-        const recent = Date.now() - e.createdTimestamp < 10000; // 10 second window
+      const targetId = target.id ?? target.user?.id;
+      const entry = logs.entries.find((e) => {
+        const entryTarget = e.target as { id?: string } | null;
+        const exactMatch = entryTarget?.id === targetId;
+        const recent = Date.now() - e.createdTimestamp < 10_000;
+        return recent && (exactMatch || targetId === undefined);
+      });
 
-        // For rapid-fire attacks, accept any recent entry if no exact match
-        return recent && (exactMatch || !targetId);
-      }) as any;
+      const finalEntry = entry ?? logs.entries.first();
+      const executor = finalEntry?.executor ?? null;
 
-      // FALLBACK: If no exact match found, use the most recent entry of this type
-      const fallbackEntry = !entry ? logs.entries.first() : null;
-      const finalEntry = entry || fallbackEntry;
-      if (fallbackEntry && !entry) {
-        console.log(`[AntiNuke] Using fallback (most recent) executor for ${eventType}`);
-      }
-      const executor = finalEntry?.executor;
-      if (executor) {
-        // Update cache
+      if (executor instanceof User) {
         context.executorCache.set(cacheKey, {
           executor,
-          timestamp: Date.now()
+          timestamp: Date.now(),
         });
-        console.log(`[AntiNuke] Found executor: ${executor.username} (${executor.bot ? 'BOT' : 'USER'})`);
-      } else {
-        console.log(`[AntiNuke] No executor found for ${eventType} (audit log may not have arrived yet)`);
+        return executor;
       }
-      return executor;
-    } catch (err: any) {
-      console.error(`[AntiNuke] Failed to fetch audit logs for ${eventType}:`, err.message);
+      return null;
+    } catch (err: unknown) {
+      logger.error(
+        `[AntiNuke] failed to fetch audit logs for ${eventType} in ${guild.id}: ${formatError(err)}`,
+      );
       return null;
     } finally {
       context.auditLogRequests.delete(cacheKey);
     }
   })();
+
   context.auditLogRequests.set(cacheKey, fetchPromise);
-  return await fetchPromise;
+  return fetchPromise;
 }
 
-/**
- * Check if user is trusted (owner, in trusted list, or has trusted role)
- */
-function isTrusted(user: User, guild: Guild, config: any): boolean {
+// checks whether a user is guild owner, dynamically whitelisted, trusted, or holds a trusted role
+function isTrusted(user: User, guild: Guild, config: Partial<AntiNukeSettings>): boolean {
   if (user.id === guild.ownerId) return true;
-  if (config.trustedUsers?.includes(user.id)) return true;
-  if (config.whitelistedUsers?.includes(user.id)) return true;
-  const member = guild.members.cache.get(user.id) as any;
-  return member?.roles.cache.some((r: any) => config.trustedRoles?.includes(r.id)) || false;
-}
-
-/**
- * Get threshold for event type (different for bots vs users)
- */
-function getThreshold(eventType: ActionType, config: any, isBot: boolean = false): number {
-  if (isBot) {
-    const botMap = {
-      CHANNEL_DELETE: config.botChannelDelete || 2,
-      CHANNEL_CREATE: config.botChannelCreate || 3,
-      ROLE_DELETE: config.botRoleDelete || 2,
-      EMOJI_DELETE: config.botEmojiDelete || 2,
-      WEBHOOK_CREATE: config.botWebhookCreate || 2,
-      WEBHOOK_UPDATE: config.botWebhookUpdate || 3
-    };
-    return botMap[eventType as keyof typeof botMap] || 2;
+  if (Array.isArray(config.trustedUsers) && config.trustedUsers.includes(user.id)) return true;
+  if (Array.isArray(config.whitelistedUsers) && config.whitelistedUsers.includes(user.id)) {
+    return true;
   }
-  const map = {
-    CHANNEL_DELETE: config.channelDelete || 5,
-    CHANNEL_CREATE: config.channelCreate || 8,
-    ROLE_DELETE: config.roleDelete || 5,
-    EMOJI_DELETE: config.emojiDelete || 5,
-    WEBHOOK_CREATE: config.webhookCreate || 3,
-    WEBHOOK_UPDATE: config.webhookUpdate || 5
-  };
-  return map[eventType as keyof typeof map] || 999;
+  const member = guild.members.cache.get(user.id);
+  if (member !== undefined && Array.isArray(config.trustedRoles)) {
+    return member.roles.cache.some((r) => config.trustedRoles?.includes(r.id) === true);
+  }
+  return false;
 }
 
-/**
- * Check if we can punish this executor (hierarchy check)
- */
-async function canPunish(guild: Guild, executorId: UserId) {
+// returns the configured action threshold for bots or human users
+function getThreshold(
+  eventType: ActionType,
+  config: Partial<AntiNukeSettings>,
+  isBot = false,
+): number {
+  if (isBot) {
+    const botMap: Record<string, number> = {
+      CHANNEL_DELETE: config.botChannelDelete ?? 2,
+      CHANNEL_CREATE: config.botChannelCreate ?? 3,
+      ROLE_DELETE: config.botRoleDelete ?? 2,
+      EMOJI_DELETE: config.botEmojiDelete ?? 2,
+      STICKER_DELETE: config.botStickerDelete ?? 2,
+      WEBHOOK_CREATE: config.botWebhookCreate ?? 2,
+      WEBHOOK_UPDATE: config.botWebhookUpdate ?? 3,
+    };
+    return botMap[eventType] ?? 2;
+  }
+
+  const userMap: Record<string, number> = {
+    CHANNEL_DELETE: config.channelDelete ?? 5,
+    CHANNEL_CREATE: config.channelCreate ?? 8,
+    ROLE_DELETE: config.roleDelete ?? 5,
+    EMOJI_DELETE: config.emojiDelete ?? 5,
+    STICKER_DELETE: config.stickerDelete ?? 5,
+    WEBHOOK_CREATE: config.webhookCreate ?? 3,
+    WEBHOOK_UPDATE: config.webhookUpdate ?? 5,
+  };
+  return userMap[eventType] ?? 999;
+}
+
+// checks hierarchy and manageability before attempting role strip or punishment
+async function canPunish(
+  guild: Guild,
+  executorId: UserId,
+): Promise<{ can: boolean; reason?: string; member?: GuildMember }> {
   try {
     const member = await guild.members.fetch(executorId).catch(() => null);
-    if (!member) return {
-      can: false,
-      reason: 'User left server'
-    };
+    if (member === null) {
+      return { can: false, reason: 'User left server' };
+    }
     const botMember = guild.members.me;
-    if (!botMember) return {
-      can: false,
-      reason: 'Cannot fetch bot member'
-    };
+    if (botMember === null) {
+      return { can: false, reason: 'Cannot fetch bot member' };
+    }
     if (!member.manageable) {
       return {
         can: false,
-        reason: 'Role hierarchy: Target has higher/equal role than bot'
+        reason: 'Role hierarchy: Target has higher/equal role than bot',
       };
     }
     if (member.id === guild.ownerId) {
-      return {
-        can: false,
-        reason: 'Cannot punish server owner'
-      };
+      return { can: false, reason: 'Cannot punish server owner' };
     }
-    return {
-      can: true,
-      member
-    };
-  } catch (err: any) {
-    return {
-      can: false,
-      reason: err.message
-    };
+    return { can: true, member };
+  } catch (err: unknown) {
+    return { can: false, reason: formatError(err) };
   }
 }
+
 export { getAuditType, findExecutor, isTrusted, getThreshold, canPunish };
 export default {
   getAuditType,
   findExecutor,
   isTrusted,
   getThreshold,
-  canPunish
+  canPunish,
 };

@@ -1,54 +1,91 @@
-// @ts-nocheck
-import { SlashCommandBuilder } from "@discordjs/builders";
-import { PermissionFlagsBits } from "discord.js";
-import GuildPrefix from "../../../utils/guildprefix";
-import mongoose from "mongoose";
-// File: commands/admin/setPrefix.js
-require('dotenv').config(); // Load .env file
+import {
+  ChatInputCommandInteraction,
+  MessageFlags,
+  PermissionFlagsBits,
+  SlashCommandBuilder,
+} from 'discord.js';
+import GuildPrefix from '../../../models/GuildPrefix';
+import { getRedisClient } from '../../../utils/redisClient';
+import { REDIS_KEYS, REDIS_TTL } from '../../../cache/redisCache';
+import { createPlainEmbed } from '../../../utils/plainEmbed';
+import { logger } from '../../../utils/logger';
+import type { ExtendedClient } from '../../../types/client';
 
-const {
-  MONGODB_URI
-} = process.env;
+function formatErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+// slash /setprefix command writing through l1 cache, redis (aero:prefix:{guildId}), and mongodb GuildPrefix
 export default {
-  data: new SlashCommandBuilder().setName('setprefix').setDescription('Set a custom prefix for this server.').addStringOption((option: any) => option.setName('prefix').setDescription('The new prefix to set (must be one character).').setRequired(true)).setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
-  async execute(interaction: any) {
-    const newPrefix = interaction.options.getString('prefix');
-
-    // Enforce a single-character constraint
-    if (newPrefix.length !== 1) {
-      return await interaction.reply({
-        content: 'The prefix must be exactly **one character**.',
-        ephemeral: true
-      });
-    }
-    try {
-      const guildId = interaction.guild.id;
-
-      // Upsert prefix in MongoDB
-      const result = await (GuildPrefix.findOneAndUpdate({
-        guildId
-      }, {
-        prefix: newPrefix
-      }, {
-        new: true,
-        upsert: true
-      }) as any);
-
-      // Update global prefix cache
-      if (interaction.client.prefixCache) {
-        interaction.client.prefixCache.set(guildId, newPrefix);
-      }
+  data: new SlashCommandBuilder()
+    .setName('setprefix')
+    .setDescription('Set a custom prefix for this server.')
+    .addStringOption((option) =>
+      option
+        .setName('prefix')
+        .setDescription('The new prefix to set (must be one character).')
+        .setRequired(true),
+    )
+    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
+  async execute(interaction: ChatInputCommandInteraction): Promise<void> {
+    if (interaction.guild === null) {
       await interaction.reply({
-        content: `Prefix updated successfully! The new prefix is \`${newPrefix}\`.`,
-        ephemeral: true
+        content: 'This command can only be used inside a server.',
+        flags: MessageFlags.Ephemeral,
       });
-      console.log(`[INFO] Prefix updated for guild ${guildId}: ${newPrefix}`);
-    } catch (error: any) {
-      console.error(`[ERROR] Updating Prefix: ${error.message}`);
+      return;
+    }
+
+    const newPrefix = interaction.options.getString('prefix', true);
+    if (newPrefix.length !== 1) {
+      await interaction.reply({
+        content: 'The prefix must be exactly **one character**.',
+        flags: MessageFlags.Ephemeral,
+      });
+      return;
+    }
+
+    const guildId = interaction.guild.id;
+    const extClient = interaction.client as ExtendedClient;
+
+    try {
+      await GuildPrefix.findOneAndUpdate(
+        { guildId },
+        { guildId, prefix: newPrefix },
+        { new: true, upsert: true },
+      );
+
+      extClient.prefixCache.set(guildId, newPrefix);
+
+      const redis = getRedisClient();
+      if (redis.isAvailable()) {
+        const wrote = await redis.set(
+          REDIS_KEYS.prefix(guildId),
+          newPrefix,
+          REDIS_TTL.PREFIX,
+        );
+        if (!wrote) {
+          logger.warn(`[Slash:setprefix] redis.set returned false for guild ${guildId}`);
+        }
+      }
+
+      const embed = createPlainEmbed({
+        title: 'Prefix Updated',
+        description: `The new server prefix is \`${newPrefix}\`.`,
+      });
+      await interaction.reply({
+        embeds: [embed],
+        flags: MessageFlags.Ephemeral,
+      });
+      logger.info(`[Slash:setprefix] prefix updated for guild ${guildId}: ${newPrefix}`);
+    } catch (error: unknown) {
+      logger.error(
+        `[Slash:setprefix] error updating prefix for guild ${guildId}: ${formatErrorMessage(error)}`,
+      );
       await interaction.reply({
         content: 'There was an error updating the prefix. Please try again later.',
-        ephemeral: true
+        flags: MessageFlags.Ephemeral,
       });
     }
-  }
+  },
 };

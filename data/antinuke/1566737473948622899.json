@@ -1,7 +1,85 @@
 {
   "backup": {
-    "channels": [],
+    "channels": [
+      {
+        "id": "1566737474624032808",
+        "name": "Information",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1566737474624032809",
+        "name": "welcome-and-rules",
+        "type": 0,
+        "position": 0,
+        "parentId": "1566737474624032808"
+      },
+      {
+        "id": "1566737474624032810",
+        "name": "announcements",
+        "type": 0,
+        "position": 1,
+        "parentId": "1566737474624032808"
+      },
+      {
+        "id": "1566737474624032811",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1566737474624032812",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1566737474624032811"
+      },
+      {
+        "id": "1566737474624032813",
+        "name": "events",
+        "type": 0,
+        "position": 1,
+        "parentId": "1566737474624032811"
+      },
+      {
+        "id": "1566737474624032814",
+        "name": "ideas-and-feedback",
+        "type": 0,
+        "position": 2,
+        "parentId": "1566737474624032811"
+      },
+      {
+        "id": "1566737474624032815",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1566737474624032816",
+        "name": "Lounge",
+        "type": 2,
+        "position": 0,
+        "parentId": "1566737474624032815"
+      },
+      {
+        "id": "1566737474624032817",
+        "name": "Community Hangout",
+        "type": 2,
+        "position": 1,
+        "parentId": "1566737474624032815"
+      },
+      {
+        "id": "1566737474808586280",
+        "name": "Stream Room",
+        "type": 2,
+        "position": 2,
+        "parentId": "1566737474624032815"
+      }
+    ],
     "roles": [],
-    "updated": 1796964845013
+    "updated": 1796980334570
   }
 }

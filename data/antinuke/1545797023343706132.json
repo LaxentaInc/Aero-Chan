@@ -1,7 +1,1291 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844861
+    "channels": [
+      {
+        "id": "1545814261010534500",
+        "name": "omniscient-readers-viewpoint",
+        "type": 0,
+        "position": 1,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545811163999117402",
+        "name": "___hidden___",
+        "type": 0,
+        "position": 1,
+        "parentId": "1545811890989572218"
+      },
+      {
+        "id": "1546047237686038608",
+        "name": "red-rising-series",
+        "type": 0,
+        "position": 18,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545835613062824007",
+        "name": "___hidden___",
+        "type": 0,
+        "position": 7,
+        "parentId": "1545811890989572218"
+      },
+      {
+        "id": "1545814348792995953",
+        "name": "reverend-insanity",
+        "type": 0,
+        "position": 6,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545830118029795499",
+        "name": "berserk",
+        "type": 0,
+        "position": 4,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545816009103905029",
+        "name": "___hidden___",
+        "type": 0,
+        "position": 5,
+        "parentId": "1545811890989572218"
+      },
+      {
+        "id": "1546028700569567302",
+        "name": "tolkien-legendarium",
+        "type": 0,
+        "position": 16,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545809097234976821",
+        "name": "Debates",
+        "type": 2,
+        "position": 2,
+        "parentId": "1545797025461833880"
+      },
+      {
+        "id": "1545817796091322368",
+        "name": "ashita-no-joe",
+        "type": 0,
+        "position": 19,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1551232641095827508",
+        "name": "___hidden___",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1545813692325826692",
+        "name": "chat",
+        "type": 0,
+        "position": 1,
+        "parentId": "1545797025461833879"
+      },
+      {
+        "id": "1545797026065686599",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1545797025461833880"
+      },
+      {
+        "id": "1545811480396697671",
+        "name": "self-promotion",
+        "type": 0,
+        "position": 4,
+        "parentId": "1545811890989572218"
+      },
+      {
+        "id": "1546027750920560722",
+        "name": "dragon-ball",
+        "type": 0,
+        "position": 22,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1546028247853301810",
+        "name": "shadow-slave",
+        "type": 0,
+        "position": 10,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545833490501603469",
+        "name": "WIS Analysis",
+        "type": 4,
+        "position": 7,
+        "parentId": null
+      },
+      {
+        "id": "1545810108121096323",
+        "name": "Fiction",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1545814432918274078",
+        "name": "the-house-in-fata-morgana",
+        "type": 0,
+        "position": 15,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545829802328596550",
+        "name": "umineko-and-higurashi-when-they-cry",
+        "type": 0,
+        "position": 3,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545829924638826517",
+        "name": "shinza-bansho",
+        "type": 0,
+        "position": 8,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545808893253390437",
+        "name": "___hidden___",
+        "type": 2,
+        "position": 1,
+        "parentId": "1545797025461833880"
+      },
+      {
+        "id": "1545830147909886032",
+        "name": "monster",
+        "type": 0,
+        "position": 13,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1546047292040286208",
+        "name": "elric-saga",
+        "type": 0,
+        "position": 11,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1546028043636711435",
+        "name": "scp",
+        "type": 0,
+        "position": 28,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545815905064190084",
+        "name": "gaming-discussion",
+        "type": 0,
+        "position": 8,
+        "parentId": "1545797025461833879"
+      },
+      {
+        "id": "1546028635599667210",
+        "name": "a-song-of-ice-and-fire",
+        "type": 0,
+        "position": 17,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1546028541483687976",
+        "name": "nasuverse",
+        "type": 0,
+        "position": 9,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545811890989572218",
+        "name": "Important Stuff",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1545815823778582630",
+        "name": "memes",
+        "type": 0,
+        "position": 7,
+        "parentId": "1545797025461833879"
+      },
+      {
+        "id": "1545811426482856046",
+        "name": "yt-uploads",
+        "type": 0,
+        "position": 3,
+        "parentId": "1545811890989572218"
+      },
+      {
+        "id": "1546629070257659964",
+        "name": "Bots: 20",
+        "type": 2,
+        "position": 1,
+        "parentId": "1546629060002709546"
+      },
+      {
+        "id": "1546029103646244934",
+        "name": "literature",
+        "type": 0,
+        "position": 27,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545835034383093911",
+        "name": "writing-analysis",
+        "type": 15,
+        "position": 0,
+        "parentId": "1545833384239038514"
+      },
+      {
+        "id": "1545816134794608693",
+        "name": "___hidden___",
+        "type": 0,
+        "position": 6,
+        "parentId": "1545811890989572218"
+      },
+      {
+        "id": "1545833565999071343",
+        "name": "SCD analysis",
+        "type": 4,
+        "position": 8,
+        "parentId": null
+      },
+      {
+        "id": "1545816841937625282",
+        "name": "hall-of-truth",
+        "type": 0,
+        "position": 9,
+        "parentId": "1545797025461833879"
+      },
+      {
+        "id": "1545811231640653964",
+        "name": "roles",
+        "type": 0,
+        "position": 2,
+        "parentId": "1545811890989572218"
+      },
+      {
+        "id": "1546046986174599208",
+        "name": "dune-series",
+        "type": 0,
+        "position": 5,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1546028994841808946",
+        "name": "wheel-of-time",
+        "type": 0,
+        "position": 21,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1546629067237892188",
+        "name": "Members: 20",
+        "type": 2,
+        "position": 0,
+        "parentId": "1546629060002709546"
+      },
+      {
+        "id": "1546048202292334693",
+        "name": "dark-tower",
+        "type": 0,
+        "position": 2,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1546028160087490580",
+        "name": "attack-on-titan",
+        "type": 0,
+        "position": 25,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545797025461833880",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1546628083606356118",
+        "name": "stats",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1545815269371547678",
+        "name": "random 3AM talk",
+        "type": 2,
+        "position": 3,
+        "parentId": "1545797025461833880"
+      },
+      {
+        "id": "1546027930491166790",
+        "name": "naruto",
+        "type": 0,
+        "position": 26,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1546028794928955472",
+        "name": "malazan-book-of-the-fallen",
+        "type": 0,
+        "position": 14,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1546629062729007146",
+        "name": "all-members-40",
+        "type": 0,
+        "position": 0,
+        "parentId": "1546629060002709546"
+      },
+      {
+        "id": "1545813353295773756",
+        "name": "debates",
+        "type": 0,
+        "position": 2,
+        "parentId": "1545797025461833879"
+      },
+      {
+        "id": "1545797025461833881",
+        "name": "___hidden___",
+        "type": 0,
+        "position": 0,
+        "parentId": "1545797025461833879"
+      },
+      {
+        "id": "1545830069845491762",
+        "name": "zato",
+        "type": 0,
+        "position": 7,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545996539519049778",
+        "name": "lord-of-the-mysteries",
+        "type": 0,
+        "position": 0,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545830953103007744",
+        "name": "wis-discussion",
+        "type": 0,
+        "position": 4,
+        "parentId": "1545797025461833879"
+      },
+      {
+        "id": "1545831028176982027",
+        "name": "scd-discussion",
+        "type": 0,
+        "position": 5,
+        "parentId": "1545797025461833879"
+      },
+      {
+        "id": "1545810914769375372",
+        "name": "declarations",
+        "type": 0,
+        "position": 0,
+        "parentId": "1545811890989572218"
+      },
+      {
+        "id": "1545815784553447544",
+        "name": "cool-art",
+        "type": 0,
+        "position": 6,
+        "parentId": "1545797025461833879"
+      },
+      {
+        "id": "1545833384239038514",
+        "name": "Writing analysis",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1546027845284012092",
+        "name": "one-piece",
+        "type": 0,
+        "position": 23,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1546617673918717982",
+        "name": "welcome-and-goodbye",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1546047542230257694",
+        "name": "realme-of-the-elderlings",
+        "type": 0,
+        "position": 20,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545797025461833879",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1546629074217205891",
+        "name": "Roles: 100",
+        "type": 2,
+        "position": 3,
+        "parentId": "1546629060002709546"
+      },
+      {
+        "id": "1546047428241784892",
+        "name": "stormlight-archive",
+        "type": 0,
+        "position": 12,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1545830725406953502",
+        "name": "writing-discussion",
+        "type": 0,
+        "position": 3,
+        "parentId": "1545797025461833879"
+      },
+      {
+        "id": "1546027882063859832",
+        "name": "bleach",
+        "type": 0,
+        "position": 24,
+        "parentId": "1545810108121096323"
+      },
+      {
+        "id": "1546629073021706280",
+        "name": "Channels: 59",
+        "type": 2,
+        "position": 2,
+        "parentId": "1546629060002709546"
+      },
+      {
+        "id": "1545827860315373700",
+        "name": "___hidden___",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1546629060002709546",
+        "name": "📊 SERVER STATS 📊",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1546069691842166794",
+        "name": "the-vampire-diaries",
+        "type": 0,
+        "position": 29,
+        "parentId": "1545810108121096323"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1546443038476472390",
+        "name": "Rank 2",
+        "color": 16711680,
+        "permissions": "1799249917697601",
+        "position": 51,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546447762051039293",
+        "name": "Bone Path",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546443726132613120",
+        "name": "Rank 8",
+        "color": 12566463,
+        "permissions": "0",
+        "position": 45,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546444941121560616",
+        "name": "Wisdom Path",
+        "color": 3350714,
+        "permissions": "0",
+        "position": 34,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1545999189249630218",
+        "name": "Bard",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 75,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546448164662419466",
+        "name": "Moon Path",
+        "color": 8769535,
+        "permissions": "0",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546446963401293874",
+        "name": "Formation Path",
+        "color": 12745742,
+        "permissions": "0",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546446553441509497",
+        "name": "Blood Path",
+        "color": 8781824,
+        "permissions": "0",
+        "position": 26,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546446884371959848",
+        "name": "Rule Path",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 25,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546447127155183737",
+        "name": "Restriction Path",
+        "color": 12745742,
+        "permissions": "0",
+        "position": 23,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546159462287417494",
+        "name": "Time Path",
+        "color": 3171,
+        "permissions": "0",
+        "position": 53,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546444317852303420",
+        "name": "Phantom Path",
+        "color": 1973790,
+        "permissions": "0",
+        "position": 40,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546181981883072552",
+        "name": "The Great Dao",
+        "color": 0,
+        "permissions": "8864262743130111",
+        "position": 52,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1545997974457417758",
+        "name": "Sequence 7",
+        "color": 12745742,
+        "permissions": "1799249951383105",
+        "position": 86,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546449177775575060",
+        "name": "Light Path",
+        "color": 16772518,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1545998269627240508",
+        "name": "Sequence 2",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 81,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1545844248455282888",
+        "name": "The Great Ones",
+        "color": 3447003,
+        "permissions": "8864258447638487",
+        "position": 89,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1545806553108717589",
+        "name": "Pillar",
+        "color": 16773888,
+        "permissions": "8864262742605823",
+        "position": 108,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1546000501399756820",
+        "name": "Assassin",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 67,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546444772720517162",
+        "name": "Refinement Path",
+        "color": 9807270,
+        "permissions": "0",
+        "position": 36,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546000951373074483",
+        "name": "Lawyer",
+        "color": 262918,
+        "permissions": "0",
+        "position": 62,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546001344048009266",
+        "name": "Criminal",
+        "color": 8328973,
+        "permissions": "0",
+        "position": 59,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546000663266201733",
+        "name": "Savant",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 65,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546000799123906670",
+        "name": "Monster",
+        "color": 9807270,
+        "permissions": "0",
+        "position": 64,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546157043973488781",
+        "name": "Dark Path",
+        "color": 921359,
+        "permissions": "0",
+        "position": 55,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546445028107489331",
+        "name": "Transformation Path",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 33,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546001418131873812",
+        "name": "Prisoner",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 58,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1545998920386084904",
+        "name": "Apprentice",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 77,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1545981917080322089",
+        "name": "Rank 10",
+        "color": 7340794,
+        "permissions": "8864258447638527",
+        "position": 88,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1546445195896422431",
+        "name": "Qi Path",
+        "color": 9807270,
+        "permissions": "0",
+        "position": 32,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1549607071740338206",
+        "name": "Emanator of Larping",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546044756591640646",
+        "name": "Soul Path",
+        "color": 327723,
+        "permissions": "0",
+        "position": 56,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1578744813509943457",
+        "name": "Warmmy",
+        "color": 11010149,
+        "permissions": "1808050456821441",
+        "position": 1,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1546443172157071532",
+        "name": "Rank 3",
+        "color": 13948116,
+        "permissions": "0",
+        "position": 50,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1545998780451659887",
+        "name": "Seer",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 79,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1548180689113849927",
+        "name": "Mommy",
+        "color": 16515072,
+        "permissions": "1720707884371521",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546443489229799424",
+        "name": "Rank 6",
+        "color": 2067276,
+        "permissions": "0",
+        "position": 47,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546000029066592286",
+        "name": "Warrior",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 70,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546000841150824489",
+        "name": "Arbiter",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 63,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1550107269335879760",
+        "name": "Anarchic",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1545999913974894612",
+        "name": "Sleepless",
+        "color": 4929,
+        "permissions": "0",
+        "position": 71,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546445286056923148",
+        "name": "Enslavement Path",
+        "color": 6323595,
+        "permissions": "0",
+        "position": 31,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546448029479862313",
+        "name": "Human Path",
+        "color": 16490878,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546444169327673374",
+        "name": "Water Path",
+        "color": 3447003,
+        "permissions": "0",
+        "position": 42,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1545827823673937970",
+        "name": "The Oldest One",
+        "color": 4663526,
+        "permissions": "8864262742605823",
+        "position": 96,
+        "hoist": true,
+        "mentionable": true
+      },
+      {
+        "id": "1546444667963572326",
+        "name": "Earth Path",
+        "color": 2067276,
+        "permissions": "0",
+        "position": 37,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546449520185835550",
+        "name": "Star Path",
+        "color": 2123412,
+        "permissions": "0",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546448706247852143",
+        "name": "Poison Path",
+        "color": 7419530,
+        "permissions": "0",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546444869977907290",
+        "name": "Strength Path",
+        "color": 10559520,
+        "permissions": "0",
+        "position": 35,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546448526584586342",
+        "name": "Wind Path",
+        "color": 8781769,
+        "permissions": "0",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546001194240184320",
+        "name": "Planter",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 60,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546443840410493009",
+        "name": "Rank 9",
+        "color": 16759040,
+        "permissions": "0",
+        "position": 44,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546157350929567854",
+        "name": "Pill path cultivator",
+        "color": 0,
+        "permissions": "8",
+        "position": 54,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1545998045353607178",
+        "name": "Sequence 6",
+        "color": 11027200,
+        "permissions": "0",
+        "position": 85,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546443396703457333",
+        "name": "Rank 5",
+        "color": 5505167,
+        "permissions": "0",
+        "position": 48,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546444598635790386",
+        "name": "Wood Path",
+        "color": 11027200,
+        "permissions": "0",
+        "position": 38,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546449284403167323",
+        "name": "Luck Path",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546444235874500640",
+        "name": "Ice and Snow Path",
+        "color": 10606070,
+        "permissions": "0",
+        "position": 41,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546001056364756992",
+        "name": "Apothecary",
+        "color": 5571845,
+        "permissions": "0",
+        "position": 61,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1545998098961014824",
+        "name": "Sequence 5",
+        "color": 10038562,
+        "permissions": "0",
+        "position": 84,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1545998865084194896",
+        "name": "Marauder",
+        "color": 65610,
+        "permissions": "0",
+        "position": 78,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546446379159920640",
+        "name": "Space Path",
+        "color": 11604442,
+        "permissions": "0",
+        "position": 28,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546000591845724190",
+        "name": "Mystery Pryer",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 66,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546447892598886432",
+        "name": "Food Path",
+        "color": 15158332,
+        "permissions": "0",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1545998212819714119",
+        "name": "Sequence 3",
+        "color": 15105570,
+        "permissions": "0",
+        "position": 82,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546447580978749530",
+        "name": "Heaven Path",
+        "color": 8032380,
+        "permissions": "0",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546445372560379976",
+        "name": "Sword Path",
+        "color": 2123412,
+        "permissions": "0",
+        "position": 30,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1545999430082109511",
+        "name": "Secret Suppliant",
+        "color": 10878976,
+        "permissions": "0",
+        "position": 74,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1545998311209697280",
+        "name": "Sequence 9",
+        "color": 2123412,
+        "permissions": "1126211362278465",
+        "position": 80,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1550107356799438948",
+        "name": "MGOD",
+        "color": 10092544,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546444112125759499",
+        "name": "Fire Path",
+        "color": 11545088,
+        "permissions": "0",
+        "position": 43,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546443642170908772",
+        "name": "Rank 7",
+        "color": 14483456,
+        "permissions": "0",
+        "position": 46,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1545999637872246870",
+        "name": "Sailor",
+        "color": 327732,
+        "permissions": "0",
+        "position": 72,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1545998167135486032",
+        "name": "Sequence 4",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 83,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546449989243248700",
+        "name": "Blade Path",
+        "color": 0,
+        "permissions": "0",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546000419937853561",
+        "name": "Hunter",
+        "color": 16715008,
+        "permissions": "0",
+        "position": 68,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1545999521870385173",
+        "name": "Reader",
+        "color": 2123412,
+        "permissions": "0",
+        "position": 73,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546444413033517167",
+        "name": "Painting Path",
+        "color": 16777215,
+        "permissions": "0",
+        "position": 39,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1545997907067666595",
+        "name": "Sequence 8",
+        "color": 6323595,
+        "permissions": "1799249917697601",
+        "position": 87,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1549748998783508601",
+        "name": "Larpmaxxer",
+        "color": 16711680,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546000286407987211",
+        "name": "Corpse Collector",
+        "color": 10673470,
+        "permissions": "0",
+        "position": 69,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546447340888526878",
+        "name": "Dream Path",
+        "color": 16061399,
+        "permissions": "0",
+        "position": 22,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1545999134132142130",
+        "name": "Spectator",
+        "color": 4033985,
+        "permissions": "0",
+        "position": 76,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546446176486826047",
+        "name": "Sound Path",
+        "color": 0,
+        "permissions": "0",
+        "position": 29,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546446458062901318",
+        "name": "Theft Path",
+        "color": 0,
+        "permissions": "0",
+        "position": 27,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1546030148518813857",
+        "name": "Rank 1",
+        "color": 3066993,
+        "permissions": "1759530059877953",
+        "position": 57,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1546443314851618847",
+        "name": "Rank 4",
+        "color": 16040448,
+        "permissions": "0",
+        "position": 49,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1549612647253549118",
+        "name": "Cutie pie",
+        "color": 16449536,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980330166
   }
 }

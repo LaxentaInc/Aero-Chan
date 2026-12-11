@@ -1,244 +1,363 @@
-import fs from "fs";
-import path from "path";
-/**
- * AntiNuke JSON Storage
- * Simple file-based storage for guild backups and configs
- * Easier to debug than MongoDB and persists across restarts
- */
+import fs from 'fs';
+import path from 'path';
+import { logger } from '../../../utils/logger';
+import { getRedisClient } from '../../../utils/redisClient';
+import { getOrHydrate, REDIS_KEYS, REDIS_TTL, writeThrough } from '../../../cache/redisCache';
+import { AntiNukeSettings } from './config';
 
 const DATA_DIR = path.join(process.cwd(), 'data', 'antinuke');
 
-/**
- * Ensure data directory exists
- */
-function ensureDataDir() {
+export interface BackupChannelData {
+  id: string;
+  name: string;
+  type: number;
+  position: number;
+  parentId: string | null;
+}
+
+export interface BackupRoleData {
+  id: string;
+  name: string;
+  color: number;
+  permissions: string;
+  position: number;
+  hoist: boolean;
+  mentionable: boolean;
+}
+
+export interface GuildBackupSnapshot {
+  channels: BackupChannelData[];
+  roles: BackupRoleData[];
+  updated: number;
+}
+
+export interface StrippedRoleEntry {
+  id: string;
+  name: string;
+  managed: boolean;
+  permissions: string;
+  type: 'managed' | 'role';
+}
+
+export interface AntiNukeStripSnapshot {
+  strippedRoles: StrippedRoleEntry[];
+  strippedCount: number;
+  failedManagedRoles: number;
+  updated?: number;
+}
+
+export interface AntiNukeButtonRecord {
+  customId?: string;
+  type: string;
+  userId: string;
+  guildId: string;
+  ownerId: string | null;
+  createdAt: number;
+  expiresAt: number;
+}
+
+interface GuildStorageFile {
+  backup?: GuildBackupSnapshot;
+  userStrips?: Record<string, AntiNukeStripSnapshot>;
+  buttons?: Record<string, AntiNukeButtonRecord>;
+  buttonsUpdated?: number;
+  config?: Partial<AntiNukeSettings>;
+  configUpdated?: number;
+}
+
+function formatError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+// ensures data/antinuke directory exists for local json fallback storage
+function ensureDataDir(): void {
   if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, {
-      recursive: true
-    });
-    console.log(`[AntiNuke] 📁 Created data directory: ${DATA_DIR}`);
+    fs.mkdirSync(DATA_DIR, { recursive: true });
   }
 }
 
-/**
- * Get path for a guild's JSON file
- */
-function getGuildFilePath(guildId: any) {
+function getGuildFilePath(guildId: string): string {
   return path.join(DATA_DIR, `${guildId}.json`);
 }
 
-/**
- * Load guild data from JSON file
- */
-function loadGuildData(guildId: any) {
+function loadGuildData(guildId: string): GuildStorageFile | null {
   ensureDataDir();
   const filePath = getGuildFilePath(guildId);
   try {
     if (fs.existsSync(filePath)) {
-      const data = fs.readFileSync(filePath, 'utf8');
-      return JSON.parse(data);
+      const raw = fs.readFileSync(filePath, 'utf8');
+      return JSON.parse(raw) as GuildStorageFile;
     }
-  } catch (err: any) {
-    console.error(`[AntiNuke] Failed to load guild data for ${guildId}:`, err.message);
+  } catch (err: unknown) {
+    logger.error(`[AntiNuke] failed to load guild data for ${guildId}: ${formatError(err)}`);
   }
   return null;
 }
 
-/**
- * Save guild data to JSON file
- */
-function saveGuildData(guildId: any, data: any) {
+function saveGuildData(guildId: string, data: GuildStorageFile): boolean {
   ensureDataDir();
   const filePath = getGuildFilePath(guildId);
   try {
     fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8');
     return true;
-  } catch (err: any) {
-    console.error(`[AntiNuke] Failed to save guild data for ${guildId}:`, err.message);
+  } catch (err: unknown) {
+    logger.error(`[AntiNuke] failed to save guild data for ${guildId}: ${formatError(err)}`);
     return false;
   }
 }
 
-/**
- * Save guild backup (channels + roles)
- */
-function saveBackup(guildId: any, channels: any, roles: any) {
-  const existing = loadGuildData(guildId) || {};
-  const data = {
+// saves a guild backup synchronously to local json
+function saveBackup(
+  guildId: string,
+  channels: BackupChannelData[],
+  roles: BackupRoleData[],
+): boolean {
+  const existing = loadGuildData(guildId) ?? {};
+  const data: GuildStorageFile = {
     ...existing,
     backup: {
       channels,
       roles,
-      updated: Date.now()
-    }
+      updated: Date.now(),
+    },
   };
   return saveGuildData(guildId, data);
 }
 
-/**
- * Save per-user strip data (roles/permissions we removed from a user)
- * Used for later restoration via buttons.
- */
-function saveUserStrip(guildId: any, userId: any, stripData: any) {
-  const existing = loadGuildData(guildId) || {};
-  const userStrips = {
-    ...(existing.userStrips || {}),
+// writes a guild backup through to redis (aero:antinuke:backup:{guildId}) and local json
+async function saveBackupAsync(
+  guildId: string,
+  channels: BackupChannelData[],
+  roles: BackupRoleData[],
+): Promise<boolean> {
+  const snapshot: GuildBackupSnapshot = {
+    channels,
+    roles,
+    updated: Date.now(),
+  };
+  return writeThrough<GuildBackupSnapshot>(
+    REDIS_KEYS.antinukeBackup(guildId),
+    REDIS_TTL.BACKUP,
+    snapshot,
+    async (val) => Promise.resolve(saveBackup(guildId, val.channels, val.roles)),
+  );
+}
+
+// reads a guild backup lazily from redis first, falling back to local json
+async function loadBackupAsync(guildId: string): Promise<GuildBackupSnapshot | null> {
+  return getOrHydrate<GuildBackupSnapshot>(
+    REDIS_KEYS.antinukeBackup(guildId),
+    REDIS_TTL.BACKUP,
+    async () => Promise.resolve(loadBackup(guildId)),
+  );
+}
+
+// checks redis backup timestamp without reading local disk, used to skip fresh backups (< 30m)
+async function isRedisBackupFresh(guildId: string, maxAgeMs: number): Promise<boolean> {
+  const redis = getRedisClient();
+  if (!redis.isAvailable()) {
+    return false;
+  }
+  try {
+    const raw = await redis.get(REDIS_KEYS.antinukeBackup(guildId));
+    if (raw === null) return false;
+    const parsed = JSON.parse(raw) as Partial<GuildBackupSnapshot>;
+    return typeof parsed.updated === 'number' && Date.now() - parsed.updated < maxAgeMs;
+  } catch (err: unknown) {
+    logger.warn(
+      `[AntiNuke] failed checking redis backup freshness for ${guildId}: ${formatError(err)}`,
+    );
+    return false;
+  }
+}
+
+// saves user strip snapshot to local json
+function saveUserStrip(
+  guildId: string,
+  userId: string,
+  stripData: AntiNukeStripSnapshot,
+): boolean {
+  const existing = loadGuildData(guildId) ?? {};
+  const userStrips: Record<string, AntiNukeStripSnapshot> = {
+    ...(existing.userStrips ?? {}),
     [userId]: {
       ...stripData,
-      updated: Date.now()
-    }
+      updated: Date.now(),
+    },
   };
-  const data = {
+  return saveGuildData(guildId, {
     ...existing,
-    userStrips
+    userStrips,
+  });
+}
+
+// writes user strip snapshot through to redis (aero:antinuke:strip:{guildId}:{userId}) and local json
+async function saveUserStripAsync(
+  guildId: string,
+  userId: string,
+  stripData: AntiNukeStripSnapshot,
+): Promise<boolean> {
+  const snapshot: AntiNukeStripSnapshot = {
+    ...stripData,
+    updated: Date.now(),
   };
-  return saveGuildData(guildId, data);
+  return writeThrough<AntiNukeStripSnapshot>(
+    REDIS_KEYS.antinukeStrip(guildId, userId),
+    REDIS_TTL.STRIP,
+    snapshot,
+    async (val) => Promise.resolve(saveUserStrip(guildId, userId, val)),
+  );
 }
 
-/**
- * Load per-user strip data (roles/permissions snapshot)
- */
-function loadUserStrip(guildId: any, userId: any) {
+function loadUserStrip(guildId: string, userId: string): AntiNukeStripSnapshot | null {
   const data = loadGuildData(guildId);
-  return data?.userStrips?.[userId] || null;
+  return data?.userStrips?.[userId] ?? null;
 }
 
-/**
- * Save persistent AntiNuke button metadata for a guild.
- * Buttons are stored as a map: customId -> { type, userId, createdAt, expiresAt }
- */
-function saveButtons(guildId: any, buttons: any) {
-  const existing = loadGuildData(guildId) || {};
-  const data = {
+// reads user strip snapshot lazily from redis first, falling back to local json
+async function loadUserStripAsync(
+  guildId: string,
+  userId: string,
+): Promise<AntiNukeStripSnapshot | null> {
+  return getOrHydrate<AntiNukeStripSnapshot>(
+    REDIS_KEYS.antinukeStrip(guildId, userId),
+    REDIS_TTL.STRIP,
+    async () => Promise.resolve(loadUserStrip(guildId, userId)),
+  );
+}
+
+function saveButtons(guildId: string, buttons: Record<string, AntiNukeButtonRecord>): boolean {
+  const existing = loadGuildData(guildId) ?? {};
+  return saveGuildData(guildId, {
     ...existing,
     buttons,
-    buttonsUpdated: Date.now()
-  };
-  return saveGuildData(guildId, data);
+    buttonsUpdated: Date.now(),
+  });
 }
 
-/**
- * Load all AntiNuke buttons for a guild.
- */
-function loadButtons(guildId: any) {
+function loadButtons(guildId: string): Record<string, AntiNukeButtonRecord> {
   const data = loadGuildData(guildId);
-  return data?.buttons || {};
+  return data?.buttons ?? {};
 }
 
-/**
- * Load all AntiNuke button definitions from disk.
- * Returns a Map<guildId, buttonsObject>
- */
-function loadAllButtons() {
+function loadAllButtons(): Map<string, Record<string, AntiNukeButtonRecord>> {
   ensureDataDir();
-  const buttonsMap = new Map();
+  const buttonsMap = new Map<string, Record<string, AntiNukeButtonRecord>>();
   try {
     const files = fs.readdirSync(DATA_DIR);
     for (const file of files) {
       if (!file.endsWith('.json')) continue;
       const guildId = file.replace('.json', '');
       const data = loadGuildData(guildId);
-      if (data?.buttons && Object.keys(data.buttons).length > 0) {
+      if (data?.buttons !== undefined && Object.keys(data.buttons).length > 0) {
         buttonsMap.set(guildId, data.buttons);
       }
     }
-    console.log(`[AntiNuke] 📂 Loaded button metadata for ${buttonsMap.size} guilds from files`);
-  } catch (err: any) {
-    console.error('[AntiNuke] Failed to load button metadata from files:', err.message);
+  } catch (err: unknown) {
+    logger.error(`[AntiNuke] failed to load button metadata from files: ${formatError(err)}`);
   }
   return buttonsMap;
 }
 
-/**
- * Load guild backup
- */
-function loadBackup(guildId: any) {
+function loadBackup(guildId: string): GuildBackupSnapshot | null {
   const data = loadGuildData(guildId);
-  return data?.backup || null;
+  return data?.backup ?? null;
 }
 
-/**
- * Save guild config
- */
-function saveConfig(guildId: any, config: any) {
-  const existing = loadGuildData(guildId) || {};
-  const data = {
+function saveConfig(guildId: string, config: Partial<AntiNukeSettings>): boolean {
+  const existing = loadGuildData(guildId) ?? {};
+  return saveGuildData(guildId, {
     ...existing,
     config,
-    configUpdated: Date.now()
-  };
-  return saveGuildData(guildId, data);
+    configUpdated: Date.now(),
+  });
 }
 
-/**
- * Load guild config
- */
-function loadConfig(guildId: any) {
+function loadConfig(guildId: string): Partial<AntiNukeSettings> | null {
   const data = loadGuildData(guildId);
-  return data?.config || null;
+  return data?.config ?? null;
 }
 
-/**
- * Load all guild configs from files
- */
-function loadAllConfigs() {
+function loadAllConfigs(): Map<string, Partial<AntiNukeSettings>> {
   ensureDataDir();
-  const configs = new Map();
+  const configs = new Map<string, Partial<AntiNukeSettings>>();
   try {
     const files = fs.readdirSync(DATA_DIR);
     for (const file of files) {
       if (!file.endsWith('.json')) continue;
       const guildId = file.replace('.json', '');
       const data = loadGuildData(guildId);
-      if (data?.config) {
+      if (data?.config !== undefined) {
         configs.set(guildId, data.config);
       }
     }
-    console.log(`[AntiNuke] 📂 Loaded ${configs.size} guild configs from files`);
-  } catch (err: any) {
-    console.error('[AntiNuke] Failed to load configs from files:', err.message);
+  } catch (err: unknown) {
+    logger.error(`[AntiNuke] failed to load configs from files: ${formatError(err)}`);
   }
   return configs;
 }
 
-/**
- * Load all guild backups from files
- */
-function loadAllBackups() {
+function loadAllBackups(): Map<string, GuildBackupSnapshot> {
   ensureDataDir();
-  const backups = new Map();
+  const backups = new Map<string, GuildBackupSnapshot>();
   try {
     const files = fs.readdirSync(DATA_DIR);
     for (const file of files) {
       if (!file.endsWith('.json')) continue;
       const guildId = file.replace('.json', '');
       const data = loadGuildData(guildId);
-      if (data?.backup) {
+      if (data?.backup !== undefined) {
         backups.set(guildId, data.backup);
       }
     }
-    console.log(`[AntiNuke] 📂 Loaded ${backups.size} guild backups from files`);
-  } catch (err: any) {
-    console.error('[AntiNuke] Failed to load backups from files:', err.message);
+  } catch (err: unknown) {
+    logger.error(`[AntiNuke] failed to load backups from files: ${formatError(err)}`);
   }
   return backups;
 }
-export { ensureDataDir, loadGuildData, saveGuildData, saveBackup, loadBackup, saveConfig, loadConfig, loadAllConfigs, loadAllBackups, saveUserStrip, loadUserStrip, saveButtons, loadButtons, loadAllButtons, DATA_DIR };
+
+export {
+  ensureDataDir,
+  loadGuildData,
+  saveGuildData,
+  saveBackup,
+  saveBackupAsync,
+  loadBackup,
+  loadBackupAsync,
+  isRedisBackupFresh,
+  saveConfig,
+  loadConfig,
+  loadAllConfigs,
+  loadAllBackups,
+  saveUserStrip,
+  saveUserStripAsync,
+  loadUserStrip,
+  loadUserStripAsync,
+  saveButtons,
+  loadButtons,
+  loadAllButtons,
+  DATA_DIR,
+};
+
 export default {
   ensureDataDir,
   loadGuildData,
   saveGuildData,
   saveBackup,
+  saveBackupAsync,
   loadBackup,
+  loadBackupAsync,
+  isRedisBackupFresh,
   saveConfig,
   loadConfig,
   loadAllConfigs,
   loadAllBackups,
-  // New helpers for per-user strip data + button persistence
   saveUserStrip,
+  saveUserStripAsync,
   loadUserStrip,
+  loadUserStripAsync,
   saveButtons,
   loadButtons,
   loadAllButtons,
-  DATA_DIR
+  DATA_DIR,
 };

@@ -1,7 +1,172 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964845367
+    "channels": [
+      {
+        "id": "1536660465822736424",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1536660465822736425",
+        "name": "VC",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1536660465822736426",
+        "name": "general",
+        "type": 0,
+        "position": 0,
+        "parentId": "1536660465822736424"
+      },
+      {
+        "id": "1536660465822736427",
+        "name": "Study",
+        "type": 2,
+        "position": 5,
+        "parentId": "1536660465822736425"
+      },
+      {
+        "id": "1536780899738325034",
+        "name": "Sleep",
+        "type": 2,
+        "position": 3,
+        "parentId": "1536660465822736425"
+      },
+      {
+        "id": "1536781029417951352",
+        "name": "Gaming",
+        "type": 2,
+        "position": 4,
+        "parentId": "1536660465822736425"
+      },
+      {
+        "id": "1536781175337648219",
+        "name": "Music",
+        "type": 2,
+        "position": 1,
+        "parentId": "1536660465822736425"
+      },
+      {
+        "id": "1536781662611046410",
+        "name": "bot-commands",
+        "type": 0,
+        "position": 5,
+        "parentId": "1536660465822736424"
+      },
+      {
+        "id": "1536951112660291674",
+        "name": "introductions",
+        "type": 0,
+        "position": 3,
+        "parentId": "1536660465822736424"
+      },
+      {
+        "id": "1536951671731654666",
+        "name": "photos-and-videos",
+        "type": 0,
+        "position": 4,
+        "parentId": "1536660465822736424"
+      },
+      {
+        "id": "1536952204840271932",
+        "name": "announcements",
+        "type": 0,
+        "position": 1,
+        "parentId": "1536660465822736424"
+      },
+      {
+        "id": "1536955157709856808",
+        "name": "rules",
+        "type": 0,
+        "position": 2,
+        "parentId": "1536660465822736424"
+      },
+      {
+        "id": "1541774284551102584",
+        "name": "Music (2)",
+        "type": 2,
+        "position": 2,
+        "parentId": "1536660465822736425"
+      },
+      {
+        "id": "1541835815410475158",
+        "name": "General",
+        "type": 2,
+        "position": 0,
+        "parentId": "1536660465822736425"
+      },
+      {
+        "id": "1541836417427181648",
+        "name": "owo",
+        "type": 0,
+        "position": 6,
+        "parentId": "1536660465822736424"
+      },
+      {
+        "id": "1541838361680154695",
+        "name": "akinator",
+        "type": 0,
+        "position": 7,
+        "parentId": "1536660465822736424"
+      },
+      {
+        "id": "1541838437936529438",
+        "name": "maya",
+        "type": 0,
+        "position": 9,
+        "parentId": "1536660465822736424"
+      },
+      {
+        "id": "1541838643470016532",
+        "name": "aero-chan",
+        "type": 0,
+        "position": 10,
+        "parentId": "1536660465822736424"
+      },
+      {
+        "id": "1541838693109731530",
+        "name": "truth-or-dare",
+        "type": 0,
+        "position": 8,
+        "parentId": "1536660465822736424"
+      },
+      {
+        "id": "1546870320143802420",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1546870323473940511",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1546870320143802420"
+      },
+      {
+        "id": "1561722982425038869",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1546870320143802420"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1541828584229048410",
+        "name": "Moderator",
+        "color": 3447003,
+        "permissions": "4043976117579751",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980344595
   }
 }

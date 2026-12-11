@@ -1,7 +1,381 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796964844762
+    "channels": [
+      {
+        "id": "1515029243615121461",
+        "name": "𝕨𝕖𝕝𝕔𝕦𝕞𝕖",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1515032337799446529",
+        "name": "moderator-only",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1526664858450399253",
+        "name": "text",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1526665049362530475",
+        "name": "general-1",
+        "type": 0,
+        "position": 0,
+        "parentId": "1526664858450399253"
+      },
+      {
+        "id": "1526665164366282954",
+        "name": "general-2",
+        "type": 0,
+        "position": 1,
+        "parentId": "1526664858450399253"
+      },
+      {
+        "id": "1526665409833730149",
+        "name": "music",
+        "type": 0,
+        "position": 2,
+        "parentId": "1526664858450399253"
+      },
+      {
+        "id": "1526665694232580238",
+        "name": "photo",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1526665720409227364",
+        "name": "selfie",
+        "type": 0,
+        "position": 0,
+        "parentId": "1526665694232580238"
+      },
+      {
+        "id": "1526665767792279673",
+        "name": "animal-photo",
+        "type": 0,
+        "position": 1,
+        "parentId": "1526665694232580238"
+      },
+      {
+        "id": "1526665819906375831",
+        "name": "video",
+        "type": 0,
+        "position": 2,
+        "parentId": "1526665694232580238"
+      },
+      {
+        "id": "1526665869005033615",
+        "name": "arts",
+        "type": 0,
+        "position": 3,
+        "parentId": "1526665694232580238"
+      },
+      {
+        "id": "1526665940991873245",
+        "name": "about-me",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1526666002031706384",
+        "name": "game",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1526666041282007190",
+        "name": "minecraft",
+        "type": 0,
+        "position": 0,
+        "parentId": "1526666002031706384"
+      },
+      {
+        "id": "1526666067336892468",
+        "name": "roblox",
+        "type": 0,
+        "position": 1,
+        "parentId": "1526666002031706384"
+      },
+      {
+        "id": "1526666117873926248",
+        "name": "star-stable",
+        "type": 0,
+        "position": 2,
+        "parentId": "1526666002031706384"
+      },
+      {
+        "id": "1526666228515475546",
+        "name": "voice chat",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1526666297734201589",
+        "name": "general 1",
+        "type": 2,
+        "position": 0,
+        "parentId": "1526666228515475546"
+      },
+      {
+        "id": "1526666353535221760",
+        "name": "general 2",
+        "type": 2,
+        "position": 1,
+        "parentId": "1526666228515475546"
+      },
+      {
+        "id": "1526666397797847131",
+        "name": "sleep",
+        "type": 2,
+        "position": 2,
+        "parentId": "1526666228515475546"
+      },
+      {
+        "id": "1528079188660064407",
+        "name": "photo",
+        "type": 0,
+        "position": 4,
+        "parentId": "1526665694232580238"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1515089674929045534",
+        "name": "michu",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515088119974596660",
+        "name": "3",
+        "color": 0,
+        "permissions": "0",
+        "position": 9,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515029396556218569",
+        "name": "Moderation",
+        "color": 10181046,
+        "permissions": "8864258447638527",
+        "position": 40,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515086779391283320",
+        "name": "he",
+        "color": 0,
+        "permissions": "0",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515088145421701260",
+        "name": "67",
+        "color": 0,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515086750672748755",
+        "name": "hi",
+        "color": 0,
+        "permissions": "0",
+        "position": 18,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515086605705281689",
+        "name": "she",
+        "color": 0,
+        "permissions": "0",
+        "position": 20,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515079946639511563",
+        "name": "npw role",
+        "color": 6323595,
+        "permissions": "0",
+        "position": 24,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515086798584283236",
+        "name": "they",
+        "color": 0,
+        "permissions": "0",
+        "position": 16,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515088192431194183",
+        "name": "15",
+        "color": 0,
+        "permissions": "0",
+        "position": 4,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515087993784762479",
+        "name": "dziewczyna",
+        "color": 0,
+        "permissions": "0",
+        "position": 12,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515088160156028969",
+        "name": "8",
+        "color": 0,
+        "permissions": "0",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515086543067414698",
+        "name": "xe/xim",
+        "color": 0,
+        "permissions": "0",
+        "position": 21,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515086727050559558",
+        "name": "hers",
+        "color": 0,
+        "permissions": "0",
+        "position": 19,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515077171717210133",
+        "name": "пѳт ѵёячfїёд",
+        "color": 1572608,
+        "permissions": "0",
+        "position": 36,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515088273750491267",
+        "name": "18+",
+        "color": 0,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515088129982332938",
+        "name": "4",
+        "color": 0,
+        "permissions": "0",
+        "position": 8,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515086896319955023",
+        "name": "ona",
+        "color": 0,
+        "permissions": "0",
+        "position": 14,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515077312247238727",
+        "name": "ѵε૨ყƒเε∂",
+        "color": 16711819,
+        "permissions": "8",
+        "position": 35,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515715072675020873",
+        "name": "Moderation",
+        "color": 10181046,
+        "permissions": "8864262470499955",
+        "position": 22,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515088109212274809",
+        "name": "2",
+        "color": 0,
+        "permissions": "0",
+        "position": 10,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515088174324514948",
+        "name": "9",
+        "color": 0,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515086876787085332",
+        "name": "them",
+        "color": 0,
+        "permissions": "0",
+        "position": 15,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515088062290596070",
+        "name": "1",
+        "color": 0,
+        "permissions": "0",
+        "position": 11,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1515086939383140595",
+        "name": "chlopak",
+        "color": 0,
+        "permissions": "0",
+        "position": 13,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796980326532
   }
 }
