@@ -2,20 +2,41 @@ import crypto from 'crypto';
 import axios from 'axios';
 import * as cheerio from 'cheerio';
 import {
+  ActionRowBuilder,
+  ButtonBuilder,
+  ButtonInteraction,
+  ButtonStyle,
   ChatInputCommandInteraction,
   InteractionContextType,
   MessageFlags,
   SlashCommandBuilder,
 } from 'discord.js';
+import {
+  registerButtonPrefix,
+  savePersistentButton,
+} from '../../../handlers/buttonHandler';
 import { logger } from '../../../utils/logger';
 import { createPlainEmbed } from '../../../utils/plainEmbed';
 import { getRedisClient } from '../../../utils/redisClient';
 
 const SEARCH_CACHE_TTL_SECONDS = 900;
+const SEARCH_SESSION_TTL_SECONDS = 600;
 const SEARCH_TIMEOUT_MS = 6000;
-const MAX_RESULTS = 8;
+const MAX_RESULTS = 9;
+const RESULTS_PER_PAGE = 3;
+const SEARCH_PAGE_PREFIX = 'googlesearch_page:';
 const NOKIA_WML_UA =
   'Nokia7610/2.0 (5.0509.0) SymbianOS/7.0s Series60/2.1 Profile/MIDP-2.0 Configuration/CLDC-1.0';
+
+interface SearchPageSession {
+  query: string;
+  userId: string;
+  response: SearchResponse;
+  expiresAt: number;
+}
+
+const searchSessions = new Map<string, SearchPageSession>();
+let pageRouterRegistered = false;
 
 export interface SearchResultItem {
   title: string;
@@ -515,7 +536,7 @@ export default {
       const embed = createPlainEmbed({
         title: `Search: ${truncateText(query, 80)}`,
         description,
-        footer: `Source: ${response.engine} | ${String(response.results.length)} results${response.cached ? ' (cached)' : ''}`,
+        footer: `${String(response.results.length)} results${response.cached ? ' (cached)' : ''}`,
         timestamp: true,
       });
 
