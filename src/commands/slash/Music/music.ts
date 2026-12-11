@@ -35,6 +35,12 @@ export default {
     console.log(`\n🎵 MUSIC COMMAND: ${subcommand} by ${interaction.user.tag}`);
     try {
       await interaction.deferReply();
+      // guard against null guild (dm or uncached guild context) before any subcommand reads interaction.guild.id
+      if (!interaction.guild) {
+        return await interaction.editReply({
+          embeds: [createSafeErrorEmbed('Invalid Context', 'This command can only be used in a server.')]
+        });
+      }
       switch (subcommand) {
         case 'play':
           await handlePlay(interaction);
