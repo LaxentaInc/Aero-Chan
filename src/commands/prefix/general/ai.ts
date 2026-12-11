@@ -10,8 +10,8 @@ function formatErrorMessage(error: unknown): string {
 
 // prefix command entry point routing !aero / !ask / !agent / !ai <request> through the shared openrouter agent pipeline
 export default {
-  name: 'ai',
-  aliases: ['aero', 'ask', 'agent'],
+  name: 'aero',
+  aliases: ['ai', 'ask', 'agent'],
   description: 'Interpret and run bot commands from natural language',
   usage: '!aero <request>',
   cooldown: 3,

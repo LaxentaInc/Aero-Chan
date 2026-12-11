@@ -37,7 +37,7 @@ export default {
             name: 'In-Discord Controls & Features',
             value:
               '- Security & Protection: `/antiraid panel`, `/automod panel`\n' +
-              '- AI Assistant: `/ai <request>` or mention `@Aero`\n' +
+              '- Command Assistant: `/aero <request>` or simply type `Aero play midnight city"! or whatever you need.\n' +
               '- Utilities & Music: `/help` and `!help`',
             inline: false,
           },

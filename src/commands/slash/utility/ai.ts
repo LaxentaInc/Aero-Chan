@@ -16,7 +16,7 @@ function formatErrorMessage(error: unknown): string {
 // slash command entry point routing natural-language requests through the shared openrouter agent pipeline
 export default {
   data: new SlashCommandBuilder()
-    .setName('ai')
+    .setName('aero')
     .setDescription('Interpret and run bot commands from natural language')
     .setContexts(InteractionContextType.Guild)
     .addStringOption((option) =>
