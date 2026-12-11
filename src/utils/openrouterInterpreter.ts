@@ -252,6 +252,17 @@ function extractLocalFallbackArgs(userInput: string, entry: CommandCatalogEntry)
     }
   }
 
+  if (entry.name === 'googlesearch') {
+    const cleaned = userInput
+      .replace(
+        /\b(?:uh+|um+|please|pls|can|you|could|google|search|websearch|lookup|look\s+up|find|for|about|on\s+google|on\s+the\s+web)\b/gi,
+        ' ',
+      )
+      .replace(/\s+/g, ' ')
+      .trim();
+    return cleaned.length > 0 ? [cleaned] : [];
+  }
+
   if (entry.name === 'channel' && entry.subcommand === 'delete') {
     const channelMention = /<#(\d+)>/.exec(userInput);
     if (channelMention?.[1] !== undefined) {
