@@ -469,7 +469,8 @@ export default {
   data: new SlashCommandBuilder()
     .setName('searchgoogle')
     .setDescription('Search the web quickly and display clean results')
-    .setContexts(InteractionContextType.Guild)
+    .setIntegrationTypes(0, 1)
+    .setContexts(0, 1, 2)
     .addStringOption((option) =>
       option
         .setName('query')
