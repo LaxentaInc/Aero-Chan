@@ -446,7 +446,7 @@ export async function runWebSearch(query: string): Promise<SearchResponse | null
 
 export default {
   data: new SlashCommandBuilder()
-    .setName('googlesearch')
+    .setName('searchgoogle')
     .setDescription('Search the web quickly and display clean results')
     .setContexts(InteractionContextType.Guild)
     .addStringOption((option) =>

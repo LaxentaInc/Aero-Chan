@@ -177,6 +177,13 @@
         "parentId": "971549697930055680"
       },
       {
+        "id": "1580892400153268324",
+        "name": "💎｜-vc-for-patreons",
+        "type": 2,
+        "position": 0,
+        "parentId": "1115563919763832852"
+      },
+      {
         "id": "1331121801773973544",
         "name": "server-logs",
         "type": 0,
@@ -280,13 +287,6 @@
         "type": 11,
         "position": 0,
         "parentId": "1112092417093541979"
-      },
-      {
-        "id": "1580892400153268324",
-        "name": "💎｜-vc-for-patreons",
-        "type": 2,
-        "position": 0,
-        "parentId": "1115563919763832852"
       }
     ],
     "roles": [
@@ -687,6 +687,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1796984523638
+    "updated": 1796989533516
   }
 }
