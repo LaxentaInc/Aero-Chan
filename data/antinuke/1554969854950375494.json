@@ -1,7 +1,78 @@
 {
   "backup": {
-    "channels": [],
+    "channels": [
+      {
+        "id": "1554969857521352774",
+        "name": "Text Channels",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1554969857521352775",
+        "name": "Voice Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1554969857521352776",
+        "name": "𖤐⭒๋࣭-⭑welcome💜",
+        "type": 0,
+        "position": 0,
+        "parentId": "1554969857521352774"
+      },
+      {
+        "id": "1554969857521352777",
+        "name": "☆⋆｡𖦹°‧★Cult-ChatVC°ʚ🎀ɞ°",
+        "type": 2,
+        "position": 0,
+        "parentId": "1554969857521352775"
+      },
+      {
+        "id": "1554972233657753700",
+        "name": "ଘ੭ˊᵕˋ੭-cult-gaming⋆🐾°",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1554975681413128203",
+        "name": "𓂃ෆ°-music°❀⋆ೃ࿔･",
+        "type": 0,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1554977080997847100",
+        "name": "🧸ྀིcult-arts°ʚ🎀ɞ°",
+        "type": 0,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1554977083971862588",
+        "name": "Aero",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1554977086673002669",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1554977083971862588"
+      },
+      {
+        "id": "1554978041858629722",
+        "name": "𓂃-࣪˖-⋆˚-ʚїɞ-⋆-goobye⋆˚𝜗𝜚˚⋆",
+        "type": 0,
+        "position": 3,
+        "parentId": null
+      }
+    ],
     "roles": [],
-    "updated": 1796982305647
+    "updated": 1796984259401
   }
 }

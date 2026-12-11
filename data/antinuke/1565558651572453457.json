@@ -1,7 +1,156 @@
 {
   "backup": {
-    "channels": [],
-    "roles": [],
-    "updated": 1796982304654
+    "channels": [
+      {
+        "id": "1565558653505765507",
+        "name": "•",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1565558653505765508",
+        "name": "Call",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1565558653505765510",
+        "name": "Geral",
+        "type": 2,
+        "position": 0,
+        "parentId": "1565558653505765508"
+      },
+      {
+        "id": "1565572027098865744",
+        "name": "🤖-comandos-bot",
+        "type": 0,
+        "position": 0,
+        "parentId": "1565558653505765507"
+      },
+      {
+        "id": "1565574530209157162",
+        "name": "📷-midias",
+        "type": 0,
+        "position": 0,
+        "parentId": "1565775581755474011"
+      },
+      {
+        "id": "1565574837647450162",
+        "name": "✏️-gartic",
+        "type": 0,
+        "position": 1,
+        "parentId": "1565558653505765507"
+      },
+      {
+        "id": "1565576819082797086",
+        "name": "🎮Jogatina",
+        "type": 2,
+        "position": 1,
+        "parentId": "1565558653505765508"
+      },
+      {
+        "id": "1565577543913050183",
+        "name": "🎧musica",
+        "type": 2,
+        "position": 2,
+        "parentId": "1565558653505765508"
+      },
+      {
+        "id": "1565773125403156561",
+        "name": "💬-chat",
+        "type": 0,
+        "position": 2,
+        "parentId": "1565558653505765507"
+      },
+      {
+        "id": "1565774692529213470",
+        "name": "👋🏻-boas-vindas",
+        "type": 0,
+        "position": 0,
+        "parentId": "1565774808321495121"
+      },
+      {
+        "id": "1565774808321495121",
+        "name": "•",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1565775581755474011",
+        "name": "•",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      }
+    ],
+    "roles": [
+      {
+        "id": "1565583270857670698",
+        "name": "Moderadores",
+        "color": 0,
+        "permissions": "7456331099733875",
+        "position": 12,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1565785382224789556",
+        "name": "Larpinteiro",
+        "color": 8443366,
+        "permissions": "0",
+        "position": 8,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1565795371714871317",
+        "name": "Adm ᯠ ⑅ ᯄ",
+        "color": 16762597,
+        "permissions": "0",
+        "position": 7,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1565796297250832395",
+        "name": "𝜗ৎ",
+        "color": 16763878,
+        "permissions": "8864258447638527",
+        "position": 6,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1565798672736723014",
+        "name": "Starkeiro",
+        "color": 5285083,
+        "permissions": "0",
+        "position": 5,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1565806621144121384",
+        "name": "🛠️",
+        "color": 2756833,
+        "permissions": "8864258447638527",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1578687500195463188",
+        "name": "F",
+        "color": 0,
+        "permissions": "0",
+        "position": 1,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1796984247341
   }
 }

@@ -464,17 +464,110 @@ async function handleDelete(interaction: any) {
     });
   }
 
-  // search all guild channels by text and send ephemeral confirmation buttons
-  const lowerQuery = rawQuery.toLowerCase();
+function tokenizeChannelText(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter((t) => t.length > 0 && t !== 'for' && t !== 'the' && t !== 'and' && t !== 'of');
+}
+
+function channelLevenshteinSimilarity(a: string, b: string): number {
+  if (a === b) return 1;
+  const lenA = a.length;
+  const lenB = b.length;
+  if (lenA === 0 || lenB === 0) return 0;
+
+  const prev = new Array<number>(lenB + 1);
+  const curr = new Array<number>(lenB + 1);
+  for (let j = 0; j <= lenB; j++) prev[j] = j;
+
+  for (let i = 1; i <= lenA; i++) {
+    curr[0] = i;
+    for (let j = 1; j <= lenB; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+    }
+    for (let j = 0; j <= lenB; j++) prev[j] = curr[j];
+  }
+
+  return 1 - prev[lenB] / Math.max(lenA, lenB);
+}
+
+// scores how well a guild channel matches a natural-language query despite word order, emojis, or minor typos
+function scoreChannelMatch(ch: any, rawQuery: string): number {
+  if (typeof ch?.name !== 'string') return 0;
+  const lowerName = ch.name.toLowerCase();
+  const lowerQuery = rawQuery.toLowerCase().trim();
+  if (lowerQuery.length === 0) return 0;
+  if (lowerName === lowerQuery) return 1;
+  if (lowerName.includes(lowerQuery)) return 0.96;
+
+  const queryTokens = tokenizeChannelText(lowerQuery);
+  const channelTokens = tokenizeChannelText(lowerName);
+  if (queryTokens.length === 0 || channelTokens.length === 0) return 0;
+
+  const typeHintTokens = new Set(['vc', 'voice', 'text', 'category', 'stage', 'forum']);
+  let totalScore = 0;
+  let matchedSpecificTokens = 0;
+  let specificTokensCount = 0;
+
+  for (const qTok of queryTokens) {
+    let bestTokenScore = 0;
+
+    // allow "vc"/"voice" to match voice channels even if "vc" is not in the channel name
+    if ((qTok === 'vc' || qTok === 'voice') && ch.type === ChannelType.GuildVoice) {
+      bestTokenScore = 0.85;
+    } else if (qTok === 'category' && ch.type === ChannelType.GuildCategory) {
+      bestTokenScore = 0.85;
+    }
+
+    for (const cTok of channelTokens) {
+      if (qTok === cTok) {
+        bestTokenScore = 1;
+        break;
+      }
+      if (cTok.includes(qTok) || qTok.includes(cTok)) {
+        const ratio = Math.min(qTok.length, cTok.length) / Math.max(qTok.length, cTok.length);
+        bestTokenScore = Math.max(bestTokenScore, 0.72 + 0.2 * ratio);
+      } else {
+        const sim = channelLevenshteinSimilarity(qTok, cTok);
+        if (sim >= 0.65) {
+          bestTokenScore = Math.max(bestTokenScore, sim);
+        }
+      }
+    }
+
+    if (!typeHintTokens.has(qTok)) {
+      specificTokensCount += 1;
+      if (bestTokenScore < 0.65) {
+        // every specific keyword (e.g. "patron", "subscriber") must match to avoid false positives
+        return 0;
+      }
+      matchedSpecificTokens += 1;
+    } else if (bestTokenScore < 0.5) {
+      return 0;
+    }
+
+    totalScore += bestTokenScore;
+  }
+
+  if (specificTokensCount > 0 && matchedSpecificTokens === 0) {
+    return 0;
+  }
+
+  return totalScore / queryTokens.length;
+}
+
+// search all guild channels by text/fuzzy tokens and send ephemeral confirmation buttons
   const allChannels = Array.from(guild.channels.cache.values()) as any[];
   const matches = allChannels
-    .filter((ch) => typeof ch.name === 'string' && ch.name.toLowerCase().includes(lowerQuery))
-    .sort((a, b) => {
-      const aExact = a.name.toLowerCase() === lowerQuery ? 0 : 1;
-      const bExact = b.name.toLowerCase() === lowerQuery ? 0 : 1;
-      return aExact - bExact;
-    })
-    .slice(0, 4);
+    .map((ch) => ({ ch, score: scoreChannelMatch(ch, rawQuery) }))
+    .filter((item) => item.score >= 0.65)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map((item) => item.ch);
 
   if (matches.length === 0) {
     return interaction.reply({
