@@ -3,6 +3,7 @@ import axios from 'axios';
 import * as cheerio from 'cheerio';
 import {
   ActionRowBuilder,
+  AttachmentBuilder,
   ButtonBuilder,
   ButtonInteraction,
   ButtonStyle,
@@ -18,15 +19,21 @@ import {
 import { logger } from '../../../utils/logger';
 import { createPlainEmbed } from '../../../utils/plainEmbed';
 import { getRedisClient } from '../../../utils/redisClient';
+import { renderWebPreviewPng } from '../../../utils/webPreviewCanvas';
 
 const SEARCH_CACHE_TTL_SECONDS = 900;
 const SEARCH_SESSION_TTL_SECONDS = 600;
 const SEARCH_TIMEOUT_MS = 6000;
 const MAX_RESULTS = 9;
 const RESULTS_PER_PAGE = 3;
+const MAX_PREVIEW_BUTTONS = 4;
 const SEARCH_PAGE_PREFIX = 'googlesearch_page:';
+const SEARCH_PREVIEW_PREFIX = 'search_preview:';
 const NOKIA_WML_UA =
   'Nokia7610/2.0 (5.0509.0) SymbianOS/7.0s Series60/2.1 Profile/MIDP-2.0 Configuration/CLDC-1.0';
+
+let searchPreviewRouterRegistered = false;
+const activePreviewUsers = new Set<string>();
 
 interface SearchPageSession {
   query: string;
@@ -69,8 +76,105 @@ function buildSearchCacheKey(query: string): string {
     .update(query.trim().toLowerCase())
     .digest('hex')
     .slice(0, 24);
-  return `aero:search:v2:${hash}`;
+  return `aero:search:v3:${hash}`;
 }
+
+// strips conversational filler ("what the fuck is that", "tell me about") so search engines get clean keywords
+export function normalizeSearchQuery(rawQuery: string): string {
+  const cleaned = rawQuery
+    .replace(
+      /\b(?:what\s+the\s+(?:fuck|hell|heck)\s+is\s+(?:that|this)|what\s+is\s+(?:that|this)|wtf\s+is\s+(?:that|this)|tell\s+me\s+about|explain\s+to\s+me|can\s+you\s+search|please\s+search)\b/gi,
+      ' ',
+    )
+    .replace(/[?!]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return cleaned.length >= 2 ? cleaned : rawQuery.trim();
+}
+
+// registers persistent prefix router for search result preview buttons
+function ensureSearchPreviewButtonRouter(): void {
+  if (searchPreviewRouterRegistered) {
+    return;
+  }
+  searchPreviewRouterRegistered = true;
+
+  registerButtonPrefix(SEARCH_PREVIEW_PREFIX, async (interaction: ButtonInteraction, meta) => {
+    if (meta && meta.expiresAt > 0 && meta.expiresAt < Date.now()) {
+      await interaction.reply({
+        embeds: [
+          createPlainEmbed({
+            title: 'Preview Expired',
+            description: 'This search preview button has expired. Run `/searchgoogle` again.',
+          }),
+        ],
+        flags: MessageFlags.Ephemeral,
+      });
+      return;
+    }
+
+    const targetUrl = typeof meta?.data?.url === 'string' ? meta.data.url : '';
+    const targetTitle = typeof meta?.data?.title === 'string' ? meta.data.title : 'Page Preview';
+    if (targetUrl.length === 0) {
+      await interaction.reply({
+        embeds: [
+          createPlainEmbed({
+            title: 'Preview Unavailable',
+            description: 'Could not resolve the target URL for this preview button.',
+          }),
+        ],
+        flags: MessageFlags.Ephemeral,
+      });
+      return;
+    }
+
+    if (activePreviewUsers.has(interaction.user.id)) {
+      await interaction.reply({
+        embeds: [
+          createPlainEmbed({
+            title: 'Preview In Progress',
+            description: 'Please wait for your current page preview to finish rendering.',
+          }),
+        ],
+        flags: MessageFlags.Ephemeral,
+      });
+      return;
+    }
+
+    activePreviewUsers.add(interaction.user.id);
+    try {
+      await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+      const { buffer, snapshot } = await renderWebPreviewPng(targetUrl);
+      const attachment = new AttachmentBuilder(buffer, { name: 'preview.png' });
+      const previewEmbed = createPlainEmbed({
+        title: truncateText(snapshot.title || targetTitle, 100),
+        description: `[Open Original Page](${snapshot.url})`,
+        footer: `Preview rendered from ${snapshot.domain}`,
+        timestamp: true,
+      }).setImage('attachment://preview.png');
+
+      await interaction.editReply({
+        embeds: [previewEmbed],
+        files: [attachment],
+      });
+    } catch (error: unknown) {
+      logger.warn(`[searchgoogle preview] failed for ${targetUrl}: ${formatErrorMessage(error)}`);
+      const errEmbed = createPlainEmbed({
+        title: 'Preview Failed',
+        description: `Could not render preview for [this page](${targetUrl}): ${formatErrorMessage(error)}`,
+      });
+      if (interaction.deferred || interaction.replied) {
+        await interaction.editReply({ embeds: [errEmbed] });
+      } else {
+        await interaction.reply({ embeds: [errEmbed], flags: MessageFlags.Ephemeral });
+      }
+    } finally {
+      activePreviewUsers.delete(interaction.user.id);
+    }
+  });
+}
+
+ensureSearchPreviewButtonRouter();
 
 function extractDomain(rawUrl: string): string {
   try {
@@ -379,7 +483,8 @@ async function fetchWikipediaSearch(query: string): Promise<SearchResultItem[] |
   }
 }
 
-export async function runWebSearch(query: string): Promise<SearchResponse | null> {
+export async function runWebSearch(rawQuery: string): Promise<SearchResponse | null> {
+  const query = normalizeSearchQuery(rawQuery);
   const redis = getRedisClient();
   const cacheKey = buildSearchCacheKey(query);
 
@@ -545,7 +650,41 @@ export default {
         embed.setThumbnail(response.overview.thumbnailUrl);
       }
 
-      await interaction.editReply({ embeds: [embed] });
+      // attach interactive preview buttons for the top results routed via buttonHandler
+      const now = Date.now();
+      const expiresAt = now + SEARCH_CACHE_TTL_SECONDS * 1000;
+      const previewRow = new ActionRowBuilder<ButtonBuilder>();
+      const previewSlice = response.results.slice(0, MAX_PREVIEW_BUTTONS);
+
+      for (let i = 0; i < previewSlice.length; i += 1) {
+        const item = previewSlice[i];
+        if (item === undefined) continue;
+        const customId = `${SEARCH_PREVIEW_PREFIX}${String(i + 1)}:${String(now)}:${interaction.id.slice(-6)}`;
+        await savePersistentButton({
+          customId,
+          type: 'search_preview',
+          guildId: interaction.guildId ?? 'dm',
+          userId: interaction.user.id,
+          authorizedIds: [],
+          createdAt: now,
+          expiresAt,
+          data: {
+            url: item.url,
+            title: item.title,
+          },
+        });
+        previewRow.addComponents(
+          new ButtonBuilder()
+            .setCustomId(customId)
+            .setLabel(`Preview #${String(i + 1)}`)
+            .setStyle(ButtonStyle.Secondary),
+        );
+      }
+
+      await interaction.editReply({
+        embeds: [embed],
+        components: previewSlice.length > 0 ? [previewRow] : [],
+      });
     } catch (error: unknown) {
       logger.error(`[/googlesearch] command failed: ${formatErrorMessage(error)}`);
       await interaction.editReply({
