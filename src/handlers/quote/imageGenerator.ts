@@ -37,25 +37,25 @@ const DEFAULT_STYLE: QuoteStyle = {
   font: 'Inter',
   size: 'Medium',
 };
-
+// e
 const THEMES = [
-  { label: 'Haze', value: 'Haze', emoji: '🟣' },
-  { label: 'Dark', value: 'Dark', emoji: '⬛' },
-  { label: 'Light', value: 'Light', emoji: '⬜' },
-  { label: 'Solid', value: 'Solid', emoji: '🟦' }
+  { label: 'Haze', value: 'Haze', emoji: '<a:kittycat:1333358006720794624>' },
+  { label: 'Dark', value: 'Dark', emoji: '<a:kittycat:1333358006720794624>' },
+  { label: 'Light', value: 'Light', emoji: '<a:kittycat:1333358006720794624>' },
+  { label: 'Solid', value: 'Solid', emoji: '<a:kittycat:1333358006720794624>' }
 ];
 
 const FONTS_LIST = [
   { label: 'Inter', value: 'Inter', emoji: '🇦' },
   { label: 'Dela Gothic One', value: 'Dela Gothic One', emoji: '🇧' },
-  { label: 'Montserrat', value: 'Montserrat', emoji: '🇨' },
+  // { label: 'Montserrat', value: 'Montserrat', emoji: '🇨' },
   { label: 'Anurati', value: 'Anurati', emoji: '🇩' }
 ];
 
 const SIZES = [
-  { label: 'Font Size: Small', value: 'Small', emoji: '⏬' },
-  { label: 'Font Size: Medium', value: 'Medium', emoji: '▶️' },
-  { label: 'Font Size: Large', value: 'Large', emoji: '⏫' }
+  { label: 'Font Size: Small', value: 'Small', emoji: '<a:flower_1326464255662489621:1342443388166869082>' },
+  { label: 'Font Size: Medium', value: 'Medium', emoji: '▶' },
+  { label: 'Font Size: Large', value: 'Large', emoji: '<:wink_1267065430531641416:1342443832960094270>' }
 ];
 
 /**

@@ -1,1 +1,26 @@
-{}
+{
+  "1580916745957548132": {
+    "userId": "1246380709124378674",
+    "channelId": "1071032701433434193",
+    "guildId": "967716005835075644",
+    "originalMessageUrl": "https://discord.com/channels/967716005835075644/1071032701433434193/1580916717637476484",
+    "originalAuthor": "1246380709124378674",
+    "content": "ehe",
+    "authorData": {
+      "displayName": "Alvcard",
+      "username": "laxenta.me",
+      "avatarURL": "https://cdn.discordapp.com/avatars/1246380709124378674/e8b9e3cab71d429047f8dd1c4657eaa2.png?size=512"
+    },
+    "style": {
+      "bold": false,
+      "italic": true,
+      "colorIndex": 0,
+      "showQuotes": true,
+      "theme": "Haze",
+      "font": "Inter",
+      "size": "Medium"
+    },
+    "createdAt": 1796990323386,
+    "expiresAt": 1797249523386
+  }
+}
