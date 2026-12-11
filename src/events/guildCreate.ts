@@ -126,6 +126,16 @@ export default {
                   inline: false,
                 },
                 {
+                  name: 'Natural-Language Commands (Aero)',
+                  value:
+                    'You can also run commands just by starting a sentence with `Aero` (or mentioning `@Aero` / `!aero`):\n' +
+                    '- `Aero, play this song`\n' +
+                    '- `Aero, time out this member`\n' +
+                    '- `Aero set my birthday`\n' +
+                    '- `Aero create this channel`',
+                  inline: false,
+                },
+                {
                   name: 'Important Setup Note',
                   value:
                     'Ensure Aero has a role positioned above the roles of members and moderators you want protection modules to manage.',

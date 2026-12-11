@@ -1,7 +1,23 @@
 // @ts-nocheck
-import { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits, ChannelType } from "discord.js";
+import {
+  ActionRowBuilder,
+  ButtonBuilder,
+  ButtonInteraction,
+  ButtonStyle,
+  ChannelType,
+  EmbedBuilder,
+  MessageFlags,
+  PermissionFlagsBits,
+  SlashCommandBuilder,
+} from "discord.js";
 import fs from "fs";
 import path from "path";
+import { createPlainEmbed } from "../../../utils/plainEmbed";
+import { logger } from "../../../utils/logger";
+import {
+  registerButtonPrefix,
+  savePersistentButton,
+} from "../../../handlers/buttonHandler";
 // Store locked channels data
 const LOCKS_FILE = path.join(__dirname, '../../../data/channel_locks.json');
 
@@ -50,11 +66,221 @@ function formatDuration(ms: any) {
 
 // Active timers map (for auto-unlock)
 const activeTimers = new Map();
+const CHANNEL_DEL_PREFIX = 'channel_del:';
+let channelDeleteButtonsRegistered = false;
+
+function hasManageChannelsPermission(member: any, perms: any): boolean {
+  const effectivePerms = perms ?? member?.permissions;
+  if (!effectivePerms || typeof effectivePerms.has !== 'function') {
+    return false;
+  }
+  return (
+    effectivePerms.has(PermissionFlagsBits.ManageChannels) ||
+    effectivePerms.has(PermissionFlagsBits.Administrator)
+  );
+}
+
+function formatChannelTypeLabel(channelType: ChannelType): string {
+  switch (channelType) {
+    case ChannelType.GuildText:
+      return 'Text';
+    case ChannelType.GuildVoice:
+      return 'Voice';
+    case ChannelType.GuildCategory:
+      return 'Category';
+    case ChannelType.GuildAnnouncement:
+      return 'Announcement';
+    case ChannelType.GuildStageVoice:
+      return 'Stage';
+    case ChannelType.GuildForum:
+      return 'Forum';
+    default:
+      return 'Channel';
+  }
+}
+
+// register persistent prefix router for ephemeral channel deletion confirmation buttons
+function ensureChannelDeleteButtonRouter(): void {
+  if (channelDeleteButtonsRegistered) {
+    return;
+  }
+  channelDeleteButtonsRegistered = true;
+
+  registerButtonPrefix(CHANNEL_DEL_PREFIX, async (interaction: ButtonInteraction, meta) => {
+    const parts = interaction.customId.slice(CHANNEL_DEL_PREFIX.length).split(':');
+    const action = parts[0];
+    const targetChannelId = parts[1];
+
+    if (meta && meta.expiresAt > 0 && meta.expiresAt < Date.now()) {
+      await interaction.reply({
+        embeds: [createPlainEmbed({ title: 'Confirmation Expired', description: 'This channel deletion prompt has expired. Run `/channel delete` again.' })],
+        flags: MessageFlags.Ephemeral,
+      });
+      return;
+    }
+
+    const authorizedIds = meta?.authorizedIds ?? [];
+    if (authorizedIds.length > 0 && !authorizedIds.includes(interaction.user.id)) {
+      await interaction.reply({
+        embeds: [createPlainEmbed({ title: 'Not Authorized', description: 'Only the moderator who initiated this delete request can confirm it.' })],
+        flags: MessageFlags.Ephemeral,
+      });
+      return;
+    }
+
+    if (!hasManageChannelsPermission(interaction.member, interaction.memberPermissions)) {
+      await interaction.reply({
+        embeds: [createPlainEmbed({ title: 'Missing Permissions', description: 'You need Manage Channels or Administrator permission to delete channels.' })],
+        flags: MessageFlags.Ephemeral,
+      });
+      return;
+    }
+
+    if (action === 'cancel') {
+      await interaction.update({
+        embeds: [createPlainEmbed({ title: 'Deletion Cancelled', description: 'No channel was deleted.' })],
+        components: [],
+      });
+      return;
+    }
+
+    if (action === 'confirm' && targetChannelId && interaction.guild) {
+      const target =
+        interaction.guild.channels.cache.get(targetChannelId) ??
+        (await interaction.guild.channels.fetch(targetChannelId).catch(() => null));
+
+      if (!target) {
+        await interaction.update({
+          embeds: [createPlainEmbed({ title: 'Channel Not Found', description: 'That channel no longer exists.' })],
+          components: [],
+        });
+        return;
+      }
+
+      const channelName = target.name;
+      const channelId = target.id;
+      try {
+        await target.delete(`Deleted by ${interaction.user.tag} via /channel delete`);
+        await interaction.update({
+          embeds: [
+            createPlainEmbed({
+              title: 'Channel Deleted',
+              description: `Deleted **#${channelName}** (\`${channelId}\`).`,
+            }),
+          ],
+          components: [],
+        });
+      } catch (err: any) {
+        logger.error(`[channel delete button] failed deleting ${channelId}: ${err?.message ?? err}`);
+        await interaction.update({
+          embeds: [
+            createPlainEmbed({
+              title: 'Delete Failed',
+              description: `Could not delete **#${channelName}**: ${err?.message ?? 'Unknown error'}.`,
+            }),
+          ],
+          components: [],
+        });
+      }
+      return;
+    }
+
+    await interaction.reply({
+      embeds: [createPlainEmbed({ title: 'Invalid Action', description: 'Unknown channel deletion action.' })],
+      flags: MessageFlags.Ephemeral,
+    });
+  });
+}
+
+ensureChannelDeleteButtonRouter();
+
 export default {
-  data: new SlashCommandBuilder().setName('channel').setDescription('Channel management commands').setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels).addSubcommand((sub: any) => sub.setName('lock').setDescription('Lock a channel - prevents everyone from sending messages').addChannelOption((opt: any) => opt.setName('channel').setDescription('Channel to lock (default: current)').addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)).addStringOption((opt: any) => opt.setName('reason').setDescription('Reason for locking').setMaxLength(200)).addIntegerOption((opt: any) => opt.setName('duration').setDescription('Auto-unlock after this many minutes (leave empty for permanent)').setMinValue(1).setMaxValue(10080) // 7 days max
+  data: new SlashCommandBuilder()
+    .setName('channel')
+    .setDescription('Channel management commands')
+    .setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels)
+    .addSubcommand((sub: any) =>
+      sub
+        .setName('create')
+        .setDescription('Create a new channel (optionally inside an existing or new category)')
+        .addStringOption((opt: any) =>
+          opt
+            .setName('name')
+            .setDescription('Name of the channel to create')
+            .setRequired(true)
+            .setMaxLength(100),
+        )
+        .addStringOption((opt: any) =>
+          opt
+            .setName('type')
+            .setDescription('Channel type (default: text)')
+            .setRequired(false)
+            .addChoices(
+              { name: 'Text', value: 'text' },
+              { name: 'Voice', value: 'voice' },
+              { name: 'Category', value: 'category' },
+              { name: 'Announcement', value: 'announcement' },
+            ),
+        )
+        .addStringOption((opt: any) =>
+          opt
+            .setName('category')
+            .setDescription('Existing category name/ID, or new category name if create_category is true')
+            .setRequired(false)
+            .setMaxLength(100),
+        )
+        .addBooleanOption((opt: any) =>
+          opt
+            .setName('create_category')
+            .setDescription('Create the category if it does not exist yet')
+            .setRequired(false),
+        ),
+    )
+    .addSubcommand((sub: any) =>
+      sub
+        .setName('delete')
+        .setDescription('Delete a channel by ID/mention or search by name with ephemeral confirmation')
+        .addChannelOption((opt: any) =>
+          opt
+            .setName('channel')
+            .setDescription('Channel to delete directly')
+            .setRequired(false),
+        )
+        .addStringOption((opt: any) =>
+          opt
+            .setName('query')
+            .setDescription('Channel ID or name text to search for')
+            .setRequired(false)
+            .setMaxLength(100),
+        ),
+    )
+    .addSubcommand((sub: any) => sub.setName('lock').setDescription('Lock a channel - prevents everyone from sending messages').addChannelOption((opt: any) => opt.setName('channel').setDescription('Channel to lock (default: current)').addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)).addStringOption((opt: any) => opt.setName('reason').setDescription('Reason for locking').setMaxLength(200)).addIntegerOption((opt: any) => opt.setName('duration').setDescription('Auto-unlock after this many minutes (leave empty for permanent)').setMinValue(1).setMaxValue(10080) // 7 days max
   )).addSubcommand((sub: any) => sub.setName('unlock').setDescription('Unlock a channel - restores previous permissions').addChannelOption((opt: any) => opt.setName('channel').setDescription('Channel to unlock (default: current)').addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)).addStringOption((opt: any) => opt.setName('reason').setDescription('Reason for unlocking').setMaxLength(200))).addSubcommand((sub: any) => sub.setName('status').setDescription('Check lock status of a channel').addChannelOption((opt: any) => opt.setName('channel').setDescription('Channel to check (default: current)').addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement))),
   async execute(interaction: any) {
+    if (!interaction.guild) {
+      return interaction.reply({
+        embeds: [createPlainEmbed({ title: 'Server Required', description: 'This command can only be used inside a server.' })],
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+
+    if (!hasManageChannelsPermission(interaction.member, interaction.memberPermissions)) {
+      return interaction.reply({
+        embeds: [createPlainEmbed({ title: 'Missing Permissions', description: 'You need Manage Channels or Administrator permission to use `/channel`.' })],
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+
     const subcommand = interaction.options.getSubcommand();
+    if (subcommand === 'create') {
+      await handleCreate(interaction);
+      return;
+    }
+    if (subcommand === 'delete') {
+      await handleDelete(interaction);
+      return;
+    }
+
     const channel = interaction.options.getChannel('channel') || interaction.channel;
 
     // Check bot permissions
@@ -73,6 +299,253 @@ export default {
     }
   }
 };
+
+async function handleCreate(interaction: any) {
+  const guild = interaction.guild;
+  const me = guild.members?.me;
+  if (!me || !me.permissions?.has(PermissionFlagsBits.ManageChannels)) {
+    return interaction.reply({
+      embeds: [createPlainEmbed({ title: 'Missing Bot Permissions', description: 'I need Manage Channels permission to create channels.' })],
+      flags: MessageFlags.Ephemeral,
+    });
+  }
+
+  const rawName = (interaction.options.getString('name', true) as string).trim();
+  const typeKey = ((interaction.options.getString('type') as string | null) ?? 'text').toLowerCase();
+  const rawCategory = (interaction.options.getString('category') as string | null)?.trim() ?? '';
+  const createCategoryIfMissing = Boolean(interaction.options.getBoolean('create_category'));
+
+  const typeMap: Record<string, ChannelType> = {
+    text: ChannelType.GuildText,
+    voice: ChannelType.GuildVoice,
+    category: ChannelType.GuildCategory,
+    announcement: ChannelType.GuildAnnouncement,
+  };
+  const resolvedType = typeMap[typeKey] ?? ChannelType.GuildText;
+
+  let parentCategory: any = null;
+  let createdNewCategory = false;
+
+  if (rawCategory.length > 0 && resolvedType !== ChannelType.GuildCategory) {
+    const cleanCatId = rawCategory.replace(/[<#>]/g, '');
+    const categories = Array.from(guild.channels.cache.values()).filter(
+      (ch: any) => ch.type === ChannelType.GuildCategory,
+    );
+
+    parentCategory =
+      categories.find((ch: any) => ch.id === cleanCatId) ??
+      categories.find((ch: any) => ch.name.toLowerCase() === rawCategory.toLowerCase()) ??
+      categories.find((ch: any) => ch.name.toLowerCase().includes(rawCategory.toLowerCase())) ??
+      null;
+
+    if (parentCategory === null) {
+      if (createCategoryIfMissing) {
+        parentCategory = await guild.channels.create({
+          name: rawCategory,
+          type: ChannelType.GuildCategory,
+          reason: `New category requested by ${interaction.user.tag}`,
+        });
+        createdNewCategory = true;
+      } else {
+        return interaction.reply({
+          embeds: [
+            createPlainEmbed({
+              title: 'Category Not Found',
+              description: `No existing category matched "${rawCategory}". Set \`create_category: true\` (or say "in a new category") if you want me to create it.`,
+            }),
+          ],
+          flags: MessageFlags.Ephemeral,
+        });
+      }
+    }
+  }
+
+  try {
+    const created = await guild.channels.create({
+      name: rawName,
+      type: resolvedType,
+      ...(parentCategory !== null ? { parent: parentCategory.id } : {}),
+      reason: `Created by ${interaction.user.tag} via /channel create`,
+    });
+
+    const lines = [
+      `Created **${formatChannelTypeLabel(resolvedType)}** channel: <#${created.id}> (\`${created.name}\`, ID: \`${created.id}\`).`,
+    ];
+    if (parentCategory !== null) {
+      lines.push(
+        createdNewCategory
+          ? `Created new category **${parentCategory.name}** (\`${parentCategory.id}\`) and placed the channel inside it.`
+          : `Placed inside existing category **${parentCategory.name}** (\`${parentCategory.id}\`).`,
+      );
+    }
+
+    return interaction.reply({
+      embeds: [
+        createPlainEmbed({
+          title: 'Channel Created',
+          description: lines.join('\n'),
+        }),
+      ],
+    });
+  } catch (err: any) {
+    logger.error(`[channel create] failed in guild ${guild.id}: ${err?.message ?? err}`);
+    return interaction.reply({
+      embeds: [
+        createPlainEmbed({
+          title: 'Channel Creation Failed',
+          description: `Could not create channel "${rawName}": ${err?.message ?? 'Unknown error'}.`,
+        }),
+      ],
+      flags: MessageFlags.Ephemeral,
+    });
+  }
+}
+
+async function handleDelete(interaction: any) {
+  const guild = interaction.guild;
+  const me = guild.members?.me;
+  if (!me || !me.permissions?.has(PermissionFlagsBits.ManageChannels)) {
+    return interaction.reply({
+      embeds: [createPlainEmbed({ title: 'Missing Bot Permissions', description: 'I need Manage Channels permission to delete channels.' })],
+      flags: MessageFlags.Ephemeral,
+    });
+  }
+
+  const directChannel = interaction.options.getChannel('channel');
+  const rawQuery = (interaction.options.getString('query') as string | null)?.trim() ?? '';
+
+  // resolve direct channel option or explicit channel id/mention first
+  let exactTarget: any = directChannel ?? null;
+  if (exactTarget === null && rawQuery.length > 0) {
+    const cleanedId = rawQuery.replace(/^<#(\d+)>$/, '$1');
+    if (/^\d{17,21}$/.test(cleanedId)) {
+      exactTarget =
+        guild.channels.cache.get(cleanedId) ??
+        (await guild.channels.fetch(cleanedId).catch(() => null));
+    }
+  }
+
+  if (exactTarget !== null) {
+    const targetName = exactTarget.name;
+    const targetId = exactTarget.id;
+    try {
+      await exactTarget.delete(`Deleted by ${interaction.user.tag} via /channel delete`);
+      return interaction.reply({
+        embeds: [
+          createPlainEmbed({
+            title: 'Channel Deleted',
+            description: `Deleted **#${targetName}** (\`${targetId}\`).`,
+          }),
+        ],
+      });
+    } catch (err: any) {
+      logger.error(`[channel delete] failed deleting ${targetId}: ${err?.message ?? err}`);
+      return interaction.reply({
+        embeds: [
+          createPlainEmbed({
+            title: 'Delete Failed',
+            description: `Could not delete **#${targetName}**: ${err?.message ?? 'Unknown error'}.`,
+          }),
+        ],
+        flags: MessageFlags.Ephemeral,
+      });
+    }
+  }
+
+  if (rawQuery.length === 0) {
+    return interaction.reply({
+      embeds: [
+        createPlainEmbed({
+          title: 'Channel Required',
+          description: 'Provide a channel, channel ID, or channel name text to search for.',
+        }),
+      ],
+      flags: MessageFlags.Ephemeral,
+    });
+  }
+
+  // search all guild channels by text and send ephemeral confirmation buttons
+  const lowerQuery = rawQuery.toLowerCase();
+  const allChannels = Array.from(guild.channels.cache.values()) as any[];
+  const matches = allChannels
+    .filter((ch) => typeof ch.name === 'string' && ch.name.toLowerCase().includes(lowerQuery))
+    .sort((a, b) => {
+      const aExact = a.name.toLowerCase() === lowerQuery ? 0 : 1;
+      const bExact = b.name.toLowerCase() === lowerQuery ? 0 : 1;
+      return aExact - bExact;
+    })
+    .slice(0, 4);
+
+  if (matches.length === 0) {
+    return interaction.reply({
+      embeds: [
+        createPlainEmbed({
+          title: 'No Matching Channels',
+          description: `No channels in **${guild.name}** matched "${rawQuery}".`,
+        }),
+      ],
+      flags: MessageFlags.Ephemeral,
+    });
+  }
+
+  const now = Date.now();
+  const expiresAt = now + 5 * 60 * 1000;
+  const row = new ActionRowBuilder<ButtonBuilder>();
+  const lines: string[] = [];
+
+  for (const ch of matches) {
+    const typeLabel = formatChannelTypeLabel(ch.type);
+    const parentName = ch.parent?.name ? ` in ${ch.parent.name}` : '';
+    lines.push(`- **${ch.name}** (${typeLabel}${parentName}) \`${ch.id}\``);
+
+    const confirmId = `${CHANNEL_DEL_PREFIX}confirm:${ch.id}:${String(now)}`;
+    await savePersistentButton({
+      customId: confirmId,
+      type: 'channel_delete_confirm',
+      guildId: guild.id,
+      userId: interaction.user.id,
+      targetId: ch.id,
+      authorizedIds: [interaction.user.id],
+      createdAt: now,
+      expiresAt,
+    });
+
+    row.addComponents(
+      new ButtonBuilder()
+        .setCustomId(confirmId)
+        .setLabel(`Delete ${ch.name}`.slice(0, 80))
+        .setStyle(ButtonStyle.Danger),
+    );
+  }
+
+  const cancelId = `${CHANNEL_DEL_PREFIX}cancel:none:${String(now)}`;
+  await savePersistentButton({
+    customId: cancelId,
+    type: 'channel_delete_cancel',
+    guildId: guild.id,
+    userId: interaction.user.id,
+    authorizedIds: [interaction.user.id],
+    createdAt: now,
+    expiresAt,
+  });
+  row.addComponents(
+    new ButtonBuilder()
+      .setCustomId(cancelId)
+      .setLabel('Cancel')
+      .setStyle(ButtonStyle.Secondary),
+  );
+
+  return interaction.reply({
+    embeds: [
+      createPlainEmbed({
+        title: 'Confirm Channel Deletion',
+        description: `Found ${String(matches.length)} matching channel(s) for "${rawQuery}". Click a button below to confirm deletion:\n\n${lines.join('\n')}`,
+      }),
+    ],
+    components: [row],
+    flags: MessageFlags.Ephemeral,
+  });
+}
 async function handleLock(interaction: any, channel: any) {
   const reason = interaction.options.getString('reason') || 'No reason provided';
   const durationMinutes = interaction.options.getInteger('duration');
