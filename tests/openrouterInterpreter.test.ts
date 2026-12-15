@@ -1059,7 +1059,7 @@ void describe('Milestone 5: OpenRouter LLM Interpreter & AI Agent', () => {
       };
     };
 
-    const ambigRes = await interpretCommand('configure moderation rules', catalog, {
+    const ambigRes = await interpretCommand('ban or timeout user', catalog, {
       apiKey: 'sk-or-test-key',
       httpPost: candidateHttpPost,
     });
