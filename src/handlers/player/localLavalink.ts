@@ -132,6 +132,13 @@ export async function startLocalLavalinkIfAvailable(): Promise<boolean> {
     cwd: LAVALINK_DIR,
     windowsHide: true,
     stdio: ['ignore', 'pipe', 'pipe'],
+    env: {
+      ...process.env,
+      ...(process.env.SPOTIFY_CLIENT_ID ? { PLUGINS_LAVASRC_SPOTIFY_CLIENTID: process.env.SPOTIFY_CLIENT_ID } : {}),
+      ...(process.env.SPOTIFY_CLIENT_SECRET
+        ? { PLUGINS_LAVASRC_SPOTIFY_CLIENTSECRET: process.env.SPOTIFY_CLIENT_SECRET }
+        : {}),
+    },
   });
 
   lavalinkProcess = child;
