@@ -79,7 +79,9 @@ export default {
   }
 }; // ==================== PLAY SUBCOMMAND ====================
 async function handlePlay(interaction: any) {
-  const query = interaction.options.getString('query');
+  const rawQuery = String(interaction.options.getString('query') || '').trim();
+  // strip accidental discord command-preview copy-paste like "/music play query: https://..."
+  const query = rawQuery.replace(/^\/(?:music\s+play|play)\s+query:\s*/i, '').trim();
   const source = interaction.options.getString('source') || 'spotify';
 
   // Voice validation
@@ -99,14 +101,7 @@ async function handlePlay(interaction: any) {
     // Check if URL
     const isUrl = /^https?:\/\//i.test(query);
     if (isUrl) {
-      // 1. Check for Spotify Album - User requested "Dumb" error for this
-      if (query.includes('open.spotify.com/album') || query.includes('spotify:album')) {
-        return await interaction.editReply({
-          embeds: [createDumbErrorEmbed('album', interaction.user)]
-        });
-      }
-
-      // 1.5. Check for Spotify Artist - User requested "Dumb" error for this too
+      // 1. Check for Spotify Artist - User requested "Dumb" error for this
       if (query.includes('open.spotify.com/artist') || query.includes('spotify:artist')) {
         return await interaction.editReply({
           embeds: [createDumbErrorEmbed('artist', interaction.user)]

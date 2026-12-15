@@ -14,6 +14,83 @@ function extractSpotifyPlaylistId(query: string): string | null {
   return uriMatch?.[1] ?? null;
 }
 
+// extracts spotify album id from open.spotify.com/album/<id> or spotify:album:<id>
+function extractSpotifyAlbumId(query: string): string | null {
+  const urlMatch = /open\.spotify\.com\/(?:intl-[a-z]+\/)?album\/([a-zA-Z0-9]+)/.exec(query);
+  if (urlMatch?.[1]) return urlMatch[1];
+  const uriMatch = /^spotify:album:([a-zA-Z0-9]+)$/.exec(query.trim());
+  return uriMatch?.[1] ?? null;
+}
+
+// loads spotify album tracks via spotify's public embed metadata (no premium required, preserves 1..N track order)
+async function loadSpotifyAlbumFromEmbed(
+  client: any,
+  albumId: string,
+  requester: any,
+): Promise<{ data: any[]; loadType: string; nodeId: string | null; playlistName?: string } | null> {
+  const utils = client?.lavalink?.utils;
+  if (typeof utils?.buildUnresolvedTrack !== "function") {
+    return null;
+  }
+
+  const resp = await axios.get(`https://open.spotify.com/embed/album/${albumId}`, {
+    headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" },
+    timeout: 8000,
+  });
+  const html = typeof resp.data === "string" ? resp.data : String(resp.data || "");
+  const markerSplit = html.split("__NEXT_DATA__")[1] || "";
+  const jsonStart = markerSplit.indexOf(">");
+  const jsonEnd = markerSplit.indexOf("</script>");
+  if (jsonStart === -1 || jsonEnd === -1) return null;
+
+  const parsed = JSON.parse(markerSplit.slice(jsonStart + 1, jsonEnd));
+  const entity = parsed?.props?.pageProps?.state?.data?.entity;
+  const trackList: any[] = Array.isArray(entity?.trackList) ? entity.trackList : [];
+  if (trackList.length === 0) return null;
+
+  const albumName: string | undefined = entity?.name || undefined;
+  const coverUrl: string | null =
+    entity?.visualIdentity?.image?.[0]?.url || entity?.coverArt?.sources?.[0]?.url || null;
+  const primaryNode = getOrderedConnectedNodes(client)[0];
+  const nodeId: string | null = primaryNode?.id ?? null;
+
+  const tracks: any[] = [];
+  for (const item of trackList) {
+    if (!item?.title) continue;
+    const rawUri = String(item.uri || "");
+    const trackIdMatch = /^spotify:track:([a-zA-Z0-9]+)$/.exec(rawUri);
+    const uri = trackIdMatch?.[1]
+      ? `https://open.spotify.com/track/${trackIdMatch[1]}`
+      : rawUri || undefined;
+
+    const unresolved = utils.buildUnresolvedTrack(
+      {
+        title: String(item.title),
+        author: String(item.subtitle || "Unknown"),
+        duration: Number(item.duration || 0),
+        uri,
+        artworkUrl: coverUrl || undefined,
+        sourceName: "spotify",
+      },
+      requester,
+    );
+    const normalized = normalizeTrack(unresolved, requester);
+    normalized.sourceName = "spotify";
+    normalized.sourceInfo = SOURCE_INFO.spotify || SOURCE_INFO.http;
+    normalized.searchNodeId = nodeId;
+    tracks.push(normalized);
+  }
+
+  if (tracks.length === 0) return null;
+  console.log(`   Found ${tracks.length} album track(s) via Spotify embed (${albumName || albumId})`);
+  return {
+    data: tracks,
+    loadType: "playlist",
+    nodeId,
+    playlistName: albumName,
+  };
+}
+
 // obtains and caches a spotify client-credentials token using SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET
 async function getSpotifyAppToken(): Promise<string | null> {
   if (cachedSpotifyToken && Date.now() < cachedSpotifyToken.expiresAt) {
@@ -228,6 +305,19 @@ async function searchTrack(client: any, query: any, requester: any, source: stri
       }
     }
 
+    // load spotify albums via embed metadata (works without premium and preserves 1..N track order)
+    const spotifyAlbumId = extractSpotifyAlbumId(String(query));
+    if (spotifyAlbumId !== null) {
+      try {
+        const albumResult = await loadSpotifyAlbumFromEmbed(client, spotifyAlbumId, requester);
+        if (albumResult !== null && albumResult.data.length > 0) {
+          return albumResult;
+        }
+      } catch (albumErr: any) {
+        console.warn(`   ⚠️ Spotify embed album load failed (${albumErr?.message ?? albumErr}); falling back to Lavalink`);
+      }
+    }
+
     let searchQuery;
 
     // Check if it's a direct URL
@@ -262,6 +352,7 @@ async function searchTrack(client: any, query: any, requester: any, source: stri
       data: normalizedTracks,
       loadType: result.loadType || 'search',
       nodeId,
+      playlistName: result.playlist?.name || result.playlistInfo?.name || undefined,
     };
   } catch (error: any) {
     console.error('❌ Search error:', error.message);
@@ -298,6 +389,7 @@ async function searchTrackAlternative(client: any, query: any, requester: any, s
       data: normalizedTracks,
       loadType: result.loadType || 'search',
       nodeId,
+      playlistName: result.playlist?.name || result.playlistInfo?.name || undefined,
     };
   } catch (error: any) {
     console.error('❌ [ALT] Search error:', error.message);

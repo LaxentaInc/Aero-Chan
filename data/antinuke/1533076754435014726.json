@@ -252,13 +252,6 @@
         "type": 0,
         "position": 11,
         "parentId": "1533076755378868275"
-      },
-      {
-        "id": "1544491703199866970",
-        "name": "☆ — Ushimaru Ayaka ;;",
-        "type": 11,
-        "position": 0,
-        "parentId": "1537348111037497395"
       }
     ],
     "roles": [
@@ -677,6 +670,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1797348082225
+    "updated": 1797350673238
   }
 }
