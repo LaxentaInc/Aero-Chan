@@ -9,9 +9,9 @@ import {
 export const OPENROUTER_ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
 export const DEFAULT_PRIMARY_MODEL = 'meta/muse-ember-1.1:free';
 export const DEFAULT_FALLBACK_MODELS: readonly string[] = [
-  'meta-llama/llama-3.3-70b-instruct:free',
-  'google/gemma-3-27b-it:free',
-  'qwen/qwen3-8b:free',
+  'google/gemma-4-26b-a4b-it:free',
+  'nvidia/nemotron-3.5-lightning:free',
+  'liquid/lfm-3-1.7b:free',
 ];
 export const DEFAULT_TIMEOUT_MS = 4500;
 export const DEFAULT_TEMPERATURE = 0.1;

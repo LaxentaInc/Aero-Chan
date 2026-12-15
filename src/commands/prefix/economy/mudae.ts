@@ -5,6 +5,7 @@ import mongoose from "mongoose";
 import WaifuFetcher from "../../../utils/AnimeListScraper";
 import { registerButton } from "../../../handlers/buttonHandler";
 import economy from "../../../utils/economyUtil";
+import { getRedisClient } from "../../../utils/redisClient";
 // Remove anime-character-random
 
 const RATE_LIMITS = {
@@ -48,16 +49,20 @@ const RARE_WAIFU_APIS = [{
     };
   }
 }, {
-  name: "waifu.pics",
-  url: "https://api.waifu.pics/sfw/waifu",
+  name: "nekos.best",
+  url: "https://nekos.best/api/v2/waifu",
+  headers: {
+    "User-Agent": "AeroBot/1.0 (https://colorwall.xyz)"
+  },
   transform: (data: any) => {
-    if (!data || !data.url) {
-      throw new Error("Invalid data from API");
+    const url = data?.results?.[0]?.url;
+    if (!url) {
+      throw new Error("Invalid data from nekos.best API");
     }
     return {
-      image: data.url,
+      image: url,
       isRare: true,
-      source: "waifu.pics",
+      source: "nekos.best",
       characterName: null,
       animeName: null,
       characterJapaneseName: null
@@ -65,24 +70,131 @@ const RARE_WAIFU_APIS = [{
   }
 }];
 const FALLBACK_CHARACTERS = [{
-  CharacterImage: "https://cdn.myanimelist.net/images/characters/2/376375.jpg",
-  // Miku
-  CharacterName: "Miku Nakano",
-  AnimeName: "The Quintessential Quintuplets",
-  CharacterJapaneseName: "中野 三玖"
+  CharacterImage: "https://s4.anilist.co/file/anilistcdn/character/large/b127691-9zqh1xpIubn7.png",
+  CharacterName: "Satoru Gojo",
+  AnimeName: "Jujutsu Kaisen",
+  CharacterJapaneseName: "五条悟"
 }, {
-  CharacterImage: "https://cdn.myanimelist.net/images/characters/13/328243.jpg",
-  // Zero Two
+  CharacterImage: "https://s4.anilist.co/file/anilistcdn/character/large/b127222-3f4iF7pZ2k8n.png",
+  CharacterName: "Mai Sakurajima",
+  AnimeName: "Rascal Does Not Dream of Bunny Girl Senpai",
+  CharacterJapaneseName: "桜島麻衣"
+}, {
+  CharacterImage: "https://s4.anilist.co/file/anilistcdn/character/large/b124381-2r9f7xR9k6xD.png",
   CharacterName: "Zero Two",
   AnimeName: "DARLING in the FRANXX",
   CharacterJapaneseName: "ゼロツー"
-}, {
-  CharacterImage: "https://cdn.myanimelist.net/images/characters/10/397368.jpg",
-  // Mai Sakurajima
-  CharacterName: "Mai Sakurajima",
-  AnimeName: "Rascal Does Not Dream of Bunny Girl Senpai",
-  CharacterJapaneseName: "桜島 麻衣"
 }];
+
+const ANILIST_POOL_KEY = 'aero:mudae:anilist:pool';
+let anilistMemoryPool: any[] = [];
+let anilistFetching = false;
+
+// fetches a random page of popular anime characters from anilist graphql with working s4.anilist.co images
+async function refillAniListPool(): Promise<any[]> {
+  if (anilistFetching) return anilistMemoryPool;
+  anilistFetching = true;
+  try {
+    const randomPage = Math.floor(Math.random() * 80) + 1;
+    const query = `
+      query ($page: Int) {
+        Page(page: $page, perPage: 25) {
+          characters(sort: FAVOURITES_DESC) {
+            name { full native }
+            gender
+            image { large }
+            media(sort: POPULARITY_DESC, perPage: 1) {
+              nodes {
+                title { english romaji }
+              }
+            }
+          }
+        }
+      }
+    `;
+    const resp = await axios.post(
+      'https://graphql.anilist.co',
+      { query, variables: { page: randomPage } },
+      {
+        timeout: 4500,
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'User-Agent': 'AeroBot/1.0 (https://colorwall.xyz)',
+        },
+      },
+    );
+
+    const rawChars = resp.data?.data?.Page?.characters ?? [];
+    const mapped = rawChars
+      .filter((c: any) => {
+        const img = c?.image?.large;
+        return typeof img === 'string' && img.startsWith('http') && !img.includes('default.jpg');
+      })
+      .map((c: any) => {
+        const mediaNode = c?.media?.nodes?.[0];
+        const animeTitle = mediaNode?.title?.english || mediaNode?.title?.romaji || 'Anime';
+        return {
+          image: c.image.large,
+          characterName: c?.name?.full || 'Unknown Character',
+          animeName: animeTitle,
+          characterJapaneseName: c?.name?.native || 'Unknown',
+          gender: c?.gender || null,
+        };
+      });
+
+    // prefer female/waifu characters when available, otherwise keep full batch
+    const waifus = mapped.filter((c: any) => String(c.gender || '').toLowerCase() === 'female');
+    const chosenBatch = waifus.length >= 5 ? waifus : mapped;
+
+    if (chosenBatch.length > 0) {
+      anilistMemoryPool = [...anilistMemoryPool, ...chosenBatch].slice(-100);
+      const redis = getRedisClient();
+      if (redis.isAvailable()) {
+        void redis.set(ANILIST_POOL_KEY, JSON.stringify(anilistMemoryPool), 1800).catch(() => {});
+      }
+    }
+  } catch (err: any) {
+    console.warn('[mudae] anilist pool refill failed:', err?.message ?? err);
+  } finally {
+    anilistFetching = false;
+  }
+  return anilistMemoryPool;
+}
+
+async function fetchAniListCharacter() {
+  if (anilistMemoryPool.length === 0) {
+    const redis = getRedisClient();
+    if (redis.isAvailable()) {
+      try {
+        const cached = await redis.get(ANILIST_POOL_KEY);
+        if (cached !== null) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            anilistMemoryPool = parsed;
+          }
+        }
+      } catch {
+        // ignore redis read error and fetch live
+      }
+    }
+  }
+
+  if (anilistMemoryPool.length === 0) {
+    await refillAniListPool();
+  } else if (anilistMemoryPool.length < 10) {
+    void refillAniListPool();
+  }
+
+  if (anilistMemoryPool.length === 0) {
+    return null;
+  }
+
+  const idx = Math.floor(Math.random() * anilistMemoryPool.length);
+  const picked = anilistMemoryPool.splice(idx, 1)[0];
+  return picked ?? null;
+}
+
 async function fetchWaifuData() {
   try {
     const useRareApi = Math.random() < 0.05; // 5% chance for rare APIs
@@ -95,12 +207,24 @@ async function fetchWaifuData() {
       } = await (axios.get(api.url, {
         headers,
         timeout: 3000
-      }) as any); // Slightly reduced timeout
+      }) as any);
       return api.transform(data);
     } else {
+      const aniChar = await fetchAniListCharacter();
+      if (aniChar !== null) {
+        return {
+          image: aniChar.image,
+          characterName: aniChar.characterName,
+          animeName: aniChar.animeName,
+          characterJapaneseName: aniChar.characterJapaneseName,
+          otherCharacterList: [],
+          isRare: false,
+          source: "anilist",
+          gender: aniChar.gender
+        };
+      }
+
       try {
-        // Use optimized local fetcher with STRICT Waifu preference
-        // We can pass 'waifu' to prioritize female characters
         const animeData = await WaifuFetcher.getCharacterData('waifu');
         return {
           image: animeData.CharacterImage,
@@ -110,11 +234,10 @@ async function fetchWaifuData() {
           otherCharacterList: animeData.OtherCharacterList,
           isRare: false,
           source: "waifu-fetcher",
-          gender: animeData.Gender // Pass this through just in case
+          gender: animeData.Gender
         };
       } catch (characterError: any) {
         console.warn("Waifu fetch error (falling back):", characterError.message);
-        // Use fallback character if API fails
         const fallbackChar = FALLBACK_CHARACTERS[Math.floor(Math.random() * FALLBACK_CHARACTERS.length)];
         return {
           image: fallbackChar.CharacterImage,
