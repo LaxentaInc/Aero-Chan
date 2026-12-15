@@ -956,18 +956,11 @@
         "mentionable": false
       }
     ],
-    "updated": 1797348152357
+    "updated": 1797350116517
   },
   "userStrips": {
     "472911936951156740": {
       "strippedRoles": [
-        {
-          "id": "1570083942848004270",
-          "name": "VoiceMaster",
-          "managed": true,
-          "permissions": "281477480008720",
-          "type": "managed"
-        },
         {
           "id": "1570006826198638709",
           "name": "BOTS",
@@ -976,9 +969,40 @@
           "type": "role"
         }
       ],
-      "strippedCount": 2,
+      "strippedCount": 1,
       "failedManagedRoles": 0,
-      "updated": 1797346207749
+      "updated": 1797350016982
     }
-  }
+  },
+  "config": {
+    "enabled": true,
+    "botChannelDelete": 2,
+    "botChannelCreate": 3,
+    "botRoleDelete": 2,
+    "botEmojiDelete": 2,
+    "botStickerDelete": 2,
+    "botWebhookCreate": 2,
+    "botWebhookUpdate": 3,
+    "channelDelete": 5,
+    "channelCreate": 8,
+    "emojiDelete": 5,
+    "stickerDelete": 5,
+    "roleDelete": 5,
+    "webhookCreate": 3,
+    "webhookUpdate": 5,
+    "botAction": "strip",
+    "userAction": "timeout",
+    "timeoutMinutes": 30,
+    "trustedUsers": [],
+    "trustedRoles": [],
+    "whitelistedUsers": [
+      "472911936951156740"
+    ],
+    "whitelistedBots": [],
+    "tryRestore": true,
+    "notifyOwner": true,
+    "logChannel": null,
+    "logChannelId": null
+  },
+  "configUpdated": 1797350072758
 }

@@ -4,10 +4,7 @@ import { EMBED_COLORS, CUSTOM_ICON, formatTime, createGenericErrorEmbed, createL
 import { createDumbErrorEmbed, createDomainErrorEmbed, createSafeErrorEmbed, createPrivatePlaylistErrorEmbed } from "../../../handlers/player/error";
 import { createPlaylistSession, buildMusicSearchPagePayload } from "../../../handlers/player/controls";
 export default {
-  data: new SlashCommandBuilder().setName('music').setDescription('Premium & Advanced music player for seamless music playback with homies in VC').addSubcommand((subcommand: any) => subcommand.setName('play').setDescription('Search and play music').addStringOption((option: any) => option.setName('query').setDescription('Song name, URL, or search term').setRequired(true).setMaxLength(500)).addStringOption((option: any) => option.setName('source').setDescription('Preferred music source').setRequired(false).addChoices({
-    name: 'Auto (Spotify → YouTube)',
-    value: 'auto'
-  }, {
+  data: new SlashCommandBuilder().setName('music').setDescription('Premium & Advanced music player for seamless music playback with homies in VC').addSubcommand((subcommand: any) => subcommand.setName('play').setDescription('Search and play music').addStringOption((option: any) => option.setName('query').setDescription('Song name, URL, or search term').setRequired(true).setMaxLength(500)).addStringOption((option: any) => option.setName('source').setDescription('Preferred music source (default: Spotify)').setRequired(false).addChoices({
     name: 'Spotify',
     value: 'spotify'
   }, {
@@ -83,7 +80,7 @@ export default {
 }; // ==================== PLAY SUBCOMMAND ====================
 async function handlePlay(interaction: any) {
   const query = interaction.options.getString('query');
-  const source = interaction.options.getString('source') || 'auto';
+  const source = interaction.options.getString('source') || 'spotify';
 
   // Voice validation
   const voiceCheck = await validateVoiceState(interaction);
@@ -137,8 +134,8 @@ async function handlePlay(interaction: any) {
         // Direct URL - search any source
         searchResult = await interaction.client.searchTrack(query, interaction.user, source);
       } else {
-        // Text search - use smart search or specific source
-        searchResult = source === 'auto' ? await interaction.client.smartSearch(query, interaction.user) : await interaction.client.searchTrack(query, interaction.user, source);
+        // text search - default to spotify unless user explicitly picks another source
+        searchResult = await interaction.client.searchTrack(query, interaction.user, source);
       }
     } catch (searchError: any) {
       // Check if this is a private playlist error
