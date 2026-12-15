@@ -87,6 +87,9 @@ async function findJava17Executable(): Promise<{ bin: string; major: number } | 
 async function isLocalLavalinkListening(): Promise<boolean> {
   try {
     const resp = await axios.get(`http://${LOCAL_HOST}:${String(LOCAL_PORT)}/version`, {
+      headers: {
+        Authorization: process.env.LOCAL_LAVALINK_PASSWORD || 'aero-local-lava',
+      },
       timeout: 800,
       validateStatus: () => true,
     });
