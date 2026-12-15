@@ -27,7 +27,8 @@ export default (client: any) => {
 
   // Attach player control methods
   client.playTrack = playTrack;
-  client.createPlayer = (guildId: any, voiceChannelId: any, textChannelId: any) => createPlayer(client, guildId, voiceChannelId, textChannelId);
+  client.createPlayer = (guildId: any, voiceChannelId: any, textChannelId: any, preferredNodeId?: any) =>
+    createPlayer(client, guildId, voiceChannelId, textChannelId, preferredNodeId);
   client.getPlayer = (guildId: any) => getPlayer(client, guildId);
   client.clearQueue = (guildId: any) => {
     const player = getPlayer(client, guildId);

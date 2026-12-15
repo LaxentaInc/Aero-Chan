@@ -5,15 +5,6 @@ import { logger } from '../../utils/logger';
 // lavalink node configuration with v4 nodes supporting discord voice gateway and dave e2ee protocol
 const NODES = [
   {
-    id: 'Kasawa',
-    host: 'lavalink-v4.triniumhost.com',
-    port: 443,
-    authorization: 'free',
-    secure: true,
-    retryAmount: 2,
-    retryDelay: 30000,
-  },
-  {
     id: 'Jirayu',
     host: 'freelavalinkvinster.in',
     port: 443,
@@ -23,10 +14,10 @@ const NODES = [
     retryDelay: 30000,
   },
   {
-    id: 'lavalink-backup-2',
-    host: 'lavalinkv4.serenetia.com',
+    id: 'Kasawa',
+    host: 'lavalink-v4.triniumhost.com',
     port: 443,
-    authorization: 'https://seretia.link/discord',
+    authorization: 'free',
     secure: true,
     retryAmount: 2,
     retryDelay: 30000,
