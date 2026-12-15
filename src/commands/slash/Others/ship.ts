@@ -1,38 +1,58 @@
 // @ts-nocheck
 import { SlashCommandBuilder, EmbedBuilder, AttachmentBuilder, MessageFlags } from "discord.js";
 import axios from "axios";
+import sharp from "sharp";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { registerFonts } from "../../../utils/canvasFonts";
 const FONT_TEXT = '"Inter", "Noto Color Emoji"';
 
-// ========== wallpaper cache ==========
+// ========== pre-decoded wallpaper buffer cache ==========
 const wallpaperCache = {
-  urls: [],
+  buffers: [] as Buffer[],
   lastFetch: 0,
   isLoading: false,
-  CACHE_DURATION: 1000 * 60 * 5,
-  // 5 minutes
-  CACHE_SIZE: 10 // reduced from 100 to save memory
+  CACHE_DURATION: 1000 * 60 * 15, // 15 minutes
+  CACHE_SIZE: 6,
 };
 
-// fill the cache in the background without blocking
+async function fetchResizedBgBuffer(url: string, timeoutMs = 3000): Promise<Buffer | null> {
+  try {
+    const resp = await axios.get<ArrayBuffer>(url, {
+      timeout: timeoutMs,
+      responseType: 'arraybuffer',
+      maxContentLength: 6 * 1024 * 1024,
+    });
+    // pre-resize to exact 700x300 png so command execution never decodes multi-megabyte 4k images
+    return await sharp(Buffer.from(resp.data))
+      .resize(700, 300, { fit: 'cover' })
+      .png()
+      .toBuffer();
+  } catch {
+    return null;
+  }
+}
+
+// fill the pre-resized background buffer cache in the background without blocking
 const fillWallpaperCache = () => {
   if (wallpaperCache.isLoading) return;
   wallpaperCache.isLoading = true;
   (async () => {
     try {
-      const promises = [];
+      const urlPromises = [];
       for (let i = 0; i < wallpaperCache.CACHE_SIZE; i++) {
-        promises.push((axios.get('https://nekos.life/api/v2/img/wallpaper', {
-          timeout: 5000
+        urlPromises.push((axios.get('https://nekos.life/api/v2/img/wallpaper', {
+          timeout: 3000
         }) as any).then((r: any) => r.data.url).catch(() => null));
       }
-      const results = (await Promise.all(promises)).filter(Boolean);
-      if (results.length > 0) {
-        wallpaperCache.urls = results;
+      const urls = (await Promise.all(urlPromises)).filter(Boolean) as string[];
+      const decoded = (await Promise.all(urls.map((u) => fetchResizedBgBuffer(u, 3500)))).filter(
+        Boolean,
+      ) as Buffer[];
+      if (decoded.length > 0) {
+        wallpaperCache.buffers = decoded;
         wallpaperCache.lastFetch = Date.now();
       }
-    } catch (e: any) {
+    } catch {
       // silent fail
     } finally {
       wallpaperCache.isLoading = false;
@@ -43,31 +63,44 @@ const fillWallpaperCache = () => {
 // kick off initial cache fill on load
 fillWallpaperCache();
 
-// get a wallpaper url from cache or fetch one directly as fallback
-const getBackground = async () => {
+// get a pre-resized background buffer instantly from cache, or fast-timeout fallback
+const getBackgroundBuffer = async (): Promise<Buffer | null> => {
   const now = Date.now();
 
-  // refill cache if expired or running low
-  if (now - wallpaperCache.lastFetch > wallpaperCache.CACHE_DURATION || wallpaperCache.urls.length < 3) {
+  if (now - wallpaperCache.lastFetch > wallpaperCache.CACHE_DURATION || wallpaperCache.buffers.length < 2) {
     fillWallpaperCache();
   }
 
-  // serve from cache instantly if available
-  if (wallpaperCache.urls.length > 0) {
-    const idx = Math.floor(Math.random() * wallpaperCache.urls.length);
-    return wallpaperCache.urls.splice(idx, 1)[0];
+  if (wallpaperCache.buffers.length > 0) {
+    const idx = Math.floor(Math.random() * wallpaperCache.buffers.length);
+    return wallpaperCache.buffers[idx] ?? null;
   }
 
-  // fallback: direct fetch if cache is empty
   try {
     const response = await (axios.get('https://nekos.life/api/v2/img/wallpaper', {
-      timeout: 5000
+      timeout: 1500
     }) as any);
-    return response.data.url;
+    if (typeof response.data?.url === 'string') {
+      return await fetchResizedBgBuffer(response.data.url, 1500);
+    }
+  } catch {
+    // fall back to solid dark background immediately
+  }
+  return null;
+};
+
+async function loadImageWithTimeout(url: string, timeoutMs = 2500) {
+  try {
+    const resp = await axios.get<ArrayBuffer>(url, {
+      timeout: timeoutMs,
+      responseType: 'arraybuffer',
+      maxContentLength: 2 * 1024 * 1024,
+    });
+    return await loadImage(Buffer.from(resp.data));
   } catch {
     return null;
   }
-};
+}
 
 // random compatibility each time
 const getCompatibility = () => {
@@ -116,26 +149,37 @@ const getFlavourText = (percent: any) => {
 
 // generate the ship canvas image
 const generateShipImage = async (user1: any, user2: any, percent: any) => {
-  // ensure fonts are downloaded + registered before drawing
-  await registerFonts();
   const width = 700;
   const height = 300;
+  const avatarSize = 120;
+  const avatar1Url = user1.displayAvatarURL({
+    extension: 'png',
+    size: 256
+  });
+  const avatar2Url = user2.displayAvatarURL({
+    extension: 'png',
+    size: 256
+  });
+
+  // fetch fonts, pre-resized background buffer, and both avatars in parallel with strict timeouts
+  const [, bgBuffer, avatar1, avatar2] = await Promise.all([
+    registerFonts(),
+    getBackgroundBuffer(),
+    loadImageWithTimeout(avatar1Url, 2500),
+    loadImageWithTimeout(avatar2Url, 2500),
+  ]);
+
   const canvas = createCanvas(width, height);
   const ctx = canvas.getContext('2d');
 
   // enable color emoji rendering
   ctx.textDrawingMode = 'glyph';
 
-  // try to load a background wallpaper
+  // draw pre-resized background buffer or solid dark fallback
   try {
-    const bgUrl = await getBackground();
-    if (bgUrl) {
-      const bg = await loadImage(bgUrl);
-      // cover the canvas with the background
-      const scale = Math.max(width / bg.width, height / bg.height);
-      const bw = bg.width * scale;
-      const bh = bg.height * scale;
-      ctx.drawImage(bg, (width - bw) / 2, (height - bh) / 2, bw, bh);
+    if (bgBuffer) {
+      const bg = await loadImage(bgBuffer);
+      ctx.drawImage(bg, 0, 0, width, height);
     } else {
       ctx.fillStyle = '#1a1a2e';
       ctx.fillRect(0, 0, width, height);
@@ -149,25 +193,6 @@ const generateShipImage = async (user1: any, user2: any, percent: any) => {
   // dark overlay for readability
   ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
   ctx.fillRect(0, 0, width, height);
-
-  // load both avatars
-  const avatarSize = 120;
-  const avatar1Url = user1.displayAvatarURL({
-    extension: 'png',
-    size: 256
-  });
-  const avatar2Url = user2.displayAvatarURL({
-    extension: 'png',
-    size: 256
-  });
-  let avatar1, avatar2;
-  try {
-    [avatar1, avatar2] = await Promise.all([loadImage(avatar1Url), loadImage(avatar2Url)]);
-  } catch {
-    // if avatars fail to load, draw placeholder circles
-    avatar1 = null;
-    avatar2 = null;
-  }
 
   // positions for circular avatars
   const avatarY = height / 2 - avatarSize / 2 - 10;

@@ -93,18 +93,47 @@ function startBackgroundScrape() {
   })(); // Immediately invoked async function
 }
 
-// ========== WAIFU.PICS API ==========
-async function getWaifuPicsImage() {
-  const endpoints = ['waifu', 'neko', 'shinobu', 'megumin', 'awoo', 'cute'];
-  const randomEndpoint = endpoints[Math.floor(Math.random() * endpoints.length)];
+// ========== MULTI-SOURCE ANIME WAIFU FALLBACKS ==========
+async function getFallbackWaifuImage(): Promise<string | null> {
+  // 1. nekos.best (fast, reliable sfw anime endpoints)
+  const nekosCategories = ['waifu', 'neko', 'kitsune'];
+  const cat = nekosCategories[Math.floor(Math.random() * nekosCategories.length)];
   try {
-    const response = await (axios.get(`https://api.waifu.pics/sfw/${randomEndpoint}`, {
-      timeout: 3000
+    const resp = await (axios.get(`https://nekos.best/api/v2/${cat}`, {
+      timeout: 3000,
+      headers: { 'User-Agent': 'AeroBot/1.0 (https://colorwall.xyz)' },
     }) as any);
-    return response.data.url;
+    const url = resp.data?.results?.[0]?.url;
+    if (typeof url === 'string' && url.startsWith('http')) return url;
   } catch {
-    return null;
+    // try next source
   }
+
+  // 2. waifu.im public sfw search
+  try {
+    const resp = await (axios.get('https://api.waifu.im/search?included_tags=waifu&is_nsfw=false', {
+      timeout: 3000,
+      headers: { 'User-Agent': 'AeroBot/1.0 (https://colorwall.xyz)' },
+    }) as any);
+    const url = resp.data?.images?.[0]?.url;
+    if (typeof url === 'string' && url.startsWith('http')) return url;
+  } catch {
+    // try next source
+  }
+
+  // 3. nekos.life sfw waifu
+  try {
+    const resp = await (axios.get('https://nekos.life/api/v2/img/waifu', {
+      timeout: 3000,
+      headers: { 'User-Agent': 'AeroBot/1.0 (https://colorwall.xyz)' },
+    }) as any);
+    const url = resp.data?.url;
+    if (typeof url === 'string' && url.startsWith('http')) return url;
+  } catch {
+    // all fallbacks exhausted
+  }
+
+  return null;
 }
 
 // ========== COMMAND ==========
@@ -136,17 +165,9 @@ export default {
         // If cachedImages is empty, imageUrl stays null and we fall through to waifu.pics
       }
 
-      // Fallback to waifu.pics if no image yet
+      // Fallback to fast sfw waifu apis if 4kwallpapers cache is not ready
       if (!imageUrl) {
-        imageUrl = await getWaifuPicsImage();
-      }
-
-      // Final fallback
-      if (!imageUrl) {
-        const response = await (axios.get('https://api.waifu.pics/sfw/waifu', {
-          timeout: 3000
-        }) as any);
-        imageUrl = response.data.url;
+        imageUrl = await getFallbackWaifuImage();
       }
 
       // Update user's recent images
@@ -158,11 +179,16 @@ export default {
         userRecentImages.set(userId, userRecent);
         await interaction.editReply(imageUrl);
       } else {
-        await interaction.editReply('💥 All sources failed! Try again!');
+        await interaction.editReply('All waifu sources failed. Please try again!');
       }
     } catch (error: any) {
-      console.error('[waifu] Error:', error.message);
-      await interaction.editReply('🔥 Something went wrong! Please try again!');
+      console.error('[waifu] Error:', error?.message ?? error);
+      if (error?.code === 10008 || error?.code === 10062) return;
+      try {
+        await interaction.editReply('Something went wrong! Please try again.');
+      } catch {
+        // ignore reply failure if deferred message disappeared
+      }
     }
   }
 };
