@@ -1,7 +1,9 @@
 import axios from 'axios';
 import { logger } from './logger';
 import {
+  type CommandCandidateMatch,
   type CommandCatalogEntry,
+  findCommandCandidates,
   formatCommandCatalogPrompt,
   fuzzyMatchCommand,
 } from './commandIndex';
@@ -137,6 +139,27 @@ export function buildInterpreterSystemPrompt(catalog: CommandCatalogEntry[]): st
   ].join('\n');
 }
 
+// builds a tiny focused prompt containing only matching candidate commands and their descriptions
+export function buildCandidateDisambiguationPrompt(
+  candidates: CommandCandidateMatch[],
+): string {
+  const lines = candidates.map(({ entry }) => {
+    const opts =
+      entry.options.length > 0
+        ? ` (options: ${entry.options.map((o) => `${o.name}:${String(o.type)}`).join(', ')})`
+        : '';
+    return `- ${entry.id}: ${entry.description || entry.name}${opts}`;
+  });
+
+  return [
+    'Based on this message to the Discord bot, which of the following commands is the most accurate?',
+    'Output ONLY a compact JSON array, no markdown or prose.',
+    'Item shapes: {"command":"<id>","args":["..."]} or {"chat":"..."} or {"error":"..."}.',
+    'Preserve mentions (<@123>, <#123>, <@&123>) and durations (5m,1h,1d).',
+    'Candidate commands:',
+    ...lines,
+  ].join('\n');
+}
 // validates and normalizes a raw parsed json element into a typed InterpretAction
 function normalizeActionItem(item: unknown): InterpretAction | null {
   if (typeof item !== 'object' || item === null) {
@@ -452,6 +475,40 @@ export async function interpretCommand(
     };
   }
 
+  const directFuzzy = fuzzyMatchCommand(trimmedInput, catalog);
+  const candidates = findCommandCandidates(trimmedInput, catalog, 8);
+
+  // step 1: resolve unambiguous local commands in 0ms without calling openrouter
+  const isDirectUnambiguous =
+    directFuzzy !== null &&
+    directFuzzy.confidence >= 0.95 &&
+    (directFuzzy.method === 'exact-id' ||
+      directFuzzy.method === 'exact-prefix' ||
+      directFuzzy.method === 'exact-slash' ||
+      directFuzzy.method === 'control-phrase' ||
+      directFuzzy.method === 'channel-phrase') &&
+    (candidates.length <= 1 ||
+      (candidates[0] !== undefined &&
+        candidates[1] !== undefined &&
+        candidates[0].score - candidates[1].score >= 0.15));
+
+  if (isDirectUnambiguous && directFuzzy !== null && options.httpPost === undefined) {
+    logger.info(
+      `[OpenRouterInterpreter] resolved locally without LLM (${directFuzzy.method}, confidence=${String(directFuzzy.confidence)}) -> ${directFuzzy.entry.id}`,
+    );
+    return {
+      ok: true,
+      modelUsed: null,
+      usedFallbackModel: false,
+      actions: [
+        {
+          command: directFuzzy.entry.id,
+          args: extractLocalFallbackArgs(trimmedInput, directFuzzy.entry),
+        },
+      ],
+    };
+  }
+
   const apiKey = (options.apiKey ?? process.env.OPENROUTER_API_KEY ?? '').trim();
   if (apiKey.length === 0) {
     logger.warn(
@@ -467,7 +524,12 @@ export async function interpretCommand(
       : DEFAULT_TIMEOUT_MS;
   const httpPost = options.httpPost ?? defaultHttpPost;
   const { primaryModel, models } = buildModelChain(options);
-  const systemPrompt = buildInterpreterSystemPrompt(catalog);
+
+  // step 2: when local search found candidate commands, ask the llm a focused disambiguation question with only those candidates
+  const systemPrompt =
+    candidates.length > 0
+      ? buildCandidateDisambiguationPrompt(candidates)
+      : buildInterpreterSystemPrompt(catalog);
   const messages: OpenRouterChatMessage[] = [
     { role: 'system', content: systemPrompt },
     { role: 'user', content: trimmedInput },

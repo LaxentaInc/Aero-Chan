@@ -41,6 +41,11 @@ export interface FuzzyCommandMatch {
   method: string;
 }
 
+export interface CommandCandidateMatch {
+  entry: CommandCatalogEntry;
+  score: number;
+}
+
 export interface CommandIndexClient {
   prefixCommands?: Collection<string, PrefixCommandEntry> | Map<string, PrefixCommandEntry>;
   slashCommands?: Collection<string, SlashCommandEntry> | Map<string, SlashCommandEntry>;
@@ -1027,4 +1032,82 @@ export function fuzzyMatchCommand(
   }
 
   return bestMatch;
+}
+
+// returns top candidate commands with descriptions/options for focused llm disambiguation
+export function findCommandCandidates(
+  input: string,
+  catalog: CommandCatalogEntry[],
+  limit = 8,
+): CommandCandidateMatch[] {
+  const safeCatalog = catalog.filter(
+    (entry) => !isOperatorOnlyCommandName(entry.name, entry.aliases),
+  );
+  if (safeCatalog.length === 0) return [];
+
+  const inputLower = input.toLowerCase().trim();
+  if (inputLower.length === 0) return [];
+
+  const rawTokens = tokenizeInput(inputLower);
+  const meaningfulTokens = rawTokens.filter((token) => !STOP_WORDS.has(token));
+  const tokensToCheck = meaningfulTokens.length > 0 ? meaningfulTokens : rawTokens;
+  if (tokensToCheck.length === 0) return [];
+
+  const scored: CommandCandidateMatch[] = [];
+
+  for (const entry of safeCatalog) {
+    const descLower = entry.description.toLowerCase();
+    const idLower = entry.id.toLowerCase();
+    const nameLower = entry.name.toLowerCase();
+    const subLower = (entry.subcommand ?? '').toLowerCase();
+    const aliasLowers = entry.aliases.map((a) => a.toLowerCase());
+
+    let bestTokenScore = 0;
+    let hits = 0;
+
+    for (const token of tokensToCheck) {
+      if (token.length < 2) continue;
+
+      let tokenScore = 0;
+      const synonymTarget = SEMANTIC_SYNONYMS[token];
+      if (
+        synonymTarget !== undefined &&
+        (idLower === synonymTarget.toLowerCase() || nameLower === synonymTarget.toLowerCase())
+      ) {
+        tokenScore = 0.92;
+      }
+
+      if (nameLower === token || subLower === token || aliasLowers.includes(token)) {
+        tokenScore = Math.max(tokenScore, 1.0);
+      } else {
+        tokenScore = Math.max(
+          tokenScore,
+          scoreStringPair(token, nameLower),
+          subLower.length > 0 ? scoreStringPair(token, subLower) : 0,
+        );
+        for (const alias of aliasLowers) {
+          tokenScore = Math.max(tokenScore, scoreStringPair(token, alias));
+        }
+      }
+
+      if (descLower.includes(token)) {
+        tokenScore = Math.max(tokenScore, 0.68);
+      }
+
+      if (tokenScore >= 0.6) {
+        hits += 1;
+        bestTokenScore += tokenScore;
+      }
+    }
+
+    if (hits > 0) {
+      const avgScore = Math.min(1, bestTokenScore / Math.max(1, Math.min(tokensToCheck.length, 3)));
+      if (avgScore >= 0.35) {
+        scored.push({ entry, score: avgScore });
+      }
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit);
 }

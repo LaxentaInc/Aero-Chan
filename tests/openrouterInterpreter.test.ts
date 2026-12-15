@@ -1035,4 +1035,40 @@ void describe('Milestone 5: OpenRouter LLM Interpreter & AI Agent', () => {
     assert.equal(createRes.actions[0]?.command, 'slash:channel:create');
     assert.deepEqual(createRes.actions[0]?.args, ['gaming', 'voice', 'Voice', 'true']);
   });
+
+  void it('uses focused candidate disambiguation prompt when multiple commands match and resolves direct commands without LLM', async () => {
+    const { client } = createSampleClient();
+    const catalog = buildCommandCatalog(client);
+
+    // 1. exact direct command resolves locally in 0ms without calling openrouter
+    const directRes = await interpretCommand('ping', catalog, {
+      apiKey: 'sk-or-test-key',
+    });
+    assert.equal(directRes.ok, true);
+    assert.equal(directRes.modelUsed, null);
+    assert.equal(directRes.actions[0]?.command, 'ping');
+
+    // 2. ambiguous query sends focused candidate list + descriptions instead of full 180-command catalog
+    let capturedSystemPrompt = '';
+    const candidateHttpPost: OpenRouterHttpPost = async (_url, body) => {
+      capturedSystemPrompt = body.messages[0]?.content ?? '';
+      return {
+        data: {
+          choices: [{ message: { content: '[{"command":"slash:automod:panel","args":[]}]' } }],
+        },
+      };
+    };
+
+    const ambigRes = await interpretCommand('configure moderation rules', catalog, {
+      apiKey: 'sk-or-test-key',
+      httpPost: candidateHttpPost,
+    });
+    assert.equal(ambigRes.ok, true);
+    assert.equal(ambigRes.actions[0]?.command, 'slash:automod:panel');
+    assert.equal(
+      capturedSystemPrompt.includes('which of the following commands is the most accurate'),
+      true,
+    );
+    assert.equal(capturedSystemPrompt.includes('Candidate commands:'), true);
+  });
 });
