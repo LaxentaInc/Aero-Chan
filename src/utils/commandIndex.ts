@@ -1062,7 +1062,8 @@ export function findCommandCandidates(
     const subLower = (entry.subcommand ?? '').toLowerCase();
     const aliasLowers = entry.aliases.map((a) => a.toLowerCase());
 
-    let bestTokenScore = 0;
+    let totalTokenScore = 0;
+    let maxTokenScore = 0;
     let hits = 0;
 
     for (const token of tokensToCheck) {
@@ -1096,14 +1097,18 @@ export function findCommandCandidates(
 
       if (tokenScore >= 0.6) {
         hits += 1;
-        bestTokenScore += tokenScore;
+        totalTokenScore += tokenScore;
+        if (tokenScore > maxTokenScore) {
+          maxTokenScore = tokenScore;
+        }
       }
     }
 
     if (hits > 0) {
-      const avgScore = Math.min(1, bestTokenScore / Math.max(1, Math.min(tokensToCheck.length, 3)));
-      if (avgScore >= 0.35) {
-        scored.push({ entry, score: avgScore });
+      const avgHitScore = Math.min(1, totalTokenScore / Math.max(1, Math.min(tokensToCheck.length, 3)));
+      const combinedScore = Number((maxTokenScore * 0.7 + avgHitScore * 0.3).toFixed(4));
+      if (combinedScore >= 0.45) {
+        scored.push({ entry, score: combinedScore });
       }
     }
   }
