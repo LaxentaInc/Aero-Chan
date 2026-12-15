@@ -10,6 +10,12 @@ const LOCAL_HOST = '127.0.0.1';
 const LOCAL_PORT = 2333;
 
 let lavalinkProcess: ChildProcess | null = null;
+let localLavalinkActive = false;
+
+// reports whether local lavalink was verified listening during startup
+export function isLocalLavalinkActive(): boolean {
+  return localLavalinkActive;
+}
 
 function getJavaMajorVersion(): Promise<number> {
   return new Promise((resolve) => {
@@ -45,16 +51,19 @@ async function isLocalLavalinkListening(): Promise<boolean> {
 // starts local lavalink.jar if java 17+ and lavalink/Lavalink.jar are present, waiting briefly for port 2333
 export async function startLocalLavalinkIfAvailable(): Promise<boolean> {
   if (process.env.ENABLE_LOCAL_LAVALINK === 'false') {
+    localLavalinkActive = false;
     return false;
   }
 
   if (await isLocalLavalinkListening()) {
     logger.info('[LocalLavalink] already listening on 127.0.0.1:2333');
+    localLavalinkActive = true;
     return true;
   }
 
   if (!fs.existsSync(LAVALINK_JAR)) {
     logger.info('[LocalLavalink] lavalink/Lavalink.jar not found; using remote Lavalink nodes');
+    localLavalinkActive = false;
     return false;
   }
 
@@ -63,6 +72,7 @@ export async function startLocalLavalinkIfAvailable(): Promise<boolean> {
     logger.warn(
       `[LocalLavalink] Java ${String(javaMajor)} detected (requires Java 17+); skipping local Lavalink and using remote nodes`,
     );
+    localLavalinkActive = false;
     return false;
   }
 
@@ -79,6 +89,7 @@ export async function startLocalLavalinkIfAvailable(): Promise<boolean> {
     logger.info(`[LocalLavalink] process exited with code ${String(code ?? 'null')}`);
     if (lavalinkProcess === child) {
       lavalinkProcess = null;
+      localLavalinkActive = false;
     }
   });
 
@@ -92,21 +103,25 @@ export async function startLocalLavalinkIfAvailable(): Promise<boolean> {
   // wait up to 10 seconds for local lavalink http server to accept connections
   for (let i = 0; i < 20; i += 1) {
     if (lavalinkProcess === null) {
+      localLavalinkActive = false;
       return false;
     }
     if (await isLocalLavalinkListening()) {
       logger.info('[LocalLavalink] ready on 127.0.0.1:2333');
+      localLavalinkActive = true;
       return true;
     }
     await new Promise((resolve) => setTimeout(resolve, 500));
   }
 
   logger.warn('[LocalLavalink] still booting after 10s; continuing bot startup');
+  localLavalinkActive = true;
   return true;
 }
 
 // cleanly terminates the managed local lavalink child process during bot shutdown
 export function stopLocalLavalink(): void {
+  localLavalinkActive = false;
   if (lavalinkProcess === null) {
     return;
   }

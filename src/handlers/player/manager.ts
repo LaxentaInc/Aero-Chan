@@ -1,50 +1,53 @@
 import { Client } from 'discord.js';
 import { LavalinkManager, LavalinkNode, Player } from 'lavalink-client';
 import { logger } from '../../utils/logger';
+import { isLocalLavalinkActive } from './localLavalink';
 
-// lavalink node configuration with local v4 node prioritized first and public v4 nodes as fallback
-const NODES = [
-  ...(process.env.ENABLE_LOCAL_LAVALINK !== 'false'
-    ? [
-        {
-          id: 'LocalLavalink',
-          host: '127.0.0.1',
-          port: 2333,
-          authorization: process.env.LOCAL_LAVALINK_PASSWORD || 'aero-local-lava',
-          secure: false,
-          retryAmount: 1,
-          retryDelay: 60000,
-        },
-      ]
-    : []),
-  {
-    id: 'Jirayu',
-    host: 'freelavalinkvinster.in',
-    port: 443,
-    authorization: 'youshallnotpass',
-    secure: true,
-    retryAmount: 2,
-    retryDelay: 30000,
-  },
-  {
-    id: 'Kasawa',
-    host: 'lavalink-v4.triniumhost.com',
-    port: 443,
-    authorization: 'free',
-    secure: true,
-    retryAmount: 2,
-    retryDelay: 30000,
-  },
-  {
-    id: 'MilloHost',
-    host: 'lava-v4.millohost.my.id',
-    port: 443,
-    authorization: 'https://discord.gg/mjS5J2K3ep',
-    secure: true,
-    retryAmount: 2,
-    retryDelay: 30000,
-  },
-];
+// builds lavalink node list at init time so LocalLavalink is only registered when actually active
+function buildNodes() {
+  return [
+    ...(process.env.ENABLE_LOCAL_LAVALINK !== 'false' && isLocalLavalinkActive()
+      ? [
+          {
+            id: 'LocalLavalink',
+            host: '127.0.0.1',
+            port: 2333,
+            authorization: process.env.LOCAL_LAVALINK_PASSWORD || 'aero-local-lava',
+            secure: false,
+            retryAmount: 1,
+            retryDelay: 60000,
+          },
+        ]
+      : []),
+    {
+      id: 'Jirayu',
+      host: 'freelavalinkvinster.in',
+      port: 443,
+      authorization: 'youshallnotpass',
+      secure: true,
+      retryAmount: 2,
+      retryDelay: 30000,
+    },
+    {
+      id: 'Kasawa',
+      host: 'lavalink-v4.triniumhost.com',
+      port: 443,
+      authorization: 'free',
+      secure: true,
+      retryAmount: 2,
+      retryDelay: 30000,
+    },
+    {
+      id: 'MilloHost',
+      host: 'lava-v4.millohost.my.id',
+      port: 443,
+      authorization: 'https://discord.gg/mjS5J2K3ep',
+      secure: true,
+      retryAmount: 2,
+      retryDelay: 30000,
+    },
+  ];
+}
 
 interface VoiceGatewayPacket {
   t?: string;
@@ -103,7 +106,7 @@ function initializeManager(client: LavalinkClientExtensions): LavalinkManager {
   const clientUsername = client.user?.username ?? 'Aero';
 
   const manager = new LavalinkManager({
-    nodes: NODES,
+    nodes: buildNodes(),
     sendToShard: (guildId, payload) => {
       const guild = client.guilds.cache.get(guildId);
       if (guild?.shard !== undefined) {
@@ -407,11 +410,11 @@ function getPlayer(
   return client.lavalink?.getPlayer(guildId);
 }
 
-export { initializeManager, getNode, createPlayer, getPlayer, NODES };
+export { initializeManager, getNode, createPlayer, getPlayer, buildNodes };
 export default {
   initializeManager,
   getNode,
   createPlayer,
   getPlayer,
-  NODES,
+  buildNodes,
 };
