@@ -64,8 +64,8 @@ plugins:
       yandexmusic: false
     spotify:
       countryCode: "US"
-      playlistLoadLimit: 6
-      albumLoadLimit: 6
+      playlistLoadLimit: 50
+      albumLoadLimit: 20
 
 metrics:
   prometheus:

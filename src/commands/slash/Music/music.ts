@@ -189,10 +189,13 @@ async function handlePlay(interaction: any) {
 
       let playlistSession: any = null;
       if (isPlaylist) {
+        const playlistLabel = searchResult.playlistName
+          ? `${searchResult.playlistName} (${String(tracks.length)} tracks)`
+          : `Playlist (${String(tracks.length)} tracks)`;
         playlistSession = await createPlaylistSession(
           player,
           tracks,
-          `Playlist (${String(tracks.length)} tracks)`,
+          playlistLabel,
           interaction.user,
         );
       }

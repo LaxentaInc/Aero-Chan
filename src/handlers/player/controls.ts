@@ -44,8 +44,36 @@ async function playTrack(player: any, track: any) {
   console.log(`   Current track: ${player.queue.current?.title || player.queue.current?.info?.title || 'None'}`);
   console.log(`   Queue length: ${player.queue.tracks.length}`);
   try {
-    // Add track to queue - lavalink-client needs the encoded property
-    player.queue.add(track);
+    // re-hydrate deserialized or unresolved tracks so lavalink-client can resolve them on playback
+    let playableTrack = track;
+    if (
+      !track?.encoded &&
+      typeof track?.resolve !== 'function' &&
+      player?.LavalinkManager?.utils?.buildUnresolvedTrack
+    ) {
+      playableTrack = player.LavalinkManager.utils.buildUnresolvedTrack(
+        {
+          title: track.title || track.info?.title || 'Unknown',
+          author: track.author || track.info?.author || 'Unknown',
+          duration: track.duration || track.info?.length || track.info?.duration || 0,
+          uri: track.uri || track.info?.uri,
+          artworkUrl: track.artworkUrl || track.info?.artworkUrl,
+          sourceName: track.sourceName || track.info?.sourceName || 'spotify',
+          isrc: track.isrc || track.info?.isrc,
+        },
+        track.requester,
+      );
+      playableTrack.title = track.title || track.info?.title || 'Unknown';
+      playableTrack.author = track.author || track.info?.author || 'Unknown';
+      playableTrack.duration = track.duration || track.info?.length || track.info?.duration || 0;
+      playableTrack.uri = track.uri || track.info?.uri;
+      playableTrack.artworkUrl = track.artworkUrl || track.info?.artworkUrl || null;
+      playableTrack.sourceName = track.sourceName || track.info?.sourceName || 'spotify';
+      playableTrack.sourceInfo = track.sourceInfo;
+    }
+
+    // Add track to queue - lavalink-client needs the encoded property or an UnresolvedTrack
+    player.queue.add(playableTrack);
     console.log(`   Queue after add: ${player.queue.tracks.length}`);
 
     // If nothing is currently playing, start immediately
@@ -369,7 +397,6 @@ function musicSearchKey(sessionId: string): string {
 function serializeTrackForSession(track: any): any {
   return {
     encoded: track.encoded,
-    info: track.info,
     title: track.title || track.info?.title || 'Unknown',
     author: track.author || track.info?.author || 'Unknown',
     duration: track.duration || track.info?.length || track.info?.duration || 0,
@@ -387,15 +414,18 @@ async function saveMusicSearchSession(session: MusicSearchSession): Promise<void
   musicSearchMemorySessions.set(session.sessionId, session);
   const redis = getRedisClient();
   if (redis.isAvailable()) {
-    try {
-      const payload = JSON.stringify({
-        ...session,
-        tracks: session.tracks.map(serializeTrackForSession),
-      });
-      await redis.set(musicSearchKey(session.sessionId), payload, SEARCH_SESSION_TTL_SECONDS);
-    } catch (err: any) {
-      logger.warn(`[MusicSearch] redis session save failed: ${err?.message ?? err}`);
-    }
+    // persist asynchronously so large 2k-5k track playlists never block discord's 3s interaction window
+    void (async () => {
+      try {
+        const payload = JSON.stringify({
+          ...session,
+          tracks: session.tracks.map(serializeTrackForSession),
+        });
+        await redis.set(musicSearchKey(session.sessionId), payload, SEARCH_SESSION_TTL_SECONDS);
+      } catch (err: any) {
+        logger.warn(`[MusicSearch] redis session save failed: ${err?.message ?? err}`);
+      }
+    })();
   }
 }
 
@@ -558,7 +588,7 @@ async function buildMusicSearchPagePayload(session: MusicSearchSession, requeste
       .setDisabled(totalPages <= 1),
     new ButtonBuilder()
       .setCustomId(gotoId)
-      .setLabel(`Page ${String(safePage + 1)}/${String(totalPages)}`)
+      .setLabel('Go to Page')
       .setStyle(ButtonStyle.Secondary)
       .setDisabled(totalPages <= 1),
     new ButtonBuilder()
@@ -750,10 +780,23 @@ async function handleMusicPageModal(interaction: any): Promise<void> {
 
   session.page = parsedPage - 1;
   const payload = await buildMusicSearchPagePayload(session, interaction.user);
-  if (typeof interaction.update === 'function') {
-    await interaction.update(payload);
+  const canUpdateMessage =
+    typeof interaction.isFromMessage === 'function'
+      ? interaction.isFromMessage() && typeof interaction.update === 'function'
+      : typeof interaction.update === 'function';
+
+  if (canUpdateMessage) {
+    try {
+      await interaction.update(payload);
+      return;
+    } catch (err: any) {
+      logger.warn(`[MusicSearch] modal update failed, falling back to ephemeral reply: ${err?.message ?? err}`);
+    }
+  }
+
+  if (!interaction.replied && !interaction.deferred) {
+    await interaction.reply({ ...payload, flags: MessageFlags.Ephemeral });
   } else {
-    await interaction.deferUpdate();
     await interaction.editReply(payload);
   }
 }

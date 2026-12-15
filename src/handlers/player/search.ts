@@ -1,6 +1,159 @@
 // @ts-nocheck
+import axios from "axios";
 import { getNode } from "./manager";
 import { SOURCE_INFO } from "./embeds";
+
+const MAX_SPOTIFY_PLAYLIST_TRACKS = 5000;
+let cachedSpotifyToken: { token: string; expiresAt: number } | null = null;
+
+// extracts spotify playlist id from open.spotify.com/playlist/<id> or spotify:playlist:<id>
+function extractSpotifyPlaylistId(query: string): string | null {
+  const urlMatch = /open\.spotify\.com\/(?:intl-[a-z]+\/)?playlist\/([a-zA-Z0-9]+)/.exec(query);
+  if (urlMatch?.[1]) return urlMatch[1];
+  const uriMatch = /^spotify:playlist:([a-zA-Z0-9]+)$/.exec(query.trim());
+  return uriMatch?.[1] ?? null;
+}
+
+// obtains and caches a spotify client-credentials token using SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET
+async function getSpotifyAppToken(): Promise<string | null> {
+  if (cachedSpotifyToken && Date.now() < cachedSpotifyToken.expiresAt) {
+    return cachedSpotifyToken.token;
+  }
+
+  const clientId = process.env.SPOTIFY_CLIENT_ID?.trim();
+  const clientSecret = process.env.SPOTIFY_CLIENT_SECRET?.trim();
+  if (!clientId || !clientSecret) {
+    return null;
+  }
+
+  const authHeader = Buffer.from(`${clientId}:${clientSecret}`).toString("base64");
+  const resp = await axios.post(
+    "https://accounts.spotify.com/api/token",
+    "grant_type=client_credentials",
+    {
+      headers: {
+        Authorization: `Basic ${authHeader}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      timeout: 8000,
+    },
+  );
+
+  const token = resp.data?.access_token;
+  const expiresIn = Number(resp.data?.expires_in || 3600);
+  if (!token) return null;
+
+  cachedSpotifyToken = {
+    token,
+    expiresAt: Date.now() + Math.max(60, expiresIn - 60) * 1000,
+  };
+  return token;
+}
+
+// fetches up to MAX_SPOTIFY_PLAYLIST_TRACKS directly from spotify web api so remote lavalink 600-track caps are bypassed
+async function loadFullSpotifyPlaylist(
+  client: any,
+  playlistId: string,
+  requester: any,
+): Promise<{ data: any[]; loadType: string; nodeId: string | null; playlistName?: string } | null> {
+  const token = await getSpotifyAppToken();
+  if (!token) return null;
+
+  const utils = client?.lavalink?.utils;
+  if (typeof utils?.buildUnresolvedTrack !== "function") {
+    return null;
+  }
+
+  const headers = { Authorization: `Bearer ${token}` };
+  const firstPage = await axios.get(`https://api.spotify.com/v1/playlists/${playlistId}`, {
+    headers,
+    params: {
+      limit: 100,
+      offset: 0,
+      fields: "name,tracks(total,items(track(name,duration_ms,uri,is_local,external_urls(spotify),external_ids(isrc),artists(name),album(images(url)))))",
+    },
+    timeout: 10000,
+  });
+
+  const playlistName: string | undefined = firstPage.data?.name || undefined;
+  const total: number = Math.min(Number(firstPage.data?.tracks?.total || 0), MAX_SPOTIFY_PLAYLIST_TRACKS);
+  const allItems: any[] = Array.isArray(firstPage.data?.tracks?.items) ? [...firstPage.data.tracks.items] : [];
+
+  if (total > 100) {
+    const offsets: number[] = [];
+    for (let offset = 100; offset < total; offset += 100) {
+      offsets.push(offset);
+    }
+
+    // fetch remaining pages in small concurrent batches to stay fast without rate-limiting spotify
+    const CONCURRENCY = 5;
+    for (let i = 0; i < offsets.length; i += CONCURRENCY) {
+      const batch = offsets.slice(i, i + CONCURRENCY);
+      const responses = await Promise.all(
+        batch.map((offset) =>
+          axios.get(`https://api.spotify.com/v1/playlists/${playlistId}/tracks`, {
+            headers,
+            params: {
+              limit: 100,
+              offset,
+              fields: "items(track(name,duration_ms,uri,is_local,external_urls(spotify),external_ids(isrc),artists(name),album(images(url))))",
+            },
+            timeout: 10000,
+          }),
+        ),
+      );
+      for (const res of responses) {
+        if (Array.isArray(res.data?.items)) {
+          allItems.push(...res.data.items);
+        }
+      }
+    }
+  }
+
+  const primaryNode = getOrderedConnectedNodes(client)[0];
+  const nodeId: string | null = primaryNode?.id ?? null;
+
+  const tracks: any[] = [];
+  for (const item of allItems) {
+    const t = item?.track;
+    if (!t || t.is_local || !t.name) continue;
+    const author = Array.isArray(t.artists) && t.artists.length > 0
+      ? t.artists.map((a: any) => a?.name).filter(Boolean).join(", ")
+      : "Unknown";
+    const uri = t.external_urls?.spotify || t.uri || undefined;
+    const artworkUrl = Array.isArray(t.album?.images) && t.album.images.length > 0
+      ? t.album.images[0]?.url || null
+      : null;
+    const isrc = t.external_ids?.isrc || undefined;
+
+    const unresolved = utils.buildUnresolvedTrack(
+      {
+        title: t.name,
+        author,
+        duration: Number(t.duration_ms || 0),
+        uri,
+        artworkUrl,
+        sourceName: "spotify",
+        isrc,
+      },
+      requester,
+    );
+    const normalized = normalizeTrack(unresolved, requester);
+    normalized.sourceName = "spotify";
+    normalized.sourceInfo = SOURCE_INFO.spotify || SOURCE_INFO.http;
+    normalized.searchNodeId = nodeId;
+    tracks.push(normalized);
+  }
+
+  if (tracks.length === 0) return null;
+  console.log(`   Found ${tracks.length} track(s) directly via Spotify Web API (${playlistName || playlistId})`);
+  return {
+    data: tracks,
+    loadType: "playlist",
+    nodeId,
+    playlistName,
+  };
+}
 /**
  * Normalize track structure from lavalink-client to flat format
  * lavalink-client uses track.info.* but we want track.title directly
@@ -60,6 +213,19 @@ async function searchAcrossNodes(client: any, searchQuery: string, requester: an
 async function searchTrack(client: any, query: any, requester: any, source: string = 'spotify') {
   console.log(`\n🔍 Searching for: "${query}" (source: ${source})`);
   try {
+    // load full spotify playlists (up to 5,000 tracks) via spotify web api before falling back to lavalink nodes
+    const spotifyPlaylistId = extractSpotifyPlaylistId(String(query));
+    if (spotifyPlaylistId !== null) {
+      try {
+        const spotifyResult = await loadFullSpotifyPlaylist(client, spotifyPlaylistId, requester);
+        if (spotifyResult !== null && spotifyResult.data.length > 0) {
+          return spotifyResult;
+        }
+      } catch (spotifyErr: any) {
+        console.warn(`   ⚠️ Direct Spotify API playlist load failed (${spotifyErr?.message ?? spotifyErr}); falling back to Lavalink`);
+      }
+    }
+
     let searchQuery;
 
     // Check if it's a direct URL
