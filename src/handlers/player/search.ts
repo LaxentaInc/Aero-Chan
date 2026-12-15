@@ -146,6 +146,8 @@ async function loadFullSpotifyPlaylist(
   }
 
   if (tracks.length === 0) return null;
+  // reverse so recently added tracks (end of spotify playlist) play and display first
+  tracks.reverse();
   console.log(`   Found ${tracks.length} track(s) directly via Spotify Web API (${playlistName || playlistId})`);
   return {
     data: tracks,
@@ -250,6 +252,12 @@ async function searchTrack(client: any, query: any, requester: any, source: stri
       normalized.searchNodeId = nodeId;
       return normalized;
     });
+
+    // spotify playlists are stored oldest-first; reverse so recently added tracks come first
+    if (spotifyPlaylistId !== null && normalizedTracks.length > 1) {
+      normalizedTracks.reverse();
+    }
+
     return {
       data: normalizedTracks,
       loadType: result.loadType || 'search',
