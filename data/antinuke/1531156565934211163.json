@@ -86,7 +86,35 @@
         "parentId": null
       }
     ],
-    "roles": [],
-    "updated": 1797346048138
+    "roles": [
+      {
+        "id": "1582413147682246656",
+        "name": "catgirl de miku",
+        "color": 10181046,
+        "permissions": "0",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1582413387105833020",
+        "name": "miku empoderada y dictadora",
+        "color": 16361708,
+        "permissions": "0",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1582413968742420500",
+        "name": "new role",
+        "color": 0,
+        "permissions": "0",
+        "position": 1,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1797348119607
   }
 }

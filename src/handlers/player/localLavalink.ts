@@ -148,8 +148,15 @@ export async function startLocalLavalinkIfAvailable(): Promise<boolean> {
     }
   });
 
-  // wait up to 10 seconds for local lavalink http server to accept connections
-  for (let i = 0; i < 20; i += 1) {
+  child.stderr?.on('data', (chunk: Buffer) => {
+    const line = chunk.toString('utf8').trim();
+    if (line.length > 0) {
+      logger.warn(`[LocalLavalink:err] ${line}`);
+    }
+  });
+
+  // wait up to 45 seconds for local lavalink http server to accept connections (first boot downloads plugins)
+  for (let i = 0; i < 90; i += 1) {
     if (lavalinkProcess === null) {
       localLavalinkActive = false;
       return false;
@@ -162,9 +169,9 @@ export async function startLocalLavalinkIfAvailable(): Promise<boolean> {
     await new Promise((resolve) => setTimeout(resolve, 500));
   }
 
-  logger.warn('[LocalLavalink] still booting after 10s; continuing bot startup');
-  localLavalinkActive = true;
-  return true;
+  logger.warn('[LocalLavalink] timed out waiting 45s for 127.0.0.1:2333; using remote Lavalink nodes');
+  localLavalinkActive = false;
+  return false;
 }
 
 // cleanly terminates the managed local lavalink child process during bot shutdown

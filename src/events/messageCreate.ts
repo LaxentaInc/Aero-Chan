@@ -177,7 +177,9 @@ async function processCommand(message: Message, client: ExtendedClient, guildPre
     const perfStart = performance.now();
     await command.execute(message, args, client);
     const perfEnd = performance.now();
-    logger.info(`⏱️ [Performance] Prefix Command "${commandName}" executed in ${(perfEnd - perfStart).toFixed(2)}ms`);
+    logger.info(
+      `⏱️ [Performance] Prefix Command "${commandName}" executed by ${message.author.tag} (${message.author.id}) in ${(perfEnd - perfStart).toFixed(2)}ms`,
+    );
   } catch (error: any) {
     logger.error(`Error executing command ${commandName}`, {
       error,

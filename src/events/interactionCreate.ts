@@ -107,7 +107,7 @@ export default {
           );
           const perfEnd = performance.now();
           logger.info(
-            `[Performance] Context Menu "${interaction.commandName}" executed in ${(perfEnd - perfStart).toFixed(2)}ms`,
+            `[Performance] Context Menu "${interaction.commandName}" executed by ${interaction.user.tag} (${interaction.user.id}) in ${(perfEnd - perfStart).toFixed(2)}ms`,
           );
           debugLog('debug', `Context menu executed for command: ${interaction.commandName}`);
         } catch (error: unknown) {
@@ -127,7 +127,7 @@ export default {
         await handleCommandInteraction(interaction, client);
         const perfEnd = performance.now();
         logger.info(
-          `[Performance] Slash Command "/${interaction.commandName}" executed in ${(perfEnd - perfStart).toFixed(2)}ms`,
+          `[Performance] Slash Command "/${interaction.commandName}" executed by ${interaction.user.tag} (${interaction.user.id}) in ${(perfEnd - perfStart).toFixed(2)}ms`,
         );
       } else if (interaction.isAutocomplete()) {
         debugLog('info', `Autocomplete interaction triggered - Command: ${interaction.commandName}`);
