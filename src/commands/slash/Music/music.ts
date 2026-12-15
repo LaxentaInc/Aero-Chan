@@ -163,11 +163,16 @@ async function handlePlay(interaction: any) {
       });
     }
 
-    // Get or create player
+    // Get or create player on the node that resolved the track(s)
     const member = interaction.guild.members.cache.get(interaction.user.id) as any;
     let player = interaction.client.getPlayer(interaction.guild.id);
     if (!player) {
-      player = await interaction.client.createPlayer(interaction.guild.id, member.voice.channel.id, interaction.channel.id);
+      player = await interaction.client.createPlayer(
+        interaction.guild.id,
+        member.voice.channel.id,
+        interaction.channel.id,
+        searchResult.nodeId || searchResult.data[0]?.searchNodeId,
+      );
     }
 
     // If URL and single track/playlist, play immediately

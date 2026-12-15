@@ -43,7 +43,7 @@ async function searchAcrossNodes(client: any, searchQuery: string, requester: an
       const result = await node.search({ query: searchQuery }, requester);
       if (result?.tracks?.length > 0) {
         console.log(`   Found ${result.tracks.length} track(s) on node ${node.id}`);
-        return result;
+        return { result, nodeId: node.id };
       }
     } catch (err: any) {
       lastError = err;
@@ -76,13 +76,18 @@ async function searchTrack(client: any, query: any, requester: any, source: stri
     }
     console.log(`   Actual query: ${searchQuery}`);
 
-    const result = await searchAcrossNodes(client, searchQuery, requester);
+    const { result, nodeId } = await searchAcrossNodes(client, searchQuery, requester);
 
-    // Normalize all tracks
-    const normalizedTracks = result.tracks.map((track: any) => normalizeTrack(track, requester));
+    // Normalize all tracks and record which node resolved them
+    const normalizedTracks = result.tracks.map((track: any) => {
+      const normalized = normalizeTrack(track, requester);
+      normalized.searchNodeId = nodeId;
+      return normalized;
+    });
     return {
       data: normalizedTracks,
-      loadType: result.loadType || 'search'
+      loadType: result.loadType || 'search',
+      nodeId,
     };
   } catch (error: any) {
     console.error('❌ Search error:', error.message);
@@ -109,11 +114,16 @@ async function searchTrackAlternative(client: any, query: any, requester: any, s
       searchQuery = `${prefixes[source] || 'ytsearch:'}${query}`;
     }
     console.log(`   Actual query: ${searchQuery}`);
-    const result = await searchAcrossNodes(client, searchQuery, requester);
-    const normalizedTracks = result.tracks.map((track: any) => normalizeTrack(track, requester));
+    const { result, nodeId } = await searchAcrossNodes(client, searchQuery, requester);
+    const normalizedTracks = result.tracks.map((track: any) => {
+      const normalized = normalizeTrack(track, requester);
+      normalized.searchNodeId = nodeId;
+      return normalized;
+    });
     return {
       data: normalizedTracks,
-      loadType: result.loadType || 'search'
+      loadType: result.loadType || 'search',
+      nodeId,
     };
   } catch (error: any) {
     console.error('❌ [ALT] Search error:', error.message);

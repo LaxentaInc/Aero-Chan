@@ -385,6 +385,13 @@
         "type": 11,
         "position": 0,
         "parentId": "1580582522406961353"
+      },
+      {
+        "id": "1582409346095120455",
+        "name": "KHAN's Channel",
+        "type": 2,
+        "position": 5,
+        "parentId": "1570006826848620602"
       }
     ],
     "roles": [
@@ -956,6 +963,29 @@
         "mentionable": false
       }
     ],
-    "updated": 1797344168103
+    "updated": 1797346197135
+  },
+  "userStrips": {
+    "472911936951156740": {
+      "strippedRoles": [
+        {
+          "id": "1570083942848004270",
+          "name": "VoiceMaster",
+          "managed": true,
+          "permissions": "281477480008720",
+          "type": "managed"
+        },
+        {
+          "id": "1570006826198638709",
+          "name": "BOTS",
+          "managed": false,
+          "permissions": "6542085594808311",
+          "type": "role"
+        }
+      ],
+      "strippedCount": 2,
+      "failedManagedRoles": 0,
+      "updated": 1797346207749
+    }
   }
 }

@@ -577,6 +577,7 @@ async function queueTrackFromSearch(
       interaction.guild.id,
       member.voice.channelId,
       interaction.channelId,
+      selectedTrack.searchNodeId,
     );
   }
 

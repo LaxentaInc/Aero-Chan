@@ -338,12 +338,13 @@ function getNode(client: LavalinkClientExtensions): LavalinkNode | null {
   return null;
 }
 
-// creates or returns an existing lavalink player for a guild
+// creates or returns an existing lavalink player for a guild (preferring the node that resolved the track)
 async function createPlayer(
   client: LavalinkClientExtensions,
   guildId: string,
   voiceChannelId: string,
   textChannelId: string,
+  preferredNodeId?: string,
 ): Promise<Player> {
   const manager = client.lavalink;
   if (manager === undefined) {
@@ -356,7 +357,14 @@ async function createPlayer(
       return existing;
     }
 
-    const node = getNode(client);
+    const preferredNode =
+      typeof preferredNodeId === 'string' && preferredNodeId.length > 0
+        ? manager.nodeManager.nodes.get(preferredNodeId)
+        : undefined;
+    const node =
+      preferredNode !== undefined && preferredNode.connected
+        ? preferredNode
+        : getNode(client);
     const player = manager.createPlayer({
       guildId,
       voiceChannelId,
