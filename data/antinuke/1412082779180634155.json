@@ -86,13 +86,6 @@
         "parentId": "1444796443851362455"
       },
       {
-        "id": "1535578699116580894",
-        "name": "ticket-0011",
-        "type": 0,
-        "position": 5,
-        "parentId": "1453085393791615039"
-      },
-      {
         "id": "1500384093949526066",
         "name": "‧˚꒰  ʟᴀᴡs ᴀɴᴅ ᴏʀᴅᴇʀs  ⋮ ⌗  ┆  017",
         "type": 4,
@@ -1400,6 +1393,13 @@
         "type": 0,
         "position": 20,
         "parentId": "1480261154772095216"
+      },
+      {
+        "id": "1557792674486952067",
+        "name": "[ ` Roleplay — UNSTABLE SMP. ` ]",
+        "type": 4,
+        "position": 7,
+        "parentId": null
       }
     ],
     "roles": [
@@ -2169,6 +2169,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1796991747298
+    "updated": 1797342124762
   }
 }

@@ -462,13 +462,6 @@
         "type": 0,
         "position": 4,
         "parentId": "1535358631262953492"
-      },
-      {
-        "id": "1569407907156721805",
-        "name": "Friendsgiving items",
-        "type": 11,
-        "position": 0,
-        "parentId": "1567555752368017528"
       }
     ],
     "roles": [
@@ -716,6 +709,6 @@
         "mentionable": true
       }
     ],
-    "updated": 1796991720510
+    "updated": 1797342104101
   }
 }

@@ -78,7 +78,7 @@
         "name": "Newbie",
         "color": 6548699,
         "permissions": "2248473465835073",
-        "position": 4,
+        "position": 5,
         "hoist": false,
         "mentionable": false
       },
@@ -87,7 +87,7 @@
         "name": "Beginner",
         "color": 6323594,
         "permissions": "2248473465835073",
-        "position": 3,
+        "position": 4,
         "hoist": false,
         "mentionable": false
       },
@@ -96,11 +96,11 @@
         "name": "Gambler",
         "color": 6550924,
         "permissions": "2248473465835073",
-        "position": 2,
+        "position": 3,
         "hoist": false,
         "mentionable": false
       }
     ],
-    "updated": 1796991745697
+    "updated": 1797342122616
   }
 }

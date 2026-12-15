@@ -111,7 +111,7 @@
         "color": 16762597,
         "permissions": "0",
         "position": 7,
-        "hoist": false,
+        "hoist": true,
         "mentionable": false
       },
       {
@@ -120,7 +120,7 @@
         "color": 16763878,
         "permissions": "8864258447638527",
         "position": 6,
-        "hoist": false,
+        "hoist": true,
         "mentionable": false
       },
       {
@@ -147,10 +147,10 @@
         "color": 0,
         "permissions": "0",
         "position": 1,
-        "hoist": false,
+        "hoist": true,
         "mentionable": false
       }
     ],
-    "updated": 1796991720503
+    "updated": 1797342104093
   }
 }

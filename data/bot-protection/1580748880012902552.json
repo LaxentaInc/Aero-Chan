@@ -1,0 +1,90 @@
+{
+  "buttons": {
+    "restore_perms_408785106942164992": {
+      "type": "restore_perms",
+      "targetId": "408785106942164992",
+      "memberId": "408785106942164992",
+      "strippedPermissions": {
+        "success": true,
+        "strippedRoles": [
+          {
+            "name": "OwO",
+            "id": "1581410905772658830",
+            "permissions": [
+              "Administrator",
+              "AddReactions",
+              "ViewChannel",
+              "SendMessages",
+              "AttachFiles",
+              "ReadMessageHistory",
+              "UseExternalEmojis",
+              "UseApplicationCommands",
+              "SendMessagesInThreads"
+            ],
+            "managed": true,
+            "stripped": true
+          }
+        ],
+        "strippedPermissions": [],
+        "errorMessage": null,
+        "roleCount": 1
+      },
+      "guildId": "1580748880012902552",
+      "relatedMessages": [
+        {
+          "channelId": "1581410914387763413",
+          "messageId": "1581410920855375933"
+        },
+        {
+          "channelId": "1581410793444999370",
+          "messageId": "1581410923489403072"
+        }
+      ],
+      "customId": "restore_perms_408785106942164992",
+      "module": "bot-protection",
+      "createdAt": 1797108130725,
+      "expiresAt": 1797194530725
+    },
+    "restore_perms_432610292342587392": {
+      "type": "restore_perms",
+      "targetId": "432610292342587392",
+      "memberId": "432610292342587392",
+      "strippedPermissions": {
+        "success": true,
+        "strippedRoles": [
+          {
+            "name": "Mudae",
+            "id": "1581410980683055229",
+            "permissions": [
+              "AddReactions",
+              "SendMessages",
+              "ManageMessages",
+              "EmbedLinks",
+              "UseExternalEmojis"
+            ],
+            "managed": true,
+            "stripped": true
+          }
+        ],
+        "strippedPermissions": [],
+        "errorMessage": null,
+        "roleCount": 1
+      },
+      "guildId": "1580748880012902552",
+      "relatedMessages": [
+        {
+          "channelId": "1581410914387763413",
+          "messageId": "1581410987980886129"
+        },
+        {
+          "channelId": "1581410793444999370",
+          "messageId": "1581410989696618602"
+        }
+      ],
+      "customId": "restore_perms_432610292342587392",
+      "module": "bot-protection",
+      "createdAt": 1797108146533,
+      "expiresAt": 1797194546533
+    }
+  }
+}

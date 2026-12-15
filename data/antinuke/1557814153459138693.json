@@ -142,6 +142,13 @@
         "parentId": null
       },
       {
+        "id": "1581034597045768203",
+        "name": "___hidden___",
+        "type": 4,
+        "position": 7,
+        "parentId": null
+      },
+      {
         "id": "1557815985401241713",
         "name": "🔊・CANAIS DE VOZ",
         "type": 4,
@@ -444,6 +451,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1796991732172
+    "updated": 1797342112792
   }
 }

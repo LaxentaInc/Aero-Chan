@@ -70,13 +70,6 @@
         "type": 15,
         "position": 1,
         "parentId": null
-      },
-      {
-        "id": "1570731540625756263",
-        "name": "WE ARE ALIVE! YESSSSS! YESSSSSSSS! YEEEAAAAAAAHSSSSSSZ!",
-        "type": 11,
-        "position": 0,
-        "parentId": "1570731319472816239"
       }
     ],
     "roles": [
@@ -126,6 +119,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1796991747294
+    "updated": 1797342124757
   }
 }

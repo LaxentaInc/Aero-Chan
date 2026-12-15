@@ -2,55 +2,6 @@
   "backup": {
     "channels": [
       {
-        "id": "1542341946448683008",
-        "name": "Talking Or Whatever Thingy Channels",
-        "type": 4,
-        "position": 1,
-        "parentId": null
-      },
-      {
-        "id": "1542341946448683009",
-        "name": "Streaming And Music Channels",
-        "type": 4,
-        "position": 6,
-        "parentId": null
-      },
-      {
-        "id": "1542341946448683010",
-        "name": "talking-and-conversation",
-        "type": 0,
-        "position": 0,
-        "parentId": "1542341946448683008"
-      },
-      {
-        "id": "1542341946448683011",
-        "name": "Stream's And Music",
-        "type": 2,
-        "position": 0,
-        "parentId": "1542341946448683009"
-      },
-      {
-        "id": "1543526411233398904",
-        "name": "images-pictures-and-fanart",
-        "type": 0,
-        "position": 0,
-        "parentId": "1573245638722850866"
-      },
-      {
-        "id": "1543526588597932072",
-        "name": "the-jockie-music-requester",
-        "type": 0,
-        "position": 1,
-        "parentId": "1542341946448683008"
-      },
-      {
-        "id": "1543528963366985758",
-        "name": "the-key-bypasser",
-        "type": 0,
-        "position": 1,
-        "parentId": "1573245609723568179"
-      },
-      {
         "id": "1544311862928212028",
         "name": "the-script-vault",
         "type": 15,
@@ -58,24 +9,17 @@
         "parentId": "1573245609723568179"
       },
       {
-        "id": "1544659509228605550",
-        "name": "Showcase Script",
-        "type": 2,
+        "id": "1556317937135001731",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1556317934886977718"
+      },
+      {
+        "id": "1573246260440342620",
+        "name": "jarvis-meme",
+        "type": 0,
         "position": 1,
-        "parentId": "1542341946448683009"
-      },
-      {
-        "id": "1553027128730198116",
-        "name": "akinator-best-answerer",
-        "type": 0,
-        "position": 0,
-        "parentId": "1573254689334493184"
-      },
-      {
-        "id": "1553652775592792164",
-        "name": "jarvis-thingy",
-        "type": 0,
-        "position": 0,
         "parentId": "1573246134321946674"
       },
       {
@@ -86,45 +30,24 @@
         "parentId": "1573245638722850866"
       },
       {
+        "id": "1573254689334493184",
+        "name": "BOTS",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1573246943621025842",
+        "name": "hall-of-peak",
+        "type": 0,
+        "position": 0,
+        "parentId": "1573246849207242874"
+      },
+      {
         "id": "1556317934886977718",
         "name": "Aero",
         "type": 4,
         "position": 7,
-        "parentId": null
-      },
-      {
-        "id": "1556317937135001731",
-        "name": "aero-logs",
-        "type": 0,
-        "position": 0,
-        "parentId": "1556317934886977718"
-      },
-      {
-        "id": "1556317938527764701",
-        "name": "aero-alerts",
-        "type": 0,
-        "position": 1,
-        "parentId": "1556317934886977718"
-      },
-      {
-        "id": "1573245609723568179",
-        "name": "script",
-        "type": 4,
-        "position": 5,
-        "parentId": null
-      },
-      {
-        "id": "1573245638722850866",
-        "name": "Images",
-        "type": 4,
-        "position": 2,
-        "parentId": null
-      },
-      {
-        "id": "1573245663309729912",
-        "name": "Random-Rblx",
-        "type": 4,
-        "position": 0,
         "parentId": null
       },
       {
@@ -142,10 +65,59 @@
         "parentId": null
       },
       {
-        "id": "1573246260440342620",
-        "name": "jarvis-meme",
+        "id": "1573249724075606026",
+        "name": "flavibot-updates",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1573246979780247584",
+        "name": "hall-of-flex",
         "type": 0,
         "position": 1,
+        "parentId": "1573246849207242874"
+      },
+      {
+        "id": "1581639399932821504",
+        "name": "reels-or-yt-and-whatever-video",
+        "type": 0,
+        "position": 1,
+        "parentId": "1542341946448683008"
+      },
+      {
+        "id": "1573254721794216006",
+        "name": "owo",
+        "type": 0,
+        "position": 1,
+        "parentId": "1573254689334493184"
+      },
+      {
+        "id": "1573245663309729912",
+        "name": "Random-Rblx",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1542341946448683008",
+        "name": "Talking Or Whatever Thingy Channels",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1556317938527764701",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1556317934886977718"
+      },
+      {
+        "id": "1553652775592792164",
+        "name": "jarvis-thingy",
+        "type": 0,
+        "position": 0,
         "parentId": "1573246134321946674"
       },
       {
@@ -156,13 +128,6 @@
         "parentId": "1573245663309729912"
       },
       {
-        "id": "1573246679153508443",
-        "name": "rblx-game-announcement",
-        "type": 0,
-        "position": 0,
-        "parentId": "1573245663309729912"
-      },
-      {
         "id": "1573246849207242874",
         "name": "HALLS",
         "type": 4,
@@ -170,46 +135,18 @@
         "parentId": null
       },
       {
-        "id": "1573246943621025842",
-        "name": "hall-of-peak",
+        "id": "1573246679153508443",
+        "name": "rblx-game-announcement",
         "type": 0,
         "position": 0,
-        "parentId": "1573246849207242874"
+        "parentId": "1573245663309729912"
       },
       {
-        "id": "1573246979780247584",
-        "name": "hall-of-flex",
-        "type": 0,
-        "position": 1,
-        "parentId": "1573246849207242874"
-      },
-      {
-        "id": "1573249724075606026",
-        "name": "flavibot-updates",
-        "type": 0,
-        "position": 0,
-        "parentId": null
-      },
-      {
-        "id": "1573251223602331709",
-        "name": "security-logs",
-        "type": 0,
-        "position": 1,
-        "parentId": null
-      },
-      {
-        "id": "1573254689334493184",
-        "name": "BOTS",
+        "id": "1573245638722850866",
+        "name": "Images",
         "type": 4,
-        "position": 3,
+        "position": 2,
         "parentId": null
-      },
-      {
-        "id": "1573254721794216006",
-        "name": "owo",
-        "type": 0,
-        "position": 1,
-        "parentId": "1573254689334493184"
       },
       {
         "id": "1573255144005443744",
@@ -219,39 +156,74 @@
         "parentId": "1573254689334493184"
       },
       {
-        "id": "1545760918745653378",
-        "name": "Rivals (not tested)",
-        "type": 11,
+        "id": "1543526411233398904",
+        "name": "images-pictures-and-fanart",
+        "type": 0,
         "position": 0,
-        "parentId": "1544311862928212028"
+        "parentId": "1573245638722850866"
       },
       {
-        "id": "1555871152088285254",
-        "name": "Temu/Prop Script Save File (u can take it if u want)",
-        "type": 11,
+        "id": "1553027128730198116",
+        "name": "akinator-best-answerer",
+        "type": 0,
         "position": 0,
-        "parentId": "1544311862928212028"
+        "parentId": "1573254689334493184"
       },
       {
-        "id": "1571356079604895835",
-        "name": "rivals (tested only aimbot)",
-        "type": 11,
-        "position": 0,
-        "parentId": "1544311862928212028"
+        "id": "1573251223602331709",
+        "name": "security-logs",
+        "type": 0,
+        "position": 1,
+        "parentId": null
       },
       {
-        "id": "1571431737379266712",
-        "name": "fling things and people exploits",
-        "type": 11,
-        "position": 0,
-        "parentId": "1544311862928212028"
+        "id": "1543528963366985758",
+        "name": "the-key-bypasser",
+        "type": 0,
+        "position": 1,
+        "parentId": "1573245609723568179"
       },
       {
-        "id": "1571446424275652708",
-        "name": "rivals (not tested)",
-        "type": 11,
+        "id": "1542341946448683011",
+        "name": "Stream's And Music",
+        "type": 2,
         "position": 0,
-        "parentId": "1544311862928212028"
+        "parentId": "1542341946448683009"
+      },
+      {
+        "id": "1543526588597932072",
+        "name": "the-jockie-music-requester",
+        "type": 0,
+        "position": 2,
+        "parentId": "1542341946448683008"
+      },
+      {
+        "id": "1542341946448683010",
+        "name": "talking-and-conversation",
+        "type": 0,
+        "position": 0,
+        "parentId": "1542341946448683008"
+      },
+      {
+        "id": "1542341946448683009",
+        "name": "Streaming And Music Channels",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1544659509228605550",
+        "name": "Showcase Script",
+        "type": 2,
+        "position": 1,
+        "parentId": "1542341946448683009"
+      },
+      {
+        "id": "1573245609723568179",
+        "name": "script",
+        "type": 4,
+        "position": 5,
+        "parentId": null
       },
       {
         "id": "1571892312898928771",
@@ -369,6 +341,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1796991748943
+    "updated": 1797342126382
   }
 }

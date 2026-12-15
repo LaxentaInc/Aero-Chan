@@ -1,0 +1,52 @@
+{
+  "buttons": {
+    "restore_perms_952050986392887357": {
+      "type": "restore_perms",
+      "targetId": "952050986392887357",
+      "memberId": "952050986392887357",
+      "strippedPermissions": {
+        "success": true,
+        "strippedRoles": [
+          {
+            "name": "Formify",
+            "id": "1581706931494719624",
+            "permissions": [
+              "ManageChannels",
+              "ViewAuditLog",
+              "ViewChannel",
+              "SendMessages",
+              "ManageMessages",
+              "EmbedLinks",
+              "AttachFiles",
+              "ReadMessageHistory",
+              "UseExternalEmojis",
+              "ManageRoles",
+              "ManageThreads",
+              "UseExternalStickers"
+            ],
+            "managed": true,
+            "stripped": true
+          }
+        ],
+        "strippedPermissions": [],
+        "errorMessage": null,
+        "roleCount": 1
+      },
+      "guildId": "1062739500834508941",
+      "relatedMessages": [
+        {
+          "channelId": "1581706941242015955",
+          "messageId": "1581706945671332003"
+        },
+        {
+          "channelId": "1468663470055751864",
+          "messageId": "1581706950947774505"
+        }
+      ],
+      "customId": "restore_perms_952050986392887357",
+      "module": "bot-protection",
+      "createdAt": 1797178708201,
+      "expiresAt": 1797265108201
+    }
+  }
+}

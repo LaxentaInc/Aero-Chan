@@ -1,0 +1,64 @@
+{
+  "config": {
+    "enabled": true,
+    "botChannelDelete": 2,
+    "botChannelCreate": 3,
+    "botRoleDelete": 2,
+    "botEmojiDelete": 2,
+    "botStickerDelete": 2,
+    "botWebhookCreate": 2,
+    "botWebhookUpdate": 3,
+    "channelDelete": 5,
+    "channelCreate": 8,
+    "emojiDelete": 5,
+    "stickerDelete": 5,
+    "roleDelete": 5,
+    "webhookCreate": 3,
+    "webhookUpdate": 5,
+    "botAction": "strip",
+    "userAction": "timeout",
+    "timeoutMinutes": 30,
+    "trustedUsers": [],
+    "trustedRoles": [],
+    "whitelistedUsers": [],
+    "whitelistedBots": [],
+    "tryRestore": true,
+    "notifyOwner": true,
+    "logChannel": null,
+    "logChannelId": "1582149998324359312"
+  },
+  "configUpdated": 1797284356106,
+  "backup": {
+    "channels": [],
+    "roles": [
+      {
+        "id": "1582147584804393142",
+        "name": "Miembro",
+        "color": 2699574,
+        "permissions": "1720707884502593",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1582147832931029182",
+        "name": "Admin",
+        "color": 7419530,
+        "permissions": "1721807559716807",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1582148224070852789",
+        "name": "Mod",
+        "color": 1752220,
+        "permissions": "1721826618638327",
+        "position": 1,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1797284478768
+  }
+}

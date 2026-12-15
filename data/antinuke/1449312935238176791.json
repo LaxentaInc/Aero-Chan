@@ -5,7 +5,7 @@
         "id": "1449324050299093105",
         "name": "💡suggestions",
         "type": 15,
-        "position": 3,
+        "position": 5,
         "parentId": "1449323389734092890"
       },
       {
@@ -33,7 +33,7 @@
         "id": "1449323882627600465",
         "name": "📸clips-screenshots",
         "type": 0,
-        "position": 4,
+        "position": 3,
         "parentId": "1449323389734092890"
       },
       {
@@ -145,7 +145,7 @@
         "id": "1466282585578803270",
         "name": "🌐socials",
         "type": 0,
-        "position": 5,
+        "position": 4,
         "parentId": "1449323389734092890"
       },
       {
@@ -173,7 +173,7 @@
         "id": "1463194319736410112",
         "name": "🛡️staff-announcments",
         "type": 15,
-        "position": 1,
+        "position": 0,
         "parentId": "1449323389734092890"
       },
       {
@@ -283,9 +283,9 @@
       },
       {
         "id": "1517819120731557898",
-        "name": "⭐-starboard",
+        "name": "⭐starboard",
         "type": 0,
-        "position": 0,
+        "position": 2,
         "parentId": "1449323389734092890"
       },
       {
@@ -362,7 +362,7 @@
         "id": "1517591358691348572",
         "name": "📢staff-bulletin",
         "type": 15,
-        "position": 2,
+        "position": 1,
         "parentId": "1449323389734092890"
       },
       {
@@ -389,6 +389,20 @@
       {
         "id": "1489290536073564290",
         "name": "📢 \"Notice For The Newcomers\"",
+        "type": 11,
+        "position": 0,
+        "parentId": "1449323615580590182"
+      },
+      {
+        "id": "1519353388230246450",
+        "name": "Onyx Ranked Bedwars — region poll",
+        "type": 11,
+        "position": 0,
+        "parentId": "1449323615580590182"
+      },
+      {
+        "id": "1581482752295837726",
+        "name": "🎉Happy 1st Anniversary to Us Void Central 🌌",
         "type": 11,
         "position": 0,
         "parentId": "1449323615580590182"
@@ -509,6 +523,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1796991741052
+    "updated": 1797342120411
   }
 }

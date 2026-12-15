@@ -1,196 +1,13 @@
 {
   "backup": {
-    "channels": [
-      {
-        "id": "1555337812700569780",
-        "name": "Important",
-        "type": 4,
-        "position": 2,
-        "parentId": null
-      },
-      {
-        "id": "1555337812700569782",
-        "name": "📢announcements",
-        "type": 0,
-        "position": 0,
-        "parentId": "1555337812700569780"
-      },
-      {
-        "id": "1555337812700569784",
-        "name": "Trading",
-        "type": 4,
-        "position": 3,
-        "parentId": null
-      },
-      {
-        "id": "1555337812700569788",
-        "name": "Voice Chat",
-        "type": 4,
-        "position": 5,
-        "parentId": null
-      },
-      {
-        "id": "1555340123850281152",
-        "name": "🗣️chat",
-        "type": 0,
-        "position": 0,
-        "parentId": "1555337812700569784"
-      },
-      {
-        "id": "1566785634545303552",
-        "name": "NO LIMIT⚡",
-        "type": 2,
-        "position": 0,
-        "parentId": "1555337812700569788"
-      },
-      {
-        "id": "1566785728984260618",
-        "name": "For 2 persons",
-        "type": 2,
-        "position": 1,
-        "parentId": "1555337812700569788"
-      },
-      {
-        "id": "1566785901638582382",
-        "name": "𝗖𝗼𝘂𝗻𝘁𝗲𝗿 𝗦𝘁𝗿𝗶𝗸𝗲 2",
-        "type": 2,
-        "position": 3,
-        "parentId": "1555337812700569788"
-      },
-      {
-        "id": "1566785932462395512",
-        "name": "𝗥𝗼𝗯𝗹𝗼𝘅",
-        "type": 2,
-        "position": 2,
-        "parentId": "1555337812700569788"
-      },
-      {
-        "id": "1566785956948742266",
-        "name": "𝗠𝗶𝗻𝗲𝗰𝗿𝗮𝗳𝘁",
-        "type": 2,
-        "position": 4,
-        "parentId": "1555337812700569788"
-      },
-      {
-        "id": "1567373677094375497",
-        "name": "📊 SERVER STATS 📊",
-        "type": 4,
-        "position": 0,
-        "parentId": null
-      },
-      {
-        "id": "1567373682051915878",
-        "name": "All Members: 34",
-        "type": 2,
-        "position": 0,
-        "parentId": "1567373677094375497"
-      },
-      {
-        "id": "1567373685999014028",
-        "name": "Members: 27",
-        "type": 2,
-        "position": 1,
-        "parentId": "1567373677094375497"
-      },
-      {
-        "id": "1567373689660383262",
-        "name": "Bots: 7",
-        "type": 2,
-        "position": 2,
-        "parentId": "1567373677094375497"
-      },
-      {
-        "id": "1570281669196513300",
-        "name": "💱trades-1",
-        "type": 0,
-        "position": 1,
-        "parentId": "1555337812700569784"
-      },
-      {
-        "id": "1570546264813347019",
-        "name": "💱trades-2",
-        "type": 0,
-        "position": 2,
-        "parentId": "1555337812700569784"
-      },
-      {
-        "id": "1570546654581624832",
-        "name": "🏷️value-list",
-        "type": 0,
-        "position": 4,
-        "parentId": "1555337812700569784"
-      },
-      {
-        "id": "1570701064204976148",
-        "name": "💎expert-trades",
-        "type": 0,
-        "position": 3,
-        "parentId": "1555337812700569784"
-      },
-      {
-        "id": "1571119603155865700",
-        "name": "Наборы",
-        "type": 4,
-        "position": 4,
-        "parentId": null
-      },
-      {
-        "id": "1571119659858657340",
-        "name": "набор",
-        "type": 0,
-        "position": 1,
-        "parentId": "1571119603155865700"
-      },
-      {
-        "id": "1571122264576098396",
-        "name": "про-отделы",
-        "type": 0,
-        "position": 2,
-        "parentId": "1571119603155865700"
-      },
-      {
-        "id": "1571124441440587837",
-        "name": "заявки",
-        "type": 0,
-        "position": 0,
-        "parentId": "1571119603155865700"
-      },
-      {
-        "id": "1571375106427715685",
-        "name": "📒rules",
-        "type": 0,
-        "position": 1,
-        "parentId": "1555337812700569780"
-      },
-      {
-        "id": "1577406102193311894",
-        "name": "Participants",
-        "type": 4,
-        "position": 1,
-        "parentId": null
-      },
-      {
-        "id": "1577406369403904100",
-        "name": "👋приветствие",
-        "type": 0,
-        "position": 0,
-        "parentId": "1577406102193311894"
-      },
-      {
-        "id": "1577407698214068257",
-        "name": "🏆топы",
-        "type": 0,
-        "position": 1,
-        "parentId": "1577406102193311894"
-      }
-    ],
+    "channels": [],
     "roles": [
       {
         "id": "1570795094326386888",
         "name": "⟮👻⟯ • Младший Куратор",
         "color": 11342935,
         "permissions": "8",
-        "position": 38,
+        "position": 37,
         "hoist": true,
         "mentionable": false
       },
@@ -199,7 +16,7 @@
         "name": "{🔨} Server Admin",
         "color": 16711684,
         "permissions": "8",
-        "position": 30,
+        "position": 29,
         "hoist": true,
         "mentionable": false
       },
@@ -208,7 +25,7 @@
         "name": "⟮🦈⟯ • Глав КП",
         "color": 6394410,
         "permissions": "8",
-        "position": 35,
+        "position": 34,
         "hoist": true,
         "mentionable": false
       },
@@ -217,7 +34,7 @@
         "name": "⟮💂⟯ • Замиститель Глав.Администратора",
         "color": 7344970,
         "permissions": "8",
-        "position": 50,
+        "position": 49,
         "hoist": true,
         "mentionable": true
       },
@@ -226,7 +43,7 @@
         "name": "Кандидат",
         "color": 10038562,
         "permissions": "0",
-        "position": 23,
+        "position": 22,
         "hoist": true,
         "mentionable": false
       },
@@ -235,7 +52,7 @@
         "name": "{🤖} Bots",
         "color": 3447003,
         "permissions": "8",
-        "position": 49,
+        "position": 48,
         "hoist": true,
         "mentionable": false
       },
@@ -244,7 +61,7 @@
         "name": "『✨』Mythic",
         "color": 16711680,
         "permissions": "0",
-        "position": 20,
+        "position": 19,
         "hoist": true,
         "mentionable": false
       },
@@ -253,7 +70,7 @@
         "name": "⟮📛⟯  •  Младший Администратор",
         "color": 15467267,
         "permissions": "8",
-        "position": 29,
+        "position": 28,
         "hoist": true,
         "mentionable": false
       },
@@ -262,7 +79,7 @@
         "name": "⟮🔰⟯  • Менеджер",
         "color": 6048844,
         "permissions": "131072",
-        "position": 25,
+        "position": 24,
         "hoist": true,
         "mentionable": false
       },
@@ -271,7 +88,7 @@
         "name": "⟮👾⟯ • Глав.Куратор",
         "color": 10181046,
         "permissions": "8",
-        "position": 41,
+        "position": 40,
         "hoist": true,
         "mentionable": false
       },
@@ -280,7 +97,7 @@
         "name": "⟮📛⟯  •  Старший Администратор",
         "color": 16711680,
         "permissions": "8",
-        "position": 31,
+        "position": 30,
         "hoist": true,
         "mentionable": false
       },
@@ -289,7 +106,7 @@
         "name": "⟮🥷⟯ • Главная Администрация",
         "color": 4658196,
         "permissions": "8",
-        "position": 51,
+        "position": 50,
         "hoist": true,
         "mentionable": true
       },
@@ -298,7 +115,7 @@
         "name": "⟮♣️⟯ • КП",
         "color": 4197719,
         "permissions": "8",
-        "position": 33,
+        "position": 32,
         "hoist": true,
         "mentionable": false
       },
@@ -307,7 +124,7 @@
         "name": "⟮📛⟯  • Старший Модератор",
         "color": 12940661,
         "permissions": "1073873984",
-        "position": 27,
+        "position": 26,
         "hoist": true,
         "mentionable": false
       },
@@ -316,7 +133,7 @@
         "name": "⟮🔰⟯  • Модератор",
         "color": 10259596,
         "permissions": "131072",
-        "position": 26,
+        "position": 25,
         "hoist": true,
         "mentionable": false
       },
@@ -325,7 +142,7 @@
         "name": "⟮🍴⟯ • Начинающий Тех.Администратор",
         "color": 1752220,
         "permissions": "8",
-        "position": 43,
+        "position": 42,
         "hoist": true,
         "mentionable": false
       },
@@ -334,7 +151,7 @@
         "name": "一一一一一・Отдел Тех.Администрации・一一一一一",
         "color": 0,
         "permissions": "0",
-        "position": 48,
+        "position": 47,
         "hoist": false,
         "mentionable": false
       },
@@ -343,7 +160,7 @@
         "name": "一一一一一・Высшая Администрация・一一一一一",
         "color": 0,
         "permissions": "0",
-        "position": 52,
+        "position": 51,
         "hoist": false,
         "mentionable": false
       },
@@ -352,7 +169,7 @@
         "name": "⟮🛠️⟯ • Замиститель Тех.Администратора",
         "color": 2123412,
         "permissions": "8",
-        "position": 45,
+        "position": 44,
         "hoist": true,
         "mentionable": false
       },
@@ -361,7 +178,7 @@
         "name": "一一一一一・Администрация・一一一一一 一一一一一",
         "color": 0,
         "permissions": "0",
-        "position": 32,
+        "position": 31,
         "hoist": false,
         "mentionable": false
       },
@@ -370,7 +187,7 @@
         "name": "⟮🔧⟯ • Технический Администратор",
         "color": 3447003,
         "permissions": "8",
-        "position": 47,
+        "position": 46,
         "hoist": true,
         "mentionable": true
       },
@@ -379,7 +196,7 @@
         "name": "一一一一一・Дополнительно・一一一一一",
         "color": 0,
         "permissions": "0",
-        "position": 14,
+        "position": 13,
         "hoist": false,
         "mentionable": false
       },
@@ -388,7 +205,7 @@
         "name": "⟮🗣️⟯ • Куратор",
         "color": 15277667,
         "permissions": "8",
-        "position": 39,
+        "position": 38,
         "hoist": true,
         "mentionable": false
       },
@@ -397,7 +214,7 @@
         "name": "『🖼️』Uncommon",
         "color": 395310,
         "permissions": "0",
-        "position": 17,
+        "position": 16,
         "hoist": true,
         "mentionable": false
       },
@@ -406,7 +223,7 @@
         "name": "『🎃』Exclusive",
         "color": 10181046,
         "permissions": "0",
-        "position": 21,
+        "position": 20,
         "hoist": true,
         "mentionable": false
       },
@@ -415,7 +232,7 @@
         "name": "一一一一一・Отдел КП・一一一一一",
         "color": 0,
         "permissions": "0",
-        "position": 36,
+        "position": 35,
         "hoist": false,
         "mentionable": false
       },
@@ -424,7 +241,7 @@
         "name": "⟮😶‍🌫️⟯ • Испит Куратор",
         "color": 11027200,
         "permissions": "12582912",
-        "position": 37,
+        "position": 36,
         "hoist": true,
         "mentionable": false
       },
@@ -433,7 +250,7 @@
         "name": "⟮🔱⟯  • Руководство Сервера",
         "color": 14149131,
         "permissions": "8",
-        "position": 46,
+        "position": 45,
         "hoist": true,
         "mentionable": true
       },
@@ -442,7 +259,7 @@
         "name": "⟮⛓️⟯ • Младший Тех.Администратор",
         "color": 1146986,
         "permissions": "8",
-        "position": 44,
+        "position": 43,
         "hoist": true,
         "mentionable": false
       },
@@ -451,7 +268,7 @@
         "name": "⟮🧑‍🎓⟯ • Стажёр",
         "color": 15105570,
         "permissions": "0",
-        "position": 24,
+        "position": 23,
         "hoist": true,
         "mentionable": false
       },
@@ -460,7 +277,7 @@
         "name": "『🏆』Legendary",
         "color": 15844367,
         "permissions": "0",
-        "position": 19,
+        "position": 18,
         "hoist": true,
         "mentionable": false
       },
@@ -469,7 +286,7 @@
         "name": "『🎨』Rare",
         "color": 2298717,
         "permissions": "0",
-        "position": 18,
+        "position": 17,
         "hoist": true,
         "mentionable": false
       },
@@ -478,7 +295,7 @@
         "name": "⟮🤖⟯  • Главный Скриптер",
         "color": 2148883,
         "permissions": "8",
-        "position": 53,
+        "position": 52,
         "hoist": false,
         "mentionable": false
       },
@@ -487,7 +304,7 @@
         "name": "『♦️』Godly",
         "color": 3447003,
         "permissions": "862017145667584",
-        "position": 22,
+        "position": 21,
         "hoist": true,
         "mentionable": false
       },
@@ -496,7 +313,7 @@
         "name": "⟮🥇⟯  • VIP",
         "color": 15844367,
         "permissions": "0",
-        "position": 11,
+        "position": 10,
         "hoist": true,
         "mentionable": false
       },
@@ -505,7 +322,7 @@
         "name": "{👑} Создатель Сервера",
         "color": 10181046,
         "permissions": "8864258447638527",
-        "position": 55,
+        "position": 54,
         "hoist": true,
         "mentionable": false
       },
@@ -514,7 +331,7 @@
         "name": "⟮🎋⟯  • Дизайнер проекта",
         "color": 5533306,
         "permissions": "0",
-        "position": 13,
+        "position": 12,
         "hoist": false,
         "mentionable": false
       },
@@ -523,7 +340,7 @@
         "name": "{⚒️} Со Владелец Сервера",
         "color": 15105570,
         "permissions": "2601170840553435",
-        "position": 54,
+        "position": 53,
         "hoist": true,
         "mentionable": false
       },
@@ -532,7 +349,7 @@
         "name": "一一一一一・Отдел кураторов・一一一一一",
         "color": 0,
         "permissions": "0",
-        "position": 42,
+        "position": 41,
         "hoist": false,
         "mentionable": false
       },
@@ -541,7 +358,7 @@
         "name": "『🎫』Basic",
         "color": 0,
         "permissions": "0",
-        "position": 16,
+        "position": 15,
         "hoist": true,
         "mentionable": false
       },
@@ -559,7 +376,7 @@
         "name": "⟮👁️⟯ • Замиститель Глав.КП",
         "color": 1325836,
         "permissions": "8",
-        "position": 34,
+        "position": 33,
         "hoist": true,
         "mentionable": false
       },
@@ -568,7 +385,7 @@
         "name": "⟮👤⟯ • Замиститель Глав.Куратора",
         "color": 7419530,
         "permissions": "8",
-        "position": 40,
+        "position": 39,
         "hoist": true,
         "mentionable": false
       },
@@ -577,7 +394,7 @@
         "name": "{👥} Member",
         "color": 9807270,
         "permissions": "71055975747392",
-        "position": 15,
+        "position": 14,
         "hoist": true,
         "mentionable": false
       },
@@ -595,7 +412,7 @@
         "name": "⟮💸⟯  • Спонсор",
         "color": 6508582,
         "permissions": "0",
-        "position": 12,
+        "position": 11,
         "hoist": false,
         "mentionable": false
       },
@@ -604,11 +421,11 @@
         "name": "一一一一一・Модерация・一一一一一",
         "color": 0,
         "permissions": "0",
-        "position": 28,
+        "position": 27,
         "hoist": false,
         "mentionable": false
       }
     ],
-    "updated": 1796991729800
+    "updated": 1797022321424
   }
 }

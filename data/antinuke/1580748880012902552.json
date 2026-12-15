@@ -1,0 +1,311 @@
+{
+  "config": {
+    "enabled": true,
+    "botChannelDelete": 2,
+    "botChannelCreate": 3,
+    "botRoleDelete": 2,
+    "botEmojiDelete": 2,
+    "botStickerDelete": 2,
+    "botWebhookCreate": 2,
+    "botWebhookUpdate": 3,
+    "channelDelete": 5,
+    "channelCreate": 8,
+    "emojiDelete": 5,
+    "stickerDelete": 5,
+    "roleDelete": 5,
+    "webhookCreate": 3,
+    "webhookUpdate": 5,
+    "botAction": "strip",
+    "userAction": "timeout",
+    "timeoutMinutes": 30,
+    "trustedUsers": [],
+    "trustedRoles": [],
+    "whitelistedUsers": [],
+    "whitelistedBots": [],
+    "tryRestore": true,
+    "notifyOwner": true,
+    "logChannel": null,
+    "logChannelId": "1581410784536428625"
+  },
+  "configUpdated": 1797108100077,
+  "backup": {
+    "channels": [
+      {
+        "id": "1580748881585508392",
+        "name": "🥂 𝑻𝑬𝑿𝑻 𝑪𝑯𝑨𝑵𝑵𝑬𝑳𝑺",
+        "type": 4,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1580748881585508393",
+        "name": "🍾🥃🍺🍻",
+        "type": 4,
+        "position": 1,
+        "parentId": null
+      },
+      {
+        "id": "1580748881585508394",
+        "name": "🏛️・𝒈𝒓𝒂𝒏𝒅-𝒆𝒏𝒕𝒓𝒂𝒏𝒄𝒆",
+        "type": 0,
+        "position": 0,
+        "parentId": "1580748881585508392"
+      },
+      {
+        "id": "1580748881585508395",
+        "name": "🏛️・𝒕𝒉𝒆-𝒎𝒂𝒏𝒐𝒓",
+        "type": 2,
+        "position": 0,
+        "parentId": "1580748881585508393"
+      },
+      {
+        "id": "1580788971758424154",
+        "name": "📜・𝒆𝒔𝒕𝒂𝒕𝒆-𝒏𝒐𝒕𝒊𝒄𝒆𝒔",
+        "type": 0,
+        "position": 1,
+        "parentId": "1580748881585508392"
+      },
+      {
+        "id": "1580789043241681117",
+        "name": "🥂・𝒑𝒓𝒊𝒗𝒂𝒕𝒆-𝒍𝒐𝒖𝒏𝒈𝒆",
+        "type": 0,
+        "position": 2,
+        "parentId": "1580748881585508392"
+      },
+      {
+        "id": "1580789103698378852",
+        "name": "🗝️・𝒎𝒆𝒎𝒃𝒆𝒓𝒔-𝒐𝒇𝒇𝒊𝒄𝒆",
+        "type": 0,
+        "position": 3,
+        "parentId": "1580748881585508392"
+      },
+      {
+        "id": "1580790905164664832",
+        "name": "🖼️ 𝑻𝑯𝑬 𝑨𝑹𝑻 𝑮𝑨𝑳𝑳𝑬𝑹𝒀",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1580790984025833542",
+        "name": "🖼️・𝒕𝒉𝒆-𝒈𝒂𝒍𝒍𝒆𝒓𝒚",
+        "type": 0,
+        "position": 0,
+        "parentId": "1580790905164664832"
+      },
+      {
+        "id": "1580791052992782449",
+        "name": "📸・𝒑𝒐𝒓𝒕𝒓𝒂𝒊𝒕𝒔",
+        "type": 0,
+        "position": 1,
+        "parentId": "1580790905164664832"
+      },
+      {
+        "id": "1580791137852067881",
+        "name": "🏰・𝒆𝒔𝒕𝒂𝒕𝒆-𝒗𝒊𝒆𝒘𝒔",
+        "type": 0,
+        "position": 2,
+        "parentId": "1580790905164664832"
+      },
+      {
+        "id": "1580791847406538832",
+        "name": "🎰・𝒕𝒉𝒆-𝒄𝒂𝒔𝒊𝒏𝒐",
+        "type": 4,
+        "position": 3,
+        "parentId": null
+      },
+      {
+        "id": "1580792232116486266",
+        "name": "💰・𝒐𝒘𝒐-𝒎𝒂𝒓𝒌𝒆𝒕",
+        "type": 0,
+        "position": 0,
+        "parentId": "1580791847406538832"
+      },
+      {
+        "id": "1580792299116564713",
+        "name": "💎・𝒎𝒖𝒅𝒂𝒆-𝒕𝒓𝒂𝒅𝒆𝒔",
+        "type": 0,
+        "position": 1,
+        "parentId": "1580791847406538832"
+      },
+      {
+        "id": "1580792369077559417",
+        "name": "🎴・𝒎𝒖𝒅𝒂𝒆-𝒄𝒍𝒂𝒊𝒎𝒔",
+        "type": 0,
+        "position": 2,
+        "parentId": "1580791847406538832"
+      },
+      {
+        "id": "1580793054107795476",
+        "name": "🥃",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1580793099301552138",
+        "name": "🏛️・𝒓𝒐𝒚𝒂𝒍-𝒅𝒆𝒄𝒓𝒆𝒆𝒔",
+        "type": 0,
+        "position": 0,
+        "parentId": "1580793054107795476"
+      },
+      {
+        "id": "1580793191945212006",
+        "name": "🏛️・𝑷𝒓𝒆𝒕𝒕𝒚𝑹𝒖𝒊𝒏𝒔-𝒐𝒇𝒇𝒊𝒄𝒆",
+        "type": 0,
+        "position": 1,
+        "parentId": "1580793054107795476"
+      },
+      {
+        "id": "1581410779410858048",
+        "name": "Aero",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1581410784536428625",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1581410779410858048"
+      },
+      {
+        "id": "1581410793444999370",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1581410779410858048"
+      }
+    ],
+    "roles": [
+      {
+        "id": "1580787050053898293",
+        "name": "𓆩 👑 𝑻𝑯𝑬 𝑨𝑹𝑰𝑺𝑻𝑶𝑪𝑹𝑨𝑪𝒀",
+        "color": 15844367,
+        "permissions": "0",
+        "position": 17,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1580787528913649856",
+        "name": "👑 𝑻𝒉𝒆 𝑷𝒂𝒕𝒓𝒊𝒂𝒓𝒄𝒉",
+        "color": 16759109,
+        "permissions": "1721826618638327",
+        "position": 16,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1580787646450376805",
+        "name": "💎 𝑻𝒉𝒆 𝑴𝒂𝒕𝒓𝒊𝒂𝒓𝒄𝒉",
+        "color": 5093887,
+        "permissions": "1721826618638327",
+        "position": 15,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1580787814021333012",
+        "name": "🏰 𝑯𝒆𝒊𝒓 𝑨𝒑𝒑𝒂𝒓𝒆𝒏𝒕",
+        "color": 0,
+        "permissions": "1721826618638327",
+        "position": 14,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1580787989091451010",
+        "name": "🥂 𝑯𝒆𝒂𝒅 𝑶𝒇 𝑯𝒐𝒖𝒔𝒆",
+        "color": 16773559,
+        "permissions": "1721826618638327",
+        "position": 13,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1580788095941476472",
+        "name": "⚜️ 𝑵𝒐𝒃𝒍𝒆 𝑷𝒂𝒕𝒓𝒐𝒏",
+        "color": 15844367,
+        "permissions": "1721826618638327",
+        "position": 12,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1580794117380636682",
+        "name": "🦢 𝑺𝒆𝒏𝒊𝒐𝒓 𝑴𝒐𝒅𝒆𝒓𝒂𝒕𝒐𝒓",
+        "color": 16777215,
+        "permissions": "1721807559716807",
+        "position": 10,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1580794224159232056",
+        "name": "𓆩 🏛️ 𝑻𝑯𝑬 𝑴𝑨𝑵𝑶𝑹 𝑶𝑭𝑭𝑰𝑪𝑬",
+        "color": 16777215,
+        "permissions": "1721807559716807",
+        "position": 11,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1580794778507812945",
+        "name": "♟️ 𝑹𝒐𝒚𝒂𝒍 𝑬𝒔𝒄𝒐𝒓𝒕",
+        "color": 789516,
+        "permissions": "1721807559716807",
+        "position": 9,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1580795312287653968",
+        "name": "🦢 𝑬𝒔𝒕𝒂𝒕𝒆 𝑪𝒖𝒓𝒂𝒕𝒐𝒓",
+        "color": 16777215,
+        "permissions": "1721807559716807",
+        "position": 7,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1580795571147645072",
+        "name": "🏛️ 𝑪𝒐𝒖𝒏𝒕𝒓𝒚 𝑪𝒍𝒖𝒃 𝑴𝒆𝒎𝒃𝒆𝒓",
+        "color": 16772501,
+        "permissions": "1720707884502593",
+        "position": 6,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1580795731227189288",
+        "name": "🦚 𝑽𝒆𝒓𝒔𝒂𝒊𝒍𝒍𝒆𝒔 𝑺𝒐𝒄𝒊𝒆𝒕𝒚",
+        "color": 32278,
+        "permissions": "1720707884502593",
+        "position": 5,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1580795856095813652",
+        "name": "💳 𝑷𝒓𝒊𝒗𝒂𝒕𝒆 𝑷𝒂𝒕𝒓𝒐𝒏",
+        "color": 16775344,
+        "permissions": "1720707884502593",
+        "position": 4,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
+        "id": "1580796000426270831",
+        "name": "𓆩 🍷 𝑻𝑯𝑬 𝑺𝑶𝑪𝑰𝑬𝑻𝒀 𓆪",
+        "color": 16711680,
+        "permissions": "1720707884502593",
+        "position": 8,
+        "hoist": true,
+        "mentionable": false
+      }
+    ],
+    "updated": 1797342108845
+  }
+}

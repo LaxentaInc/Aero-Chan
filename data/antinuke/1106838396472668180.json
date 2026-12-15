@@ -464,13 +464,6 @@
         "parentId": "1106838396472668181"
       },
       {
-        "id": "1570986484792823869",
-        "name": "Confession Replies (#27)",
-        "type": 11,
-        "position": 0,
-        "parentId": "1556994062639169606"
-      },
-      {
         "id": "1571934724014743691",
         "name": "Confession Replies (#28)",
         "type": 11,
@@ -1014,6 +1007,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1796991730491
+    "updated": 1797342111623
   }
 }

@@ -765,6 +765,13 @@
         "parentId": null
       },
       {
+        "id": "1581809446617882684",
+        "name": "In house team 1",
+        "type": 2,
+        "position": 5,
+        "parentId": "1534793122138165266"
+      },
+      {
         "id": "1546369264766816256",
         "name": "lover boy alien ship",
         "type": 2,
@@ -779,11 +786,25 @@
         "parentId": null
       },
       {
+        "id": "1581112417822445699",
+        "name": "Team 8",
+        "type": 2,
+        "position": 7,
+        "parentId": "1552533483765768293"
+      },
+      {
         "id": "1539719359088304209",
         "name": "teams-thst-are-open",
         "type": 15,
         "position": 4,
         "parentId": "1534793122138165258"
+      },
+      {
+        "id": "1581809775681867836",
+        "name": "in house team 2",
+        "type": 2,
+        "position": 6,
+        "parentId": "1534793122138165266"
       },
       {
         "id": "1539764401731538965",
@@ -798,6 +819,13 @@
         "type": 0,
         "position": 2,
         "parentId": "1546675051473010709"
+      },
+      {
+        "id": "1581111952636252230",
+        "name": "team-8",
+        "type": 0,
+        "position": 7,
+        "parentId": "1552533483765768293"
       },
       {
         "id": "1569542424886251601",
@@ -940,18 +968,39 @@
         "parentId": "1534807689165803643"
       },
       {
-        "id": "1580738730065526884",
-        "name": "Istg if anyone on pxg DOESNT vote Saturday im FORCEFULLY removing ur balls.",
+        "id": "1581145592690774141",
+        "name": "ex nar winger, smurf now, new player need a team",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1581493102785339513",
+        "name": "Nel Bachira",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1581844626577424455",
+        "name": "You know me already",
+        "type": 11,
+        "position": 0,
+        "parentId": "1534807689165803643"
+      },
+      {
+        "id": "1581107660923600968",
+        "name": "Friday won tho",
         "type": 11,
         "position": 0,
         "parentId": "1539889249409826876"
       },
       {
-        "id": "1570294921926021195",
-        "name": "Game voteee",
+        "id": "1581882550945710192",
+        "name": "Should we un ban nel aiku that has no cooldown?",
         "type": 11,
         "position": 0,
-        "parentId": "1541609825828347984"
+        "parentId": "1539889249409826876"
       },
       {
         "id": "1559396186656477305",
@@ -970,13 +1019,6 @@
       {
         "id": "1569455225293770874",
         "name": "Dih",
-        "type": 11,
-        "position": 0,
-        "parentId": "1546675864572399686"
-      },
-      {
-        "id": "1570299961487269981",
-        "name": "I’m sad",
         "type": 11,
         "position": 0,
         "parentId": "1546675864572399686"
@@ -1185,13 +1227,6 @@
         "parentId": "1557534026548383775"
       },
       {
-        "id": "1570392847536881775",
-        "name": "Put zay left cf so he's on my side me and him have decent chem",
-        "type": 11,
-        "position": 0,
-        "parentId": "1570299851181395999"
-      },
-      {
         "id": "1570301919715401789",
         "name": "Planning",
         "type": 11,
@@ -1199,22 +1234,8 @@
         "parentId": "1570301651934515241"
       },
       {
-        "id": "1570446373760008323",
-        "name": "Crow crow crow",
-        "type": 11,
-        "position": 0,
-        "parentId": "1570301651934515241"
-      },
-      {
         "id": "1570604220502118472",
         "name": "The other teams members",
-        "type": 11,
-        "position": 0,
-        "parentId": "1570301651934515241"
-      },
-      {
-        "id": "1571351443573706842",
-        "name": "LET ME ON",
         "type": 11,
         "position": 0,
         "parentId": "1570301651934515241"
@@ -1375,31 +1396,10 @@
       },
       {
         "id": "1579508864934744207",
-        "name": "Nel nagi",
+        "name": "Nel nagi and base nagi",
         "type": 11,
         "position": 0,
         "parentId": "1579077840802947082"
-      },
-      {
-        "id": "1579087430987022387",
-        "name": "Chem rules",
-        "type": 11,
-        "position": 0,
-        "parentId": "1579087000806629491"
-      },
-      {
-        "id": "1579087607030227075",
-        "name": "Awakening rules",
-        "type": 11,
-        "position": 0,
-        "parentId": "1579087000806629491"
-      },
-      {
-        "id": "1579088239099117830",
-        "name": "Match rules",
-        "type": 11,
-        "position": 0,
-        "parentId": "1579087000806629491"
       }
     ],
     "roles": [
@@ -1408,7 +1408,7 @@
         "name": "🔳│Arsenali",
         "color": 16777215,
         "permissions": "1720707884371521",
-        "position": 56,
+        "position": 58,
         "hoist": true,
         "mentionable": false
       },
@@ -1417,7 +1417,7 @@
         "name": "Wild Card",
         "color": 15105570,
         "permissions": "0",
-        "position": 5,
+        "position": 7,
         "hoist": false,
         "mentionable": false
       },
@@ -1426,7 +1426,7 @@
         "name": "Co owner",
         "color": 0,
         "permissions": "1721826619162623",
-        "position": 98,
+        "position": 100,
         "hoist": false,
         "mentionable": false
       },
@@ -1435,7 +1435,7 @@
         "name": "👾│Ubers│Starter",
         "color": 7419530,
         "permissions": "1720707884371521",
-        "position": 71,
+        "position": 73,
         "hoist": true,
         "mentionable": false
       },
@@ -1444,7 +1444,7 @@
         "name": "🧿│Manshine City│Captain",
         "color": 74038,
         "permissions": "1720707884371521",
-        "position": 55,
+        "position": 57,
         "hoist": true,
         "mentionable": false
       },
@@ -1453,7 +1453,7 @@
         "name": "🫟|CO-CAP UBERS",
         "color": 7419530,
         "permissions": "0",
-        "position": 7,
+        "position": 9,
         "hoist": false,
         "mentionable": false
       },
@@ -1462,7 +1462,7 @@
         "name": "🦈│Pxg│Captain",
         "color": 213565,
         "permissions": "1720707884371537",
-        "position": 76,
+        "position": 78,
         "hoist": true,
         "mentionable": false
       },
@@ -1471,7 +1471,7 @@
         "name": "Manshine co cap",
         "color": 3447003,
         "permissions": "0",
-        "position": 45,
+        "position": 47,
         "hoist": false,
         "mentionable": false
       },
@@ -1480,7 +1480,7 @@
         "name": "🐼│Arsenali│ Sub",
         "color": 16777215,
         "permissions": "1720707884371521",
-        "position": 57,
+        "position": 59,
         "hoist": true,
         "mentionable": false
       },
@@ -1489,7 +1489,7 @@
         "name": "🦐│Bastard munchen│Starter",
         "color": 7671310,
         "permissions": "1720707884371521",
-        "position": 80,
+        "position": 82,
         "hoist": true,
         "mentionable": false
       },
@@ -1498,7 +1498,7 @@
         "name": "🌀│Manshine City│Sub",
         "color": 3447003,
         "permissions": "1720707884371521",
-        "position": 53,
+        "position": 55,
         "hoist": true,
         "mentionable": false
       },
@@ -1507,7 +1507,7 @@
         "name": "🐯│Barcha│Co captain",
         "color": 15844367,
         "permissions": "1720707884371521",
-        "position": 67,
+        "position": 69,
         "hoist": true,
         "mentionable": false
       },
@@ -1516,7 +1516,7 @@
         "name": "💠│Manshine City│Starter",
         "color": 3447003,
         "permissions": "1720707884371521",
-        "position": 54,
+        "position": 56,
         "hoist": true,
         "mentionable": false
       },
@@ -1525,7 +1525,7 @@
         "name": "🐇🌹💤EMMAA🌹💤🐇",
         "color": 0,
         "permissions": "0",
-        "position": 9,
+        "position": 11,
         "hoist": false,
         "mentionable": false
       },
@@ -1534,7 +1534,7 @@
         "name": "​El Prodigio de España",
         "color": 14001464,
         "permissions": "0",
-        "position": 12,
+        "position": 14,
         "hoist": false,
         "mentionable": false
       },
@@ -1543,7 +1543,7 @@
         "name": "Therapist",
         "color": 16777215,
         "permissions": "0",
-        "position": 36,
+        "position": 38,
         "hoist": false,
         "mentionable": false
       },
@@ -1552,7 +1552,16 @@
         "name": "Commenters",
         "color": 5200476,
         "permissions": "0",
-        "position": 34,
+        "position": 36,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1581112021049413783",
+        "name": "Team 8",
+        "color": 3066993,
+        "permissions": "0",
+        "position": 2,
         "hoist": false,
         "mentionable": false
       },
@@ -1561,7 +1570,7 @@
         "name": "The Lazy Genuis",
         "color": 16777215,
         "permissions": "0",
-        "position": 18,
+        "position": 20,
         "hoist": false,
         "mentionable": false
       },
@@ -1570,7 +1579,7 @@
         "name": "Team 4",
         "color": 15277667,
         "permissions": "0",
-        "position": 29,
+        "position": 31,
         "hoist": false,
         "mentionable": false
       },
@@ -1579,7 +1588,7 @@
         "name": "🐋│Pxg│Sub",
         "color": 3464141,
         "permissions": "1720707884371521",
-        "position": 74,
+        "position": 76,
         "hoist": true,
         "mentionable": false
       },
@@ -1588,7 +1597,7 @@
         "name": "🐬│Pxg│Starter",
         "color": 3464141,
         "permissions": "1720707884371521",
-        "position": 75,
+        "position": 77,
         "hoist": true,
         "mentionable": false
       },
@@ -1597,7 +1606,7 @@
         "name": "Reporters",
         "color": 6462658,
         "permissions": "0",
-        "position": 1,
+        "position": 3,
         "hoist": false,
         "mentionable": false
       },
@@ -1606,7 +1615,7 @@
         "name": "Telamon",
         "color": 4217451,
         "permissions": "1721807559716807",
-        "position": 93,
+        "position": 95,
         "hoist": false,
         "mentionable": false
       },
@@ -1615,7 +1624,7 @@
         "name": "The Demon King",
         "color": 9471,
         "permissions": "0",
-        "position": 17,
+        "position": 19,
         "hoist": false,
         "mentionable": false
       },
@@ -1624,7 +1633,7 @@
         "name": "🐝│Barcha│Captain",
         "color": 5390851,
         "permissions": "1720707884371521",
-        "position": 68,
+        "position": 70,
         "hoist": true,
         "mentionable": false
       },
@@ -1633,7 +1642,7 @@
         "name": "The Wizard",
         "color": 16449791,
         "permissions": "0",
-        "position": 84,
+        "position": 86,
         "hoist": true,
         "mentionable": false
       },
@@ -1642,7 +1651,7 @@
         "name": "The Emperor",
         "color": 7296729,
         "permissions": "0",
-        "position": 10,
+        "position": 12,
         "hoist": false,
         "mentionable": false
       },
@@ -1651,7 +1660,7 @@
         "name": "The Shark",
         "color": 15277667,
         "permissions": "0",
-        "position": 14,
+        "position": 16,
         "hoist": false,
         "mentionable": false
       },
@@ -1660,7 +1669,7 @@
         "name": "🌸│Re Al",
         "color": 14965852,
         "permissions": "1720707884371521",
-        "position": 60,
+        "position": 62,
         "hoist": true,
         "mentionable": false
       },
@@ -1669,7 +1678,7 @@
         "name": "🔱│Re Al│Starter",
         "color": 14965852,
         "permissions": "1720707884371521",
-        "position": 62,
+        "position": 64,
         "hoist": true,
         "mentionable": false
       },
@@ -1678,7 +1687,7 @@
         "name": "Ultra Sadist",
         "color": 3447003,
         "permissions": "0",
-        "position": 15,
+        "position": 17,
         "hoist": false,
         "mentionable": false
       },
@@ -1687,7 +1696,7 @@
         "name": "🐇bunny hopper🐇",
         "color": 0,
         "permissions": "0",
-        "position": 11,
+        "position": 13,
         "hoist": false,
         "mentionable": false
       },
@@ -1696,7 +1705,7 @@
         "name": "Loan",
         "color": 3421236,
         "permissions": "0",
-        "position": 39,
+        "position": 41,
         "hoist": false,
         "mentionable": false
       },
@@ -1705,7 +1714,7 @@
         "name": "King of the hill",
         "color": 4661540,
         "permissions": "0",
-        "position": 2,
+        "position": 4,
         "hoist": false,
         "mentionable": false
       },
@@ -1714,7 +1723,7 @@
         "name": "Princess",
         "color": 15414394,
         "permissions": "0",
-        "position": 3,
+        "position": 5,
         "hoist": false,
         "mentionable": false
       },
@@ -1723,7 +1732,7 @@
         "name": "♾️│Manshine City",
         "color": 3447003,
         "permissions": "1720707884371521",
-        "position": 52,
+        "position": 54,
         "hoist": true,
         "mentionable": false
       },
@@ -1732,7 +1741,7 @@
         "name": "Captain",
         "color": 8401080,
         "permissions": "0",
-        "position": 79,
+        "position": 81,
         "hoist": false,
         "mentionable": false
       },
@@ -1741,7 +1750,7 @@
         "name": "BASTARD MUNCHEN CO CAP",
         "color": 11468800,
         "permissions": "0",
-        "position": 44,
+        "position": 46,
         "hoist": false,
         "mentionable": false
       },
@@ -1750,7 +1759,7 @@
         "name": "Dusr's Crowned Children",
         "color": 7890623,
         "permissions": "0",
-        "position": 83,
+        "position": 85,
         "hoist": true,
         "mentionable": false
       },
@@ -1759,7 +1768,7 @@
         "name": "The Ace Eater",
         "color": 2067276,
         "permissions": "0",
-        "position": 20,
+        "position": 22,
         "hoist": false,
         "mentionable": false
       },
@@ -1768,7 +1777,7 @@
         "name": "Owner",
         "color": 794411,
         "permissions": "0",
-        "position": 99,
+        "position": 101,
         "hoist": false,
         "mentionable": false
       },
@@ -1777,7 +1786,7 @@
         "name": "OG",
         "color": 15920432,
         "permissions": "0",
-        "position": 51,
+        "position": 53,
         "hoist": false,
         "mentionable": false
       },
@@ -1786,7 +1795,7 @@
         "name": "Japen's prodigy",
         "color": 15277667,
         "permissions": "0",
-        "position": 82,
+        "position": 84,
         "hoist": false,
         "mentionable": false
       },
@@ -1795,7 +1804,7 @@
         "name": "My day 1 😁😁😁",
         "color": 9807270,
         "permissions": "564049733485576",
-        "position": 97,
+        "position": 99,
         "hoist": false,
         "mentionable": false
       },
@@ -1804,7 +1813,7 @@
         "name": "🥀│Bastard munchen│Captain",
         "color": 3473408,
         "permissions": "1720707884371521",
-        "position": 81,
+        "position": 83,
         "hoist": true,
         "mentionable": false
       },
@@ -1813,7 +1822,7 @@
         "name": "Revenger",
         "color": 3066993,
         "permissions": "0",
-        "position": 25,
+        "position": 27,
         "hoist": false,
         "mentionable": false
       },
@@ -1822,7 +1831,7 @@
         "name": "Head staff",
         "color": 0,
         "permissions": "0",
-        "position": 92,
+        "position": 94,
         "hoist": false,
         "mentionable": false
       },
@@ -1831,7 +1840,7 @@
         "name": "Game night manager",
         "color": 3565189,
         "permissions": "1720707884371521",
-        "position": 42,
+        "position": 44,
         "hoist": false,
         "mentionable": false
       },
@@ -1840,7 +1849,7 @@
         "name": "Birthday boy",
         "color": 13128602,
         "permissions": "0",
-        "position": 47,
+        "position": 49,
         "hoist": false,
         "mentionable": false
       },
@@ -1849,7 +1858,7 @@
         "name": "🌹🐇💤🕊️HGG🌹🐇🌻💤🕊️",
         "color": 0,
         "permissions": "0",
-        "position": 8,
+        "position": 10,
         "hoist": false,
         "mentionable": false
       },
@@ -1858,7 +1867,7 @@
         "name": "REF",
         "color": 0,
         "permissions": "577213790801857",
-        "position": 95,
+        "position": 97,
         "hoist": false,
         "mentionable": false
       },
@@ -1867,7 +1876,7 @@
         "name": "New Gen X11",
         "color": 9807270,
         "permissions": "0",
-        "position": 23,
+        "position": 25,
         "hoist": false,
         "mentionable": false
       },
@@ -1876,7 +1885,7 @@
         "name": "Influencer",
         "color": 15277667,
         "permissions": "0",
-        "position": 49,
+        "position": 51,
         "hoist": false,
         "mentionable": false
       },
@@ -1885,7 +1894,7 @@
         "name": "Team 5",
         "color": 12416956,
         "permissions": "0",
-        "position": 28,
+        "position": 30,
         "hoist": false,
         "mentionable": false
       },
@@ -1894,7 +1903,7 @@
         "name": "💫│Barcha",
         "color": 15844367,
         "permissions": "594805830176321",
-        "position": 65,
+        "position": 67,
         "hoist": true,
         "mentionable": false
       },
@@ -1903,7 +1912,7 @@
         "name": "PXG CO CAP",
         "color": 2123412,
         "permissions": "0",
-        "position": 38,
+        "position": 40,
         "hoist": false,
         "mentionable": false
       },
@@ -1912,7 +1921,7 @@
         "name": "🐟│Pxg",
         "color": 3464141,
         "permissions": "1720707884371521",
-        "position": 73,
+        "position": 75,
         "hoist": true,
         "mentionable": false
       },
@@ -1921,7 +1930,7 @@
         "name": "🐻‍❄️│Arsenali│ Starter",
         "color": 16777215,
         "permissions": "1720707884371521",
-        "position": 58,
+        "position": 60,
         "hoist": true,
         "mentionable": false
       },
@@ -1930,7 +1939,7 @@
         "name": "🦞│Bastard munchen│Sub",
         "color": 7671310,
         "permissions": "1720707884371521",
-        "position": 78,
+        "position": 80,
         "hoist": true,
         "mentionable": false
       },
@@ -1939,7 +1948,7 @@
         "name": "🔰│Barcha│Sub",
         "color": 15844367,
         "permissions": "1720707884371521",
-        "position": 66,
+        "position": 68,
         "hoist": true,
         "mentionable": false
       },
@@ -1948,7 +1957,7 @@
         "name": "Arsenaly co cap",
         "color": 0,
         "permissions": "0",
-        "position": 40,
+        "position": 42,
         "hoist": false,
         "mentionable": false
       },
@@ -1957,7 +1966,7 @@
         "name": "🫟│Ubers│Sub",
         "color": 7419530,
         "permissions": "1720707884371521",
-        "position": 70,
+        "position": 72,
         "hoist": true,
         "mentionable": false
       },
@@ -1966,7 +1975,7 @@
         "name": "The King of the Field",
         "color": 7405568,
         "permissions": "0",
-        "position": 4,
+        "position": 6,
         "hoist": false,
         "mentionable": false
       },
@@ -1975,7 +1984,7 @@
         "name": "All stars",
         "color": 12770273,
         "permissions": "0",
-        "position": 35,
+        "position": 37,
         "hoist": false,
         "mentionable": false
       },
@@ -1984,7 +1993,7 @@
         "name": "Real's Co-capatain",
         "color": 15277667,
         "permissions": "0",
-        "position": 63,
+        "position": 65,
         "hoist": false,
         "mentionable": false
       },
@@ -1993,7 +2002,7 @@
         "name": "Very Restricted Admin",
         "color": 0,
         "permissions": "0",
-        "position": 90,
+        "position": 92,
         "hoist": false,
         "mentionable": false
       },
@@ -2002,7 +2011,7 @@
         "name": "Staff",
         "color": 16777215,
         "permissions": "1721809170329537",
-        "position": 91,
+        "position": 93,
         "hoist": false,
         "mentionable": false
       },
@@ -2011,7 +2020,7 @@
         "name": "🌌🌻🐝🌌",
         "color": 0,
         "permissions": "0",
-        "position": 21,
+        "position": 23,
         "hoist": false,
         "mentionable": false
       },
@@ -2020,7 +2029,7 @@
         "name": "Game host",
         "color": 9807270,
         "permissions": "0",
-        "position": 46,
+        "position": 48,
         "hoist": false,
         "mentionable": false
       },
@@ -2029,7 +2038,7 @@
         "name": "Team 6",
         "color": 15158332,
         "permissions": "0",
-        "position": 27,
+        "position": 29,
         "hoist": false,
         "mentionable": false
       },
@@ -2038,7 +2047,7 @@
         "name": "Team 7",
         "color": 10038562,
         "permissions": "0",
-        "position": 26,
+        "position": 28,
         "hoist": false,
         "mentionable": false
       },
@@ -2047,7 +2056,7 @@
         "name": "🪻│Ubers",
         "color": 7419530,
         "permissions": "1720707884371521",
-        "position": 69,
+        "position": 71,
         "hoist": true,
         "mentionable": false
       },
@@ -2056,7 +2065,7 @@
         "name": "👁‍🗨│Arsenali│ Captain",
         "color": 3355443,
         "permissions": "1720707884371521",
-        "position": 59,
+        "position": 61,
         "hoist": true,
         "mentionable": false
       },
@@ -2065,7 +2074,16 @@
         "name": "Member",
         "color": 8718113,
         "permissions": "31855876623937",
-        "position": 50,
+        "position": 52,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1582291440724222034",
+        "name": "News Solver",
+        "color": 9807270,
+        "permissions": "0",
+        "position": 1,
         "hoist": false,
         "mentionable": false
       },
@@ -2074,7 +2092,7 @@
         "name": "The Uncontrollable Demon",
         "color": 16711808,
         "permissions": "0",
-        "position": 6,
+        "position": 8,
         "hoist": false,
         "mentionable": false
       },
@@ -2083,7 +2101,7 @@
         "name": "The Snake",
         "color": 3066993,
         "permissions": "0",
-        "position": 22,
+        "position": 24,
         "hoist": false,
         "mentionable": false
       },
@@ -2092,7 +2110,7 @@
         "name": "Mc Donald's employee",
         "color": 16776024,
         "permissions": "0",
-        "position": 48,
+        "position": 50,
         "hoist": false,
         "mentionable": false
       },
@@ -2101,7 +2119,7 @@
         "name": "Administrator",
         "color": 0,
         "permissions": "1721826350194625",
-        "position": 96,
+        "position": 98,
         "hoist": false,
         "mentionable": false
       },
@@ -2110,7 +2128,7 @@
         "name": "The 1 on 1 Emperor",
         "color": 11113785,
         "permissions": "0",
-        "position": 13,
+        "position": 15,
         "hoist": false,
         "mentionable": false
       },
@@ -2119,7 +2137,7 @@
         "name": "🦀│Bastard munchen",
         "color": 7671310,
         "permissions": "1720707884371521",
-        "position": 77,
+        "position": 79,
         "hoist": true,
         "mentionable": false
       },
@@ -2128,7 +2146,7 @@
         "name": "The Monster",
         "color": 15844367,
         "permissions": "0",
-        "position": 16,
+        "position": 18,
         "hoist": false,
         "mentionable": false
       },
@@ -2137,7 +2155,7 @@
         "name": "💮│Re Al│Sub",
         "color": 14965852,
         "permissions": "1720707884371521",
-        "position": 61,
+        "position": 63,
         "hoist": true,
         "mentionable": false
       },
@@ -2146,7 +2164,7 @@
         "name": "Team 2",
         "color": 9807270,
         "permissions": "0",
-        "position": 31,
+        "position": 33,
         "hoist": false,
         "mentionable": false
       },
@@ -2155,7 +2173,7 @@
         "name": "Team 1",
         "color": 1118748,
         "permissions": "0",
-        "position": 32,
+        "position": 34,
         "hoist": false,
         "mentionable": false
       },
@@ -2164,7 +2182,7 @@
         "name": "The last wall of defense",
         "color": 16777215,
         "permissions": "0",
-        "position": 19,
+        "position": 21,
         "hoist": false,
         "mentionable": false
       },
@@ -2173,7 +2191,7 @@
         "name": "Team 3",
         "color": 15844367,
         "permissions": "0",
-        "position": 30,
+        "position": 32,
         "hoist": false,
         "mentionable": false
       },
@@ -2182,7 +2200,7 @@
         "name": "ChatRevival",
         "color": 392960,
         "permissions": "0",
-        "position": 37,
+        "position": 39,
         "hoist": false,
         "mentionable": false
       },
@@ -2191,7 +2209,7 @@
         "name": "👹│Re Al│Captain",
         "color": 4456448,
         "permissions": "1720707884371521",
-        "position": 64,
+        "position": 66,
         "hoist": true,
         "mentionable": false
       },
@@ -2200,11 +2218,11 @@
         "name": "⚜️│Ubers│Captain",
         "color": 3277638,
         "permissions": "1720707884502593",
-        "position": 72,
+        "position": 74,
         "hoist": true,
         "mentionable": false
       }
     ],
-    "updated": 1796991727238
+    "updated": 1797342109428
   }
 }

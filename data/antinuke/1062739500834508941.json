@@ -2,101 +2,24 @@
   "backup": {
     "channels": [
       {
-        "id": "1062739501362978828",
-        "name": "general-chat",
+        "id": "1581706178977861722",
+        "name": "farm-screenshots",
         "type": 0,
-        "position": 0,
-        "parentId": "1468664190582526072"
+        "position": 11,
+        "parentId": "1581703949168279764"
       },
       {
-        "id": "1062768913890426921",
-        "name": "welcome",
-        "type": 0,
-        "position": 0,
-        "parentId": "1062769001161306173"
+        "id": "1468663456520470549",
+        "name": "Aero",
+        "type": 4,
+        "position": 5,
+        "parentId": null
       },
       {
         "id": "1062769001161306173",
         "name": "Administration",
         "type": 4,
         "position": 0,
-        "parentId": null
-      },
-      {
-        "id": "1062769321413189642",
-        "name": "rules",
-        "type": 0,
-        "position": 1,
-        "parentId": "1062769001161306173"
-      },
-      {
-        "id": "1062769574451359924",
-        "name": "social-media",
-        "type": 0,
-        "position": 2,
-        "parentId": "1062769001161306173"
-      },
-      {
-        "id": "1062769884867604591",
-        "name": "suggestions",
-        "type": 0,
-        "position": 1,
-        "parentId": "1468664190582526072"
-      },
-      {
-        "id": "1062771992291455086",
-        "name": "youtube",
-        "type": 0,
-        "position": 3,
-        "parentId": "1062769001161306173"
-      },
-      {
-        "id": "1063855587978379264",
-        "name": "moderator-only",
-        "type": 0,
-        "position": 0,
-        "parentId": null
-      },
-      {
-        "id": "1463606642602934345",
-        "name": "trucky",
-        "type": 0,
-        "position": 2,
-        "parentId": "1463619675320488189"
-      },
-      {
-        "id": "1463619675320488189",
-        "name": "EuroTruckSimulator2",
-        "type": 4,
-        "position": 2,
-        "parentId": null
-      },
-      {
-        "id": "1463619783449641104",
-        "name": "vtc-info",
-        "type": 0,
-        "position": 1,
-        "parentId": "1463619675320488189"
-      },
-      {
-        "id": "1463620161520144457",
-        "name": "announcements",
-        "type": 5,
-        "position": 0,
-        "parentId": "1463619675320488189"
-      },
-      {
-        "id": "1468659605470183641",
-        "name": "live-twich-kick",
-        "type": 0,
-        "position": 4,
-        "parentId": "1062769001161306173"
-      },
-      {
-        "id": "1468663456520470549",
-        "name": "Aero",
-        "type": 4,
-        "position": 4,
         "parentId": null
       },
       {
@@ -107,11 +30,46 @@
         "parentId": "1468663456520470549"
       },
       {
-        "id": "1468663470055751864",
-        "name": "aero-alerts",
+        "id": "1062769321413189642",
+        "name": "rules",
         "type": 0,
         "position": 1,
-        "parentId": "1468663456520470549"
+        "parentId": "1062769001161306173"
+      },
+      {
+        "id": "1581705740005937323",
+        "name": "fs25-rules",
+        "type": 0,
+        "position": 2,
+        "parentId": "1581703949168279764"
+      },
+      {
+        "id": "1581713982903820469",
+        "name": "AFK",
+        "type": 2,
+        "position": 1,
+        "parentId": "1581703949168279764"
+      },
+      {
+        "id": "1581707063078293544",
+        "name": "farm-applications",
+        "type": 0,
+        "position": 7,
+        "parentId": "1581703949168279764"
+      },
+      {
+        "id": "1581706403545096264",
+        "name": "Farming Session",
+        "type": 2,
+        "position": 0,
+        "parentId": "1581703949168279764"
+      },
+      {
+        "id": "1581706096781959248",
+        "name": "general-chat",
+        "type": 0,
+        "position": 10,
+        "parentId": "1581703949168279764"
       },
       {
         "id": "1468664190582526072",
@@ -121,32 +79,186 @@
         "parentId": null
       },
       {
+        "id": "1062769884867604591",
+        "name": "suggestions",
+        "type": 0,
+        "position": 1,
+        "parentId": "1468664190582526072"
+      },
+      {
+        "id": "1581706230618001408",
+        "name": "fs25-bugs-support",
+        "type": 0,
+        "position": 12,
+        "parentId": "1581703949168279764"
+      },
+      {
+        "id": "1581706935424516307",
+        "name": "read-me",
+        "type": 0,
+        "position": 0,
+        "parentId": "1581706934438994032"
+      },
+      {
+        "id": "1581705631281193051",
+        "name": "fs25-server-info",
+        "type": 0,
+        "position": 1,
+        "parentId": "1581703949168279764"
+      },
+      {
         "id": "1577412105534046372",
-        "name": "🟢 Players Online 0/4",
+        "name": "🔴 Players Online 0/0",
         "type": 4,
         "position": 3,
         "parentId": null
       },
       {
-        "id": "1577412221187789042",
-        "name": "server-announcements",
-        "type": 0,
-        "position": 0,
-        "parentId": "1577412105534046372"
-      },
-      {
         "id": "1577412401307979977",
         "name": "server-players",
         "type": 0,
-        "position": 1,
-        "parentId": "1577412105534046372"
+        "position": 4,
+        "parentId": "1581703949168279764"
+      },
+      {
+        "id": "1463619675320488189",
+        "name": "EuroTruckSimulator2",
+        "type": 4,
+        "position": 2,
+        "parentId": null
+      },
+      {
+        "id": "1581706934438994032",
+        "name": "Formify Setup",
+        "type": 4,
+        "position": 6,
+        "parentId": null
+      },
+      {
+        "id": "1463606642602934345",
+        "name": "trucky",
+        "type": 0,
+        "position": 2,
+        "parentId": "1463619675320488189"
+      },
+      {
+        "id": "1062739501362978828",
+        "name": "general-chat",
+        "type": 0,
+        "position": 0,
+        "parentId": "1468664190582526072"
+      },
+      {
+        "id": "1581714455207743489",
+        "name": "farm-registry",
+        "type": 0,
+        "position": 8,
+        "parentId": "1581703949168279764"
+      },
+      {
+        "id": "1463620161520144457",
+        "name": "announcements",
+        "type": 5,
+        "position": 0,
+        "parentId": "1463619675320488189"
+      },
+      {
+        "id": "1062771992291455086",
+        "name": "youtube",
+        "type": 0,
+        "position": 3,
+        "parentId": "1062769001161306173"
+      },
+      {
+        "id": "1581705681520566494",
+        "name": "fs25-mod-list",
+        "type": 0,
+        "position": 6,
+        "parentId": "1581703949168279764"
+      },
+      {
+        "id": "1062768913890426921",
+        "name": "welcome",
+        "type": 0,
+        "position": 0,
+        "parentId": "1062769001161306173"
+      },
+      {
+        "id": "1468659605470183641",
+        "name": "live-twich-kick",
+        "type": 0,
+        "position": 4,
+        "parentId": "1062769001161306173"
       },
       {
         "id": "1577412989517308135",
         "name": "server-farms",
         "type": 0,
+        "position": 5,
+        "parentId": "1581703949168279764"
+      },
+      {
+        "id": "1581707770283954186",
+        "name": "users-farm-applications",
+        "type": 0,
+        "position": 13,
+        "parentId": "1581703949168279764"
+      },
+      {
+        "id": "1577412221187789042",
+        "name": "server-announcements",
+        "type": 0,
+        "position": 3,
+        "parentId": "1581703949168279764"
+      },
+      {
+        "id": "1063855587978379264",
+        "name": "moderator-only",
+        "type": 0,
+        "position": 0,
+        "parentId": null
+      },
+      {
+        "id": "1581705999193088120",
+        "name": "looking-for-farm",
+        "type": 0,
+        "position": 9,
+        "parentId": "1581703949168279764"
+      },
+      {
+        "id": "1463619783449641104",
+        "name": "vtc-info",
+        "type": 0,
+        "position": 1,
+        "parentId": "1463619675320488189"
+      },
+      {
+        "id": "1468663470055751864",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1468663456520470549"
+      },
+      {
+        "id": "1581703949168279764",
+        "name": "BalkanSage RP Community",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1581705560787648532",
+        "name": "fs25-announcements",
+        "type": 5,
+        "position": 0,
+        "parentId": "1581703949168279764"
+      },
+      {
+        "id": "1062769574451359924",
+        "name": "social-media",
+        "type": 0,
         "position": 2,
-        "parentId": "1577412105534046372"
+        "parentId": "1062769001161306173"
       }
     ],
     "roles": [
@@ -155,7 +267,7 @@
         "name": "Owner",
         "color": 10038562,
         "permissions": "28587301797887",
-        "position": 10,
+        "position": 13,
         "hoist": false,
         "mentionable": false
       },
@@ -164,7 +276,7 @@
         "name": "Admin",
         "color": 2067276,
         "permissions": "28587301797887",
-        "position": 9,
+        "position": 12,
         "hoist": false,
         "mentionable": false
       },
@@ -173,7 +285,7 @@
         "name": "Designer",
         "color": 7419530,
         "permissions": "1084550016065",
-        "position": 8,
+        "position": 11,
         "hoist": false,
         "mentionable": true
       },
@@ -182,7 +294,7 @@
         "name": "Balkan",
         "color": 3447003,
         "permissions": "981470792769",
-        "position": 7,
+        "position": 10,
         "hoist": false,
         "mentionable": true
       },
@@ -191,11 +303,29 @@
         "name": "Moderator",
         "color": 15158332,
         "permissions": "28582167964785",
-        "position": 6,
+        "position": 7,
         "hoist": false,
         "mentionable": false
+      },
+      {
+        "id": "1581716308335132763",
+        "name": "Farm Owner",
+        "color": 2067276,
+        "permissions": "981470792769",
+        "position": 9,
+        "hoist": false,
+        "mentionable": true
+      },
+      {
+        "id": "1581716429739131033",
+        "name": "Farm Member",
+        "color": 3066993,
+        "permissions": "981470792769",
+        "position": 8,
+        "hoist": false,
+        "mentionable": true
       }
     ],
-    "updated": 1796991737085
+    "updated": 1797343295120
   }
 }

@@ -1,0 +1,36 @@
+{
+  "config": {
+    "enabled": true,
+    "botChannelDelete": 2,
+    "botChannelCreate": 3,
+    "botRoleDelete": 2,
+    "botEmojiDelete": 2,
+    "botStickerDelete": 2,
+    "botWebhookCreate": 2,
+    "botWebhookUpdate": 3,
+    "channelDelete": 5,
+    "channelCreate": 8,
+    "emojiDelete": 5,
+    "stickerDelete": 5,
+    "roleDelete": 5,
+    "webhookCreate": 3,
+    "webhookUpdate": 5,
+    "botAction": "strip",
+    "userAction": "timeout",
+    "timeoutMinutes": 30,
+    "trustedUsers": [],
+    "trustedRoles": [],
+    "whitelistedUsers": [],
+    "whitelistedBots": [],
+    "tryRestore": true,
+    "notifyOwner": true,
+    "logChannel": null,
+    "logChannelId": "1582120208355561474"
+  },
+  "configUpdated": 1797277254442,
+  "backup": {
+    "channels": [],
+    "roles": [],
+    "updated": 1797277469311
+  }
+}

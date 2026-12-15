@@ -184,6 +184,27 @@
         "parentId": "1548994896382402582"
       },
       {
+        "id": "1581174218681221140",
+        "name": "Aero",
+        "type": 4,
+        "position": 4,
+        "parentId": null
+      },
+      {
+        "id": "1581174342950322186",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 0,
+        "parentId": "1581174218681221140"
+      },
+      {
+        "id": "1581174347165601849",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 1,
+        "parentId": "1581174218681221140"
+      },
+      {
         "id": "1572988946735046686",
         "name": "💝",
         "type": 12,
@@ -191,21 +212,28 @@
         "parentId": "1551229645024919582"
       },
       {
-        "id": "1580071410276245666",
+        "id": "1581786981699027140",
         "name": "⚠",
         "type": 12,
         "position": 0,
         "parentId": "1551229645024919582"
       },
       {
-        "id": "1580410458291310714",
+        "id": "1581874533042757705",
         "name": "⚠",
         "type": 12,
         "position": 0,
         "parentId": "1551229645024919582"
       },
       {
-        "id": "1580438075560042616",
+        "id": "1581882355461783622",
+        "name": "⚠",
+        "type": 12,
+        "position": 0,
+        "parentId": "1551229645024919582"
+      },
+      {
+        "id": "1582147483725987850",
         "name": "⚠",
         "type": 12,
         "position": 0,
@@ -218,7 +246,7 @@
         "name": "𝑨𝒇𝒓𝒊𝒄𝒂",
         "color": 1752220,
         "permissions": "0",
-        "position": 68,
+        "position": 67,
         "hoist": false,
         "mentionable": false
       },
@@ -227,7 +255,7 @@
         "name": "buni headless horseman user",
         "color": 15105570,
         "permissions": "0",
-        "position": 100,
+        "position": 99,
         "hoist": true,
         "mentionable": false
       },
@@ -236,7 +264,7 @@
         "name": "𝟏𝟖–𝟐𝟎",
         "color": 13729435,
         "permissions": "0",
-        "position": 81,
+        "position": 80,
         "hoist": false,
         "mentionable": false
       },
@@ -245,7 +273,7 @@
         "name": "𝟏𝟔–𝟏𝟕",
         "color": 10602200,
         "permissions": "0",
-        "position": 82,
+        "position": 81,
         "hoist": false,
         "mentionable": false
       },
@@ -254,7 +282,7 @@
         "name": "moderator",
         "color": 14763711,
         "permissions": "1099847173139",
-        "position": 110,
+        "position": 111,
         "hoist": true,
         "mentionable": false
       },
@@ -263,7 +291,7 @@
         "name": "𝑵𝒐𝒓𝒕𝒉 𝑨𝒎𝒆𝒓𝒊𝒄𝒂",
         "color": 3066993,
         "permissions": "1099524210688",
-        "position": 71,
+        "position": 70,
         "hoist": false,
         "mentionable": false
       },
@@ -290,7 +318,7 @@
         "name": "𝐁𝐨𝐲",
         "color": 3447003,
         "permissions": "0",
-        "position": 85,
+        "position": 84,
         "hoist": false,
         "mentionable": false
       },
@@ -299,7 +327,7 @@
         "name": "𝐇𝐄𝐑 𝐇𝐔𝐒𝐁𝐀𝐍𝐃 𓆩💍𓆪",
         "color": 15277667,
         "permissions": "0",
-        "position": 114,
+        "position": 115,
         "hoist": false,
         "mentionable": false
       },
@@ -308,7 +336,7 @@
         "name": "𝐂𝐎𝐍𝐓𝐄𝐍𝐓 𝐂𝐑𝐄𝐀𝐓𝐎𝐑 𓆪",
         "color": 16711937,
         "permissions": "0",
-        "position": 103,
+        "position": 102,
         "hoist": true,
         "mentionable": false
       },
@@ -317,7 +345,7 @@
         "name": "𓆩♡ 𝐌𝐀𝐑𝐑𝐈𝐄𝐃 ♡𓆪",
         "color": 10181046,
         "permissions": "0",
-        "position": 112,
+        "position": 113,
         "hoist": false,
         "mentionable": false
       },
@@ -326,7 +354,7 @@
         "name": "𝐖𝐢𝐧 𝐂𝐨𝐥𝐥𝐞𝐜𝐭𝐨𝐫",
         "color": 11980511,
         "permissions": "0",
-        "position": 76,
+        "position": 75,
         "hoist": false,
         "mentionable": false
       },
@@ -344,7 +372,7 @@
         "name": "𝚡𝚘",
         "color": 14147298,
         "permissions": "402654234",
-        "position": 116,
+        "position": 117,
         "hoist": true,
         "mentionable": false
       },
@@ -362,7 +390,7 @@
         "name": "👻𝐖𝐀𝐍𝐃𝐄𝐑𝐈𝐍𝐆 𝐒𝐎𝐔𝐋",
         "color": 8758467,
         "permissions": "0",
-        "position": 92,
+        "position": 91,
         "hoist": true,
         "mentionable": false
       },
@@ -371,7 +399,7 @@
         "name": "𝓑𝓾𝓷𝓷𝔂 𝓗𝓸𝓹𝓹𝓮𝓻 𓆩🐇𓆪",
         "color": 2599655,
         "permissions": "0",
-        "position": 95,
+        "position": 94,
         "hoist": true,
         "mentionable": false
       },
@@ -389,7 +417,7 @@
         "name": "𝐇𝐈𝐒 𝐖𝐈𝐅𝐄 𓆩💍𓆪",
         "color": 13407714,
         "permissions": "0",
-        "position": 113,
+        "position": 114,
         "hoist": true,
         "mentionable": false
       },
@@ -443,8 +471,17 @@
         "name": "𝐁𝐮𝐧𝐧𝐲 𝐋𝐞𝐠𝐞𝐧𝐝",
         "color": 15277667,
         "permissions": "0",
-        "position": 73,
+        "position": 72,
         "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1581348705758482693",
+        "name": "giveaway hoster",
+        "color": 3447003,
+        "permissions": "8224",
+        "position": 107,
+        "hoist": true,
         "mentionable": false
       },
       {
@@ -479,7 +516,7 @@
         "name": "𝐆𝐢𝐫𝐥",
         "color": 13738468,
         "permissions": "0",
-        "position": 84,
+        "position": 83,
         "hoist": false,
         "mentionable": false
       },
@@ -488,7 +525,7 @@
         "name": "𝑨𝒔𝒊𝒂",
         "color": 15158332,
         "permissions": "0",
-        "position": 69,
+        "position": 68,
         "hoist": false,
         "mentionable": false
       },
@@ -497,7 +534,7 @@
         "name": "blacklisted from grinding",
         "color": 526344,
         "permissions": "0",
-        "position": 101,
+        "position": 100,
         "hoist": true,
         "mentionable": false
       },
@@ -506,7 +543,7 @@
         "name": "𝐁𝐮𝐧𝐧𝐲 𝐄𝐥𝐢𝐭𝐞",
         "color": 15105570,
         "permissions": "0",
-        "position": 74,
+        "position": 73,
         "hoist": false,
         "mentionable": false
       },
@@ -515,7 +552,7 @@
         "name": "𝑬𝒖𝒓𝒐𝒑𝒆",
         "color": 1146986,
         "permissions": "0",
-        "position": 67,
+        "position": 66,
         "hoist": false,
         "mentionable": false
       },
@@ -542,7 +579,7 @@
         "name": "𝐕𝐢𝐜𝐭𝐨𝐫𝐲 𝐇𝐨𝐩𝐩𝐞𝐫",
         "color": 15112335,
         "permissions": "0",
-        "position": 77,
+        "position": 76,
         "hoist": false,
         "mentionable": false
       },
@@ -551,7 +588,7 @@
         "name": "grinding ping",
         "color": 15857658,
         "permissions": "0",
-        "position": 96,
+        "position": 95,
         "hoist": true,
         "mentionable": false
       },
@@ -560,7 +597,7 @@
         "name": "afk furry",
         "color": 5553407,
         "permissions": "0",
-        "position": 102,
+        "position": 101,
         "hoist": true,
         "mentionable": false
       },
@@ -596,7 +633,7 @@
         "name": "✧・𝐀𝐋𝐂𝐎𝐇𝐎𝐋 𝐀𝐃𝐃𝐈𝐂𝐓・✧",
         "color": 14834009,
         "permissions": "1720707884371521",
-        "position": 104,
+        "position": 103,
         "hoist": true,
         "mentionable": false
       },
@@ -605,7 +642,7 @@
         "name": "𝑶𝒄𝒆𝒂𝒏𝒊𝒂",
         "color": 15277667,
         "permissions": "0",
-        "position": 66,
+        "position": 65,
         "hoist": false,
         "mentionable": false
       },
@@ -623,7 +660,7 @@
         "name": "Steal or DIe",
         "color": 12605050,
         "permissions": "0",
-        "position": 107,
+        "position": 106,
         "hoist": true,
         "mentionable": false
       },
@@ -632,7 +669,7 @@
         "name": "family",
         "color": 7329947,
         "permissions": "0",
-        "position": 93,
+        "position": 92,
         "hoist": true,
         "mentionable": false
       },
@@ -650,7 +687,7 @@
         "name": "community guard",
         "color": 6115622,
         "permissions": "131072",
-        "position": 109,
+        "position": 110,
         "hoist": true,
         "mentionable": false
       },
@@ -659,7 +696,7 @@
         "name": "𝐍𝐎𝐕𝐈𝐂𝐄 𝐁𝐔𝐍𝐍𝐘",
         "color": 8766665,
         "permissions": "0",
-        "position": 72,
+        "position": 71,
         "hoist": false,
         "mentionable": false
       },
@@ -668,7 +705,7 @@
         "name": "𝟏𝟑–𝟏𝟓",
         "color": 2123412,
         "permissions": "0",
-        "position": 83,
+        "position": 82,
         "hoist": false,
         "mentionable": false
       },
@@ -686,7 +723,7 @@
         "name": "𝑺𝒐𝒖𝒕𝒉 𝑨𝒎𝒆𝒓𝒊𝒄𝒂",
         "color": 2067276,
         "permissions": "0",
-        "position": 70,
+        "position": 69,
         "hoist": false,
         "mentionable": false
       },
@@ -695,7 +732,7 @@
         "name": "𝐛𝐮𝐧𝐢 𝐠𝐫𝐢𝐧𝐝𝐢𝐧𝐠 𝐭𝐞𝐚𝐦",
         "color": 12511743,
         "permissions": "0",
-        "position": 99,
+        "position": 98,
         "hoist": true,
         "mentionable": false
       },
@@ -704,7 +741,7 @@
         "name": "𓆩✧𓆪 𝐊𝐄𝐄𝐏𝐄𝐑 𓆩✧𓆪",
         "color": 3367901,
         "permissions": "1408749276178",
-        "position": 105,
+        "position": 104,
         "hoist": true,
         "mentionable": false
       },
@@ -713,7 +750,7 @@
         "name": "honorable guest",
         "color": 8418945,
         "permissions": "0",
-        "position": 106,
+        "position": 105,
         "hoist": true,
         "mentionable": false
       },
@@ -731,7 +768,7 @@
         "name": "admin",
         "color": 13854824,
         "permissions": "1100925248658",
-        "position": 111,
+        "position": 112,
         "hoist": true,
         "mentionable": false
       },
@@ -749,7 +786,7 @@
         "name": "bots",
         "color": 327680,
         "permissions": "0",
-        "position": 90,
+        "position": 89,
         "hoist": false,
         "mentionable": false
       },
@@ -758,7 +795,7 @@
         "name": "𝐔𝐧𝐝𝐞𝐫 𝟏𝟑",
         "color": 13202919,
         "permissions": "0",
-        "position": 79,
+        "position": 78,
         "hoist": false,
         "mentionable": false
       },
@@ -767,7 +804,7 @@
         "name": "𝐦𝐚𝐱 𝐠𝐫𝐢𝐧𝐝𝐢𝐧𝐠 𝐭𝐞𝐚𝐦",
         "color": 14668706,
         "permissions": "0",
-        "position": 98,
+        "position": 97,
         "hoist": true,
         "mentionable": false
       },
@@ -776,7 +813,7 @@
         "name": "sneaky the horse cracker ;3",
         "color": 16756903,
         "permissions": "0",
-        "position": 108,
+        "position": 109,
         "hoist": true,
         "mentionable": false
       },
@@ -794,7 +831,7 @@
         "name": "𝑨𝒓𝒕𝒊𝒔𝒕 ꒰ 🎨 ꒱",
         "color": 15432865,
         "permissions": "0",
-        "position": 94,
+        "position": 93,
         "hoist": true,
         "mentionable": false
       },
@@ -803,7 +840,7 @@
         "name": "⁷⁵⁴",
         "color": 514,
         "permissions": "0",
-        "position": 97,
+        "position": 96,
         "hoist": true,
         "mentionable": false
       },
@@ -817,11 +854,20 @@
         "mentionable": false
       },
       {
+        "id": "1581089262332280882",
+        "name": "SoD Moderator / voice actors / sfx",
+        "color": 15277667,
+        "permissions": "0",
+        "position": 108,
+        "hoist": true,
+        "mentionable": false
+      },
+      {
         "id": "1551189057336512633",
         "name": "𝐖𝐢𝐧 𝐆𝐫𝐢𝐧𝐝𝐞𝐫",
         "color": 5533306,
         "permissions": "0",
-        "position": 75,
+        "position": 74,
         "hoist": false,
         "mentionable": false
       },
@@ -839,7 +885,7 @@
         "name": "𝐒𝐤𝐢𝐥𝐥𝐞𝐝 𝐁𝐮𝐧𝐧𝐲",
         "color": 15985088,
         "permissions": "0",
-        "position": 78,
+        "position": 77,
         "hoist": false,
         "mentionable": false
       },
@@ -848,11 +894,11 @@
         "name": "𝟐𝟏+",
         "color": 14668967,
         "permissions": "0",
-        "position": 80,
+        "position": 79,
         "hoist": false,
         "mentionable": false
       }
     ],
-    "updated": 1796991729133
+    "updated": 1797342110472
   }
 }

@@ -1,0 +1,55 @@
+{
+  "config": {
+    "enabled": true,
+    "botChannelDelete": 2,
+    "botChannelCreate": 3,
+    "botRoleDelete": 2,
+    "botEmojiDelete": 2,
+    "botStickerDelete": 2,
+    "botWebhookCreate": 2,
+    "botWebhookUpdate": 3,
+    "channelDelete": 5,
+    "channelCreate": 8,
+    "emojiDelete": 5,
+    "stickerDelete": 5,
+    "roleDelete": 5,
+    "webhookCreate": 3,
+    "webhookUpdate": 5,
+    "botAction": "strip",
+    "userAction": "timeout",
+    "timeoutMinutes": 30,
+    "trustedUsers": [],
+    "trustedRoles": [],
+    "whitelistedUsers": [],
+    "whitelistedBots": [],
+    "tryRestore": true,
+    "notifyOwner": true,
+    "logChannel": null,
+    "logChannelId": "1582093548814078214"
+  },
+  "configUpdated": 1797270898103,
+  "backup": {
+    "channels": [],
+    "roles": [
+      {
+        "id": "1573793835832840433",
+        "name": "TopG",
+        "color": 16711684,
+        "permissions": "8864258447638527",
+        "position": 3,
+        "hoist": false,
+        "mentionable": false
+      },
+      {
+        "id": "1573793941344493738",
+        "name": "lilgamers",
+        "color": 39423,
+        "permissions": "4333143149959745",
+        "position": 2,
+        "hoist": false,
+        "mentionable": false
+      }
+    ],
+    "updated": 1797270987597
+  }
+}

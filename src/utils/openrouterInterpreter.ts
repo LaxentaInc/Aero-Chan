@@ -252,6 +252,17 @@ function extractLocalFallbackArgs(userInput: string, entry: CommandCatalogEntry)
     }
   }
 
+  if (entry.name === 'wallpaper') {
+    const cleaned = userInput
+      .replace(
+        /\b(?:uh+|um+|please|pls|can|you|could|give|me|find|show|get|send|a|an|the|wallpaper|wallpapers|wp|background|backgrounds|for)\b/gi,
+        ' ',
+      )
+      .replace(/\s+/g, ' ')
+      .trim();
+    return cleaned.length > 0 ? [cleaned] : [];
+  }
+
   if (entry.name === 'googlesearch') {
     const cleaned = userInput
       .replace(

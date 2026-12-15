@@ -67,10 +67,25 @@ function formatErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-// triggers node.connect() and logs synchronous reconnect errors cleanly
+const reconnectTimers = new Map<string, ReturnType<typeof setTimeout>>();
+const rateLimitedUntil = new Map<string, number>();
+
+// triggers node.connect() and catches both synchronous throws and async open/fetchInfo rejections
 function safeReconnectNode(node: LavalinkNode, contextLabel: string): void {
+  if (node.connected) {
+    return;
+  }
+  const cooldownExpiry = rateLimitedUntil.get(node.id);
+  if (cooldownExpiry !== undefined && Date.now() < cooldownExpiry) {
+    return;
+  }
+
   try {
-    node.connect();
+    void Promise.resolve(node.connect()).catch((err: unknown) => {
+      logger.warn(
+        `[Lavalink] ${contextLabel} async connect failed for node "${node.id}": ${formatErrorMessage(err)}`,
+      );
+    });
   } catch (err: unknown) {
     logger.error(
       `[Lavalink] ${contextLabel} threw synchronously for node "${node.id}": ${formatErrorMessage(err)}`,
@@ -141,12 +156,18 @@ function initializeManager(client: LavalinkClientExtensions): LavalinkManager {
       if (client.lavalinkReconnectAttempts !== undefined) {
         client.lavalinkReconnectAttempts[node.id] = 0;
       }
+      rateLimitedUntil.delete(node.id);
+      const pending = reconnectTimers.get(node.id);
+      if (pending !== undefined) {
+        clearTimeout(pending);
+        reconnectTimers.delete(node.id);
+      }
       logger.info(`[Lavalink] node "${node.id}" connected`);
     })
     .on('disconnect', (node, reason) => {
       const reasonText =
         typeof reason === 'object' && 'reason' in reason
-          ? (reason.reason ?? 'unknown')
+          ? String(reason.reason ?? 'unknown')
           : 'unknown';
       logger.warn(`[Lavalink] node "${node.id}" disconnected: ${reasonText}`);
 
@@ -154,14 +175,28 @@ function initializeManager(client: LavalinkClientExtensions): LavalinkManager {
       const attempts = (client.lavalinkReconnectAttempts[node.id] ?? 0) + 1;
       client.lavalinkReconnectAttempts[node.id] = attempts;
 
-      if (attempts > 5) {
+      const isRateLimited = reasonText.toLowerCase().includes('too many websocket connections');
+      if (isRateLimited) {
+        const cooldownMs = 5 * 60 * 1000;
+        rateLimitedUntil.set(node.id, Date.now() + cooldownMs);
         logger.warn(
-          `[Lavalink] node "${node.id}" failed ${String(attempts)}x, scheduling manual reconnect`,
+          `[Lavalink] node "${node.id}" rate-limited; pausing manual reconnects for 5 minutes`,
+        );
+      }
+
+      if (attempts > 5 && !reconnectTimers.has(node.id)) {
+        const backoffMs = isRateLimited
+          ? 5 * 60 * 1000
+          : Math.min(300_000, 15_000 * Math.pow(2, Math.min(attempts - 6, 4)));
+        logger.warn(
+          `[Lavalink] node "${node.id}" failed ${String(attempts)}x, scheduling backoff reconnect in ${String(Math.round(backoffMs / 1000))}s`,
         );
         const timer = setTimeout(() => {
+          reconnectTimers.delete(node.id);
           safeReconnectNode(node, 'manual-backoff');
-        }, 5000);
+        }, backoffMs);
         timer.unref();
+        reconnectTimers.set(node.id, timer);
       }
     })
     .on('error', (node, error) => {

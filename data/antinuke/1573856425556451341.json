@@ -133,6 +133,27 @@
         "type": 0,
         "position": 0,
         "parentId": "1573856426571333632"
+      },
+      {
+        "id": "1581481817775542384",
+        "name": "Aero",
+        "type": 4,
+        "position": 5,
+        "parentId": null
+      },
+      {
+        "id": "1581481823068889178",
+        "name": "aero-logs",
+        "type": 0,
+        "position": 0,
+        "parentId": "1581481817775542384"
+      },
+      {
+        "id": "1581483149249085491",
+        "name": "aero-alerts",
+        "type": 0,
+        "position": 1,
+        "parentId": "1581481817775542384"
       }
     ],
     "roles": [
@@ -221,12 +242,12 @@
         "id": "1580377651468832788",
         "name": "• 𝔻𝕀𝕍𝕀ℕ𝔻𝔸𝔻𝔼𝕊",
         "color": 2752512,
-        "permissions": "2097160",
+        "permissions": "8863154209545921",
         "position": 19,
-        "hoist": false,
+        "hoist": true,
         "mentionable": false
       }
     ],
-    "updated": 1796991746411
+    "updated": 1797342124010
   }
 }

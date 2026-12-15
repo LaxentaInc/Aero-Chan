@@ -280,13 +280,6 @@
         "type": 0,
         "position": 1,
         "parentId": "971549697930055680"
-      },
-      {
-        "id": "1570718472684445757",
-        "name": "lol niggas",
-        "type": 11,
-        "position": 0,
-        "parentId": "1112092417093541979"
       }
     ],
     "roles": [
@@ -687,6 +680,6 @@
         "mentionable": false
       }
     ],
-    "updated": 1796991741039
+    "updated": 1797342119836
   }
 }

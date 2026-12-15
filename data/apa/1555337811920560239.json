@@ -1,0 +1,58 @@
+{
+  "userStrips": {
+    "1154830152023408760": {
+      "strippedRoles": [
+        {
+          "id": "1570794786544296106",
+          "name": "⟮👾⟯ • Глав.Куратор",
+          "permissions": "8"
+        }
+      ],
+      "strippedCount": 1,
+      "timestamp": 1797017499951
+    }
+  },
+  "buttons": {
+    "apa_whitelist_1154830152023408760": {
+      "customId": "apa_whitelist_1154830152023408760",
+      "type": "whitelist",
+      "userId": "1154830152023408760",
+      "roleId": null,
+      "guildId": "1555337811920560239",
+      "ownerId": "1519679054452883557",
+      "relatedMessages": [
+        {
+          "channelId": "1581030763481014282",
+          "messageId": "1581030768963231956"
+        },
+        {
+          "channelId": "1581030773266452592",
+          "messageId": "1581030775250354271"
+        }
+      ],
+      "createdAt": 1797017505370,
+      "expiresAt": 1797103905370
+    },
+    "apa_restore_user_1154830152023408760": {
+      "customId": "apa_restore_user_1154830152023408760",
+      "type": "restore_user",
+      "userId": "1154830152023408760",
+      "roleId": null,
+      "guildId": "1555337811920560239",
+      "ownerId": "1519679054452883557",
+      "relatedMessages": [
+        {
+          "channelId": "1581030763481014282",
+          "messageId": "1581030768963231956"
+        },
+        {
+          "channelId": "1581030773266452592",
+          "messageId": "1581030775250354271"
+        }
+      ],
+      "createdAt": 1797017505370,
+      "expiresAt": 1797103905370
+    }
+  },
+  "buttonsUpdated": 1797017505372
+}
