@@ -4,6 +4,7 @@ import axios from "axios";
 import sharp from "sharp";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { registerFonts } from "../../../utils/canvasFonts";
+import { getWallpaperIndex, searchWallpapers } from "../../../utils/wallpaperIndex";
 const FONT_TEXT = '"Inter", "Noto Color Emoji"';
 
 // ========== pre-decoded wallpaper buffer cache ==========
@@ -15,12 +16,26 @@ const wallpaperCache = {
   CACHE_SIZE: 6,
 };
 
-async function fetchResizedBgBuffer(url: string, timeoutMs = 3000): Promise<Buffer | null> {
+function pickFastColorwallUrls(count: number): string[] {
+  const idx = getWallpaperIndex();
+  if (idx === null) return [];
+  const pool = searchWallpapers('anime', idx);
+  const source = pool.length > 0 ? pool : idx.entries;
+  if (source.length === 0) return [];
+  const picked: string[] = [];
+  for (let i = 0; i < count; i += 1) {
+    const entry = source[Math.floor(Math.random() * source.length)];
+    if (entry?.url) picked.push(entry.url);
+  }
+  return picked;
+}
+
+async function fetchResizedBgBuffer(url: string, timeoutMs = 8000): Promise<Buffer | null> {
   try {
     const resp = await axios.get<ArrayBuffer>(url, {
       timeout: timeoutMs,
       responseType: 'arraybuffer',
-      maxContentLength: 6 * 1024 * 1024,
+      maxContentLength: 8 * 1024 * 1024,
     });
     // pre-resize to exact 700x300 png so command execution never decodes multi-megabyte 4k images
     return await sharp(Buffer.from(resp.data))
@@ -38,14 +53,16 @@ const fillWallpaperCache = () => {
   wallpaperCache.isLoading = true;
   (async () => {
     try {
+      const cwUrls = pickFastColorwallUrls(4);
       const urlPromises = [];
-      for (let i = 0; i < wallpaperCache.CACHE_SIZE; i++) {
+      for (let i = 0; i < 3; i++) {
         urlPromises.push((axios.get('https://nekos.life/api/v2/img/wallpaper', {
-          timeout: 3000
+          timeout: 4000
         }) as any).then((r: any) => r.data.url).catch(() => null));
       }
-      const urls = (await Promise.all(urlPromises)).filter(Boolean) as string[];
-      const decoded = (await Promise.all(urls.map((u) => fetchResizedBgBuffer(u, 3500)))).filter(
+      const nekosUrls = (await Promise.all(urlPromises)).filter(Boolean) as string[];
+      const allUrls = [...cwUrls, ...nekosUrls];
+      const decoded = (await Promise.all(allUrls.map((u) => fetchResizedBgBuffer(u, 10000)))).filter(
         Boolean,
       ) as Buffer[];
       if (decoded.length > 0) {
@@ -76,12 +93,19 @@ const getBackgroundBuffer = async (): Promise<Buffer | null> => {
     return wallpaperCache.buffers[idx] ?? null;
   }
 
+  // fast colorwall fallback on cold start before background cache finishes
+  const cwUrl = pickFastColorwallUrls(1)[0];
+  if (cwUrl) {
+    const buf = await fetchResizedBgBuffer(cwUrl, 2500);
+    if (buf !== null) return buf;
+  }
+
   try {
     const response = await (axios.get('https://nekos.life/api/v2/img/wallpaper', {
       timeout: 1500
     }) as any);
     if (typeof response.data?.url === 'string') {
-      return await fetchResizedBgBuffer(response.data.url, 1500);
+      return await fetchResizedBgBuffer(response.data.url, 2000);
     }
   } catch {
     // fall back to solid dark background immediately
