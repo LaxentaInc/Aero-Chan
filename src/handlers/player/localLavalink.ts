@@ -17,9 +17,9 @@ export function isLocalLavalinkActive(): boolean {
   return localLavalinkActive;
 }
 
-function getJavaMajorVersion(): Promise<number> {
+function getJavaMajorVersionForBin(javaBin: string): Promise<number> {
   return new Promise((resolve) => {
-    execFile('java', ['-version'], { timeout: 3000 }, (_err, stdout, stderr) => {
+    execFile(javaBin, ['-version'], { timeout: 3000 }, (_err, stdout, stderr) => {
       const output = `${stdout || ''}\n${stderr || ''}`;
       const legacyMatch = /version "1\.(\d+)/.exec(output);
       if (legacyMatch?.[1] !== undefined) {
@@ -34,6 +34,54 @@ function getJavaMajorVersion(): Promise<number> {
       resolve(0);
     });
   });
+}
+
+// locates a java 17+ executable across JAVA_HOME, PATH, and standard windows install directories
+async function findJava17Executable(): Promise<{ bin: string; major: number } | null> {
+  const candidates: string[] = [];
+  const exeName = process.platform === 'win32' ? 'java.exe' : 'java';
+
+  if (process.env.JAVA_HOME) {
+    candidates.push(path.join(process.env.JAVA_HOME, 'bin', exeName));
+  }
+  candidates.push('java');
+
+  if (process.platform === 'win32') {
+    const roots = [
+      'C:\\Program Files\\Eclipse Adoptium',
+      'C:\\Program Files\\Java',
+      'C:\\Program Files\\Microsoft',
+      'C:\\Program Files\\Zulu',
+    ];
+    for (const root of roots) {
+      if (!fs.existsSync(root)) continue;
+      try {
+        const entries = fs.readdirSync(root, { withFileTypes: true });
+        for (const entry of entries) {
+          if (entry.isDirectory()) {
+            const bin = path.join(root, entry.name, 'bin', 'java.exe');
+            if (fs.existsSync(bin)) {
+              candidates.push(bin);
+            }
+          }
+        }
+      } catch {
+        // ignore unreadable directories
+      }
+    }
+  }
+
+  let bestFallback: { bin: string; major: number } | null = null;
+  for (const bin of candidates) {
+    const major = await getJavaMajorVersionForBin(bin);
+    if (major >= 17) {
+      return { bin, major };
+    }
+    if (major > 0 && (bestFallback === null || major > bestFallback.major)) {
+      bestFallback = { bin, major };
+    }
+  }
+  return bestFallback;
 }
 
 async function isLocalLavalinkListening(): Promise<boolean> {
@@ -67,17 +115,17 @@ export async function startLocalLavalinkIfAvailable(): Promise<boolean> {
     return false;
   }
 
-  const javaMajor = await getJavaMajorVersion();
-  if (javaMajor < 17) {
+  const javaInfo = await findJava17Executable();
+  if (javaInfo === null || javaInfo.major < 17) {
     logger.warn(
-      `[LocalLavalink] Java ${String(javaMajor)} detected (requires Java 17+); skipping local Lavalink and using remote nodes`,
+      `[LocalLavalink] Java ${String(javaInfo?.major ?? 0)} detected (requires Java 17+); skipping local Lavalink and using remote nodes`,
     );
     localLavalinkActive = false;
     return false;
   }
 
-  logger.info('[LocalLavalink] starting local Lavalink v4 process (-Xms128M -Xmx512M)...');
-  const child = spawn('java', ['-Xms128M', '-Xmx512M', '-jar', LAVALINK_JAR], {
+  logger.info(`[LocalLavalink] starting local Lavalink v4 process using Java ${String(javaInfo.major)} (-Xms128M -Xmx512M)...`);
+  const child = spawn(javaInfo.bin, ['-Xms128M', '-Xmx512M', '-jar', LAVALINK_JAR], {
     cwd: LAVALINK_DIR,
     windowsHide: true,
     stdio: ['ignore', 'pipe', 'pipe'],
