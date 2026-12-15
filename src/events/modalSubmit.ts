@@ -6,9 +6,14 @@ import logger from "../utils/logger";
 export default {
   name: Events.InteractionCreate,
   async execute(interaction: any) {
-    // EARLY EXIT: Only handle ticket-related interactions
+    // EARLY EXIT: Only handle ticket-related or music-page-modal interactions
     if (interaction.isModalSubmit()) {
-      if (interaction.customId !== "ticket_create_modal") return;
+      if (
+        interaction.customId !== "ticket_create_modal" &&
+        !interaction.customId.startsWith("music_page_modal:")
+      ) {
+        return;
+      }
     } else if (interaction.isButton()) {
       if (!interaction.customId.startsWith("ticket_") && interaction.customId !== "create_ticket") return;
     } else {
@@ -18,6 +23,11 @@ export default {
     // Handle modal submissions first.
     if (interaction.isModalSubmit()) {
       try {
+        if (interaction.customId.startsWith("music_page_modal:")) {
+          const { handleMusicPageModal } = require("../handlers/player/controls");
+          await handleMusicPageModal(interaction);
+          return;
+        }
         if (interaction.customId === "ticket_create_modal") {
           const reason = interaction.fields.getTextInputValue("ticket_reason");
           try {

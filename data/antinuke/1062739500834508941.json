@@ -108,7 +108,7 @@
       },
       {
         "id": "1577412105534046372",
-        "name": "🔴 Players Online 0/0",
+        "name": "🟢 Players Online 0/4",
         "type": 4,
         "position": 3,
         "parentId": null
@@ -326,6 +326,6 @@
         "mentionable": true
       }
     ],
-    "updated": 1797343295120
+    "updated": 1797345720254
   }
 }

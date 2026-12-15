@@ -1,1 +1,26 @@
-{}
+{
+  "1582403735693566085": {
+    "userId": "1246380709124378674",
+    "channelId": "1450164668533313536",
+    "guildId": null,
+    "originalMessageUrl": "https://discord.com/channels/@me/1450164668533313536/1582077747029745685",
+    "originalAuthor": "1437533565402218598",
+    "content": "Bark for me",
+    "authorData": {
+      "displayName": "JollyCabbage",
+      "username": "cabbagefreak_27597",
+      "avatarURL": "https://cdn.discordapp.com/avatars/1437533565402218598/246c31f91e3cc0dcc8144551d721bcea.png?size=512"
+    },
+    "style": {
+      "bold": false,
+      "italic": true,
+      "colorIndex": 0,
+      "showQuotes": true,
+      "theme": "Haze",
+      "font": "Dela Gothic One",
+      "size": "Medium"
+    },
+    "createdAt": 1797344853235,
+    "expiresAt": 1797604053235
+  }
+}

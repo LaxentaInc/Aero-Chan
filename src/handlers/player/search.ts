@@ -21,8 +21,41 @@ function normalizeTrack(track: any, requester: any) {
   return track;
 }
 
+function getOrderedConnectedNodes(client: any): any[] {
+  const nodes = Array.from(client?.lavalink?.nodeManager?.nodes?.values?.() ?? []).filter(
+    (n: any) => n?.connected === true,
+  );
+  const primary = getNode(client);
+  if (!primary) return nodes;
+  return [primary, ...nodes.filter((n: any) => n.id !== primary.id)];
+}
+
+async function searchAcrossNodes(client: any, searchQuery: string, requester: any) {
+  const nodes = getOrderedConnectedNodes(client);
+  if (nodes.length === 0) {
+    throw new Error('No available Lavalink nodes');
+  }
+
+  let lastError: any = null;
+  for (const node of nodes) {
+    try {
+      console.log(`   Trying node: ${node.id}`);
+      const result = await node.search({ query: searchQuery }, requester);
+      if (result?.tracks?.length > 0) {
+        console.log(`   Found ${result.tracks.length} track(s) on node ${node.id}`);
+        return result;
+      }
+    } catch (err: any) {
+      lastError = err;
+      console.warn(`   Node ${node.id} search failed: ${err?.message ?? err}`);
+    }
+  }
+
+  throw lastError ?? new Error('No tracks found');
+}
+
 /**
- * Search for tracks using primary method
+ * Search for tracks using primary method across connected Lavalink nodes
  */
 async function searchTrack(client: any, query: any, requester: any, source: string = 'spotify') {
   console.log(`\n🔍 Searching for: "${query}" (source: ${source})`);
@@ -43,20 +76,7 @@ async function searchTrack(client: any, query: any, requester: any, source: stri
     }
     console.log(`   Actual query: ${searchQuery}`);
 
-    // Get a connected node
-    const node = getNode(client);
-    if (!node) {
-      console.log('   ❌ No available Lavalink nodes');
-      throw new Error('No available Lavalink nodes');
-    }
-    console.log(`   ✅ Using node: ${node.id}`);
-    const result = await node.search({
-      query: searchQuery
-    }, requester);
-    if (!result?.tracks?.length) {
-      throw new Error('No tracks found');
-    }
-    console.log(`   ✅ Found ${result.tracks.length} track(s)`);
+    const result = await searchAcrossNodes(client, searchQuery, requester);
 
     // Normalize all tracks
     const normalizedTracks = result.tracks.map((track: any) => normalizeTrack(track, requester));
@@ -71,7 +91,7 @@ async function searchTrack(client: any, query: any, requester: any, source: stri
 }
 
 /**
- * Search with alternative source as fallback
+ * Search with alternative source as fallback across connected Lavalink nodes
  */
 async function searchTrackAlternative(client: any, query: any, requester: any, source: string = 'spotify') {
   console.log(`\n🔍 [ALT] Searching for: "${query}" (source: ${source})`);
@@ -89,17 +109,7 @@ async function searchTrackAlternative(client: any, query: any, requester: any, s
       searchQuery = `${prefixes[source] || 'ytsearch:'}${query}`;
     }
     console.log(`   Actual query: ${searchQuery}`);
-    const node = getNode(client);
-    if (!node) {
-      throw new Error('No available Lavalink nodes');
-    }
-    const result = await node.search({
-      query: searchQuery
-    }, requester);
-    if (!result?.tracks?.length) {
-      throw new Error('No tracks found');
-    }
-    console.log(`   ✅ Found ${result.tracks.length} track(s)`);
+    const result = await searchAcrossNodes(client, searchQuery, requester);
     const normalizedTracks = result.tracks.map((track: any) => normalizeTrack(track, requester));
     return {
       data: normalizedTracks,

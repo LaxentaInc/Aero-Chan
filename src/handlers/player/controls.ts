@@ -1,8 +1,20 @@
 // @ts-nocheck
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType } from "discord.js";
+import {
+  ActionRowBuilder,
+  ButtonBuilder,
+  ButtonStyle,
+  ComponentType,
+  EmbedBuilder,
+  MessageFlags,
+  ModalBuilder,
+  TextInputBuilder,
+  TextInputStyle,
+} from "discord.js";
 import { createPlayer, getPlayer } from "./manager";
 import { createControlButtons, createSearchEmbed, createTrackAddedEmbed, createQueueEmbed } from "./embeds";
-import { EmbedBuilder } from "discord.js";
+import { getRedisClient } from "../../utils/redisClient";
+import { registerButtonPrefix, savePersistentButton } from "../buttonHandler";
+import { logger } from "../../utils/logger";
 // Store active collectors
 const activeCollectors = new Map();
 const searchCollectors = new Map();
@@ -303,117 +315,444 @@ async function handleComponentInteraction(interaction: any, player: any, message
   }
 }
 
+const MUSIC_SEARCH_PREFIX = 'music_search:';
+const MUSIC_PAGE_MODAL_PREFIX = 'music_page_modal:';
+const SEARCH_SESSION_TTL_SECONDS = 1800; // 30 minutes
+const SEARCH_RESULTS_PER_PAGE = 5;
+
+interface MusicSearchSession {
+  sessionId: string;
+  userId: string;
+  guildId: string;
+  query: string;
+  page: number;
+  tracks: any[];
+  expiresAt: number;
+}
+
+const musicSearchMemorySessions = new Map<string, MusicSearchSession>();
+let musicSearchRouterRegistered = false;
+
+function musicSearchKey(sessionId: string): string {
+  return `aero:music:search:${sessionId}`;
+}
+
+function serializeTrackForSession(track: any): any {
+  return {
+    encoded: track.encoded,
+    info: track.info,
+    title: track.title || track.info?.title || 'Unknown',
+    author: track.author || track.info?.author || 'Unknown',
+    duration: track.duration || track.info?.length || track.info?.duration || 0,
+    uri: track.uri || track.info?.uri,
+    artworkUrl: track.artworkUrl || track.info?.artworkUrl || null,
+    sourceName: track.sourceName || track.info?.sourceName || 'unknown',
+    isrc: track.isrc || track.info?.isrc || null,
+    isSeekable: track.isSeekable ?? track.info?.isSeekable ?? true,
+    isStream: track.isStream ?? track.info?.isStream ?? false,
+    sourceInfo: track.sourceInfo,
+  };
+}
+
+async function saveMusicSearchSession(session: MusicSearchSession): Promise<void> {
+  musicSearchMemorySessions.set(session.sessionId, session);
+  const redis = getRedisClient();
+  if (redis.isAvailable()) {
+    try {
+      const payload = JSON.stringify({
+        ...session,
+        tracks: session.tracks.map(serializeTrackForSession),
+      });
+      await redis.set(musicSearchKey(session.sessionId), payload, SEARCH_SESSION_TTL_SECONDS);
+    } catch (err: any) {
+      logger.warn(`[MusicSearch] redis session save failed: ${err?.message ?? err}`);
+    }
+  }
+}
+
+async function loadMusicSearchSession(sessionId: string): Promise<MusicSearchSession | null> {
+  const mem = musicSearchMemorySessions.get(sessionId);
+  if (mem !== undefined && mem.expiresAt > Date.now()) {
+    return mem;
+  }
+
+  const redis = getRedisClient();
+  if (redis.isAvailable()) {
+    try {
+      const raw = await redis.get(musicSearchKey(sessionId));
+      if (raw !== null) {
+        const parsed = JSON.parse(raw) as MusicSearchSession;
+        if (parsed.expiresAt > Date.now()) {
+          musicSearchMemorySessions.set(sessionId, parsed);
+          return parsed;
+        }
+      }
+    } catch (err: any) {
+      logger.warn(`[MusicSearch] redis session load failed: ${err?.message ?? err}`);
+    }
+  }
+  return null;
+}
+
+function formatTrackDuration(ms: number): string {
+  if (!ms || ms <= 0) return 'Live';
+  const totalSec = Math.floor(ms / 1000);
+  const mins = Math.floor(totalSec / 60);
+  const secs = totalSec % 60;
+  return `${String(mins)}:${String(secs).padStart(2, '0')}`;
+}
+
+async function buildMusicSearchPagePayload(session: MusicSearchSession, requester: any) {
+  const totalTracks = session.tracks.length;
+  const totalPages = Math.max(1, Math.ceil(totalTracks / SEARCH_RESULTS_PER_PAGE));
+  const safePage = Math.max(0, Math.min(session.page, totalPages - 1));
+  session.page = safePage;
+
+  const startIdx = safePage * SEARCH_RESULTS_PER_PAGE;
+  const pageTracks = session.tracks.slice(startIdx, startIdx + SEARCH_RESULTS_PER_PAGE);
+
+  const lines = pageTracks.map((t: any, i: number) => {
+    const num = startIdx + i + 1;
+    const title = String(t.title || t.info?.title || 'Unknown').slice(0, 70);
+    const author = String(t.author || t.info?.author || 'Unknown').slice(0, 35);
+    const dur = formatTrackDuration(t.duration || t.info?.length || 0);
+    return `**${String(num)}.** ${title} - *${author}* \`[${dur}]\``;
+  });
+
+  const embed = new EmbedBuilder()
+    .setTitle(`Search Results: ${String(session.query).slice(0, 80)}`)
+    .setDescription(lines.join('\n') || 'No tracks on this page.')
+    .setFooter({
+      text: `Page ${String(safePage + 1)} / ${String(totalPages)} | ${String(totalTracks)} total tracks | Session ${session.sessionId}`,
+    });
+
+  if (requester?.displayAvatarURL) {
+    embed.setAuthor({
+      name: requester.tag || requester.username || 'Requester',
+      iconURL: requester.displayAvatarURL(),
+    });
+  }
+
+  const now = Date.now();
+  const expiresAt = now + SEARCH_SESSION_TTL_SECONDS * 1000;
+  session.expiresAt = expiresAt;
+  await saveMusicSearchSession(session);
+
+  // row 1: song selection buttons for the current page (adds to queue without clearing)
+  const trackRow = new ActionRowBuilder<ButtonBuilder>();
+  for (let i = 0; i < pageTracks.length; i += 1) {
+    const absIdx = startIdx + i;
+    const pickId = `${MUSIC_SEARCH_PREFIX}pick:${session.sessionId}:${String(absIdx)}`;
+    await savePersistentButton({
+      customId: pickId,
+      type: 'music_search_pick',
+      guildId: session.guildId,
+      userId: session.userId,
+      authorizedIds: [session.userId],
+      createdAt: now,
+      expiresAt,
+      data: { sessionId: session.sessionId, trackIndex: absIdx },
+    });
+    trackRow.addComponents(
+      new ButtonBuilder()
+        .setCustomId(pickId)
+        .setLabel(`${String(absIdx + 1)}`)
+        .setStyle(ButtonStyle.Primary),
+    );
+  }
+
+  // row 2: pagination, modal page-jump, random pick, and close
+  const prevId = `${MUSIC_SEARCH_PREFIX}prev:${session.sessionId}`;
+  const gotoId = `${MUSIC_SEARCH_PREFIX}goto:${session.sessionId}`;
+  const nextId = `${MUSIC_SEARCH_PREFIX}next:${session.sessionId}`;
+  const randId = `${MUSIC_SEARCH_PREFIX}rand:${session.sessionId}`;
+  const closeId = `${MUSIC_SEARCH_PREFIX}close:${session.sessionId}`;
+
+  await Promise.all([
+    savePersistentButton({
+      customId: prevId,
+      type: 'music_search_nav',
+      guildId: session.guildId,
+      userId: session.userId,
+      authorizedIds: [session.userId],
+      createdAt: now,
+      expiresAt,
+      data: { sessionId: session.sessionId, action: 'prev' },
+    }),
+    savePersistentButton({
+      customId: gotoId,
+      type: 'music_search_nav',
+      guildId: session.guildId,
+      userId: session.userId,
+      authorizedIds: [session.userId],
+      createdAt: now,
+      expiresAt,
+      data: { sessionId: session.sessionId, action: 'goto' },
+    }),
+    savePersistentButton({
+      customId: nextId,
+      type: 'music_search_nav',
+      guildId: session.guildId,
+      userId: session.userId,
+      authorizedIds: [session.userId],
+      createdAt: now,
+      expiresAt,
+      data: { sessionId: session.sessionId, action: 'next' },
+    }),
+    savePersistentButton({
+      customId: randId,
+      type: 'music_search_nav',
+      guildId: session.guildId,
+      userId: session.userId,
+      authorizedIds: [session.userId],
+      createdAt: now,
+      expiresAt,
+      data: { sessionId: session.sessionId, action: 'rand' },
+    }),
+    savePersistentButton({
+      customId: closeId,
+      type: 'music_search_nav',
+      guildId: session.guildId,
+      userId: session.userId,
+      authorizedIds: [session.userId],
+      createdAt: now,
+      expiresAt,
+      data: { sessionId: session.sessionId, action: 'close' },
+    }),
+  ]);
+
+  const navRow = new ActionRowBuilder<ButtonBuilder>().addComponents(
+    new ButtonBuilder()
+      .setCustomId(prevId)
+      .setLabel('Prev')
+      .setStyle(ButtonStyle.Secondary)
+      .setDisabled(totalPages <= 1),
+    new ButtonBuilder()
+      .setCustomId(gotoId)
+      .setLabel(`Page ${String(safePage + 1)}/${String(totalPages)}`)
+      .setStyle(ButtonStyle.Secondary)
+      .setDisabled(totalPages <= 1),
+    new ButtonBuilder()
+      .setCustomId(nextId)
+      .setLabel('Next')
+      .setStyle(ButtonStyle.Secondary)
+      .setDisabled(totalPages <= 1),
+    new ButtonBuilder()
+      .setCustomId(randId)
+      .setLabel('Random')
+      .setStyle(ButtonStyle.Success)
+      .setDisabled(totalTracks <= 1),
+    new ButtonBuilder()
+      .setCustomId(closeId)
+      .setLabel('Close')
+      .setStyle(ButtonStyle.Danger),
+  );
+
+  const components = pageTracks.length > 0 ? [trackRow, navRow] : [navRow];
+  return { embeds: [embed], components };
+}
+
+async function queueTrackFromSearch(
+  client: any,
+  interaction: any,
+  selectedTrack: any,
+) {
+  selectedTrack.requester = interaction.user;
+  const member =
+    interaction.guild?.members?.cache?.get(interaction.user.id) ??
+    (await interaction.guild?.members?.fetch(interaction.user.id).catch(() => null));
+
+  if (!member?.voice?.channelId) {
+    await interaction.followUp({
+      content: 'You need to be in a voice channel to queue songs.',
+      flags: MessageFlags.Ephemeral,
+    });
+    return;
+  }
+
+  let player = getPlayer(client, interaction.guild.id);
+  if (!player) {
+    player = await createPlayer(
+      client,
+      interaction.guild.id,
+      member.voice.channelId,
+      interaction.channelId,
+    );
+  }
+
+  const startedNow = await playTrack(player, selectedTrack);
+  const title = selectedTrack.title || selectedTrack.info?.title || 'Unknown';
+  await interaction.followUp({
+    content: startedNow
+      ? `Now playing **${title}**`
+      : `Added **${title}** to the queue (position ${String(player.queue.tracks.length)}).`,
+    flags: MessageFlags.Ephemeral,
+  });
+}
+
+function ensureMusicSearchButtonRouter(): void {
+  if (musicSearchRouterRegistered) return;
+  musicSearchRouterRegistered = true;
+
+  registerButtonPrefix(MUSIC_SEARCH_PREFIX, async (interaction: any) => {
+    const rest = interaction.customId.slice(MUSIC_SEARCH_PREFIX.length);
+    const parts = rest.split(':');
+    const action = parts[0];
+    const sessionId = parts[1] ?? '';
+
+    const session = await loadMusicSearchSession(sessionId);
+    if (session === null || session.expiresAt < Date.now()) {
+      await interaction.reply({
+        content: 'This music search session has expired. Run `/music play` again.',
+        flags: MessageFlags.Ephemeral,
+      });
+      return;
+    }
+
+    if (session.userId !== interaction.user.id) {
+      await interaction.reply({
+        content: 'Only the user who ran this search can control it.',
+        flags: MessageFlags.Ephemeral,
+      });
+      return;
+    }
+
+    if (action === 'goto') {
+      const totalPages = Math.max(1, Math.ceil(session.tracks.length / SEARCH_RESULTS_PER_PAGE));
+      const modal = new ModalBuilder()
+        .setCustomId(`${MUSIC_PAGE_MODAL_PREFIX}${session.sessionId}`)
+        .setTitle('Jump to Search Page');
+      const pageInput = new TextInputBuilder()
+        .setCustomId('page_number')
+        .setLabel(`Enter page number (1 - ${String(totalPages)})`)
+        .setStyle(TextInputStyle.Short)
+        .setRequired(true)
+        .setPlaceholder(String(session.page + 1))
+        .setMaxLength(6);
+      modal.addComponents(new ActionRowBuilder<TextInputBuilder>().addComponents(pageInput));
+      await interaction.showModal(modal);
+      return;
+    }
+
+    await interaction.deferUpdate();
+
+    if (action === 'close') {
+      musicSearchMemorySessions.delete(session.sessionId);
+      await interaction.editReply({
+        embeds: [new EmbedBuilder().setDescription('Music search closed.')],
+        components: [],
+      });
+      return;
+    }
+
+    const totalPages = Math.max(1, Math.ceil(session.tracks.length / SEARCH_RESULTS_PER_PAGE));
+
+    if (action === 'prev') {
+      session.page = (session.page - 1 + totalPages) % totalPages;
+      const payload = await buildMusicSearchPagePayload(session, interaction.user);
+      await interaction.editReply(payload);
+      return;
+    }
+
+    if (action === 'next') {
+      session.page = (session.page + 1) % totalPages;
+      const payload = await buildMusicSearchPagePayload(session, interaction.user);
+      await interaction.editReply(payload);
+      return;
+    }
+
+    if (action === 'rand') {
+      const randIdx = Math.floor(Math.random() * session.tracks.length);
+      const picked = session.tracks[randIdx];
+      if (!picked) {
+        await interaction.followUp({ content: 'No track available.', flags: MessageFlags.Ephemeral });
+        return;
+      }
+      await queueTrackFromSearch(interaction.client, interaction, picked);
+      return;
+    }
+
+    if (action === 'pick') {
+      const absIdx = Number(parts[2]);
+      const selectedTrack = session.tracks[absIdx];
+      if (!selectedTrack) {
+        await interaction.followUp({ content: 'Invalid track selection.', flags: MessageFlags.Ephemeral });
+        return;
+      }
+      await queueTrackFromSearch(interaction.client, interaction, selectedTrack);
+    }
+  });
+}
+
+ensureMusicSearchButtonRouter();
+
+// handles modal submission when user types a target page number in music search
+async function handleMusicPageModal(interaction: any): Promise<void> {
+  const sessionId = interaction.customId.slice(MUSIC_PAGE_MODAL_PREFIX.length);
+  const session = await loadMusicSearchSession(sessionId);
+  if (session === null || session.expiresAt < Date.now()) {
+    await interaction.reply({
+      content: 'This music search session has expired. Run `/music play` again.',
+      flags: MessageFlags.Ephemeral,
+    });
+    return;
+  }
+
+  if (session.userId !== interaction.user.id) {
+    await interaction.reply({
+      content: 'Only the user who ran this search can jump pages.',
+      flags: MessageFlags.Ephemeral,
+    });
+    return;
+  }
+
+  const rawPage = interaction.fields.getTextInputValue('page_number').trim();
+  const parsedPage = parseInt(rawPage, 10);
+  const totalPages = Math.max(1, Math.ceil(session.tracks.length / SEARCH_RESULTS_PER_PAGE));
+
+  if (!Number.isFinite(parsedPage) || parsedPage < 1 || parsedPage > totalPages) {
+    await interaction.reply({
+      content: `Please enter a valid page number between 1 and ${String(totalPages)}.`,
+      flags: MessageFlags.Ephemeral,
+    });
+    return;
+  }
+
+  session.page = parsedPage - 1;
+  const payload = await buildMusicSearchPagePayload(session, interaction.user);
+  if (typeof interaction.update === 'function') {
+    await interaction.update(payload);
+  } else {
+    await interaction.deferUpdate();
+    await interaction.editReply(payload);
+  }
+}
+
 /**
- * Display search results with selection buttons
+ * Display all search/playlist results in a Redis-backed paginated browser with page-jump modal
  */
 async function displaySearchResults(client: any, interaction: any, tracks: any, query: any, requester: any, sendNowPlayingEmbed: any) {
   console.log(`\n🔍 Displaying ${tracks.length} search results for: "${query}"`);
   try {
     cleanupSearchCollector(interaction.user.id);
-    const displayTracks = tracks.slice(0, 7);
-    const searchEmbed = createSearchEmbed(displayTracks, query, interaction);
-    const buttonRows = [];
-    const firstRow = new ActionRowBuilder();
-    const secondRow = new ActionRowBuilder();
-    for (let i = 0; i < displayTracks.length; i++) {
-      const button = new ButtonBuilder().setCustomId(`select_track_${i}`).setLabel(`${i + 1}`).setStyle(ButtonStyle.Primary);
-      if (i < 4) {
-        firstRow.addComponents(button);
-      } else {
-        secondRow.addComponents(button);
-      }
-    }
-    const cancelButton = new ButtonBuilder().setCustomId('cancel_search').setLabel('Cancel').setStyle(ButtonStyle.Danger).setEmoji('<a:NoSpamming_1326464261953818664:1342443519070961684>');
-    if (displayTracks.length <= 4) {
-      firstRow.addComponents(cancelButton);
-      buttonRows.push(firstRow);
-    } else {
-      secondRow.addComponents(cancelButton);
-      buttonRows.push(firstRow, secondRow);
-    }
-    const message = await interaction.editReply({
-      embeds: [searchEmbed],
-      components: buttonRows
-    });
-    const collector = message.createMessageComponentCollector({
-      componentType: ComponentType.Button,
-      time: 30000,
-      filter: (i: any) => i.user.id === interaction.user.id
-    });
-    searchCollectors.set(interaction.user.id, collector);
-    collector.on('collect', async (buttonInteraction: any) => {
-      try {
-        await buttonInteraction.deferUpdate();
-        if (buttonInteraction.customId === 'cancel_search') {
-          await buttonInteraction.editReply({
-            embeds: [new EmbedBuilder().setDescription('❌ Search cancelled!')],
-            components: []
-          });
-          collector.stop();
-          return;
-        }
-        const trackIndex = parseInt(buttonInteraction.customId.split('_')[2]);
-        const selectedTrack = displayTracks[trackIndex];
-        if (!selectedTrack) {
-          await buttonInteraction.followUp({
-            content: '❌ Invalid track selection!',
-            flags: 64
-          });
-          return;
-        }
-        selectedTrack.requester = requester;
-        const member = buttonInteraction.guild.members.cache.get(buttonInteraction.user.id) as any;
-        if (!member?.voice?.channelId) {
-          await buttonInteraction.editReply({
-            embeds: [new EmbedBuilder().setDescription('❌ You need to be in a voice channel!')],
-            components: []
-          });
-          collector.stop();
-          return;
-        }
-        let player = getPlayer(client, buttonInteraction.guild.id);
-        if (!player) {
-          player = await createPlayer(client, buttonInteraction.guild.id, member.voice.channelId, buttonInteraction.channel.id);
-        }
-        const isPlaying = await playTrack(player, selectedTrack);
-        const successEmbed = createTrackAddedEmbed(selectedTrack, player, isPlaying, buttonInteraction.user);
-        await buttonInteraction.editReply({
-          embeds: [successEmbed],
-          components: []
-        });
-        if (isPlaying && sendNowPlayingEmbed) {
-          // Now playing embed is handled by trackStart event
-        }
-        collector.stop();
-      } catch (error: any) {
-        console.error('❌ Search selection error:', error.message);
-        try {
-          await buttonInteraction.followUp({
-            content: '❌ Failed to play the selected track!',
-            flags: 64
-          });
-        } catch (replyError: any) {
-          console.error('❌ Failed to send error reply:', replyError.message);
-        }
-      }
-    });
-    collector.on('end', async (collected: any, reason: any) => {
-      searchCollectors.delete(interaction.user.id);
-      if (reason === 'time') {
-        try {
-          await message.edit({
-            embeds: [new EmbedBuilder().setDescription('⏱️ Search selection timed out!')],
-            components: []
-          });
-        } catch (error: any) {}
-      }
-    });
+    const sessionId = `${interaction.user.id.slice(-6)}_${String(Date.now()).slice(-6)}`;
+    const session: MusicSearchSession = {
+      sessionId,
+      userId: interaction.user.id,
+      guildId: interaction.guildId ?? 'dm',
+      query: String(query),
+      page: 0,
+      tracks,
+      expiresAt: Date.now() + SEARCH_SESSION_TTL_SECONDS * 1000,
+    };
+    const payload = await buildMusicSearchPagePayload(session, requester);
+    await interaction.editReply(payload);
   } catch (error: any) {
     console.error('❌ Failed to display search results:', error.message);
     throw error;
   }
 }
-export { playTrack, skipTrack, stopMusic, toggleLoop, showQueue, clearQueue, handleComponentInteraction, displaySearchResults, cleanupCollector, cleanupSearchCollector, activeCollectors, searchCollectors };
+export { playTrack, skipTrack, stopMusic, toggleLoop, showQueue, clearQueue, handleComponentInteraction, displaySearchResults, handleMusicPageModal, cleanupCollector, cleanupSearchCollector, activeCollectors, searchCollectors };
 export default {
   playTrack,
   skipTrack,
@@ -423,6 +762,7 @@ export default {
   clearQueue,
   handleComponentInteraction,
   displaySearchResults,
+  handleMusicPageModal,
   cleanupCollector,
   cleanupSearchCollector,
   activeCollectors,
