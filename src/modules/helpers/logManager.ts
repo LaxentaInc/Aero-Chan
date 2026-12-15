@@ -12,6 +12,8 @@ import {
 } from 'discord.js';
 import { logger } from '../../utils/logger';
 import { createPlainEmbed } from '../../utils/plainEmbed';
+import { getClient } from '../../utils/CloudDB';
+import { getRedisClient } from '../../utils/redisClient';
 
 export interface LogEventTypeConfig {
   title: string;
@@ -112,6 +114,7 @@ class LogManager {
   public channelCreating: Set<string>;
   public alertChannelCreating: Set<string>;
   public submissionSuspended: Set<string>;
+  public suppressedChannels: Map<string, Set<string>>;
   public categoryLock: Map<string, Promise<CategoryChannel | null>>;
   public LOG_CHANNEL_NAME: string;
   public ALERT_CHANNEL_NAME: string;
@@ -129,6 +132,7 @@ class LogManager {
     this.channelCreating = new Set<string>();
     this.alertChannelCreating = new Set<string>();
     this.submissionSuspended = new Set<string>();
+    this.suppressedChannels = new Map<string, Set<string>>();
     this.categoryLock = new Map<string, Promise<CategoryChannel | null>>();
 
     this.LOG_CHANNEL_NAME = 'aero-logs';
@@ -222,6 +226,97 @@ class LogManager {
     return creationPromise;
   }
 
+  // checks l1 -> redis -> mongodb whether auto-creation is permanently suppressed for a log channel in this guild
+  public async isChannelSuppressed(guildId: string, channelName: string): Promise<boolean> {
+    const l1Set = this.suppressedChannels.get(guildId);
+    if (l1Set !== undefined) {
+      return l1Set.has(channelName);
+    }
+
+    const redis = getRedisClient();
+    const redisKey = `aero:logmgr:suppressed:${guildId}`;
+    if (redis.isAvailable()) {
+      try {
+        const raw = await redis.get(redisKey);
+        if (raw !== null) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            const loaded = new Set<string>(parsed.map((v) => String(v)));
+            this.suppressedChannels.set(guildId, loaded);
+            return loaded.has(channelName);
+          }
+        }
+      } catch (err: unknown) {
+        logger.warn(`[LogManager] redis suppressed check failed for ${guildId}: ${formatError(err)}`);
+      }
+    }
+
+    try {
+      const mongoClient = await getClient();
+      const doc = await mongoClient
+        .db('antiraid')
+        .collection<{ guildId: string; suppressedChannels?: string[] }>('log_channel_preferences')
+        .findOne({ guildId });
+
+      const loaded = new Set<string>(
+        Array.isArray(doc?.suppressedChannels) ? doc.suppressedChannels : [],
+      );
+      this.suppressedChannels.set(guildId, loaded);
+
+      if (redis.isAvailable()) {
+        await redis.set(redisKey, JSON.stringify(Array.from(loaded)), 3600).catch(() => {});
+      }
+      return loaded.has(channelName);
+    } catch (err: unknown) {
+      logger.warn(`[LogManager] mongodb suppressed check failed for ${guildId}: ${formatError(err)}`);
+      return false;
+    }
+  }
+
+  // permanently suppresses auto-creation of aero-logs or aero-alerts in redis + mongodb
+  public async suppressChannelAutoCreate(
+    guildId: string,
+    channelName: string,
+    deletedByUserId: string,
+  ): Promise<void> {
+    let set = this.suppressedChannels.get(guildId);
+    if (set === undefined) {
+      await this.isChannelSuppressed(guildId, channelName);
+      set = this.suppressedChannels.get(guildId) ?? new Set<string>();
+    }
+    set.add(channelName);
+    this.suppressedChannels.set(guildId, set);
+
+    const list = Array.from(set);
+    const redis = getRedisClient();
+    if (redis.isAvailable()) {
+      await redis.set(`aero:logmgr:suppressed:${guildId}`, JSON.stringify(list), 3600).catch(() => {});
+    }
+
+    try {
+      const mongoClient = await getClient();
+      await mongoClient
+        .db('antiraid')
+        .collection('log_channel_preferences')
+        .updateOne(
+          { guildId },
+          {
+            $set: {
+              guildId,
+              suppressedChannels: list,
+              lastDeletedBy: deletedByUserId,
+              updatedAt: new Date(),
+            },
+          },
+          { upsert: true },
+        );
+    } catch (err: unknown) {
+      logger.error(
+        `[LogManager] failed persisting suppressed channel "${channelName}" for ${guildId}: ${formatError(err)}`,
+      );
+    }
+  }
+
   // internal helper to resolve or create aero-logs / aero-alerts without race conditions
   public async _getOrCreateChannel(
     guild: Guild,
@@ -259,6 +354,10 @@ class LogManager {
     }
 
     if (this.submissionSuspended.has(guildId)) {
+      return null;
+    }
+
+    if (await this.isChannelSuppressed(guildId, channelName)) {
       return null;
     }
 
