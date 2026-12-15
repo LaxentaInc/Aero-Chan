@@ -2,6 +2,7 @@
 import { SlashCommandBuilder, PermissionFlagsBits } from "discord.js";
 import { EMBED_COLORS, CUSTOM_ICON, formatTime, createGenericErrorEmbed, createLoadingEmbed, createPlayResponseEmbed, createEnhancedQueueEmbed, createSkipEmbed, createStopEmbed, createPauseEmbed, createLoopEmbed, createClearEmbed, createDisconnectEmbed } from "../../../handlers/player/embeds";
 import { createDumbErrorEmbed, createDomainErrorEmbed, createSafeErrorEmbed, createPrivatePlaylistErrorEmbed } from "../../../handlers/player/error";
+import { createPlaylistSession, buildMusicSearchPagePayload } from "../../../handlers/player/controls";
 export default {
   data: new SlashCommandBuilder().setName('music').setDescription('Premium & Advanced music player for seamless music playback with homies in VC').addSubcommand((subcommand: any) => subcommand.setName('play').setDescription('Search and play music').addStringOption((option: any) => option.setName('query').setDescription('Song name, URL, or search term').setRequired(true).setMaxLength(500)).addStringOption((option: any) => option.setName('source').setDescription('Preferred music source').setRequired(false).addChoices({
     name: 'Auto (Spotify → YouTube)',
@@ -178,13 +179,23 @@ async function handlePlay(interaction: any) {
     // If URL and single track/playlist, play immediately
     if (isUrl) {
       // Lavalink v4 uses lowercase loadType: 'playlist', 'track', 'search', 'empty', 'error'
-      const isPlaylist = searchResult.loadType === 'playlist';
+      const isPlaylist = searchResult.loadType === 'playlist' || searchResult.data.length > 1;
       const tracks = isPlaylist ? searchResult.data : [searchResult.data[0]];
       console.log(`   📋 Load type: ${searchResult.loadType}, Tracks: ${tracks.length}`);
 
       // Add all tracks to the queue at once - player.queue.add() accepts arrays
       player.queue.add(tracks);
       console.log(`   ✅ Added ${tracks.length} track(s) to queue`);
+
+      let playlistSession: any = null;
+      if (isPlaylist) {
+        playlistSession = await createPlaylistSession(
+          player,
+          tracks,
+          `Playlist (${String(tracks.length)} tracks)`,
+          interaction.user,
+        );
+      }
 
       // Start playback if not already playing
       let startedImmediately = false;
@@ -193,6 +204,12 @@ async function handlePlay(interaction: any) {
         startedImmediately = true;
         console.log(`   ▶️ Started playback`);
       }
+
+      if (isPlaylist && playlistSession !== null) {
+        const playlistPayload = await buildMusicSearchPagePayload(playlistSession, interaction.user);
+        return await interaction.editReply(playlistPayload);
+      }
+
       const responseEmbed = createPlayResponseEmbed(tracks, startedImmediately, player);
       return await interaction.editReply({
         embeds: [responseEmbed]

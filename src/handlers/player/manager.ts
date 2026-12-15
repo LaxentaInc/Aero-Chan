@@ -2,8 +2,21 @@ import { Client } from 'discord.js';
 import { LavalinkManager, LavalinkNode, Player } from 'lavalink-client';
 import { logger } from '../../utils/logger';
 
-// lavalink node configuration with v4 nodes supporting discord voice gateway and dave e2ee protocol
+// lavalink node configuration with local v4 node prioritized first and public v4 nodes as fallback
 const NODES = [
+  ...(process.env.ENABLE_LOCAL_LAVALINK !== 'false'
+    ? [
+        {
+          id: 'LocalLavalink',
+          host: '127.0.0.1',
+          port: 2333,
+          authorization: process.env.LOCAL_LAVALINK_PASSWORD || 'aero-local-lava',
+          secure: false,
+          retryAmount: 1,
+          retryDelay: 60000,
+        },
+      ]
+    : []),
   {
     id: 'Jirayu',
     host: 'freelavalinkvinster.in',

@@ -263,6 +263,35 @@ async function handleComponentInteraction(interaction: any, player: any, message
     case 'music_queue':
       await showQueue(freshPlayer, interaction);
       break;
+    case 'music_playlist': {
+      const playlistSid = freshPlayer.get('playlistSessionId');
+      if (!playlistSid) {
+        await interaction.followUp({
+          content: 'This session was not started from a playlist.',
+          flags: MessageFlags.Ephemeral,
+        });
+        break;
+      }
+      const session = await loadMusicSearchSession(String(playlistSid));
+      if (session === null) {
+        await interaction.followUp({
+          content: 'The playlist browser session has expired.',
+          flags: MessageFlags.Ephemeral,
+        });
+        break;
+      }
+      // create a fresh interactive session for the user clicking Playlist on Now Playing
+      const freshSession: MusicSearchSession = {
+        ...session,
+        sessionId: `${interaction.user.id.slice(-6)}_${String(Date.now()).slice(-6)}`,
+        userId: interaction.user.id,
+        page: 0,
+        expiresAt: Date.now() + SEARCH_SESSION_TTL_SECONDS * 1000,
+      };
+      const payload = await buildMusicSearchPagePayload(freshSession, interaction.user);
+      await interaction.followUp({ ...payload, flags: MessageFlags.Ephemeral });
+      break;
+    }
     case 'music_autoplay':
       const isAutoplay = freshPlayer.get("autoplay");
       freshPlayer.set("autoplay", !isAutoplay);
@@ -729,6 +758,29 @@ async function handleMusicPageModal(interaction: any): Promise<void> {
   }
 }
 
+// saves a playlist session onto the player and redis so Now Playing embeds can re-open it anytime
+async function createPlaylistSession(
+  player: any,
+  tracks: any[],
+  title: string,
+  requester: any,
+): Promise<MusicSearchSession> {
+  const sessionId = `${String(requester?.id || 'pl').slice(-6)}_${String(Date.now()).slice(-6)}`;
+  const session: MusicSearchSession = {
+    sessionId,
+    userId: requester?.id || 'unknown',
+    guildId: player.guildId,
+    query: title,
+    page: 0,
+    tracks,
+    expiresAt: Date.now() + SEARCH_SESSION_TTL_SECONDS * 1000,
+  };
+  await saveMusicSearchSession(session);
+  player.set('playlistSessionId', sessionId);
+  player.set('playlistTitle', title);
+  return session;
+}
+
 /**
  * Display all search/playlist results in a Redis-backed paginated browser with page-jump modal
  */
@@ -753,7 +805,7 @@ async function displaySearchResults(client: any, interaction: any, tracks: any, 
     throw error;
   }
 }
-export { playTrack, skipTrack, stopMusic, toggleLoop, showQueue, clearQueue, handleComponentInteraction, displaySearchResults, handleMusicPageModal, cleanupCollector, cleanupSearchCollector, activeCollectors, searchCollectors };
+export { playTrack, skipTrack, stopMusic, toggleLoop, showQueue, clearQueue, handleComponentInteraction, displaySearchResults, createPlaylistSession, buildMusicSearchPagePayload, handleMusicPageModal, cleanupCollector, cleanupSearchCollector, activeCollectors, searchCollectors };
 export default {
   playTrack,
   skipTrack,
@@ -763,6 +815,8 @@ export default {
   clearQueue,
   handleComponentInteraction,
   displaySearchResults,
+  createPlaylistSession,
+  buildMusicSearchPagePayload,
   handleMusicPageModal,
   cleanupCollector,
   cleanupSearchCollector,

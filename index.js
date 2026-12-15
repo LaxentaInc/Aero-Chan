@@ -258,8 +258,10 @@ async function initializeBot() {
                     cacheRefreshInterval.unref();
                 }
 
-                // initialize lavalink now that client.user exists
+                // start local lavalink v4 if java 17+ and Lavalink.jar are available, then initialize lavalink manager
                 try {
+                    const { startLocalLavalinkIfAvailable } = require('./src/handlers/player/localLavalink');
+                    await startLocalLavalinkIfAvailable();
                     logger.info('initializing lavalink...');
                     const lavalinkInit = require('./src/handlers/lavalink');
                     (lavalinkInit.default || lavalinkInit)(client);
@@ -380,6 +382,12 @@ async function gracefulShutdown(options) {
 
     stopGuildSync();
     stopButtonHandler();
+    try {
+        const { stopLocalLavalink } = require('./src/handlers/player/localLavalink');
+        stopLocalLavalink();
+    } catch (e) {
+        logger.warn('error stopping local lavalink:', e && e.message ? e.message : String(e));
+    }
 
     if (cacheRefreshInterval) {
         clearInterval(cacheRefreshInterval);

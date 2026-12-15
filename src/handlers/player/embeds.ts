@@ -75,6 +75,9 @@ function createControlButtons(player: any, disabled: boolean = false) {
 
   const row2 = new ActionRowBuilder().addComponents(
     new ButtonBuilder().setCustomId('music_autoplay').setLabel('Autoplay').setStyle(ButtonStyle.Secondary).setDisabled(disabled),
+    ...(player?.get?.('playlistSessionId')
+      ? [new ButtonBuilder().setCustomId('music_playlist').setLabel('Playlist').setStyle(ButtonStyle.Secondary).setDisabled(disabled)]
+      : []),
     new ButtonBuilder().setCustomId('music_stop').setLabel('End session').setStyle(ButtonStyle.Danger).setDisabled(disabled)
   );
 
