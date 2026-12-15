@@ -6,7 +6,7 @@ import { isLocalLavalinkActive } from './localLavalink';
 // builds lavalink node list at init time so LocalLavalink is only registered when actually active
 function buildNodes() {
   return [
-    ...(process.env.ENABLE_LOCAL_LAVALINK !== 'false' && isLocalLavalinkActive()
+    ...(process.env.ENABLE_LOCAL_LAVALINK === 'true' && isLocalLavalinkActive()
       ? [
           {
             id: 'LocalLavalink',

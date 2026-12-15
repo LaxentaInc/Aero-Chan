@@ -101,7 +101,7 @@ async function isLocalLavalinkListening(): Promise<boolean> {
 
 // starts local lavalink.jar if java 17+ and lavalink/Lavalink.jar are present, waiting briefly for port 2333
 export async function startLocalLavalinkIfAvailable(): Promise<boolean> {
-  if (process.env.ENABLE_LOCAL_LAVALINK === 'false') {
+  if (process.env.ENABLE_LOCAL_LAVALINK !== 'true') {
     localLavalinkActive = false;
     return false;
   }
