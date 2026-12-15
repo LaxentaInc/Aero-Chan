@@ -60,7 +60,7 @@ plugins:
     sources:
       spotify: true
       applemusic: true
-      deezer: true
+      deezer: false
       yandexmusic: false
     spotify:
       countryCode: "US"
